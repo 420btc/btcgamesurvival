@@ -588,10 +588,13 @@ Lo que ya existe y sirve como base:
 - [x] IA de infectados con vista, ruido, memoria del objetivo, deambular y separación.
 - [x] Oleadas dirigidas (marea, cacería, asedio, patrulla armada y La Horda) con anuncio, puntos de aparición y dificultad creciente.
 - [x] Animaciones GLB de ataque, daño y muerte de zombi, sincronizadas en cooperativo.
-- [x] Escopeta de cono, palos y pistola con recarga, munición propia para las armas de fuego.
+- [x] Cuatro armas con recarga y munición propia: palos, pistola, escopeta de cono y rifle de precisión con perforación.
 - [x] Granadas con daño en área y trampas de pinchos que dañan y ralentizan, con sincronización en cooperativo.
+- [x] Cóctel molotov con fuego persistente que quema muros de madera, barricadas que frenan a los infectados y torreta automática que gasta munición y puede ser destruida.
 - [x] Mejora de 1 de 3 al cambiar de vela y modo infinito tras la victoria con récord local por dificultad y mapa.
-- [x] Perro compañero con seguimiento, ataque, alimentación, daño, muerte y HUD.
+- [x] Eventos aleatorios (suministro aéreo, manada errante, apagón y mercader ambulante) y modificadores de partida (horda doble, sin suministros, jefe temprano y niebla) con multiplicador de puntuación.
+- [x] Perro compañero con seguimiento, ataque, alimentación, daño, muerte, HUD y órdenes (seguir, quedarse, atacar y buscar suministros).
+- [x] Sigilo que reduce ruido y velocidad con indicador, y esquiva con invulnerabilidad breve y coste de hambre.
 - [x] Hogueras voxel con luz y partículas.
 - [x] Suministro por vela limitado a 1 o 2 objetos.
 - [x] Casa refugio, reparación y protección.
@@ -623,7 +626,7 @@ Lo que falta para considerarlo un juego completo:
 - [ ] Historia, diálogos, facciones y finales.
 - [x] Puntos de interés con botín, sincronizados en cooperativo.
 - [ ] Biomas y mapas seleccionables.
-- [ ] Más opciones de juego: torreta, eventos, modificadores, sigilo y revivir en cooperativo (ver Fase 1.5).
+- [ ] Más opciones de juego: revivir en cooperativo, rol de espectador y desbloqueos meta (ver Fase 1.5).
 - [ ] XL optimizado en generación, memoria, draw calls y red.
 - [ ] Cooperativo con reconexión y mayor tolerancia a latencia.
 - [ ] Meta-progresión, logros y motivos para volver a jugar.
@@ -674,20 +677,20 @@ Lo que falta para considerarlo un juego completo:
 
 **Objetivo:** que cada partida ofrezca decisiones nuevas y ganas de repetir. Es la respuesta directa al “es aburrido”: más formas de jugar, no solo más enemigos.
 
-- [x] Tres armas con cambio rápido (palos, pistola y escopeta) y munición propia para las de fuego.
-- [x] Añadir **escopeta** (cono corto, brutal contra grupos) con munición y sonido propios; el rifle de precisión/perforación queda pendiente.
-- [ ] Añadir **rifle** (precisión y perforación) con munición y sonido propios.
+- [x] Cuatro armas con cambio rápido (palos, pistola, escopeta y rifle) y munición propia para las de fuego.
+- [x] Añadir **escopeta** (cono corto, brutal contra grupos) con munición y sonido propios.
+- [x] Añadir **rifle** (precisión y perforación) con munición y sonido propios.
 - [x] Añadir **granadas**: daño en área, ruido alto y riesgo de dañar muros propios, con sincronización en cooperativo.
-- [ ] Añadir **cócteles molotov**: fuego persistente y propagación a muros de madera.
+- [x] Añadir **cócteles molotov**: fuego persistente y propagación a muros de madera.
 - [x] Añadir **trampas de pinchos** colocables que dañan y ralentizan a los infectados, con sincronización en cooperativo.
-- [ ] Añadir **barricadas** colocables que frenen a los infectados.
-- [ ] Añadir **torreta automática** que gaste munición y pueda ser destruida.
-- [ ] Añadir **esquiva/rodar** con invulnerabilidad breve y coste de hambre.
-- [ ] Añadir **agacharse/sigilo** para reducir ruido y velocidad, con indicador de visibilidad.
-- [ ] Añadir **órdenes al perro**: seguir, quedarse, atacar objetivo y buscar suministros.
+- [x] Añadir **barricadas** colocables que frenen a los infectados.
+- [x] Añadir **torreta automática** que gaste munición y pueda ser destruida.
+- [x] Añadir **esquiva/rodar** con invulnerabilidad breve y coste de hambre.
+- [x] Añadir **agacharse/sigilo** para reducir ruido y velocidad, con indicador de visibilidad.
+- [x] Añadir **órdenes al perro**: seguir, quedarse, atacar objetivo y buscar suministros.
 - [x] Añadir **mejora al cambiar de vela**: elegir 1 de 3 (vida, munición, madera, granadas, perro, daño o velocidad).
-- [ ] Añadir **eventos aleatorios**: caja de suministros aérea, mercader, apagón y manada errante.
-- [ ] Añadir **modificadores de partida** (horda doble, sin suministros, jefe temprano y niebla) con multiplicador de récord.
+- [x] Añadir **eventos aleatorios**: caja de suministros aérea, mercader, apagón y manada errante.
+- [x] Añadir **modificadores de partida** (horda doble, sin suministros, jefe temprano y niebla) con multiplicador de récord.
 - [x] Añadir **modo infinito** tras la victoria, con oleadas crecientes, mejoras por vela y récord local por dificultad y mapa.
 - [ ] Añadir **revivir compañeros caídos** en cooperativo y rol de espectador.
 - [ ] Añadir **desbloqueos meta** por victorias: armas, mutadores y skins del perro.
@@ -998,7 +1001,7 @@ Tareas:
 
 - [ ] Medir la línea base de rendimiento en navegador; preferencias y progreso ya separados.
 - [ ] Terminar Fase 1: balance y curva de dificultad.
-- [ ] Fase 1.5 (lote 1 hecho: escopeta, granadas, trampas, mejoras por vela y modo infinito): rifle, molotov, torreta, sigilo, eventos y modificadores.
+- [ ] Fase 1.5 (lotes 1-4 hechos: escopeta, rifle, granadas, molotov, trampas, barricadas, torreta, sigilo, esquiva, órdenes al perro, mejoras por vela, modo infinito, eventos y modificadores): revivir en cooperativo con espectador y desbloqueos meta.
 - [ ] Fase 5 restante: piezas, integridad, tótem, puertas y mantenimiento (materiales y reparación ya hechos).
 - [ ] Fase 4: moodles, heridas, crafteo por estaciones, clima y sigilo.
 
