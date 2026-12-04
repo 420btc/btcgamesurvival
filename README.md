@@ -592,7 +592,7 @@ Lo que ya existe y sirve como base:
 - [x] Granadas con daño en área y trampas de pinchos que dañan y ralentizan, con sincronización en cooperativo.
 - [x] Cóctel molotov con fuego persistente que quema muros de madera, barricadas que frenan a los infectados y torreta automática que gasta munición y puede ser destruida.
 - [x] Mejora de 1 de 3 al cambiar de vela y modo infinito tras la victoria con récord local por dificultad y mapa.
-- [x] Eventos aleatorios (suministro aéreo, manada errante, apagón y mercader ambulante) y modificadores de partida (horda doble, sin suministros, jefe temprano y niebla) con multiplicador de puntuación.
+- [x] Eventos aleatorios (suministro aéreo, manada errante, apagón y mercader ambulante) y modificadores de partida (horda doble, sin suministros y jefe temprano) con multiplicador de puntuación. La niebla deja de ser modificador: pasa a **clima siempre activo** con selector de iconos (niebla, lluvia y noche).
 - [x] Perro compañero con seguimiento, ataque, alimentación, daño, muerte, HUD y órdenes (seguir, quedarse, atacar y buscar suministros).
 - [x] Sigilo que reduce ruido y velocidad con indicador, y esquiva con invulnerabilidad breve y coste de hambre.
 - [x] Hogueras voxel con luz y partículas.
@@ -690,7 +690,8 @@ Lo que falta para considerarlo un juego completo:
 - [x] Añadir **órdenes al perro**: seguir, quedarse, atacar objetivo y buscar suministros.
 - [x] Añadir **mejora al cambiar de vela**: elegir 1 de 3 (vida, munición, madera, granadas, perro, daño o velocidad).
 - [x] Añadir **eventos aleatorios**: caja de suministros aérea, mercader, apagón y manada errante.
-- [x] Añadir **modificadores de partida** (horda doble, sin suministros, jefe temprano y niebla) con multiplicador de récord.
+- [x] Añadir **modificadores de partida** (horda doble, sin suministros y jefe temprano) con multiplicador de récord.
+- [x] Añadir **clima siempre activo** (niebla por defecto, lluvia procedural y noche) con selector pequeño de iconos en el menú; no afecta al récord.
 - [x] Añadir **modo infinito** tras la victoria, con oleadas crecientes, mejoras por vela y récord local por dificultad y mapa.
 - [ ] Añadir **revivir compañeros caídos** en cooperativo y rol de espectador.
 - [ ] Añadir **desbloqueos meta** por victorias: armas, mutadores y skins del perro.
@@ -715,6 +716,32 @@ Lo que falta para considerarlo un juego completo:
 - [ ] Transición cinemática breve (cámara hacia el portal) antes de cargar el mundo.
 
 **Definición de hecho:** una run completa atraviesa los tres mundos, cada uno se siente distinto y el jugador entiende que la vela es la llave del siguiente mundo.
+
+### Fase 1.7 — Mar, barco y final alternativo (hecho)
+
+**Objetivo:** dar una vía de escape narrativa y un final distinto que no dependa de aguantar las tres velas.
+
+- [x] **Costa real en el este del mapa**: el terreno desciende a una playa y el mar se extiende más allá del borde del mapa.
+- [x] **Agua animada sin lag**: un único plano con shader propio (olas en vértices, normales, fresnel, brillos, espuma de orilla, niebla y tinte por mundo). Sin reflejos ni texturas externas: 1 draw call.
+- [x] La arena se tiñe en la playa y el fondo mojado, con transición suave desde el terreno.
+- [x] **Zombis, perro, muros, trampas y edificios no entran al agua**; los caminos y las oleadas la evitan.
+- [x] **Embarcadero y barco**: se desbloquea al primer cambio de vela y cuesta 120 🪵.
+- [x] **Final alternativo**: al zarpar, el equipo sube al barco, la cámara lo sigue mar adentro y la horda se queda en la orilla. Se registra la puntuación y la victoria como final "Escape por el mar".
+- [x] Sincronización cooperativa del barco y de la cinemática de escape (anfitrión autoritativo).
+- [x] El barco se balancea con las mismas olas que el shader (física de flotación visual).
+
+**Definición de hecho:** el jugador entiende que el mar es una salida real, puede elegir escapar antes de la tercera vela y la partida termina con una pantalla de final propia.
+
+### Fase 1.8 — Física (propuesta)
+
+**Objetivo:** que el mundo reaccione con impulso y masa, no solo con animaciones.
+
+- [ ] **Empuje real**: explosiones, cargas del Muro y golpes aplican impulso a zombis, jugadores y objetos; los que caen al agua profunda se hunden.
+- [ ] **Balística compartida**: palos, granadas, molotov y bombas de la Ballena con rebote, fricción y daño por impacto (ya hay base de vuelo y dispersión).
+- [ ] **Objetos arrastrables**: barricadas y cajas de los POI se pueden empujar y volcar; el barco empuja restos flotantes.
+- [ ] **Túneles con momento**: entrar a un túnel conservando velocidad, cámara con inercia y salida con impulso.
+- [ ] **Escombros**: los muros destruidos lanzan piezas con física simple que dañan un instante.
+- [ ] **Buoyancy del jugador**: nadar/bracear con flotación, fatiga y rescate en la orilla (si se decide abrir el agua al juego).
 
 ### Fase 2 — Assets y contenido
 
@@ -1017,7 +1044,7 @@ Tareas:
 
 - [ ] Medir la línea base de rendimiento en navegador; preferencias y progreso ya separados.
 - [ ] Terminar Fase 1: balance y curva de dificultad.
-- [ ] Fase 1.5 (lotes 1-4 hechos: escopeta, rifle, granadas, molotov, trampas, barricadas, torreta, sigilo, esquiva, órdenes al perro, mejoras por vela, modo infinito, eventos y modificadores): revivir en cooperativo con espectador y desbloqueos meta. **Fase 1.6 en curso:** portal, tres mundos y transición hechos; quedan túneles físicos y variantes por mundo.
+- [ ] Fase 1.5 (lotes 1-4 hechos: escopeta, rifle, granadas, molotov, trampas, barricadas, torreta, sigilo, esquiva, órdenes al perro, mejoras por vela, modo infinito, eventos y modificadores): revivir en cooperativo con espectador y desbloqueos meta. **Fase 1.6:** portal y tres mundos hechos; quedan túneles físicos y variantes por mundo. **Fase 1.7:** mar, barco y final alternativo hechos. Siguiente: Fase 1.8 (física de empuje, escombros y balística compartida).
 - [ ] Fase 5 restante: piezas, integridad, tótem, puertas y mantenimiento (materiales y reparación ya hechos).
 - [ ] Fase 4: moodles, heridas, crafteo por estaciones, clima y sigilo.
 
