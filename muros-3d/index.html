@@ -64,6 +64,7 @@ Bitcoin 5m: cae −$100 → bola roja; sube +$100 → cruces verdes (curan) y co
 Clic derecho: mover al chico · botón Vista: girar e inclinar el mapa.<br>
 Pasa el ratón por un zombi para ver la línea de tiro.<br>
 Toca un árbol para talarlo: +1 🪵 por golpe y cae al vaciarlo.<br>
+Las bolas abren cráteres: si el chico o un zombi pisa dentro, cae.<br>
 Toca una 🍎 o 📦 para recogerla y al chico (o F) para darle de comer.</div>
 <button id="mode">✏️ Trazo libre</button>
 <button id="weapon">🥢 Palos</button>
@@ -107,8 +108,8 @@ function updateCam(){
  C.matrixWorldInverse.copy(C.matrixWorld).invert();
 }
 updateCam();
-S.add(new THREE.AmbientLight(0xffffff,.68));
-const L=new THREE.DirectionalLight(0xffffff,.8);L.position.set(8,20,5);S.add(L);
+const AL=new THREE.AmbientLight(0xffffff,.68);AL.layers.enable(1);S.add(AL);
+const L=new THREE.DirectionalLight(0xffffff,.8);L.position.set(8,20,5);L.layers.enable(1);S.add(L);
 function rs(){const w=innerWidth,h=innerHeight,a=w/h;let hw=29.5,hh=hw/a;if(hh<19){hh=19;hw=hh*a}
 C.left=-hw;C.right=hw;C.top=hh;C.bottom=-hh;C.updateProjectionMatrix();R.setSize(w,h)}
 addEventListener('resize',rs);rs();
@@ -122,7 +123,7 @@ function buildTerrain(){const p=tgeo.attributes.position,c1=new THREE.Color(P.gr
  for(let i=0;i<p.count;i++){const h=hAt(p.getX(i),p.getZ(i));p.setY(i,h);c.copy(c1).lerp(c2,Math.min(1,h/HM*1.4));tcol[i*3]=c.r;tcol[i*3+1]=c.g;tcol[i*3+2]=c.b}
  p.needsUpdate=true;tgeo.attributes.color.needsUpdate=true;tgeo.computeVertexNormals();tgeo.computeBoundingSphere();tgeo.computeBoundingBox()}
 const gh=new THREE.GridHelper(N*K,N/2,P.grid,P.grid);gh.position.y=.02;gh.material.transparent=true;gh.material.opacity=.4;S.add(gh);
-const Wg=new THREE.Group(),Zg=new THREE.Group(),Fg=new THREE.Group(),Pg=new THREE.Group(),Sg=new THREE.Group();S.add(Wg,Zg,Fg,Pg,Sg);
+const Wg=new THREE.Group(),Zg=new THREE.Group(),Fg=new THREE.Group(),Pg=new THREE.Group(),Sg=new THREE.Group(),Hg=new THREE.Group();S.add(Wg,Zg,Fg,Pg,Sg,Hg);
 const M=c=>new THREE.MeshLambertMaterial({color:c}),FM=c=>new THREE.MeshPhongMaterial({color:c,flatShading:true,shininess:0,specular:0x000000});
 const bx=new THREE.BoxGeometry(1,1,1),wG=new THREE.BoxGeometry(K*.98,1.4,K*.98).translate(0,.3,0);
 const mWall=FM(P.wall),red=new THREE.Color(0xe5484d),mOk=new THREE.MeshBasicMaterial({color:0x4cc38a,transparent:true,opacity:.55}),mBad=new THREE.MeshBasicMaterial({color:0xe5484d,transparent:true,opacity:.55});
@@ -189,32 +190,93 @@ function dropAmmo(x,z){const m=new THREE.Mesh(ammoGeo,ammoMat);Fg.add(m);fs.push
 S.add(C);
 const btcForceDemo=/[?&]btcdemo=1/.test(location.search);
 const btcCanvas=document.createElement('canvas');
-btcCanvas.width=1024;btcCanvas.height=256;
+btcCanvas.width=1000;btcCanvas.height=400;
 const btcCtx=btcCanvas.getContext('2d');
 const btcTex=new THREE.CanvasTexture(btcCanvas);
-const btcPanel=new THREE.Mesh(new THREE.PlaneGeometry(18,4.5),new THREE.MeshBasicMaterial({map:btcTex,transparent:true,depthWrite:false,depthTest:false}));
-btcPanel.position.set(0,0,-60);btcPanel.renderOrder=999;C.add(btcPanel);
+const btcSign=new THREE.Group();
+btcSign.position.set(0,0,-60);C.add(btcSign);
+const btcPanel=new THREE.Mesh(new THREE.PlaneGeometry(10,4),new THREE.MeshBasicMaterial({map:btcTex,transparent:true,depthWrite:false}));
+btcPanel.renderOrder=1000;btcSign.add(btcPanel);
+// dígitos 3D de 7 segmentos
+const SEG_W=.52,SEG_H=1.15,SEG_T=.09,SEG_D=.12,SLOT_W=.64,MAX_SLOTS=10;
+const segH=new THREE.BoxGeometry(SEG_W-SEG_T*1.6,SEG_T,SEG_D);
+const segV=new THREE.BoxGeometry(SEG_T,SEG_H/2-SEG_T*1.6,SEG_D);
+const commaGeo=new THREE.BoxGeometry(.13,.13,SEG_D);
+const dollarGeo=new THREE.BoxGeometry(.05,SEG_H*1.3,SEG_D);
+const digitMat=new THREE.MeshPhongMaterial({color:0xffd166,emissive:0x4a3200,shininess:60,specular:0x886622});
+const DIGIT_PATTERNS={
+ '0':[1,1,1,1,1,1,0],'1':[0,1,1,0,0,0,0],'2':[1,1,0,1,1,0,1],'3':[1,1,1,1,0,0,1],'4':[0,1,1,0,0,1,1],
+ '5':[1,0,1,1,0,1,1],'6':[1,0,1,1,1,1,1],'7':[1,1,1,0,0,0,0],'8':[1,1,1,1,1,1,1],'9':[1,1,1,1,0,1,1]
+};
+const btcSlots=[],btcDigits=new THREE.Group();
+btcDigits.position.set(0,.12,.7);btcDigits.rotation.set(-.08,.1,0);btcSign.add(btcDigits);
+for(let i=0;i<MAX_SLOTS;i++){
+ const grp=new THREE.Group(),segs=[];
+ const add=(geo,x,y)=>{const m=new THREE.Mesh(geo,digitMat);m.position.set(x,y,0);grp.add(m);segs.push(m)};
+ add(segH,0,SEG_H/2);add(segV,SEG_W/2,SEG_H/4);add(segV,SEG_W/2,-SEG_H/4);add(segH,0,-SEG_H/2);
+ add(segV,-SEG_W/2,-SEG_H/4);add(segV,-SEG_W/2,SEG_H/4);add(segH,0,0);
+ const comma=new THREE.Mesh(commaGeo,digitMat);comma.position.set(SEG_W*.3,-SEG_H/2,.03);comma.visible=false;grp.add(comma);
+ const dollar=new THREE.Mesh(dollarGeo,digitMat);dollar.position.set(0,0,.03);dollar.visible=false;grp.add(dollar);
+ grp.visible=false;btcDigits.add(grp);
+ btcSlots.push({grp,segs,comma,dollar,ch:'',pending:'',flip:0,swapped:0});
+}
+function applyBtcChar(s,ch){
+ const isDollar=ch==='$';
+ const pattern=isDollar?DIGIT_PATTERNS['5']:DIGIT_PATTERNS[ch];
+ s.grp.visible=true;
+ s.segs.forEach((m,i)=>m.visible=!!pattern&&!!pattern[i]);
+ s.comma.visible=ch===',';
+ s.dollar.visible=isDollar;
+}
+function setBtcDigits(price){
+ const raw='$'+Math.round(price).toLocaleString('en-US');
+ const chars=raw.split('').slice(0,MAX_SLOTS);
+ const start=-((chars.length-1)*SLOT_W)/2;
+ for(let i=0;i<MAX_SLOTS;i++){
+  const s=btcSlots[i],ch=chars[i]||'';
+  if(i<chars.length){s.grp.visible=true;s.grp.position.x=start+i*SLOT_W}
+  else s.grp.visible=false;
+  if(!ch||(s.ch===ch&&!s.flip))continue;
+  if(!s.flip){s.flip=.0001;s.swapped=0;s.pending=ch}
+  else s.pending=ch;
+ }
+}
+function updateBtcSign(dt){
+ for(const s of btcSlots){
+  if(!s.flip)continue;
+  s.flip+=dt*3.2;
+  if(s.flip>=1){
+   s.flip=0;s.grp.rotation.x=0;s.swapped=0;
+   if(s.pending&&s.pending!==s.ch){s.flip=.0001}
+   continue;
+  }
+  s.grp.rotation.x=Math.sin(Math.PI*s.flip)*Math.PI/2;
+  if(s.flip>=.5&&!s.swapped){s.swapped=1;s.ch=s.pending;applyBtcChar(s,s.ch)}
+ }
+}
 let btcPrice=0,btcOpen=0,btcCandle=0,btcLive=false,btcDownDone=false,btcUpDone=false,btcOffline=0,btcDemoTimer=0,btcSocket=null,btcLastMsg=0,btcDemoDir=-1;
 function layoutBtc(){
- const s=Math.min(1,C.right/13);
- btcPanel.scale.setScalar(s);
- btcPanel.position.set(0,C.top-3.8*s,-60);
+ const s=Math.min(1.1,C.right/10.5);
+ btcSign.scale.setScalar(s);
+ btcSign.position.set(C.right-5.2*s-.55,-4.0,-60);
 }
 layoutBtc();addEventListener('resize',layoutBtc);
 function drawBtc(){
  const w=btcCanvas.width,h=btcCanvas.height,x=btcCtx;
  x.clearRect(0,0,w,h);
- x.fillStyle='rgba(10,14,20,.78)';
- if(x.roundRect){x.beginPath();x.roundRect(8,8,w-16,h-16,30);x.fill()}else x.fillRect(8,8,w-16,h-16);
- if(x.roundRect){x.strokeStyle='rgba(255,209,102,.4)';x.lineWidth=4;x.beginPath();x.roundRect(8,8,w-16,h-16,30);x.stroke()}
- x.textAlign='left';x.font='600 26px system-ui,sans-serif';x.fillStyle='#c9a54a';x.fillText('BITCOIN · vela 5m',42,52);
- x.textAlign='right';x.font='600 24px system-ui,sans-serif';x.fillStyle=btcLive?'#8ce99a':'#ff8787';x.fillText(btcLive?'● LIVE':'● DEMO',w-42,52);
- const price=btcPrice?('$'+Math.round(btcPrice).toLocaleString('en-US')):'— — —';
- x.textAlign='center';x.font='700 108px "Arial Black",system-ui,sans-serif';x.fillStyle='#ffd166';x.fillText(price,w/2,174);
+ x.fillStyle='rgba(10,14,20,.82)';
+ if(x.roundRect){x.beginPath();x.roundRect(6,6,w-12,h-12,34);x.fill()}else x.fillRect(6,6,w-12,h-12);
+ if(x.roundRect){x.strokeStyle='rgba(255,209,102,.45)';x.lineWidth=5;x.beginPath();x.roundRect(6,6,w-12,h-12,34);x.stroke()}
+ x.textAlign='left';x.font='600 54px system-ui,sans-serif';x.fillStyle='#c9a54a';x.fillText('BITCOIN · vela 5m',44,64);
+ x.textAlign='right';x.font='600 44px system-ui,sans-serif';x.fillStyle=btcLive?'#8ce99a':'#ff8787';x.fillText(btcLive?'● LIVE':'● DEMO',w-44,64);
+ x.strokeStyle='rgba(255,209,102,.18)';x.lineWidth=2;
+ x.beginPath();x.moveTo(44,96);x.lineTo(w-44,96);x.stroke();
+ x.beginPath();x.moveTo(44,h-84);x.lineTo(w-44,h-84);x.stroke();
  const delta=(btcPrice&&btcOpen)?btcPrice-btcOpen:0;
- x.font='600 34px system-ui,sans-serif';x.fillStyle=delta>=0?'#6ee7a8':'#ff6b6b';
- x.fillText((delta>=0?'+':'')+'$'+Math.round(delta).toLocaleString('en-US')+' en la vela',w/2,224);
+ x.textAlign='center';x.font='600 54px system-ui,sans-serif';x.fillStyle=delta>=0?'#6ee7a8':'#ff6b6b';
+ x.fillText((delta>=0?'+':'')+'$'+Math.round(delta).toLocaleString('en-US')+' en la vela',w/2,h-24);
  btcTex.needsUpdate=true;
+ setBtcDigits(btcPrice);
 }
 drawBtc();
 function checkBtc(){
@@ -261,9 +323,49 @@ function updateBtcDemo(dt){
  checkBtc();drawBtc();
 }
 // --- bola roja con física y daño por zona ---
-const ballGeo=new THREE.SphereGeometry(.8,18,14),ballMat=new THREE.MeshPhongMaterial({color:0xe02a2a,emissive:0x5a0b0b,shininess:70});
+const ballGeo=new THREE.SphereGeometry(.34,14,10),ballMat=new THREE.MeshPhongMaterial({color:0xe02a2a,emissive:0x5a0b0b,shininess:70});
 const markGeo=new THREE.RingGeometry(.85,1.15,28).rotateX(-Math.PI/2),markMat=new THREE.MeshBasicMaterial({color:0xff3b3b,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false});
 const balls=[];
+// --- cráteres destructivos ---
+const HOLE_R=.85;
+const holeDiscGeo=new THREE.CircleGeometry(.95,22).rotateX(-Math.PI/2);
+const holeDiscMat=new THREE.MeshBasicMaterial({color:0x0a0d10});
+const holeRimGeo=new THREE.RingGeometry(.9,1.18,26).rotateX(-Math.PI/2);
+const holeRimMat=new THREE.MeshLambertMaterial({color:0x6b5137,side:THREE.DoubleSide});
+const rubbleGeo=new THREE.BoxGeometry(.22,.12,.18),rubbleMat=new THREE.MeshLambertMaterial({color:0x5a4632});
+function makeHole(x,z){
+ const y=hAt(x,z);
+ const disc=new THREE.Mesh(holeDiscGeo,holeDiscMat);
+ disc.position.set(x,y+.03,z);Hg.add(disc);
+ const rim=new THREE.Mesh(holeRimGeo,holeRimMat);
+ rim.position.set(x,y+.04,z);Hg.add(rim);
+ for(let i=0;i<7;i++){
+  const a=Math.random()*6.2832,r=.9+Math.random()*.35;
+  const rb=new THREE.Mesh(rubbleGeo,rubbleMat);
+  rb.position.set(x+Math.cos(a)*r,y+.08+Math.random()*.08,z+Math.sin(a)*r);
+  rb.scale.setScalar(.4+Math.random()*.8);rb.rotation.y=Math.random()*6;Hg.add(rb);
+ }
+ const cx=cl(x),cy=cl(z);
+ for(let yy=cy-2;yy<=cy+2;yy++)for(let xx=cx-2;xx<=cx+2;xx++){
+  if(xx<0||yy<0||xx>=N||yy>=N)continue;
+  const n=xx+yy*N,c=ctr(n);
+  if(Math.hypot(c[0]-x,c[1]-z)>HOLE_R)continue;
+  const cell=g[n];
+  if(cell===1){
+   if(objs[n])Wg.remove(objs[n].m);
+   objs[n]=null;whp[n]=0;
+  }else if(cell===2){
+   const o=objs[n];
+   if(!o||!o.tree||o.falling)continue;
+   if(selTree===n)clearSel();
+   Wg.remove(o.m);objs[n]=null;nt--;
+  }
+  g[n]=3;objs[n]=null;whp[n]=0;
+ }
+ fl=1;
+ burst(x,y+.45,z,0x6b5137,24,4,.9,.16,12);
+ burst(x,y+.2,z,P.dust,14,2.6,.7,.1,10);
+}
 function spawnBtcBall(){
  if(over||paused)return;
  let target=null,best=-1;
@@ -321,12 +423,25 @@ function updateSky(dt){
   bl.life+=dt;bl.vy-=30*dt;
   bl.x+=bl.vx*dt;bl.y+=bl.vy*dt;bl.z+=bl.vz*dt;
   if(g[cl(bl.x)+cl(bl.z)*N]===1){bl.vx*=-.55;bl.vz*=-.55;bl.x+=bl.vx*dt;bl.z+=bl.vz*dt}
-  const gy=hAt(bl.x,bl.z)+.8;
-  if(bl.y<gy){bl.y=gy;if(bl.vy<-1.5){bl.vy*=-.42;burst(bl.x,gy,bl.z,P.dust,8,2,.4,.07,9)}else bl.vy=0;bl.vx*=.82;bl.vz*=.82}
+  const gy=hAt(bl.x,bl.z)+.34;
+  if(bl.y<gy){
+   bl.y=gy;
+   if(!bl.crater&&bl.vy<-4){
+    const hx=bl.x,hz=bl.z;
+    bl.crater=1;
+    makeHole(hx,hz);
+    const a=Math.random()*6.2832,rr=1.25;
+    bl.x=hx+Math.cos(a)*rr;bl.z=hz+Math.sin(a)*rr;
+    bl.vx=Math.cos(a)*1.2;bl.vz=Math.sin(a)*1.2;
+    bl.vy=Math.abs(bl.vy)*.3;
+    bl.y=hAt(bl.x,bl.z)+.34;
+   }else if(bl.vy<-1.5){bl.vy*=-.38;burst(bl.x,gy,bl.z,P.dust,8,2,.4,.07,9)}else bl.vy=0;
+   bl.vx*=.6;bl.vz*=.6;
+  }
   for(const z of zs){
    if(z.dead||bl.hit.has(z))continue;
    const zg=hAt(z.x,z.z);
-   if(Math.hypot(z.x-bl.x,z.z-bl.z)<1.15&&bl.y>zg+.45&&bl.y<zg+1.65&&bl.vy<-3){
+   if(Math.hypot(z.x-bl.x,z.z-bl.z)<.6&&bl.y>zg+.45&&bl.y<zg+1.65&&bl.vy<-3){
     bl.hit.add(z);dmgZ(z,99,(z.x-bl.x)*2,(z.z-bl.z)*2);
     burst(z.x,zg+.9,z.z,P.blood,16,2.6,.6,.1,10);
    }
@@ -336,7 +451,7 @@ function updateSky(dt){
   bl.mark.position.set(bl.x,hAt(bl.x,bl.z)+.04,bl.z);
   bl.mark.visible=bl.y>hAt(bl.x,bl.z)+2.5;
   bl.mark.scale.setScalar(1+.12*Math.sin(T*8));
-  if(bl.life>12){S.remove(bl.m);S.remove(bl.mark);balls.splice(k,1)}
+  if(bl.life>20){S.remove(bl.m);S.remove(bl.mark);balls.splice(k,1)}
  }
  for(let k=heals.length-1;k>=0;k--){
   const h=heals[k];
@@ -403,7 +518,7 @@ void main(){
 const postQuad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),postMat);
 postQuad.frustumCulled=false;
 postScene.add(postQuad);
-btcPanel.layers.set(1);
+btcSign.traverse(o=>o.layers.set(1));
 const focusV=new THREE.Vector3(),focusUv=new THREE.Vector2(.5,.5),sizeV=new THREE.Vector2();
 function resizePost(){R.getDrawingBufferSize(sizeV);rt.setSize(sizeV.x,sizeV.y)}
 resizePost();addEventListener('resize',resizePost);
@@ -428,14 +543,14 @@ function nbr(x,y,d){const X=x+d[0],Y=y+d[1];if(X<0||Y<0||X>=N||Y>=N)return -1;co
  if(d[2]>1&&(g[n]||g[X+y*N]||g[x+Y*N]))return -1;return n}
 function reset(l){
  clearSel();falls.length=0;shakes.length=0;
- cfg=LV[l];lv=l;for(const G of[Wg,Zg,Fg,Sg])while(G.children.length)G.remove(G.children[0]);
+ cfg=LV[l];lv=l;for(const G of[Wg,Zg,Fg,Sg,Hg])while(G.children.length)G.remove(G.children[0]);
  hills=[];for(let k=0,t=0;k<5&&t<300;t++){const q={x:(Math.random()-.5)*34,z:(Math.random()-.5)*34,r:4.5+Math.random()*2.5,h:2.2+Math.random()*1.1};
   if(Math.hypot(q.x,q.z)<q.r+3||hills.some(o=>Math.hypot(o.x-q.x,o.z-q.z)<o.r+q.r-1))continue;hills.push(q);k++}
  buildTerrain();for(let i=0;i<N*N;i++){const c=ctr(i);elev[i]=hAt(c[0],c[1])/HM}
  g=new Uint8Array(N*N);whp=new Float32Array(N*N);objs=[];zs=[];fs=[];sk=[];pops=[];
  wood=cfg.w;food=1;sticks=6;kills=0;T=0;over=false;paused=false;spT=4;trT=0;nt=0;drag=null;hT=0;ft=0;fl=1;cdT=0;weapon=0;ammo=24;shotCd=0;reloadT=0;resetEffects();resetSky();
  flow=new Float32Array(N*N).fill(1e9);
- Object.assign(b,{x:K/2,z:K/2,hp:100,hu:100,path:null,goal:-1,goal2:-1,work:0,rep:0,fl:0,hurt:0,bob:0,manual:0});
+ Object.assign(b,{x:K/2,z:K/2,hp:100,hu:100,path:null,goal:-1,goal2:-1,work:0,rep:0,fl:0,hurt:0,bob:0,manual:0,falling:0,fallT:0});
  for(let i=0;i<26;i++)addTree();
  $('over').style.display='none';$('pz').style.display='none';$('help').style.opacity=1;clearTimeout(reset.t);reset.t=setTimeout(()=>$('help').style.opacity=0,18000);prev();document.body.classList.remove('menu-open');setViewMode(false);hud();hideAim();lastPointer.x=-1;lastPointer.y=-1;
 }
@@ -532,7 +647,7 @@ function prev(){pool.forEach(m=>m.visible=false);if(!drag)return;let w=wood;cons
 function build(cells){const bc=ci(b.x,b.z);for(const i of cells){if(g[i]||i===bc||wood<1)continue;wood--;addWall(i)}}
 function calcFlow(){flow.fill(1e9);const s=ci(b.x,b.z),q=[s],inq=new Uint8Array(N*N);flow[s]=0;inq[s]=1;
  for(let h=0;h<q.length;h++){const c=q[h];inq[c]=0;const x=c%N,y=(c/N)|0;
-  for(const d of D){const n=nbr(x,y,d);if(n<0)continue;const w=flow[c]+d[2]*(g[n]===1?6:1)*(1+2.2*elev[n]);if(w<flow[n]){flow[n]=w;if(!inq[n]){inq[n]=1;q.push(n)}}}}}
+  for(const d of D){const n=nbr(x,y,d);if(n<0)continue;const w=flow[c]+d[2]*(g[n]===1?6:(g[n]===3?3.5:1))*(1+2.2*elev[n]);if(w<flow[n]){flow[n]=w;if(!inq[n]){inq[n]=1;q.push(n)}}}}}
 function mkZ(){const m=new THREE.Group(),mat=M(P.zom);
  const p=(w,h,d,x,y,z)=>{const s=new THREE.Mesh(bx,mat);s.scale.set(w,h,d);s.position.set(x,y,z);m.add(s)};
  p(.46,.62,.3,0,.55,0);p(.34,.32,.34,0,1.04,0);p(.12,.12,.5,-.17,.8,.25);p(.12,.12,.5,.17,.8,.25);p(.14,.26,.16,-.11,.13,0);p(.14,.26,.16,.11,.13,0);
@@ -544,6 +659,16 @@ function dropFood(x,z){const m=new THREE.Mesh(apple,mFood);Fg.add(m);fs.push({m,
 function dmgZ(z,d,ix,iz){z.hp-=d;z.fl=.15;z.vx+=ix;z.vz+=iz;if(z.hp<=0)z.dead=1}
 function sweep(){for(let k=zs.length-1;k>=0;k--){const z=zs[k];if(z.dead){Zg.remove(z.m);zs.splice(k,1);kills++;burst(z.x,hAt(z.x,z.z)+.7,z.z,P.blood,14,2.6,.55,.09,10);if(Math.random()<.8)dropFood(z.x,z.z);if(Math.random()<.2)dropFood(z.x+.3,z.z+.2);if(Math.random()<.18)dropAmmo(z.x-.2,z.z-.1)}}}
 function zUp(z,dt){
+ if(z.hole){
+  z.hole+=dt;z.m.position.y-=dt*2.2;z.m.rotation.z+=dt*2.5;
+  if(z.hole>.7)z.dead=1;
+  return;
+ }
+ if(g[ci(z.x,z.z)]===3){
+  z.hole=.001;
+  burst(z.x,hAt(z.x,z.z)+.3,z.z,P.dust,10,1.8,.5,.07,8);
+  return;
+ }
  const cx=cl(z.x),cy=cl(z.z),c=cx+cy*N;let best=-1,bv=flow[c],bd=null;
  for(const d of D){const n=nbr(cx,cy,d);if(n>=0&&flow[n]<bv){bv=flow[n];best=n;bd=d}}
  let tx=b.x,tz=b.z,atk=false;
@@ -553,7 +678,7 @@ function zUp(z,dt){
  else if(atk){whp[best]-=9*dt;const o=objs[best];if(o){if(!o.own){o.m.material=mWall.clone();o.own=1}o.m.material.color.setHex(P.wall).lerp(red,1-Math.max(0,whp[best])/40)}
   if(whp[best]<=0)delWall(best);z.m.rotation.y=Math.atan2(bd[0],bd[1])}
  const nx=z.x+z.vx*dt,nz=z.z+z.vz*dt,f=Math.exp(-5*dt),Lm=N*K/2-.1;
- if(g[ci(nx,z.z)])z.vx*=-.3;else z.x=nx;if(g[ci(z.x,nz)])z.vz*=-.3;else z.z=nz;z.vx*=f;z.vz*=f;
+ const gx=g[ci(nx,z.z)];if(gx&&gx!==3)z.vx*=-.3;else z.x=nx;const gz=g[ci(z.x,nz)];if(gz&&gz!==3)z.vz*=-.3;else z.z=nz;z.vx*=f;z.vz*=f;
  z.x=Math.max(-Lm,Math.min(Lm,z.x));z.z=Math.max(-Lm,Math.min(Lm,z.z));
  if(Math.hypot(z.x-b.x,z.z-b.z)<.7){b.hp-=cfg.dm*dt;b.hurt=.2}
  z.fl=Math.max(0,z.fl-dt);z.mat.emissive.setHex(z.fl>0?0x999999:0);
@@ -567,6 +692,15 @@ function plan(){b.rep=.4;const s=ci(b.x,b.z),pv=new Int16Array(N*N).fill(-1),q=[
    if(g[n]===2){const p=[];let j=c;while(j!==s){p.push(j);j=pv[j]}p.reverse();b.path=p;b.goal=n;return}}
   for(const d of D){const n=nbr(x,y,d);if(n>=0&&!g[n]&&pv[n]<0){pv[n]=c;q.push(n)}}}}
 function boyLogic(dt){
+ if(b.falling){
+  b.fallT+=dt;b.bob=-Math.min(2.2,b.fallT*3);
+  if(b.fallT>.9)b.hp=0;
+  return;
+ }
+ if(g[ci(b.x,b.z)]===3){
+  b.falling=1;b.fallT=0;b.work=0;b.path=null;b.goal=-1;b.goal2=-1;clearSel();hideAim();
+  return;
+ }
  b.fl-=dt;
  if(!b.manual&&b.fl<=0){b.fl=.15;const t=threat();if(t>=0){b.path=[t];b.goal=-1;b.goal2=-1;b.work=0;clearSel()}}
  if(b.work>0){b.work-=dt;b.bob=Math.abs(Math.sin(T*16))*.14;
@@ -580,7 +714,7 @@ function boyLogic(dt){
    b.rep=0;
   }
   return}
- if(b.path&&b.path.length){const c=b.path[0];if(g[c]){b.path=null;b.goal=-1;b.rep=0}else{const t=ctr(c),dx=t[0]-b.x,dz=t[1]-b.z,d=Math.hypot(dx,dz),s=Math.min(d,2.7*(1-.3*elev[ci(b.x,b.z)])*dt);
+ if(b.path&&b.path.length){const c=b.path[0];if(g[c]&&(!b.manual||g[c]!==3)){b.path=null;b.goal=-1;b.rep=0}else{const t=ctr(c),dx=t[0]-b.x,dz=t[1]-b.z,d=Math.hypot(dx,dz),s=Math.min(d,2.7*(1-.3*elev[ci(b.x,b.z)])*dt);
   if(d>.001){b.x+=dx/d*s;b.z+=dz/d*s;bm.rotation.y=Math.atan2(dx,dz)}if(d<=s+.001)b.path.shift();b.bob=Math.abs(Math.sin(T*12))*.1}}
  else if(b.goal>=0){if(g[b.goal]===2&&objs[b.goal]&&!objs[b.goal].falling){b.work=.45;b.goal2=b.goal;selectTree(b.goal);const c=ctr(b.goal);bm.rotation.y=Math.atan2(c[0]-b.x,c[1]-b.z)}b.goal=-1;b.path=null}
  else{b.bob=0;if(!b.manual&&b.rep<=0)plan()}
@@ -667,7 +801,7 @@ function setViewMode(v){
  document.body.classList.toggle('view-mode',v);
 }
 let last=performance.now();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!over&&!paused)step(dt);renderFrame()}
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;updateBtcSign(dt);if(!over&&!paused)step(dt);renderFrame()}
 // input
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),v3=new THREE.Vector3();
 function ndc(e){v2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1)}
@@ -681,7 +815,7 @@ function pathToCell(target){
  const pv=new Int16Array(N*N).fill(-1),q=[start];pv[start]=start;
  for(let h=0;h<q.length;h++){
   const c=q[h],x=c%N,y=(c/N)|0;
-  for(const d of D){const n=nbr(x,y,d);if(n<0||g[n]||pv[n]>=0)continue;pv[n]=c;q.push(n)}
+  for(const d of D){const n=nbr(x,y,d);if(n<0||(g[n]&&g[n]!==3)||pv[n]>=0)continue;pv[n]=c;q.push(n)}
  }
  if(pv[target]<0)return null;
  const path=[];let j=target;
@@ -689,7 +823,7 @@ function pathToCell(target){
  path.reverse();return path;
 }
 function nearestFreeCell(cell){
- if(!g[cell])return cell;
+ if(!g[cell]||g[cell]===3)return cell;
  const cx=cell%N,cy=(cell/N)|0;
  for(let r=1;r<=5;r++){
   let best=-1,bd=1e9;
