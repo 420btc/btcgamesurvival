@@ -564,10 +564,11 @@ Referencias: [Project Zomboid Build 42](https://projectzomboid.com/blog/features
 | --- | --- | --- | --- | --- | --- |
 | 0. Cimientos | Fuente única, audio, tutorial, objetivo, accesibilidad y QA base | Base compartida | Base compartida | P0 | Parcial |
 | 1. Vertical slice | Una run completa, divertida y rejugable | Foco principal | Compatible | P1 | Parcial |
+| 1.5. Opciones y rejugabilidad | Arsenal, trampas, eventos, modificadores y modo infinito | Foco principal | Compartido | P1 | Parcial |
 | 2. Assets y contenido | Estilo, personajes, zombis, perro, entorno, UI y audio | Foco principal | Contenido compartido | P1 | Parcial |
 | 3. Mundo y mapas | Biomas, más mapas, semillas, POIs y mejor terreno | Foco principal | Mismo mundo para todos | P1-P2 | Parcial |
-| 4. Supervivencia profunda | Moodles, heridas, profesiones, crafteo, loot y clima | Foco principal | Estados compartidos | P1 | Pendiente |
-| 5. Construcción y fortalezas | Materiales, piezas, integridad, permisos, mantenimiento y asedios | Foco principal | Permisos compartidos | P1 | Pendiente |
+| 4. Supervivencia profunda | Moodles, heridas, profesiones, crafteo, loot y clima | Foco principal | Estados compartidos | P1 | Parcial |
+| 5. Construcción y fortalezas | Materiales, piezas, integridad, permisos, mantenimiento y asedios | Foco principal | Permisos compartidos | P1 | Parcial |
 | 6. Personajes, jefes y destrucción | Nuevos supervivientes, especiales, jefes, mundo roto y animaciones | Foco principal | Contenido compartido | P1 | Parcial |
 | 7. Historia, diálogos y mundo vivo | Campaña por velas, NPCs, facciones, eventos y finales | Foco principal | Historia compartida | P2 | Pendiente |
 | 8. XL y rendimiento | Worker, streaming, pooling, batching y presupuestos | Base compartida | Snapshots optimizados | P1 | Parcial |
@@ -587,7 +588,9 @@ Lo que ya existe y sirve como base:
 - [x] IA de infectados con vista, ruido, memoria del objetivo, deambular y separación.
 - [x] Oleadas dirigidas (marea, cacería, asedio, patrulla armada y La Horda) con anuncio, puntos de aparición y dificultad creciente.
 - [x] Animaciones GLB de ataque, daño y muerte de zombi, sincronizadas en cooperativo.
-- [x] Armas de palos y pistola con recarga.
+- [x] Escopeta de cono, palos y pistola con recarga, munición propia para las armas de fuego.
+- [x] Granadas con daño en área y trampas de pinchos que dañan y ralentizan, con sincronización en cooperativo.
+- [x] Mejora de 1 de 3 al cambiar de vela y modo infinito tras la victoria con récord local por dificultad y mapa.
 - [x] Perro compañero con seguimiento, ataque, alimentación, daño, muerte y HUD.
 - [x] Hogueras voxel con luz y partículas.
 - [x] Suministro por vela limitado a 1 o 2 objetos.
@@ -610,12 +613,17 @@ Lo que falta para considerarlo un juego completo:
 
 - [ ] Pipeline de assets reproducible y registro de licencias.
 - [ ] Curva de dificultad validada con partidas reales.
-- [ ] Más variedad de enemigos, personajes, perro y entorno.
+- [x] Siete tipos de infectados, soldados armados, jefes grandes y jefe de evento.
+- [ ] Más variedad de personajes, perro y entorno.
 - [ ] Supervivencia profunda al estilo Project Zomboid: moodles, heridas, profesiones y crafteo.
-- [ ] Construcción al estilo Rust: materiales, piezas, integridad y mantenimiento.
-- [ ] Jefes grandes, especiales, mundo destructible y mejores animaciones.
+- [x] Construcción con materiales, reparación, mejora y borrado de muros.
+- [ ] Piezas de construcción, integridad estructural, tótem y mantenimiento.
+- [x] Mundo destructible básico (muros, árboles, casa y cráteres), jefes y cámara de impacto.
+- [ ] Puertas y props destructibles, y animaciones de construcción, alimentación y perro.
 - [ ] Historia, diálogos, facciones y finales.
-- [ ] Biomas, mapas seleccionables y puntos de interés.
+- [x] Puntos de interés con botín, sincronizados en cooperativo.
+- [ ] Biomas y mapas seleccionables.
+- [ ] Más opciones de juego: torreta, eventos, modificadores, sigilo y revivir en cooperativo (ver Fase 1.5).
 - [ ] XL optimizado en generación, memoria, draw calls y red.
 - [ ] Cooperativo con reconexión y mayor tolerancia a latencia.
 - [ ] Meta-progresión, logros y motivos para volver a jugar.
@@ -662,6 +670,33 @@ Lo que falta para considerarlo un juego completo:
 **Solitario:** prioridad absoluta.
 **Cooperativo:** la estructura de actos debe funcionar con 2–4 jugadores, pero el balance de co-op se ajusta en la Fase 9.
 
+### Fase 1.5 — Opciones, arsenal y rejugabilidad
+
+**Objetivo:** que cada partida ofrezca decisiones nuevas y ganas de repetir. Es la respuesta directa al “es aburrido”: más formas de jugar, no solo más enemigos.
+
+- [x] Tres armas con cambio rápido (palos, pistola y escopeta) y munición propia para las de fuego.
+- [x] Añadir **escopeta** (cono corto, brutal contra grupos) con munición y sonido propios; el rifle de precisión/perforación queda pendiente.
+- [ ] Añadir **rifle** (precisión y perforación) con munición y sonido propios.
+- [x] Añadir **granadas**: daño en área, ruido alto y riesgo de dañar muros propios, con sincronización en cooperativo.
+- [ ] Añadir **cócteles molotov**: fuego persistente y propagación a muros de madera.
+- [x] Añadir **trampas de pinchos** colocables que dañan y ralentizan a los infectados, con sincronización en cooperativo.
+- [ ] Añadir **barricadas** colocables que frenen a los infectados.
+- [ ] Añadir **torreta automática** que gaste munición y pueda ser destruida.
+- [ ] Añadir **esquiva/rodar** con invulnerabilidad breve y coste de hambre.
+- [ ] Añadir **agacharse/sigilo** para reducir ruido y velocidad, con indicador de visibilidad.
+- [ ] Añadir **órdenes al perro**: seguir, quedarse, atacar objetivo y buscar suministros.
+- [x] Añadir **mejora al cambiar de vela**: elegir 1 de 3 (vida, munición, madera, granadas, perro, daño o velocidad).
+- [ ] Añadir **eventos aleatorios**: caja de suministros aérea, mercader, apagón y manada errante.
+- [ ] Añadir **modificadores de partida** (horda doble, sin suministros, jefe temprano y niebla) con multiplicador de récord.
+- [x] Añadir **modo infinito** tras la victoria, con oleadas crecientes, mejoras por vela y récord local por dificultad y mapa.
+- [ ] Añadir **revivir compañeros caídos** en cooperativo y rol de espectador.
+- [ ] Añadir **desbloqueos meta** por victorias: armas, mutadores y skins del perro.
+
+**Definición de hecho:** hay al menos tres formas distintas de afrontar una run (armas, trampas/sigilo o torreta), los modificadores cambian la partida y el jugador quiere repetir para probar otra combinación.
+
+**Solitario:** todas las opciones deben ser útiles sin compañeros.
+**Cooperativo:** roles complementarios, revivir y modificadores elegidos en el lobby.
+
 ### Fase 2 — Assets y contenido
 
 **Objetivo:** dar variedad visual y sonora sin romper el estilo ni el rendimiento.
@@ -700,7 +735,7 @@ Tareas:
 - [ ] Mezclar biomas con transiciones suaves y props coherentes.
 - [ ] Añadir **mapas seleccionables** con semilla visible y botón de copiar semilla.
 - [ ] Crear presets de mapa: Valle, Bosque denso, Costa y Altiplano.
-- [ ] Añadir **puntos de interés**: ruinas, campamento abandonado, torre de vigilancia y esqueleto de ballena.
+- [x] Añadir **puntos de interés** (primera versión): tienda, clínica, comisaría y depósito con caja de botín sincronizada; faltan ruinas, campamento, torre de vigilancia y esqueleto de ballena.
 - [ ] Añadir un **mapa de vista previa** generado a partir de la semilla.
 - [ ] Mejorar el terreno: erosión, estratos, bandas de roca, acantilados y pendientes más creíbles.
 - [ ] Resolver **costuras de LOD** con faldones o unión de bordes.
@@ -725,7 +760,8 @@ Tareas:
 - [ ] Implementar **crafteo por estaciones**: hoguera, banco de carpintería y mesa de trabajo; recetas con ingredientes, tiempo y ruido.
 - [x] Repartir **loot y POIs** (primera versión): 2–3 puestos por partida con tienda, clínica, comisaría y depósito; cada uno tiene una caja de botín con comida, curación, munición o madera, sincronizada en cooperativo.
 - [ ] Añadir **clima y mundo en declive**: lluvia, frío, apagón de luz y agua; generador ruidoso, recolector de lluvia y velas.
-- [ ] Conectar **ruido y sigilo**: correr, disparar y construir atrae zombis; agacharse reduce el ruido.
+- [x] Conectar **ruido de acciones**: disparos (18 m), palos (10 m), tala (8 m), construcción (7 m), ladridos (9 m) y grito del chillón (18 m).
+- [ ] Añadir **sigilo**: agacharse reduce el ruido y la velocidad, con pasos de radio propio e indicador de visibilidad.
 - [ ] Equilibrar necesidades, precios y ritmo para runs de 3 velas.
 
 **Definición de hecho:** se puede sobrevivir con varias estrategias (cazar, craftear, atrincherarse o comerciar), cada necesidad tiene feedback claro y ninguna carencia bloquea la run sin alternativa.
@@ -763,7 +799,8 @@ Tareas:
 - [x] **Director de oleadas** con cinco composiciones (marea, cacería, asedio, patrulla armada y La Horda) y anuncio en pantalla. La Horda se despliega en tres fases con pausa entre oleadas.
 - [x] Dos **jefes grandes** alternativos en la última vela: **El Muro**, bruto que rompe bases con golpe sísmico en área, carga destructora y enfurecimiento al 50 %; y **La Ballena**, asedio aéreo que sobrevuela muros, lanza bombas de área que destruyen muros y casa, y se enfurece al 50 %.
 - [x] **Jefe de evento La Horda** en tres fases: avanzadilla, asedio y estampida final, con avisos propios, oleadas en pausa durante el evento y reanudación del ritmo al terminar.
-- [ ] Añadir **mundo destructible**: muros, puertas, props, árboles y casas; cráteres, escombros y colapsos.
+- [x] **Mundo destructible básico**: muros por material, árboles, casa derrumbable, cráteres y escombros.
+- [ ] Añadir **puertas, props y colapsos**: puertas golpeables, cajas y barriles, y colapso parcial de estructuras.
 - [x] Mejorar las **animaciones de zombi**: clips GLB de caminar, correr, reposo, ataque, daño y muerte.
 - [ ] Extender las animaciones a construcción, alimentación, supervivientes y perro, con transiciones cortas.
 - [x] Pulir **impacto y cámara**: sangre low-poly, polvo, escombros y sacudidas de cámara opcionales en golpes sísmicos, bombas de La Ballena, derrumbe de la casa y bola roja; «reducir movimiento» las desactiva.
@@ -852,7 +889,7 @@ Tareas:
 - [ ] Añadir área de interés para no enviar todo el mapa XL.
 - [ ] Validar todas las órdenes de invitados en el anfitrión.
 - [x] Límites de frecuencia y validación básica en chat y emotes; falta extenderlos al resto de órdenes.
-- [ ] Sincronizar tutorial, pausa, victoria y derrota.
+- [x] Sincronizar pausa, victoria y derrota; el invitado recibe un tutorial resumido al conectar.
 - [ ] Definir propiedad y comportamiento del perro con varios jugadores.
 - [x] Añadir ping, chat de texto, emotes y avisos rápidos de equipo.
 - [x] Lobby con estado listo, cambio de mapa y dificultad desde la sala.
@@ -872,7 +909,8 @@ Tareas:
 - [ ] Logros locales y recompensas cosméticas.
 - [ ] Reto diario o semanal con semilla fija.
 - [ ] Semillas compartibles por URL.
-- [ ] Estadísticas por mapa, dificultad y modo.
+- [x] Mejor tiempo y victorias por dificultad y mapa.
+- [ ] Estadísticas por modo (solo/cooperativo), por jugador y por arma.
 - [ ] Progresión compartida en cooperativo.
 - [ ] Guardado local exportable e importable en JSON.
 - [ ] Replays o resumen de la última partida y opción de foto.
@@ -902,15 +940,16 @@ Tareas:
 ### Backlog priorizado
 
 1. **P0 — Medir la línea base de rendimiento en navegador** (preferencias y progreso ya separados).
-2. **P1 — Fase 1 completa:** resultados, jefes y balance.
-3. **P1 — Fases 2–3:** assets base, esqueleto de ballena, biomas y semillas.
-4. **P1 — Fase 5:** piezas, integridad, tótem y mantenimiento (la base de materiales ya está).
-5. **P1 — Fase 4:** moodles, heridas, profesiones y crafteo por estaciones.
-6. **P1 — Fase 4:** loot, clima, apagones y ruido.
-7. **P1 — Fase 6:** especiales, jefes, mundo destructible y animaciones.
-8. **P2 — Fase 7:** campaña de 3 actos, diálogos, facciones y finales.
-9. **P2 — Fases 8–9:** XL en Worker, pooling, reconexión y snapshots delta.
-10. **P2 — Fase 10:** meta, logros, accesibilidad final y lanzamiento.
+2. **P1 — Fase 1 completa:** balance y curva de dificultad.
+3. **P1 — Fase 1.5:** escopeta/rifle, granadas, trampas, eventos, modificadores, modo infinito y revivir en co-op.
+4. **P1 — Fases 2–3:** assets base, esqueleto de ballena, biomas, semillas y más POIs.
+5. **P1 — Fase 5:** piezas, integridad, tótem, puertas, trampas y mantenimiento.
+6. **P1 — Fase 4:** moodles, heridas, profesiones y crafteo por estaciones.
+7. **P1 — Fase 4:** clima, apagones, sigilo y equilibrio de necesidades.
+8. **P1 — Fase 6 restante:** puertas/props destructibles, animaciones de construcción/perro, sonidos de criaturas y presupuestos.
+9. **P2 — Fase 7:** campaña de 3 actos, diálogos, facciones y finales.
+10. **P2 — Fases 8–9:** XL en Worker, pooling, reconexión y snapshots delta.
+11. **P2 — Fase 10:** meta, logros, accesibilidad final y lanzamiento.
 
 ### Presupuestos y métricas
 
@@ -959,9 +998,9 @@ Tareas:
 
 - [ ] Medir la línea base de rendimiento en navegador; preferencias y progreso ya separados.
 - [ ] Terminar Fase 1: balance y curva de dificultad.
-- [ ] Completar Fases 2–3: esqueleto de ballena, biomas y semillas.
-- [ ] Prototipo de Fase 5: piezas, integridad, tótem y mantenimiento (materiales de muro ya implementados).
-- [ ] Prototipo de Fase 4: moodles, heridas, profesiones y crafteo por estaciones.
+- [ ] Fase 1.5 (lote 1 hecho: escopeta, granadas, trampas, mejoras por vela y modo infinito): rifle, molotov, torreta, sigilo, eventos y modificadores.
+- [ ] Fase 5 restante: piezas, integridad, tótem, puertas y mantenimiento (materiales y reparación ya hechos).
+- [ ] Fase 4: moodles, heridas, crafteo por estaciones, clima y sigilo.
 
 ### Cómo mantener este roadmap
 

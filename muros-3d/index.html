@@ -104,7 +104,7 @@ body.view-mode canvas{cursor:grab}
 #over .lv.maps button{padding:9px 16px;font-size:13px}
 #over .lv.maps button.on{background:var(--hu);border-color:var(--hu);color:#241700}
 .menu-hint{margin-top:22px!important;font-size:11.5px!important;letter-spacing:.12em;color:rgba(247,243,233,.4)!important}
-body.menu-open #hud,body.menu-open #help,body.menu-open #helpBtn,body.menu-open #feed,body.menu-open #mode,body.menu-open #weapon,body.menu-open #wallMat,body.menu-open #pause,body.menu-open #view,body.menu-open #houseBtn,body.menu-open #repairBtn{display:none}
+body.menu-open #hud,body.menu-open #help,body.menu-open #helpBtn,body.menu-open #feed,body.menu-open #mode,body.menu-open #weapon,body.menu-open #wallMat,body.menu-open #pause,body.menu-open #view,body.menu-open #houseBtn,body.menu-open #repairBtn,body.menu-open #gear{display:none}
 .lv{display:flex;gap:10px;justify-content:center;margin-top:18px}
 .lv button{border-radius:999px;padding:12px 22px;font-size:16px;background:var(--hu)}
 #onlineBtn{background:rgba(247,243,233,.1);color:#f7f3e9;border:1px solid rgba(247,243,233,.28);backdrop-filter:blur(4px)}
@@ -206,14 +206,37 @@ body.house-place canvas{cursor:crosshair}
 #repairBtn{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 116px);border-radius:14px;padding:10px 14px;background:var(--card);color:var(--ink);backdrop-filter:blur(6px);z-index:3;display:none;font:800 12.5px system-ui,-apple-system,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.15);cursor:pointer}
 #repairBtn em{font-style:normal;color:var(--hu);font-weight:800}
 #repairBtn:disabled{opacity:.55;cursor:default}
+#gear{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 188px);display:flex;flex-direction:column;align-items:flex-start;gap:6px;z-index:4}
+#gear button{border-radius:999px;padding:10px 14px;min-height:44px;font-size:13px;font-weight:800;background:var(--card);color:var(--ink);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.15);white-space:nowrap}
+#gear button em{font-style:normal;color:var(--hu);font-weight:800}
+#gear button.on{background:var(--hu);color:#2b1a00;box-shadow:0 0 0 3px rgba(242,161,52,.38),0 6px 18px rgba(0,0,0,.25)}
+#gear button:disabled{opacity:.45;cursor:default}
+#winActions{display:none}
+#winActions button{background:linear-gradient(135deg,#6ee7a8,#ffd166)!important;color:#10241a!important;border:0!important;font-weight:800}
+#upgrade{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at center,rgba(10,14,20,.5),rgba(6,9,13,.9));backdrop-filter:blur(8px)}
+#upgrade.open{display:flex}
+#upgrade .upg-card{width:min(780px,96vw);max-height:calc(100vh - 36px);overflow:auto;background:linear-gradient(160deg,rgba(32,40,50,.96),rgba(15,20,27,.98));border:1px solid rgba(255,209,102,.35);border-radius:24px;padding:24px 20px;box-shadow:0 30px 90px rgba(0,0,0,.6);text-align:center}
+#upgrade .upg-tag{margin:0 0 6px;font-size:10px;letter-spacing:.34em;color:#ffd166;font-weight:800}
+#upgrade h3{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:.04em;color:#f7f3e9;text-transform:uppercase}
+#upgrade p{margin:6px 0 0;font-size:12.5px;color:rgba(247,243,233,.62)}
+#upgOpts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+#upgOpts button{display:grid;gap:6px;justify-items:center;padding:18px 12px;border-radius:18px;background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(247,243,233,.16);color:#f7f3e9;transition:transform .16s,border-color .16s,background .16s}
+#upgOpts button:hover{transform:translateY(-3px);border-color:#ffd166;background:linear-gradient(165deg,rgba(255,209,102,.18),rgba(255,209,102,.04))}
+#upgOpts .uo-ico{font-size:38px;line-height:1}
+#upgOpts .uo-n{font-size:15px;font-weight:800}
+#upgOpts .uo-d{font-size:11.5px;line-height:1.35;color:rgba(247,243,233,.65)}
+#upgWait{display:none;margin-top:16px;font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,209,102,.75)}
+#upgrade.waiting #upgWait{display:block}
+#upgrade.waiting #upgOpts{display:none}
+@media(max-width:640px){#upgOpts{grid-template-columns:1fr}#upgOpts button{grid-template-columns:52px 1fr;grid-template-rows:auto auto;justify-items:start;align-items:center;text-align:left;padding:14px}#upgOpts .uo-ico{grid-row:1/3;font-size:32px}}
 @keyframes hb{to{transform:scale(1.07)}}
 #hud{transform-origin:top left}
 #help,#helpBtn{transform-origin:top right}
-#mode,#weapon,#wallMat,#houseBtn,#repairBtn,#perf{transform-origin:bottom left}
+#mode,#weapon,#wallMat,#houseBtn,#repairBtn,#perf,#gear{transform-origin:bottom left}
 #pause,#view,#chat{transform-origin:bottom right}
 #toast,#netbar,#shareTip{transform-origin:top center}
 #feed{transform-origin:top center}
-#hud,#help,#helpBtn,#mode,#weapon,#wallMat,#houseBtn,#repairBtn,#pause,#view,#perf,#chat{transform:scale(var(--ui-scale,1))}
+#hud,#help,#helpBtn,#mode,#weapon,#wallMat,#houseBtn,#repairBtn,#pause,#view,#perf,#chat,#gear{transform:scale(var(--ui-scale,1))}
 #netbar,#toast,#shareTip{transform:translateX(-50%) scale(var(--ui-scale,1))}
 #feed{transform:translateX(-50%) scale(var(--ui-scale,1))}
 </style></head><body>
@@ -225,13 +248,15 @@ body.house-place canvas{cursor:crosshair}
  <div id="dogchips"><span id="dogstate">🐾 Sigue</span><span>🍖 <em id="doghu">100</em></span><button id="dogFeed" type="button" title="Dar de comer al perro">🦴</button></div>
  <div id="pros"></div>
  <div id="goalrow"><span>🎯</span><b id="goal">Sobrevive 3 velas · 0/3</b></div>
- <div class="chips"><span>🪵 <em id="wood">0</em></span><span>🥢 <em id="stk">0</em></span><span>🔫 <em id="ammo">24</em></span><span>🍎 <em id="food">0</em></span><span>☠️ <em id="kills">0</em></span><span id="time">0:00</span><span id="wavechip" title="Oleada actual y próxima"><span>🌊</span> <em id="wave">0</em></span><span id="zchip" title="La horda crece según tu rendimiento">🧟 <em id="zcount">0</em>/<em id="zcap">28</em></span><span title="Cada vela de 5 min: 1 regalo; si sube $100, caen 2. Si baja $100, bola roja.">🕯️ <em id="candle">—</em></span><span id="powchip" title="Cada 5, 10 y 15 min ganas +25 de vida máxima">💪 <em id="pow">1</em></span><span id="spdchip" style="display:none" title="Velocidad extra por haber comido">⚡ <em id="spd">0</em></span><span id="hchip" style="display:none" title="Salud de la casa · los zombis la golpean">🏠 <em id="hhp">0</em></span></div>
+ <div class="chips"><span>🪵 <em id="wood">0</em></span><span>🥢 <em id="stk">0</em></span><span>🔫 <em id="ammo">24</em></span><span title="Cartuchos de escopeta">💥 <em id="shells">6</em></span><span title="Granadas · aparecen en los suministros">💣 <em id="nades">2</em></span><span>🍎 <em id="food">0</em></span><span>☠️ <em id="kills">0</em></span><span id="time">0:00</span><span id="wavechip" title="Oleada actual y próxima"><span>🌊</span> <em id="wave">0</em></span><span id="zchip" title="La horda crece según tu rendimiento">🧟 <em id="zcount">0</em>/<em id="zcap">28</em></span><span title="Cada vela de 5 min: 1 regalo; si sube $100, caen 2. Si baja $100, bola roja.">🕯️ <em id="candle">—</em></span><span id="powchip" title="Cada 5, 10 y 15 min ganas +25 de vida máxima">💪 <em id="pow">1</em></span><span id="spdchip" style="display:none" title="Velocidad extra por haber comido">⚡ <em id="spd">0</em></span><span id="hchip" style="display:none" title="Salud de la casa · los zombis la golpean">🏠 <em id="hhp">0</em></span></div>
 </div>
 <div id="help"><b class="help-title">Cómo jugar</b><span id="helpControls"></span><br>
 Objetivo: sobrevive 3 velas. Cada 5 min cambia la vela y cae un regalo del cielo; al completar la tercera, ganas la partida.<br>
 Muros: usa el botón de muros o la rueda. Cambia con el botón 🪵/🪨/⚙️/🧹 o la tecla M: madera cuesta 1 🪵 y aguanta 40, piedra 2 🪵 y 110, metal 4 🪵 y 240 golpes. Con el mismo material reparas un muro dañado (1 🪵 = +40); con uno mejor lo mejoras pagando la diferencia; con 🧹 lo borras y recuperas su coste.<br>
-Ataca a un zombi con el arma activa: 🥢 palo perforante o 🔫 pistola.<br>
-Cambia de arma abajo a la izquierda · 1/2 cambio rápido · recarga con tu tecla configurada.<br>
+Ataca a un zombi con el arma activa: 🥢 palo perforante, 🔫 pistola o 💥 escopeta (cono brutal de cerca, gasta cartuchos 💥).<br>
+Cambia de arma abajo a la izquierda · 1/2/3 cambio rápido · recarga con tu tecla configurada.<br>
+Granadas 💣 con Q: daño en área, ruido alto y golpe a los muros cercanos. Trampas 🪤 con T: cuestan 6 🪵, pinchan y frenan a los infectados.<br>
+Al cambiar de vela eliges 1 de 3 mejoras. Si ganas, puedes seguir en ♾️ modo infinito para batir tu récord de velas.<br>
 Las montañas frenan a los zombis.<br>
 Bitcoin 5m: cada vela termina con 1 regalo del cielo. Si durante la vela sube $100, el extra queda asegurado y caerán 2; si baja $100, aparece una bola roja peligrosa. El reloj 🕯️ marca cuándo cambia la vela.<br>
 La horda crece poco a poco y se adapta a tu rendimiento: si vas bien aprieta, si vas justo se relaja, pero siempre tiende a subir.<br>
@@ -253,6 +278,7 @@ Online: crea una sala, comparte su nombre y contraseña y juega con hasta 3 comp
 <button id="mode">✏️ Trazo libre</button>
 <button id="weapon">🥢 Palos</button>
 <button id="wallMat" type="button" title="Material de muro (M)">🪵 Madera · 1 🪵</button>
+<div id="gear"><button id="nadeBtn" type="button" title="Granada (Q) · daño en área">💣 <em id="nadeN">2</em></button><button id="trapBtn" type="button" title="Trampa de pinchos (T) · 6 🪵">🪤 Trampa</button></div>
 <button id="feed">🍎 Dar de comer</button>
 <button id="pause">⏸ Pausa</button>
 <button id="view">🎥 Vista</button>
@@ -268,6 +294,7 @@ Online: crea una sala, comparte su nombre y contraseña y juega con hasta 3 comp
 <p id="res"></p>
 <p id="best"></p>
 <div id="runsummary" aria-live="polite"></div>
+<div class="lv" id="winActions"><button id="infBtn" type="button">♾️ Modo infinito</button></div>
 <span class="menu-rule"></span>
 <div class="lv"><button data-l="0" data-i18n="easy">Fácil</button><button data-l="1" data-i18n="medium">Medio</button><button data-l="2" data-i18n="hard">Difícil</button></div>
 <p class="map-label" data-i18n="mapLabel">Tamaño del mapa</p>
@@ -296,6 +323,15 @@ Online: crea una sala, comparte su nombre y contraseña y juega con hasta 3 comp
 <em id="shareCd" class="cd"></em>
 </div>
 <div id="toast"></div>
+<div id="upgrade" role="dialog" aria-modal="true" aria-labelledby="upgTitle">
+ <div class="upg-card">
+  <p class="upg-tag" id="upgTag">MEJORA DE VELA</p>
+  <h3 id="upgTitle">Elige una mejora</h3>
+  <p id="upgSub">La próxima vela apretará. Elige una ventaja.</p>
+  <div id="upgOpts"></div>
+  <em id="upgWait">El anfitrión está eligiendo…</em>
+ </div>
+</div>
 <div id="online"><div class="card">
 <h3 data-i18n="onlineTitle">Cooperativo online</h3>
 <p data-i18n="onlineDesc">El anfitrión crea la sala automáticamente. Caben hasta 4 jugadores con el nombre de la sala y la contraseña.</p>
@@ -4519,7 +4555,8 @@ const STORE=(()=>{
  for(let i=0;i<3;i++){g.best[i]=Math.max(0,+g.best[i]||0);g.wins[i]=Math.max(0,+g.wins[i]||0)}
  if(!Array.isArray(g.bestM))g.bestM=[];
  if(!Array.isArray(g.winsM))g.winsM=[];
- for(let i=0;i<9;i++){g.bestM[i]=Math.max(0,+g.bestM[i]||0);g.winsM[i]=Math.max(0,+g.winsM[i]||0)}
+ if(!Array.isArray(g.inf))g.inf=[];
+ for(let i=0;i<9;i++){g.bestM[i]=Math.max(0,+g.bestM[i]||0);g.winsM[i]=Math.max(0,+g.winsM[i]||0);g.inf[i]=Math.max(0,+g.inf[i]||0)}
  const mk=(l,ms)=>((l|0)*3+Math.max(0,Math.min(2,+ms||0)));
  return {
   prefs:p,progress:g,
@@ -4528,7 +4565,9 @@ const STORE=(()=>{
   best(l,ms){return +g.bestM[mk(l,ms)]||0},
   setBest(l,t,ms){l=l|0;t=+t||0;if(l>=0&&l<3&&t>=+g.best[l])g.best[l]=t;const k=mk(l,ms);if(l>=0&&l<3&&t>=+g.bestM[k])g.bestM[k]=t;this.saveProgress();return +g.bestM[k]||0},
   wins(l,ms){return +g.winsM[mk(l,ms)]||0},
-  addWin(l,ms){l=l|0;if(l>=0&&l<3){g.wins[l]=(+g.wins[l]||0)+1;const k=mk(l,ms);g.winsM[k]=(+g.winsM[k]||0)+1;this.saveProgress()}}
+  addWin(l,ms){l=l|0;if(l>=0&&l<3){g.wins[l]=(+g.wins[l]||0)+1;const k=mk(l,ms);g.winsM[k]=(+g.winsM[k]||0)+1;this.saveProgress()}},
+  infBest(l,ms){return +g.inf[mk(l,ms)]||0},
+  setInf(l,c,ms){l=l|0;c=Math.max(0,c|0);const k=mk(l,ms);if(c>+g.inf[k]){g.inf[k]=c;this.saveProgress()}return +g.inf[k]||0}
  };
 })();
 let mapSize=STORE.prefs.map;
@@ -4566,7 +4605,7 @@ function auArp(freqs,step,vol,type,bus){
  const t0=AU.ctx.currentTime;
  freqs.forEach((f,i)=>auTone(f,.22,type||'triangle',vol,i?0:f, bus||AU.sfx,t0+i*step));
 }
-const AU_GAP={click:.05,chop:.07,build:.05,break:.09,hurt:.55,zdie:.06,bite:.3,doghurt:.4,bark:.5,feed:.2,pick:.08,heal:.3,shot:.05,throw:.06,reload:.2,level:.6,supply:.6,supply2:.6,ball:1,house:.5,collapse:.5,lose:1,step:.32,fire:.3,win:1.5,zshot:.12,wave:1.2,boss:3,zspit:.3,zscream:1.2,wshot:.25,wboom:.5};
+const AU_GAP={click:.05,chop:.07,build:.05,break:.09,hurt:.55,zdie:.06,bite:.3,doghurt:.4,bark:.5,feed:.2,pick:.08,heal:.3,shot:.05,shotgun:.12,nade:.25,throw:.06,reload:.2,level:.6,supply:.6,supply2:.6,ball:1,house:.5,collapse:.5,lose:1,step:.32,fire:.3,win:1.5,zshot:.12,wave:1.2,boss:3,zspit:.3,zscream:1.2,wshot:.25,wboom:.5};
 const AU_SFX={
  click:()=>auTone(620,.06,'square',.05,440),
  chop:()=>{auNoise(.07,.24,900);auTone(210,.08,'square',.08,120)},
@@ -4575,6 +4614,8 @@ const AU_SFX={
  break:()=>{auNoise(.14,.28,650);auTone(130,.1,'square',.07,70)},
  throw:()=>{auNoise(.07,.12,1500,'highpass');auTone(520,.08,'sine',.05,760)},
  shot:()=>{auNoise(.1,.28,1800,'highpass');auTone(170,.12,'square',.13,60)},
+ shotgun:()=>{auNoise(.24,.4,1200);auNoise(.1,.24,2200,'highpass');auTone(90,.28,'square',.18,42)},
+ nade:()=>{auNoise(.55,.42,300);auTone(70,.6,'sine',.22,30);auTone(120,.3,'square',.08,46,AU.sfx,AU.ctx.currentTime+.08)},
  reload:()=>{const t=AU.ctx.currentTime;auTone(320,.05,'square',.08,220,AU.sfx,t);auTone(240,.06,'square',.09,180,AU.sfx,t+.14)},
  zdie:()=>{auNoise(.28,.26,700);auTone(150,.3,'sawtooth',.1,55)},
  hurt:()=>{auTone(190,.22,'sawtooth',.13,85);auNoise(.12,.14,700)},
@@ -5688,9 +5729,18 @@ function onCandleChange(up){
  if(over||runWon)return;
  if(net.mode==='guest'){sfx('supply');netToast('📦 Suministro del cielo',4500);return}
  deliverSupply(!!up);
- runCandles++;hud();
- if(runCandles>=GOAL_CANDLES)winRun();
- else{const n=runCandles;if(n===GOAL_CANDLES-1)spawnBoss(Math.random()<.45?8:4);setTimeout(()=>{if(!over&&runCandles===n)netToast('🕯️ Vela '+n+'/'+GOAL_CANDLES+' completada · quedan '+(GOAL_CANDLES-n),4200)},2300)}
+ runCandles++;nades=Math.min(9,nades+1);hud();
+ if(infinite){
+  const n=runCandles;
+  STORE.setInf(lv,n,mapSize);
+  setTimeout(()=>{if(!over&&infinite&&runCandles===n){netToast('♾️ Vela '+n+' · la horda crece ('+(n-GOAL_CANDLES)+' extra)',4200);openUpgradeChoice()}},1600);
+  return;
+ }
+ if(runCandles>=GOAL_CANDLES){winRun();return}
+ const n=runCandles;
+ if(n===GOAL_CANDLES-1)spawnBoss(Math.random()<.45?8:4);
+ setTimeout(()=>{if(!over&&!infinite&&runCandles===n)netToast('🕯️ Vela '+n+'/'+GOAL_CANDLES+' completada · quedan '+(GOAL_CANDLES-n),4200)},2300);
+ setTimeout(()=>{if(!over&&!infinite&&runCandles===n)openUpgradeChoice()},1600);
 }
 function updateCandleClock(){
  const el=$('candle');if(!el)return;
@@ -5876,6 +5926,8 @@ const THROW_MAX=28,THROW_HUNGER=.4,THROW_HUNGER_UNIT=.07;
 const SPAWNS=[[-1.8,-1.8],[1.8,-1.8],[-1.8,1.8],[1.8,1.8]];
 let house=null,houseG=null,houseUpper=null,houseMats=[],houseUsed=0,houseReadyDone=0,houseGhost=null,houseDrag=null;
 let g,whp,wmat,objs,zs,fs,sk,wood,food,sticks,kills,T,over=true,paused=false,trT,nt,flow,flow2,flow3,flow4,ft,pops,drag,hT,fl,cfg,lv=1,mode=0,cdT=0,weapon=0,ammo=24,uid=1,dynCap=28,perf=0,dynT=0,lastDmgT=0,runBest0=0;
+let shells=6,nades=2,traps=[],nadesFlying=[],trapMode=false,upgradeOpen=false,upgPending=0,infinite=0,dmgMul=1;
+const SHOT_RANGE=9.5,SHOT_CONE=Math.PI/7,SHOT_PELLETS=7,NADE_MAX=20,TRAP_COST=6,TRAP_MAX=12,TRAP_CAP=24;
 let waveN=0,waveT=8,waveLabel='Marea';
 let viewMode=false,viewDrag=null;
 const net={mode:null,isHost:false,peer:null,conn:null,joined:false,room:'',pass:'',name:'',guestName:'',hostName:'',lastGrid:null,lastWmat:null,acc:0,fx:[],craters:[],holeFx:[],treeSig:'',leaving:false,lastState:0,opened:false,ended:false,slot:0,names:['','','',''],slots:{},started:false,inLobby:false,pingT:0,pingUiT:0,ready:[0,0,0,0],readySelf:false,lobbyMs:0,lobbyLv:1};
@@ -5905,9 +5957,9 @@ function reset(l){
  ensureChunks(true);
  g=new Uint8Array(N*N);whp=new Float32Array(N*N);wmat=new Uint8Array(N*N);objs=[];zs=[];fs=[];sk=[];pops=[];clearBushes();
  spawnCampfires();
- wood=cfg.w+(parseFloat(new URLSearchParams(location.search).get('wood'))||0);food=1;sticks=6;kills=0;T=0;over=false;paused=false;trT=0;nt=0;drag=null;hT=0;ft=0;fl=1;cdT=0;weapon=0;ammo=24;uid=1;dynCap=Math.min(cfg.mz,mapSize===2?XL_ZCAP:cfg.mz);perf=0;dynT=0;lastDmgT=0;btcPending=0;btcPendingExtra=0;houseReadyDone=0;runCandles=0;runWon=0;bossSpawned=0;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;tutArmed=true;waveN=0;waveT=8;waveLabel='Marea';zNoises.length=0;clearBubbles();resetHouseVisuals();resetEffects();resetSky();
+ wood=cfg.w+(parseFloat(new URLSearchParams(location.search).get('wood'))||0);food=1;sticks=6;kills=0;T=0;over=false;paused=false;trT=0;nt=0;drag=null;hT=0;ft=0;fl=1;cdT=0;weapon=0;ammo=24;shells=6;nades=2;uid=1;dynCap=Math.min(cfg.mz,mapSize===2?XL_ZCAP:cfg.mz);perf=0;dynT=0;lastDmgT=0;btcPending=0;btcPendingExtra=0;houseReadyDone=0;runCandles=0;runWon=0;bossSpawned=0;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;tutArmed=true;waveN=0;waveT=8;waveLabel='Marea';zNoises.length=0;clearBubbles();resetHouseVisuals();resetEffects();resetSky();trapMode=false;upgradeOpen=false;upgPending=0;infinite=0;dmgMul=1;closeUpgrade();clearTraps();clearNades();
  flow=new Float32Array(N*N).fill(1e9);flow2=new Float32Array(N*N).fill(1e9);flow3=new Float32Array(N*N).fill(1e9);flow4=new Float32Array(N*N).fill(1e9);
- for(const p of boys)Object.assign(p,{x:K/2,z:K/2,hp:100,maxhp:100,hu:100,spdT:0,mst:0,path:null,goal:-1,goal2:-1,work:0,rep:0,fl:0,hurt:0,bob:0,manual:0,falling:0,fallT:0,dead:0,active:false,shotCd:0,reloadT:0,tx:null,tz:null,dir:{x:0,z:0}});
+ for(const p of boys)Object.assign(p,{x:K/2,z:K/2,hp:100,maxhp:100,hu:100,spdT:0,mst:0,path:null,goal:-1,goal2:-1,work:0,rep:0,fl:0,hurt:0,bob:0,manual:0,falling:0,fallT:0,dead:0,active:false,shotCd:0,reloadT:0,nadeCd:0,spdUp:0,tx:null,tz:null,dir:{x:0,z:0}});
  b.active=true;
  b.manual=isClassic()?0:1;
  heldKeys.clear();
@@ -6215,6 +6267,7 @@ function updateWhaleBombs(dt){
 }
 function dmgZ(z,d,ix,iz,pierce){
  if(z.dead)return;
+ d*=dmgMul;
  if(z.armor&&!pierce)d*=(1-z.armor);
  z.hp-=d;z.fl=.15;z.vx+=ix;z.vz+=iz;
  if((z.kind===4||z.kind===8)&&!z.enraged&&z.hp>0&&z.hp<=z.maxhp*.5){
@@ -6327,6 +6380,7 @@ function zUp(z,dt){
  z.spitCd=Math.max(0,(z.spitCd||0)-dt);
  z.screamCd=Math.max(0,(z.screamCd||0)-dt);
  z.wbCd=Math.max(0,(z.wbCd||0)-dt);
+ z.slowT=Math.max(0,(z.slowT||0)-dt);
  if(z.aiT<=0){
   z.aiT=.22+Math.random()*.16;
   let best=null,bd=z.alert?ty.aggro*1.7:ty.aggro;
@@ -6527,6 +6581,7 @@ function zUp(z,dt){
   const dx=tx-z.x,dz=tz-z.z,d=Math.hypot(dx,dz);
   if(d>.02){mvx=dx/d;mvz=dz/d}
   speed=z.v*(1-cfg.hs*(hAt(z.x,z.z)/HM))*Math.max(.22,1-Math.hypot(z.vx,z.vz)/5);
+  if(z.slowT>0)speed*=.45;
   if(Math.hypot(tb.x-z.x,tb.z-z.z)<1.5)speed*=.4;
   if(z.kind===5){
    const dd=Math.hypot(tb.x-z.x,tb.z-z.z);
@@ -6611,6 +6666,7 @@ function spawnHordePhase(phase){
  }
  hordeLeft=Math.max(0,hordeLeft-take);
 }
+function waveGap(){return Math.max(infinite?9:16,(infinite?22:28)-waveN*.6)}
 function waveTick(dt){
  if(over||paused)return;
  if(hordePhase>0){
@@ -6621,7 +6677,7 @@ function waveTick(dt){
     const msg=hordeMsg(hordePhase);
     waveLabel='La Horda';netToast('🔥 '+msg,4200);sfx('wave');
     if(online()&&net.isHost)netSend({t:'wave',n:waveN,label:msg});
-   }else{hordePhase=0;waveT=Math.max(16,28-waveN*.6)}
+   }else{hordePhase=0;waveT=waveGap()}
   }
   return;
  }
@@ -6662,7 +6718,7 @@ function waveTick(dt){
   if(an)spawn(zPick(plan.key),an[0]+(Math.random()-.5)*4,an[1]+(Math.random()-.5)*4);
   else spawn(zPick(plan.key));
  }
- waveT=Math.max(16,28-waveN*.6);
+ waveT=waveGap();
  waveLabel=plan.label;
  netToast('🌊 Oleada '+waveN+' · '+plan.label,4200);
  sfx('wave');
@@ -6692,7 +6748,7 @@ function boyLogicFor(p,mesh,dt){
  if(p.dir&&(p.dir.x||p.dir.z)){
   p.manual=1;p.path=null;p.goal=-1;p.goal2=-1;p.work=0;p.rep=0;
   let dx=p.dir.x,dz=p.dir.z;const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;
-  const spd=p.spdT>0?1.35:1;
+  const spd=(p.spdT>0?1.35:1)*(1+(p.spdUp||0));
   const sp=3.1*spd*(1-.3*elev[ci(p.x,p.z)]),Lm=N*K/2-.2;
   const nx=Math.max(-Lm,Math.min(Lm,p.x+dx*sp*dt));
   const nz=Math.max(-Lm,Math.min(Lm,p.z+dz*sp*dt));
@@ -6716,7 +6772,7 @@ function boyLogicFor(p,mesh,dt){
    p.rep=0;
   }
   return}
- if(p.path&&p.path.length){const c=p.path[0];if(g[c]&&(!p.manual||g[c]!==3)){p.path=null;p.goal=-1;p.rep=0}else{const t=ctr(c),dx=t[0]-p.x,dz=t[1]-p.z,d=Math.hypot(dx,dz),s=Math.min(d,2.7*(p.spdT>0?1.35:1)*(1-.3*elev[ci(p.x,p.z)])*dt);
+ if(p.path&&p.path.length){const c=p.path[0];if(g[c]&&(!p.manual||g[c]!==3)){p.path=null;p.goal=-1;p.rep=0}else{const t=ctr(c),dx=t[0]-p.x,dz=t[1]-p.z,d=Math.hypot(dx,dz),s=Math.min(d,2.7*(p.spdT>0?1.35:1)*(1+(p.spdUp||0))*(1-.3*elev[ci(p.x,p.z)])*dt);
   if(d>.001){const px=p.x,pz=p.z,nx=px+dx/d*s,nz=pz+dz/d*s;
    if(!houseWallBlocked(nx,pz))p.x=nx;
    if(!houseWallBlocked(p.x,nz))p.z=nz;
@@ -6791,12 +6847,13 @@ function dogStateLabel(d){
  if(d.hunger<25)return '🍖 Hambriento';
  return '🐾 Sigue';
 }
-function dogState(){return dog?[+dog.x.toFixed(2),+dog.z.toFixed(2),Math.max(0,+dog.hp.toFixed(1)),Math.max(0,+dog.hunger.toFixed(1)),dog.dead?1:0,dog.state==='attack'?1:(dog.dead?2:0),dog.hurt>0?1:0,dog.lunge>0?1:0,+dog.mesh.rotation.y.toFixed(2)]:null}
+function dogState(){return dog?[+dog.x.toFixed(2),+dog.z.toFixed(2),Math.max(0,+dog.hp.toFixed(1)),Math.max(0,+dog.hunger.toFixed(1)),dog.dead?1:0,dog.state==='attack'?1:(dog.dead?2:0),dog.hurt>0?1:0,dog.lunge>0?1:0,+dog.mesh.rotation.y.toFixed(2),Math.max(1,+dog.maxhp||100)]:null}
 function applyDogState(s,instant){
  if(!Array.isArray(s))return;
  const d=ensureDog();
  const wasAttack=d.state==='attack';
  d.tx=+s[0];d.tz=+s[1];d.hp=+s[2];d.hunger=+s[3];d.dead=+s[4]?1:0;
+ d.maxhp=Math.max(1,+s[9]||d.maxhp||100);
  d.state=+s[5]===1?'attack':(+s[5]===2?'dead':'follow');
  if(d.state==='attack'&&!wasAttack)sfx('bark');
  if(+s[6])d.hurt=.2;
@@ -7170,6 +7227,210 @@ function updateHouseHud(){
   else hc.style.display='none';
  }
 }
+// --- arsenal de la Fase 1.5: escopeta, granadas y trampas de pinchos ---
+function shotgunAt(tx,tz,p=b){
+ if(over||paused||p.dead||p.shotCd>0)return;
+ if(shells<1){if(p===localBoy())netToast('💥 Sin cartuchos de escopeta · aparecen en los suministros',2200);return}
+ shells--;p.shotCd=.85;p.hu=Math.max(0,p.hu-.8);
+ sfx('shotgun');makeNoise(p.x,p.z,24);
+ const dx=tx-p.x,dz=tz-p.z,L=Math.hypot(dx,dz)||1,ax=dx/L,az=dz/L,fy=hAt(p.x,p.z)+.95;
+ for(let i=0;i<SHOT_PELLETS;i++){
+  const a=Math.atan2(az,ax)+(Math.random()-.5)*.62,r=SHOT_RANGE*(.55+Math.random()*.55);
+  const ex=p.x+Math.cos(a)*r,ez=p.z+Math.sin(a)*r;
+  tracer(p.x,fy,p.z,ex,hAt(ex,ez)+.35+(Math.random()-.5)*.3,ez);
+ }
+ burst(p.x,fy,p.z,P.flash,8,3,.22,.06,4);
+ let hits=0;
+ for(const z of zs){
+  if(z.dead)continue;
+  const zx=z.x-p.x,zz=z.z-p.z,d=Math.hypot(zx,zz);
+  if(d>SHOT_RANGE||d<.001)continue;
+  if((zx*ax+zz*az)/d<Math.cos(SHOT_CONE))continue;
+  dmgZ(z,1.4+4.4*(1-d/SHOT_RANGE),zx/d*5.5,zz/d*5.5,1);
+  burst(z.x,hAt(z.x,z.z)+.8,z.z,P.blood,7,2,.4,.07,9);
+  hits++;
+ }
+ meshOf(p).rotation.y=Math.atan2(dx,dz);
+ if(online()&&net.isHost&&net.joined)net.fx.push({k:'shotgun',sx:+p.x.toFixed(2),sz:+p.z.toFixed(2),tx:+tx.toFixed(2),tz:+tz.toFixed(2)});
+ if(hits>1&&p===localBoy())netToast('💥 ¡'+hits+' infectados alcanzados!',1600);
+ if(shells===0&&p===localBoy())netToast('💥 Escopeta vacía · cambia a pistola o palos',2200);
+ hud();
+}
+const nadeGeo=new THREE.SphereGeometry(.22,10,8),nadeMat=new THREE.MeshPhongMaterial({color:0x39452f,emissive:0x113311,shininess:40});
+const nadeRingGeo=new THREE.RingGeometry(3.1,3.5,30).rotateX(-Math.PI/2),nadeRingMat=new THREE.MeshBasicMaterial({color:0xffd166,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false});
+const nadeRings=[];
+function clearNades(){
+ for(const n of nadesFlying)Sg.remove(n.m);
+ nadesFlying.length=0;
+ for(const r of nadeRings)Sg.remove(r.m);
+ nadeRings.length=0;
+}
+function throwNade(tx,tz,p=b){
+ if(over||paused||p.dead)return;
+ if(nades<1){if(p===localBoy())netToast('💣 No quedan granadas · los suministros traen más',2200);return}
+ if((p.nadeCd||0)>0)return;
+ let dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz);
+ if(d>NADE_MAX){dx*=NADE_MAX/d;dz*=NADE_MAX/d;d=NADE_MAX}
+ if(d<.4){dx=1;dz=0;d=1}
+ const nx=dx/d,nz=dz/d,dist=Math.max(2,d),tf=Math.min(1.1,Math.max(.5,dist/14));
+ const ex=p.x+dx,ez=p.z+dz;
+ nades--;p.nadeCd=.6;
+ const m=new THREE.Mesh(nadeGeo,nadeMat);Sg.add(m);
+ const y0=hAt(p.x,p.z)+1.2,ty=hAt(ex,ez)+.22;
+ nadesFlying.push({id:uid++,m,x:p.x,y:y0,z:p.z,vx:nx*dist/tf,vz:nz*dist/tf,vy:(ty-y0+.5*26*tf*tf)/tf,fuse:1.5,t:0,own:p});
+ sfx('throw');makeNoise(p.x,p.z,6);hud();
+}
+function explodeNade(n){
+ const x=n.x,z=n.z;Sg.remove(n.m);
+ const R=3.4;
+ burst(x,hAt(x,z)+.4,z,0xffd166,30,4.4,1,.16,12);
+ burst(x,hAt(x,z)+.2,z,P.dust,20,3.2,.8,.12,10);
+ const ring=new THREE.Mesh(nadeRingGeo,nadeRingMat.clone());ring.position.set(x,hAt(x,z)+.06,z);Sg.add(ring);nadeRings.push({m:ring,t:0});
+ sfx('nade');camShake(.5,.32);makeNoise(x,z,32);
+ for(const zz of zs){
+  if(zz.dead)continue;
+  const d=Math.hypot(zz.x-x,zz.z-z);
+  if(d>R)continue;
+  const dx=(zz.x-x)/(d||1),dz=(zz.z-z)/(d||1);
+  dmgZ(zz,2.2+6.4*(1-d/R),dx*7,dz*7,1);
+ }
+ for(const q of partners())if(q.active&&!q.dead){
+  const d=Math.hypot(q.x-x,q.z-z);
+  if(d>R)continue;
+  q.hp-=Math.max(0,22*(1-d/R));q.hurt=.25;lastDmgT=T;
+  burst(q.x,hAt(q.x,q.z)+.8,q.z,P.blood,8,2,.4,.07,9);
+ }
+ if(dog&&!dog.dead){
+  const dd=Math.hypot(dog.x-x,dog.z-z);
+  if(dd<R){dog.hp=Math.max(0,dog.hp-14*(1-dd/R));dog.hurt=.3}
+ }
+ if(house&&house.built&&!house.dead&&Math.hypot(house.x-x,house.z-z)<R+1)damageHouse(45);
+ const cx=cl(x),cy=cl(z);
+ for(let yy=cy-6;yy<=cy+6;yy++)for(let xx=cx-6;xx<=cx+6;xx++){
+  if(xx<0||yy<0||xx>=N||yy>=N)continue;
+  const i=xx+yy*N;if(g[i]!==1)continue;
+  const c=ctr(i),d=Math.hypot(c[0]-x,c[1]-z);
+  if(d>2.6)continue;
+  whp[i]-=70*(1-d/2.6);
+  const o=objs[i];
+  if(o){if(!o.own){o.m.material=wMats[wmat[i]||0].clone();o.own=1;o.base=o.m.material.color.clone()}o.m.material.color.copy(o.base||red).lerp(red,1-Math.max(0,whp[i])/(o.mhp||40))}
+  if(whp[i]<=0)delWall(i);
+ }
+ if(online()&&net.isHost&&net.joined)net.fx.push({k:'nade',x:+x.toFixed(2),z:+z.toFixed(2)});
+}
+function updateNades(dt){
+ for(let k=nadesFlying.length-1;k>=0;k--){
+  const n=nadesFlying[k];n.t+=dt;n.fuse-=dt;
+  n.vy-=26*dt;n.x+=n.vx*dt;n.y+=n.vy*dt;n.z+=n.vz*dt;
+  const gy=hAt(n.x,n.z)+.22;
+  if(n.y<gy){
+   n.y=gy;n.vy*=-.34;n.vx*=.55;n.vz*=.55;
+   if(Math.abs(n.vy)<1.2){n.vy=0;n.vx*=.8;n.vz*=.8}
+  }
+  n.m.position.set(n.x,n.y,n.z);n.m.rotation.x+=dt*6;n.m.rotation.z+=dt*4;
+  n.m.scale.setScalar(n.fuse<.5?1+.25*Math.abs(Math.sin(T*22)):1);
+  if(n.fuse<=0||n.t>5){explodeNade(n);nadesFlying.splice(k,1)}
+ }
+ for(let k=nadeRings.length-1;k>=0;k--){
+  const r=nadeRings[k];r.t+=dt;const u=r.t/.55;
+  r.m.scale.setScalar(1+u*1.3);r.m.material.opacity=Math.max(0,.5*(1-u));
+  if(u>=1){Sg.remove(r.m);nadeRings.splice(k,1)}
+ }
+}
+function pointerTerrainPoint(){
+ if(lastPointer.x<0)return null;
+ return terr(lastPointer);
+}
+function throwNadeLocal(){
+ const lb=localBoy();if(!lb||lb.dead||over||paused)return;
+ if(nades<1){netToast('💣 No quedan granadas · los suministros traen más',2200);return}
+ let pt=pointerTerrainPoint();
+ if(!pt){
+  let z=null,zd=1e9;
+  for(const q of zs)if(!q.dead){const d=Math.hypot(q.x-lb.x,q.z-lb.z);if(d<zd){zd=d;z=q}}
+  pt=z?{x:z.x,z:z.z}:{x:lb.x+Math.cos(camAz)*4,z:lb.z+Math.sin(camAz)*4};
+ }
+ if(isGuest())netSend({t:'nade',x:+pt.x.toFixed(2),z:+pt.z.toFixed(2)});
+ else throwNade(pt.x,pt.z,lb);
+}
+const trapBaseGeo=new THREE.BoxGeometry(.92,.09,.92),trapSpikeGeo=new THREE.ConeGeometry(.075,.42,5);
+const trapBaseMat=new THREE.MeshPhongMaterial({color:0x5a4632,shininess:12}),trapSpikeMat=new THREE.MeshPhongMaterial({color:0xb9c2c9,shininess:80});
+function mkTrap(){
+ const g=new THREE.Group(),base=new THREE.Mesh(trapBaseGeo,trapBaseMat);
+ base.position.y=.05;g.add(base);
+ for(const a of [[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]]){
+  const sp=new THREE.Mesh(trapSpikeGeo,trapSpikeMat);sp.position.set(a[0],.28,a[1]);g.add(sp);
+ }
+ return g;
+}
+function clearTraps(){
+ for(const t of traps)Sg.remove(t.m);
+ traps.length=0;
+}
+function trapAt(x,z,r=.9){
+ for(const t of traps)if(Math.hypot(t.x-x,t.z-z)<r)return t;
+ return null;
+}
+function placeTrap(x,z,p=b){
+ if(over||paused||p.dead)return false;
+ if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+ if(wood<TRAP_COST){if(p===localBoy())netToast('🪤 Faltan '+(TRAP_COST-wood)+' 🪵 para la trampa',2200);return false}
+ if(traps.length>=TRAP_CAP){if(p===localBoy())netToast('🪤 Máximo de '+TRAP_CAP+' trampas en el mapa',2200);return false}
+ if(!flatAt(x,z)||g[ci(x,z)]!==0||inHouseZone(x,z)||nearCampfire(x,z,.6)||trapAt(x,z,1.1)){
+  if(p===localBoy())netToast('🪤 Necesita suelo llano y libre',2200);return false;
+ }
+ wood-=TRAP_COST;
+ const m=mkTrap();m.position.set(x,hAt(x,z)+.02,z);Sg.add(m);
+ traps.push({id:uid++,m,x,z,hp:TRAP_MAX,cd:0});
+ sfx('build');makeNoise(p.x,p.z,4);
+ if(p===localBoy())netToast('🪤 Trampa colocada · '+TRAP_COST+' 🪵',1600);
+ hud();return true;
+}
+function updateTraps(dt){
+ for(let k=traps.length-1;k>=0;k--){
+  const t=traps[k];t.cd-=dt;
+  if(t.cd>0)continue;
+  for(const z of zs){
+   if(z.dead||z.hole||z.kind===8)continue;
+   if(Math.hypot(z.x-t.x,z.z-t.z)>.82)continue;
+   const dx=z.x-t.x,dz=z.z-t.z,d=Math.hypot(dx,dz)||1;
+   dmgZ(z,4.5,dx/d*3,dz/d*3,1);
+   z.slowT=1.5;
+   burst(z.x,hAt(z.x,z.z)+.35,z.z,P.blood,8,1.8,.4,.07,9);
+   t.cd=.7;t.hp--;
+   sfx('bite');
+   if(t.hp<=0){
+    burst(t.x,hAt(t.x,t.z)+.2,t.z,P.dust,10,2,.5,.07,8);
+    Sg.remove(t.m);traps.splice(k,1);
+   }
+   break;
+  }
+ }
+}
+function toggleTrapMode(){
+ if(over||paused)return;
+ trapMode=!trapMode;
+ const b=$('trapBtn');if(b)b.classList.toggle('on',trapMode);
+ if(trapMode)netToast('🪤 Toca el suelo para colocar una trampa · '+TRAP_COST+' 🪵 · T para salir',4200);
+ else netToast('🪤 Modo trampa desactivado',1400);
+}
+function trapState(){return traps.map(t=>[t.id,+t.x.toFixed(2),+t.z.toFixed(2),t.hp])}
+function applyTrapState(list){
+ if(!Array.isArray(list))return;
+ const seen=new Set();
+ for(const a of list){
+  const id=a[0]|0,seenT=!!trapAt(+a[1],+a[2],1.1);
+  let t=null;
+  for(const q of traps)if(q.id===id){t=q;break}
+  if(!t&&!seenT){
+   const m=mkTrap();m.position.set(+a[1],hAt(+a[1],+a[2])+.02,+a[2]);Sg.add(m);
+   t={id,m,x:+a[1],z:+a[2],hp:+a[3]||TRAP_MAX,cd:0};traps.push(t);
+  }
+  if(t)t.hp=+a[3]||1;
+  seen.add(id);
+ }
+ for(const t of traps.slice())if(!seen.has(t.id)){Sg.remove(t.m);traps.splice(traps.indexOf(t),1)}
+}
 // sticks: ballistic flight, pierce, landing shockwave, rolling
 function throwAt(x,z,p=b){if(over||paused||sticks<1||cdT>0||p.dead)return;let dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz);
  if(d>THROW_MAX){if(p===localBoy())netToast('🎯 Demasiado lejos · alcance máx. '+THROW_MAX,2200);return}
@@ -7223,8 +7484,9 @@ function updateDyn(){
  if(T-lastDmgT<4)skill-=.25;
  skill=Math.max(-1,Math.min(1,skill));
  perf+=(skill-perf)*.12;
- const base=cfg.mz+T*cfg.capGrow;
- const zmax=mapSize===2?Math.min(cfg.maxz,XL_ZCAP):cfg.maxz;
+ const infB=infinite?Math.min(70,10+(runCandles-GOAL_CANDLES)*4):0;
+ const base=cfg.mz+T*cfg.capGrow+infB;
+ const zmax=(mapSize===2?Math.min(cfg.maxz,XL_ZCAP):cfg.maxz)+(infinite?24:0);
  dynCap=Math.max(cfg.minz,Math.min(zmax,Math.round(base*(1+cfg.adapt*perf))));
  updatePois();
 }
@@ -7267,6 +7529,7 @@ function step(dt){
  for(const p of partners()){
   if(!p.active||p.dead)continue;
   p.shotCd=Math.max(0,p.shotCd-dt);
+  p.nadeCd=Math.max(0,(p.nadeCd||0)-dt);
   if(p.reloadT>0){p.reloadT-=dt;if(p.reloadT<=0){p.reloadT=0;ammo=30;if(p===localBoy())sfx('reload')}}
   p.spdT=Math.max(0,(p.spdT||0)-dt);
   p.hu=Math.max(0,p.hu-dt*cfg.hg*(1+Math.min(.6,T/300))*(1-.06*(p.mst||0)));
@@ -7286,7 +7549,7 @@ function step(dt){
  updateDog(dt);
  for(const p of partners())if(p.hp<=0&&!p.dead){p.dead=1;p.hp=0;p.path=null;p.work=0;p.falling=0;p.bob=0}
  for(const p of partners())meshOf(p).rotation.z=p.dead?1.35:0;
- sticksUp(dt);updateSky(dt);updateWhaleBombs(dt);updateHouse(dt);updateTreeFx(dt);updateParticles(dt);updateTracers(dt);updateCampfires(dt);
+ sticksUp(dt);updateSky(dt);updateWhaleBombs(dt);updateHouse(dt);updateTreeFx(dt);updateParticles(dt);updateTracers(dt);updateCampfires(dt);updateTraps(dt);updateNades(dt);
  for(let k=fs.length-1;k>=0;k--){
   const f=fs[k];
   if(!f.fall&&g[ci(f.x,f.z)]===3){f.fall=.001;f.vy=-.5;f.fy=hAt(f.x,f.z)+.25}
@@ -7313,9 +7576,10 @@ function step(dt){
  const alive=partners().some(p=>p.active&&!p.dead&&p.hp>0);
  if(!alive&&!over){
   over=true;let best=0;
+  if(infinite)STORE.setInf(lv,runCandles,mapSize);
   best=STORE.setBest(lv,T,mapSize);
   const both=partners().length>1?1:0;
-  menu(tr(both?'bothFell':'boyFell'),tr('survived',{time:tf(T),kills}),tr('bestLevel',{time:tf(best)}),false,false,buildRunSummary(false));
+  menu(tr(infinite?'infOver':(both?'bothFell':'boyFell')),tr('survived',{time:tf(T),kills}),tr('bestLevel',{time:tf(best)}),false,false,buildRunSummary(false));
   if(online()&&net.isHost)netSend({t:'over',time:+T.toFixed(1),kills,best:+best.toFixed(1),both});
  }
  if(online()&&net.isHost&&net.joined&&!over)netHostTick(dt);
@@ -7324,8 +7588,8 @@ function captureShot(){
  try{renderFrame();$('shot').style.backgroundImage='url("'+R.domElement.toDataURL('image/jpeg',.82)+'")'}catch(e){}
 }
 const I18N={
- es:{tag:'SUPERVIVENCIA 3D',title:'Muros y Ballenas',subtitle:'Dibuja muros. Defiende al chico. Sobrevive.',easy:'Fácil',medium:'Medio',hard:'Difícil',online:'🌐 Cooperativo online',hint:'DIBUJA MUROS · ATACA · SOBREVIVE',choose:'Elige dificultad:',bothFell:'Habéis caído todos',boyFell:'Han podido con él',survived:'Sobrevivisteis {time} · {kills} zombis abatidos',bestLevel:'Mejor marca en este nivel: {time}',disconnected:'Desconectado',hostClosed:'El anfitrión ha cerrado la sala.',onlineTitle:'Cooperativo online',onlineDesc:'El anfitrión crea la sala automáticamente. Caben hasta 4 jugadores con el nombre de la sala y la contraseña.',nameLabel:'Tu nombre',namePh:'Ej. Choco',roomLabel:'Nombre de la sala',roomPh:'Ej. refugio',passLabel:'Contraseña de la sala',passPh:'Secreta',createRoom:'Crear sala',joinRoom:'Unirse',backMenu:'← Volver al menú',shareTitle:'Sala creada · comparte estos datos',shareRoomLabel:'Sala',sharePassLabel:'Contraseña',copy:'Copiar',copyAll:'Copiar todo',shareHide:'Se oculta en {s}s · copia ahora',shareAllText:'Sala: {room}\nContraseña: {pass}',lobbyTitle:'🕹️ Sala de espera',lobbyPlayer:'Jugador {n}',lobbyFree:'Libre',lobbyHost:'Anfitrión',lobbyStart:'▶ Comenzar partida',lobbyBack:'Salir',lobbyInfoHost:'Sala "{room}" · Contraseña "{pass}" · {n}/4 jugadores',lobbyInfoGuest:'Sala "{room}" · {n}/4 jugadores',lobbyWaitHost:'Esperando a que el anfitrión empiece…',lobbyHintHost:'Comparte el nombre y la contraseña. Puedes empezar con 1–4 jugadores.',mapLabel:'Tamaño del mapa',mapSmall:'Pequeño',mapLarge:'Grande',mapXL:'XL · chunks',wmWood:'Madera',wmStone:'Piedra',wmMetal:'Metal',wmErase:'Borrar',wmatTitle:'Material de muro (M)',repair:'🔨 Reparar',victory:'¡Victoria!',victorySub:'Sobreviviste 3 velas · {time} · {kills} zombis abatidos',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Nv.{level} · {dog}',dogAlive:'🐕 a tu lado',dogDead:'🐕 cayó',goal:'Sobrevive 3 velas · {n}/{max}',tutWood:'🌲 Consigue madera: ataca un árbol o recoge ramas 🥢 del suelo.',tutWall:'🧱 Dibuja muros con la rueda o el botón de muros para frenar a los zombis.',tutGoal:'🎯 Objetivo: sobrevive 3 velas. El reloj 🕯️ marca el cambio de vela y suelta un regalo.',tutReset:'♻️ Consejos reactivados',rsTime:'Tiempo',rsCandles:'Velas',rsWaves:'Oleadas',rsKills:'Zombis',rsLevel:'Nivel',rsWood:'Madera',rsFood:'Comida',rsDog:'Perro',rsDiff:'Dificultad',rsMap:'Mapa',rsRecord:'🏆 ¡Nuevo récord personal!',rsBest:'Mejor: {time} · {wins} victorias',docTitle:'Muros y Ballenas · Protege al chico'},
- en:{tag:'3D SURVIVAL',title:'Walls & Whales',subtitle:'Draw walls. Defend the boy. Survive.',easy:'Easy',medium:'Medium',hard:'Hard',online:'🌐 Online co-op',hint:'DRAW WALLS · ATTACK · SURVIVE',choose:'Choose difficulty:',bothFell:'You all fell',boyFell:'They got him',survived:'You survived {time} · {kills} zombies defeated',bestLevel:'Best on this level: {time}',disconnected:'Disconnected',hostClosed:'The host closed the room.',onlineTitle:'Online co-op',onlineDesc:'The host creates the room automatically. Up to 4 players can join with the room name and password.',nameLabel:'Your name',namePh:'e.g. Choco',roomLabel:'Room name',roomPh:'e.g. shelter',passLabel:'Room password',passPh:'Secret',createRoom:'Create room',joinRoom:'Join',backMenu:'← Back to menu',shareTitle:'Room created · share these details',shareRoomLabel:'Room',sharePassLabel:'Pass',copy:'Copy',copyAll:'Copy all',shareHide:'Hides in {s}s · copy now',shareAllText:'Room: {room}\nPassword: {pass}',lobbyTitle:'🕹️ Waiting room',lobbyPlayer:'Player {n}',lobbyFree:'Free',lobbyHost:'Host',lobbyStart:'▶ Start game',lobbyBack:'Leave',lobbyInfoHost:'Room "{room}" · Password "{pass}" · {n}/4 players',lobbyInfoGuest:'Room "{room}" · {n}/4 players',lobbyWaitHost:'Waiting for the host to start…',lobbyHintHost:'Share the room name and password. You can start with 1–4 players.',mapLabel:'Map size',mapSmall:'Small',mapLarge:'Large',mapXL:'XL · chunks',wmWood:'Wood',wmStone:'Stone',wmMetal:'Metal',wmErase:'Erase',wmatTitle:'Wall material (M)',repair:'🔨 Repair',victory:'Victory!',victorySub:'You survived 3 candles · {time} · {kills} zombies defeated',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Lv.{level} · {dog}',dogAlive:'🐕 by your side',dogDead:'🐕 fell',goal:'Survive 3 candles · {n}/{max}',tutWood:'🌲 Get wood: hit a tree or pick up sticks 🥢 from the ground.',tutWall:'🧱 Draw walls with the wheel or the walls button to stop zombies.',tutGoal:'🎯 Goal: survive 3 candles. The 🕯️ clock marks each candle change and drops a gift.',tutReset:'♻️ Tips re-enabled',rsTime:'Time',rsCandles:'Candles',rsWaves:'Waves',rsKills:'Zombies',rsLevel:'Level',rsWood:'Wood',rsFood:'Food',rsDog:'Dog',rsDiff:'Difficulty',rsMap:'Map',rsRecord:'🏆 New personal best!',rsBest:'Best: {time} · {wins} wins',docTitle:'Walls & Whales · Protect the boy'}
+ es:{tag:'SUPERVIVENCIA 3D',title:'Muros y Ballenas',subtitle:'Dibuja muros. Defiende al chico. Sobrevive.',easy:'Fácil',medium:'Medio',hard:'Difícil',online:'🌐 Cooperativo online',hint:'DIBUJA MUROS · ATACA · SOBREVIVE',choose:'Elige dificultad:',bothFell:'Habéis caído todos',boyFell:'Han podido con él',survived:'Sobrevivisteis {time} · {kills} zombis abatidos',bestLevel:'Mejor marca en este nivel: {time}',disconnected:'Desconectado',hostClosed:'El anfitrión ha cerrado la sala.',onlineTitle:'Cooperativo online',onlineDesc:'El anfitrión crea la sala automáticamente. Caben hasta 4 jugadores con el nombre de la sala y la contraseña.',nameLabel:'Tu nombre',namePh:'Ej. Choco',roomLabel:'Nombre de la sala',roomPh:'Ej. refugio',passLabel:'Contraseña de la sala',passPh:'Secreta',createRoom:'Crear sala',joinRoom:'Unirse',backMenu:'← Volver al menú',shareTitle:'Sala creada · comparte estos datos',shareRoomLabel:'Sala',sharePassLabel:'Contraseña',copy:'Copiar',copyAll:'Copiar todo',shareHide:'Se oculta en {s}s · copia ahora',shareAllText:'Sala: {room}\nContraseña: {pass}',lobbyTitle:'🕹️ Sala de espera',lobbyPlayer:'Jugador {n}',lobbyFree:'Libre',lobbyHost:'Anfitrión',lobbyStart:'▶ Comenzar partida',lobbyBack:'Salir',lobbyInfoHost:'Sala "{room}" · Contraseña "{pass}" · {n}/4 jugadores',lobbyInfoGuest:'Sala "{room}" · {n}/4 jugadores',lobbyWaitHost:'Esperando a que el anfitrión empiece…',lobbyHintHost:'Comparte el nombre y la contraseña. Puedes empezar con 1–4 jugadores.',mapLabel:'Tamaño del mapa',mapSmall:'Pequeño',mapLarge:'Grande',mapXL:'XL · chunks',wmWood:'Madera',wmStone:'Piedra',wmMetal:'Metal',wmErase:'Borrar',wmatTitle:'Material de muro (M)',repair:'🔨 Reparar',victory:'¡Victoria!',victorySub:'Sobreviviste 3 velas · {time} · {kills} zombis abatidos',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Nv.{level} · {dog}',dogAlive:'🐕 a tu lado',dogDead:'🐕 cayó',goal:'Sobrevive 3 velas · {n}/{max}',tutWood:'🌲 Consigue madera: ataca un árbol o recoge ramas 🥢 del suelo.',tutWall:'🧱 Dibuja muros con la rueda o el botón de muros para frenar a los zombis.',tutGoal:'🎯 Objetivo: sobrevive 3 velas. El reloj 🕯️ marca el cambio de vela y suelta un regalo.',tutReset:'♻️ Consejos reactivados',rsTime:'Tiempo',rsCandles:'Velas',rsWaves:'Oleadas',rsKills:'Zombis',rsLevel:'Nivel',rsWood:'Madera',rsFood:'Comida',rsDog:'Perro',rsInf:'Récord infinito',rsInfUnit:'velas',infOver:'♾️ Modo infinito terminado',rsDiff:'Dificultad',rsMap:'Mapa',rsRecord:'🏆 ¡Nuevo récord personal!',rsBest:'Mejor: {time} · {wins} victorias',docTitle:'Muros y Ballenas · Protege al chico'},
+ en:{tag:'3D SURVIVAL',title:'Walls & Whales',subtitle:'Draw walls. Defend the boy. Survive.',easy:'Easy',medium:'Medium',hard:'Hard',online:'🌐 Online co-op',hint:'DRAW WALLS · ATTACK · SURVIVE',choose:'Choose difficulty:',bothFell:'You all fell',boyFell:'They got him',survived:'You survived {time} · {kills} zombies defeated',bestLevel:'Best on this level: {time}',disconnected:'Disconnected',hostClosed:'The host closed the room.',onlineTitle:'Online co-op',onlineDesc:'The host creates the room automatically. Up to 4 players can join with the room name and password.',nameLabel:'Your name',namePh:'e.g. Choco',roomLabel:'Room name',roomPh:'e.g. shelter',passLabel:'Room password',passPh:'Secret',createRoom:'Create room',joinRoom:'Join',backMenu:'← Back to menu',shareTitle:'Room created · share these details',shareRoomLabel:'Room',sharePassLabel:'Pass',copy:'Copy',copyAll:'Copy all',shareHide:'Hides in {s}s · copy now',shareAllText:'Room: {room}\nPassword: {pass}',lobbyTitle:'🕹️ Waiting room',lobbyPlayer:'Player {n}',lobbyFree:'Free',lobbyHost:'Host',lobbyStart:'▶ Start game',lobbyBack:'Leave',lobbyInfoHost:'Room "{room}" · Password "{pass}" · {n}/4 players',lobbyInfoGuest:'Room "{room}" · {n}/4 players',lobbyWaitHost:'Waiting for the host to start…',lobbyHintHost:'Share the room name and password. You can start with 1–4 players.',mapLabel:'Map size',mapSmall:'Small',mapLarge:'Large',mapXL:'XL · chunks',wmWood:'Wood',wmStone:'Stone',wmMetal:'Metal',wmErase:'Erase',wmatTitle:'Wall material (M)',repair:'🔨 Repair',victory:'Victory!',victorySub:'You survived 3 candles · {time} · {kills} zombies defeated',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Lv.{level} · {dog}',dogAlive:'🐕 by your side',dogDead:'🐕 fell',goal:'Survive 3 candles · {n}/{max}',tutWood:'🌲 Get wood: hit a tree or pick up sticks 🥢 from the ground.',tutWall:'🧱 Draw walls with the wheel or the walls button to stop zombies.',tutGoal:'🎯 Goal: survive 3 candles. The 🕯️ clock marks each candle change and drops a gift.',tutReset:'♻️ Tips re-enabled',rsTime:'Time',rsCandles:'Candles',rsWaves:'Waves',rsKills:'Zombies',rsLevel:'Level',rsWood:'Wood',rsFood:'Food',rsDog:'Dog',rsInf:'Infinite record',rsInfUnit:'candles',infOver:'♾️ Infinite run over',rsDiff:'Difficulty',rsMap:'Map',rsRecord:'🏆 New personal best!',rsBest:'Best: {time} · {wins} wins',docTitle:'Walls & Whales · Protect the boy'}
 };
 let lang=STORE.prefs.lang;
 let tutSeen={wood:0,wall:0,goal:0};
@@ -7337,6 +7601,83 @@ function tr(k,vars){
  let s=(I18N[lang]&&I18N[lang][k])||I18N.es[k]||k;
  if(vars)for(const key in vars)s=s.split('{'+key+'}').join(vars[key]);
  return s;
+}
+// --- mejoras al cambiar de vela (1 de 3) ---
+const UPGRADES=[
+ {id:'hp',ico:'❤️',n:'Corazón de hierro',ne:'Iron heart',d:'+25 vida máxima y curación completa.',de:'+25 max health and a full heal.'},
+ {id:'ammo',ico:'🔫',n:'Caja de munición',ne:'Ammo crate',d:'+24 balas de pistola y +6 cartuchos de escopeta.',de:'+24 pistol rounds and +6 shotgun shells.'},
+ {id:'wood',ico:'🪵',n:'Carga de madera',ne:'Wood stash',d:'+40 madera para muros y trampas.',de:'+40 wood for walls and traps.'},
+ {id:'nade',ico:'💣',n:'Más explosivos',ne:'More explosives',d:'+2 granadas para romper la horda.',de:'+2 grenades to break the horde.'},
+ {id:'dog',ico:'🐕',n:'El perro se crece',ne:'Good boy',d:'Cura al perro y le da +30 vida máxima.',de:'Heals the dog and gives +30 max health.'},
+ {id:'dmg',ico:'🗡️',n:'Filo afilado',ne:'Sharp edge',d:'+15% daño con todas tus armas.',de:'+15% damage with all weapons.'},
+ {id:'spd',ico:'👟',n:'Botas ligeras',ne:'Light boots',d:'+8% velocidad de movimiento.',de:'+8% movement speed.'}
+];
+let upgOpts=[];
+function upgPool(){return UPGRADES.filter(u=>u.id!=='dog'||(dog&&!dog.dead))}
+function rollUpgrades(){
+ const pool=upgPool().slice(),out=[];
+ while(out.length<3&&pool.length)out.push(pool.splice((Math.random()*pool.length)|0,1)[0].id);
+ return out;
+}
+function upgradeLabel(u){return lang==='en'?{n:u.ne,d:u.de}:{n:u.n,d:u.d}}
+function renderUpgradeOptions(ids){
+ const box=$('upgOpts');if(!box)return;
+ box.innerHTML='';
+ for(const id of ids){
+  const u=UPGRADES.find(q=>q.id===id);if(!u)continue;
+  const lb=upgradeLabel(u),b=document.createElement('button');
+  b.type='button';
+  b.innerHTML='<span class="uo-ico">'+u.ico+'</span><span class="uo-n">'+esc(lb.n)+'</span><span class="uo-d">'+esc(lb.d)+'</span>';
+  b.onclick=()=>pickUpgrade(id);
+  box.appendChild(b);
+ }
+}
+function openUpgradeChoice(){
+ if(over||upgradeOpen||runWon||isGuest())return;
+ if(paused){upgPending=1;return}
+ upgradeOpen=true;hideAim();resetMovement();drag=null;viewDrag=null;prev();
+ $('upgTag').textContent=lang==='en'?'CANDLE UPGRADE':'MEJORA DE VELA';
+ $('upgTitle').textContent=lang==='en'?'Choose an upgrade':'Elige una mejora';
+ $('upgSub').textContent=lang==='en'?'The next candle hits harder. Pick one advantage.':'La próxima vela apretará. Elige una ventaja.';
+ upgOpts=rollUpgrades();
+ renderUpgradeOptions(upgOpts);
+ $('upgrade').classList.remove('waiting');
+ $('upgrade').classList.add('open');
+ if(online()&&net.isHost&&net.joined)netSend({t:'upg',open:1});
+ sfx('level');
+}
+function openUpgradeWait(){
+ if(over)return;
+ upgradeOpen=true;hideAim();resetMovement();drag=null;viewDrag=null;prev();
+ $('upgTag').textContent=lang==='en'?'CANDLE UPGRADE':'MEJORA DE VELA';
+ $('upgTitle').textContent=lang==='en'?'The host is choosing':'El anfitrión elige';
+ $('upgSub').textContent=lang==='en'?'Your team will share the upgrade.':'La mejora será para todo el equipo.';
+ $('upgOpts').innerHTML='';
+ $('upgrade').classList.add('waiting','open');
+ sfx('level');
+}
+function closeUpgrade(){
+ upgradeOpen=false;
+ const el=$('upgrade');if(el)el.classList.remove('open','waiting');
+ const box=$('upgOpts');if(box)box.innerHTML='';
+}
+function applyUpgrade(id){
+ if(id==='hp')for(const p of partners())if(!p.dead){p.maxhp=(p.maxhp||100)+25;p.hp=p.maxhp}
+ else if(id==='ammo'){ammo=Math.min(30,ammo+24);shells+=6}
+ else if(id==='wood')wood+=40;
+ else if(id==='nade')nades+=2;
+ else if(id==='dog'&&dog&&!dog.dead){dog.maxhp=(dog.maxhp||100)+30;dog.hp=dog.maxhp}
+ else if(id==='dmg')dmgMul+=.15;
+ else if(id==='spd')for(const p of partners())if(!p.dead)p.spdUp=(p.spdUp||0)+.08;
+ const u=UPGRADES.find(q=>q.id===id),lb0=localBoy();
+ if(u&&lb0&&!lb0.dead){const lb=upgradeLabel(u);netToast('✨ '+lb.n+' · '+lb.d,3600)}
+ hud();
+}
+function pickUpgrade(id){
+ if(!upgradeOpen)return;
+ applyUpgrade(id);
+ closeUpgrade();
+ if(online()&&net.isHost&&net.joined)netSend({t:'upg',pick:id});
 }
 let menuMain=false;
 function wallMatUI(){
@@ -7379,7 +7720,8 @@ function buildRunSummary(win){
   wins:STORE.wins(lv,ms),
   rows:[
    ['⏱️ '+tr('rsTime'),tf(T)],
-   ['🕯️ '+tr('rsCandles'),Math.min(runCandles,GOAL_CANDLES)+'/'+GOAL_CANDLES],
+   ['🕯️ '+tr('rsCandles'),(infinite?runCandles:Math.min(runCandles,GOAL_CANDLES))+'/'+(infinite?'∞':GOAL_CANDLES)],
+   ['♾️ '+tr('rsInf'),String(STORE.infBest(lv,ms))+' '+tr('rsInfUnit')],
    ['🌊 '+tr('rsWaves'),String(waveN)],
    ['☠️ '+tr('rsKills'),String(kills)],
    ['💪 '+tr('rsLevel'),String(((lb&&lb.mst)||0)+1)],
@@ -7403,9 +7745,11 @@ function renderRunSummary(s){
 }
 function menu(t,r,bs,main,win,summary){
  menuMain=!!main;
+ closeUpgrade();
  if(!main&&!win)sfx('lose');
  hideShareTip();
  applyMapChoice();
+ const wa=$('winActions');if(wa)wa.style.display=win?'flex':'none';
  $('ot').textContent=t;$('res').textContent=r;$('best').textContent=bs;
  $('ot').classList.toggle('small',!main);
  $('ot').classList.toggle('title-main',!!main);
@@ -7424,6 +7768,20 @@ function winStatsLine(){
 function winMenu(){
  menu(tr('victory'),tr('victorySub',{time:tf(T),kills}),winStatsLine(),false,true,buildRunSummary(true));
 }
+function startInfinite(){
+ if(infinite)return;
+ infinite=1;runWon=0;over=false;paused=false;net.ended=false;upgPending=0;closeUpgrade();
+ $('over').style.display='none';document.body.classList.remove('menu-open');
+ resetMovement();last=performance.now();sfx('resume');
+ hud();
+ netToast((lang==='en'?'♾️ Infinite mode · survive as long as you can':'♾️ Modo infinito · sobrevive lo que puedas')+' · '+(lang==='en'?'record ':'récord ')+STORE.infBest(lv,mapSize),5600);
+ if(online()&&net.isHost&&net.joined)netSend({t:'inf'});
+}
+function requestInfinite(){
+ if(infinite)return;
+ if(online()&&!net.isHost){netSend({t:'infreq'});netToast('♾️ Pidiendo modo infinito al anfitrión…',2200);return}
+ startInfinite();
+}
 function winRun(){
  if(over||runWon)return;
  if(!partners().some(p=>p.active&&!p.dead))return;
@@ -7437,15 +7795,19 @@ function winRun(){
 function hud(){
  const p=localBoy();
  $('hp').style.width=Math.max(0,p.hp)/Math.max(1,p.maxhp||100)*100+'%';$('hu').style.width=p.hu+'%';
- $('wood').textContent=wood;$('stk').textContent=sticks;$('ammo').textContent=p.reloadT>0?'…':ammo;$('food').textContent=food;$('kills').textContent=kills;$('time').textContent=tf(T);
+ $('wood').textContent=wood;$('stk').textContent=sticks;$('ammo').textContent=p.reloadT>0?'…':ammo;$('shells').textContent=shells;$('nades').textContent=nades;$('food').textContent=food;$('kills').textContent=kills;$('time').textContent=tf(T);
  $('zcount').textContent=zs.length;$('zcap').textContent=dynCap;
  const wv=$('wave');if(wv)wv.textContent=waveN;
  const wc=$('wavechip');if(wc)wc.title=(waveLabel||'Marea')+' · próxima oleada en '+Math.max(0,Math.ceil(waveT))+'s';
  const zc=$('zchip');if(zc)zc.title=cfg.mode+' · la horda sube si vas bien y se relaja si vas justo.';
- const glow=$('goal');if(glow){glow.textContent=tr('goal',{n:Math.min(runCandles,GOAL_CANDLES),max:GOAL_CANDLES});const gr=$('goalrow');if(gr)gr.classList.toggle('done',!!runWon)}
+ const glow=$('goal');if(glow){glow.textContent=infinite?(lang==='en'?'∞ Infinite mode · '+runCandles+' candles':'♾️ Modo infinito · '+runCandles+' velas'):tr('goal',{n:Math.min(runCandles,GOAL_CANDLES),max:GOAL_CANDLES});const gr=$('goalrow');if(gr)gr.classList.toggle('done',!!runWon)}
  const pc2=$('pow');if(pc2){pc2.textContent=(p.mst||0)+1;const pw=$('powchip');if(pw)pw.title='Nv.'+((p.mst||0)+1)+' · vida máx. '+(p.maxhp||100)+' · cada 5/10/15 min +25 de vida máxima y hambre más lenta'}
  const sc=$('spdchip');if(sc){if(p.spdT>0){sc.style.display='';$('spd').textContent=Math.ceil(p.spdT)}else sc.style.display='none'}
- $('weapon').textContent=weapon===1?(p.reloadT>0?'🔫 Recargando…':'🔫 Pistola'):'🥢 Palos';
+ $('weapon').textContent=weapon===2?('💥 Escopeta · '+shells):weapon===1?(p.reloadT>0?'🔫 Recargando…':'🔫 Pistola'):'🥢 Palos';
+ const nb=$('nadeBtn');
+ if(nb){nb.disabled=nades<1||p.dead;$('nadeN').textContent=nades;nb.title='Granada (Q) · daño en área'+(nades<1?' · sin granadas':'')}
+ const tb2=$('trapBtn');
+ if(tb2){tb2.disabled=!!p.dead;tb2.textContent=wood<TRAP_COST?('🪤 Trampa · faltan '+(TRAP_COST-wood)+' 🪵'):('🪤 Trampa'+(trapMode?' ✓':''));tb2.classList.toggle('on',trapMode);tb2.title='Trampa de pinchos (T) · '+TRAP_COST+' 🪵'}
  const f=$('feed');f.textContent='🍎 Dar de comer ×'+food;f.disabled=food<1||p.dead;f.className=food>0&&p.hu<45&&!p.dead?'go':'';
  updateDogHud();
  const prosEl=$('pros');
@@ -7476,6 +7838,7 @@ function setPause(v){
  if(isGuest()){netToast('Solo el anfitrión puede pausar la partida');return}
  paused=v;sfx(v?'pause':'resume');if(v){hideAim();setHelp(false);resetMovement()}
  if(!v&&btcPending&&!over){const ex=btcPendingExtra;btcPending=0;btcPendingExtra=0;deliverSupply(!!ex)}
+ if(!v&&upgPending&&!over){upgPending=0;setTimeout(openUpgradeChoice,350)}
  $('pz').style.display=v?'flex':'none';$('pause').textContent=v?'▶ Seguir':'⏸ Pausa';
  if(online()&&net.isHost)netSend({t:'pause',v});
 }
@@ -7712,7 +8075,7 @@ function treeList(){
  return out;
 }
 function survivorState(p){
- return [+p.x.toFixed(2),+p.z.toFixed(2),Math.max(0,+p.hp.toFixed(1)),Math.max(0,+p.hu.toFixed(1)),p.falling?1:0,p.dead?1:0,+(p.reloadT||0).toFixed(2),+(p.shotCd||0).toFixed(2),+(p.maxhp||100),+(p.spdT||0).toFixed(1),p.mst||0,p.hurt>0?1:0];
+ return [+p.x.toFixed(2),+p.z.toFixed(2),Math.max(0,+p.hp.toFixed(1)),Math.max(0,+p.hu.toFixed(1)),p.falling?1:0,p.dead?1:0,+(p.reloadT||0).toFixed(2),+(p.shotCd||0).toFixed(2),+(p.maxhp||100),+(p.spdT||0).toFixed(1),p.mst||0,p.hurt>0?1:0,Math.round((p.spdUp||0)*100)];
 }
 function zombieState(){const out=[];for(const z of zs)if(!z.dead||(z.deadT||0)<1.05)out.push([z.id,+z.x.toFixed(2),+z.z.toFixed(2),+z.hp.toFixed(1),z.kind|0,z.dead?1:0]);return out}
 function fsState(){return fs.map(f=>[f.id,f.kind,+f.x.toFixed(2),+f.z.toFixed(2),(f.fall&&f.fy!=null)?+f.fy.toFixed(2):null])}
@@ -7734,10 +8097,10 @@ function gridPairs(){
 function buildInit(){
  return {t:'init',lv,time:+T.toFixed(2),paused,seed:terrainSeed,
   grid:b64grid(),craters:net.craters.slice(),players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),tr:treeList(),pois:poiState(),
-   wood,food,sticks,ammo,kills,uid,cap:dynCap,host:net.name,room:net.room,house:houseState(),hu:houseUsed?1:0,ms:mapSize,dog:dogState(),candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel};
+   wood,food,sticks,ammo,shells,nades,kills,uid,cap:dynCap,host:net.name,room:net.room,house:houseState(),hu:houseUsed?1:0,ms:mapSize,dog:dogState(),candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),upgOpen:upgradeOpen};
 }
 function buildState(){
- const tr=treeList(),sig=tr.length+':'+tr.map(a=>a.join('.')).join(','),st={t:'state',players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),grid:gridPairs(),wood,food,sticks,ammo,kills,cap:dynCap,paused,candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,fx:net.fx.splice(0,net.fx.length),house:houseState(),hu:houseUsed?1:0,dog:dogState(),pois:poiState()};
+ const tr=treeList(),sig=tr.length+':'+tr.map(a=>a.join('.')).join(','),st={t:'state',players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),grid:gridPairs(),wood,food,sticks,ammo,shells,nades,kills,cap:dynCap,paused,upgOpen:upgradeOpen,candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,fx:net.fx.splice(0,net.fx.length),house:houseState(),hu:houseUsed?1:0,dog:dogState(),pois:poiState(),inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState()};
  if(sig!==net.treeSig){st.tr=tr;net.treeSig=sig}
  if(net.holeFx.length)st.holes=net.holeFx.splice(0,net.holeFx.length);
  return st;
@@ -7895,7 +8258,7 @@ function applySurvivor(p,d,instant){
  if(instant){p.x=x;p.z=z}
  const oldM=p.mst||0;
  p.hp=+d[2]||0;p.hu=+d[3]||0;p.falling=+d[4]||0;p.dead=+d[5]||0;p.reloadT=+d[6]||0;p.shotCd=+d[7]||0;
- p.maxhp=+d[8]||100;p.spdT=Math.max(0,+d[9]||0);p.mst=+d[10]||0;if(+d[11]){p.hurt=.2;if(p===localBoy())sfx('hurt')}p.active=true;
+ p.maxhp=+d[8]||100;p.spdT=Math.max(0,+d[9]||0);p.mst=+d[10]||0;if(+d[11]){p.hurt=.2;if(p===localBoy())sfx('hurt')}p.spdUp=Math.max(0,+d[12]||0)/100;p.active=true;
  if(!instant&&p===localBoy()&&p.mst>oldM)netToast('💪 ¡Nivel '+(p.mst+1)+'! +'+(p.mst-oldM)*25+' vida máxima y el hambre baja más despacio',5000);
 }
 function syncTrees(list){
@@ -7955,6 +8318,12 @@ function applyState(d){
  if(d.food!=null)food=+d.food;
  if(d.sticks!=null)sticks=+d.sticks;
  if(d.ammo!=null)ammo=+d.ammo;
+ if(d.shells!=null)shells=+d.shells;
+ if(d.nades!=null)nades=+d.nades;
+ if(d.inf!=null)infinite=+d.inf?1:0;
+ if(d.dmg!=null)dmgMul=Math.max(.5,+d.dmg||1);
+ if(d.upgOpen!=null&&isGuest()){if(d.upgOpen&&!upgradeOpen)openUpgradeWait();else if(!d.upgOpen&&upgradeOpen)closeUpgrade()}
+ if(d.traps)applyTrapState(d.traps);
  if(d.kills!=null)kills=+d.kills;
  if(d.cap!=null)dynCap=+d.cap;
  if(d.candles!=null)runCandles=+d.candles;
@@ -8042,6 +8411,15 @@ function applyState(d){
    tracer(e.sx,fy,e.sz,e.zx,ty,e.zz);
    burst(e.sx,fy,e.sz,P.flash,5,2.4,.16,.055,4);
    burst(e.zx,ty,e.zz,P.blood,8,1.8,.32,.06,8);
+  }else if(e.k==='shotgun'){
+   const fy=hAt(e.sx,e.sz)+.95,dx=e.tx-e.sx,dz=e.tz-e.sz,L=Math.hypot(dx,dz)||1,ax=dx/L,az=dz/L,aa=Math.atan2(az,ax);
+   for(let i=0;i<5;i++){const a=aa+(Math.random()-.5)*.6,r=3+Math.random()*5.5,ex=e.sx+Math.cos(a)*r,ez=e.sz+Math.sin(a)*r;tracer(e.sx,fy,e.sz,ex,hAt(ex,ez)+.4,ez)}
+   burst(e.sx,fy,e.sz,P.flash,6,2.8,.2,.055,4);
+   sfx('shotgun');
+  }else if(e.k==='nade'){
+   burst(e.x,hAt(e.x,e.z)+.4,e.z,0xffd166,26,4.2,.9,.15,12);
+   burst(e.x,hAt(e.x,e.z)+.2,e.z,P.dust,16,2.8,.7,.11,9);
+   sfx('nade');camShake(.45,.3);
   }else if(e.k==='zshot'){
    const fy=hAt(e.sx,e.sz)+.9,ty=hAt(e.zx,e.zz)+.75;
    tracer(e.sx,fy,e.sz,e.zx,ty,e.zz);
@@ -8264,7 +8642,7 @@ function placeBoy(p,idx,multi){
 }
 function activateBoySlot(slot){
  const p=boys[slot-1];
- Object.assign(p,{hp:100,maxhp:100,hu:100,spdT:0,mst:0,path:null,goal:-1,goal2:-1,work:0,rep:0,fl:0,hurt:0,bob:0,manual:1,falling:0,fallT:0,dead:0,active:true,shotCd:0,reloadT:0,tx:null,tz:null,dir:{x:0,z:0}});
+ Object.assign(p,{hp:100,maxhp:100,hu:100,spdT:0,mst:0,path:null,goal:-1,goal2:-1,work:0,rep:0,fl:0,hurt:0,bob:0,manual:1,falling:0,fallT:0,dead:0,active:true,shotCd:0,reloadT:0,nadeCd:0,spdUp:0,tx:null,tz:null,dir:{x:0,z:0}});
  placeBoy(p,slot-1,true);
  const m=BMESH[slot-1];m.visible=true;m.position.set(p.x,hAt(p.x,p.z),p.z);m.rotation.set(0,0,0);
  fl=1;calcFlow();
@@ -8443,7 +8821,10 @@ function onHostData(d,c){
   else build(cells,p,+d.m|0);
  }
  else if(d.t==='shoot'){const z=zs.find(q=>q.id===d.id&&!q.dead);if(z)shootAt(z,p)}
+ else if(d.t==='shotgun'){const x=+d.x,z=+d.z;if(Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x-p.x,z-p.z)<SHOT_RANGE+3)shotgunAt(x,z,p)}
  else if(d.t==='throw'){const x=+d.x,z=+d.z;if(Number.isFinite(x)&&Number.isFinite(z))throwAt(x,z,p)}
+ else if(d.t==='nade'){const x=+d.x,z=+d.z;if(Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x-p.x,z-p.z)<NADE_MAX+4)throwNade(x,z,p)}
+ else if(d.t==='trap'){const x=+d.x,z=+d.z;if(Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x-p.x,z-p.z)<14)placeTrap(x,z,p)}
  else if(d.t==='feed')feedBoy(p);
  else if(d.t==='feedDog')doFeedDog();
  else if(d.t==='house')tryBuildHouse(+d.x,+d.z);
@@ -8451,6 +8832,7 @@ function onHostData(d,c){
  else if(d.t==='pick'){const f=fs.find(q=>q.id===d.id);if(f&&Math.hypot(f.x-p.x,f.z-p.z)<5)pickItemFor(f,p)}
  else if(d.t==='heal'){const h=heals.find(q=>q.id===d.id);if(h&&h.landed&&!h.holeFall&&Math.hypot(h.x-p.x,h.z-p.z)<5)pickHealFor(h,p)}
  else if(d.t==='reload')startReload(p);
+ else if(d.t==='infreq'){if(runWon||infinite)startInfinite()}
 }
 function joinHost(){
  if(!window.Peer){netStatus('No se pudo cargar PeerJS. Comprueba tu conexión e inténtalo de nuevo.',1);return}
@@ -8545,6 +8927,8 @@ function onGuestData(d){
  if(d.t==='sys'){chatSys(d.m);return}
  if(d.t==='emote'){const s=+d.s||0;if(hasEmote(d.e)&&s>=1&&s<=4)applyEmote(s-1,d.e);return}
  if(d.t==='state')applyState(d);
+ else if(d.t==='upg'){if(d.open)openUpgradeWait();else if(d.pick){applyUpgrade(String(d.pick));closeUpgrade()}return}
+ else if(d.t==='inf'){startInfinite();return}
  else if(d.t==='over'){
   net.ended=true;over=true;paused=false;
   $('pz').style.display='none';$('pause').textContent='⏸ Pausa';
@@ -8552,8 +8936,9 @@ function onGuestData(d){
   if(d.kills!=null)kills=+d.kills||kills;
   if(d.win){runWon=1;runCandles=GOAL_CANDLES;winMenu();sfx('win')}
   else{
+   if(infinite)STORE.setInf(lv,runCandles,mapSize);
    const both=d.both?1:0;
-   menu(tr(both?'bothFell':'boyFell'),tr('survived',{time:tf(+d.time||0),kills:+d.kills||0}),tr('bestLevel',{time:tf(+d.best||0)}),false,false,buildRunSummary(false));
+   menu(tr(infinite?'infOver':(both?'bothFell':'boyFell')),tr('survived',{time:tf(+d.time||0),kills:+d.kills||0}),tr('bestLevel',{time:tf(+d.best||0)}),false,false,buildRunSummary(false));
   }
  }
  else if(d.t==='pause'){paused=!!d.v;if(paused){hideAim();resetMovement()}netToast(paused?'El anfitrión ha pausado la partida':'Partida reanudada')}
@@ -8564,7 +8949,7 @@ function applyInit(d){
  for(const G of [Wg,Zg,Fg,Sg,Hg])while(G.children.length)G.remove(G.children[0]);
  applyMapSize(d.ms==null?0:+d.ms);
  resetEffects();resetSky();resetHouseVisuals();resetPois();clearNetMaps();clearBushes();
- zs=[];fs=[];sk=[];pops=[];objs=[];selTree=-1;drag=null;viewDrag=null;
+ zs=[];fs=[];sk=[];pops=[];objs=[];selTree=-1;drag=null;viewDrag=null;clearTraps();clearNades();closeUpgrade();trapMode=false;upgradeOpen=false;upgPending=0;
  cfg=LV[d.lv]||LV[1];lv=d.lv==null?1:d.lv;
  runBest0=STORE.best(lv,mapSize);
  terrainSeed=+d.seed||1;
@@ -8573,8 +8958,8 @@ function applyInit(d){
  ensureChunks(true);
  g=gridFromB64(d.grid);whp=new Float32Array(N*N);
  spawnCampfires();
- wood=+d.wood||0;food=+d.food||0;sticks=+d.sticks||0;ammo=+d.ammo||0;kills=+d.kills||0;
- T=+d.time||0;over=false;paused=!!d.paused;uid=+d.uid||100000;cdT=0;weapon=0;nt=0;hT=0;ft=0;fl=1;
+ wood=+d.wood||0;food=+d.food||0;sticks=+d.sticks||0;ammo=+d.ammo||0;shells=+d.shells||0;nades=+d.nades||0;kills=+d.kills||0;
+ T=+d.time||0;over=false;paused=!!d.paused;uid=+d.uid||100000;cdT=0;weapon=0;nt=0;hT=0;ft=0;fl=1;infinite=+d.inf?1:0;dmgMul=Math.max(.5,+d.dmg||1);
  flow=new Float32Array(N*N).fill(1e9);flow2=new Float32Array(N*N).fill(1e9);flow3=new Float32Array(N*N).fill(1e9);flow4=new Float32Array(N*N).fill(1e9);
  net.hostName=nName(d.host,16)||net.hostName||'Anfitrión';net.room=d.room||net.room;net.ended=false;net.inLobby=false;
  if(Array.isArray(d.names)){net.names=d.names.slice();if(!net.names[0])net.names[0]=net.hostName}
@@ -8587,6 +8972,7 @@ function applyInit(d){
   if(a){applySurvivor(boys[i],a,1);BMESH[i].visible=true}
  }
  for(const p of partners()){const m=meshOf(p);m.position.set(p.x,hAt(p.x,p.z)+(p.bob||0),p.z);m.rotation.set(0,m.rotation.y||0,p.dead?1.35:0)}
+ for(const p of partners()){p.nadeCd=0;p.spdUp=p.spdUp||0}
  resetDog();
  applyDogState(d.dog,1);
  const lb0=localBoy();camT.set(mapSize===0?0:lb0.x,0,mapSize===0?0:lb0.z);updateCam();
@@ -8634,7 +9020,7 @@ function updatePerf(raw){
  perfEl.textContent=fps.toFixed(0)+' fps · '+(1000/Math.max(1,fps)).toFixed(1)+' ms · '+R.info.render.calls+' draw · '+(R.info.render.triangles/1000).toFixed(1)+'k tris · '+chunkList.length+' chunks';
  perfFrames=0;perfTime=0;
 }
-function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;updateBtcSign(dt);updateCandleClock();updateHouseHud();netPingTick(dt);auTick();if(isGuest()&&net.joined)syncGuestDirection();if(!over&&!paused){if(isGuest())guestTick(dt);else step(dt)}updateChunks(dt);if(camShakeT>0){camShakeT=Math.max(0,camShakeT-dt);if(camShakeT<=0)camShakeAmp=0}followCam(dt);if(!paused)updateChars(dt);updateTags();R.info.reset();renderFrame();updatePerf(raw)}
+function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;updateBtcSign(dt);updateCandleClock();updateHouseHud();netPingTick(dt);auTick();if(isGuest()&&net.joined)syncGuestDirection();if(!over&&!paused&&!upgradeOpen){if(isGuest())guestTick(dt);else step(dt)}updateChunks(dt);if(camShakeT>0){camShakeT=Math.max(0,camShakeT-dt);if(camShakeT<=0)camShakeAmp=0}followCam(dt);if(!paused)updateChars(dt);updateTags();R.info.reset();renderFrame();updatePerf(raw)}
 // input
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),v3=new THREE.Vector3();
 function ndc(e){v2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1)}
@@ -8720,7 +9106,7 @@ function pickHealFor(h,p){
 }
 function pickItemFor(f,p){
  if(!f||!p||p.dead||f.fall)return;
- if(f.kind===1)ammo=Math.min(30,ammo+8);
+ if(f.kind===1){ammo=Math.min(30,ammo+8);shells=Math.min(99,shells+2)}
  else if(f.kind===2){sticks+=2;if(p===localBoy())netToast('🥢 Rama recogida · +2 palos',2200)}
  else food++;
  sfx('pick');
@@ -8751,10 +9137,10 @@ function updateAim(px,py){
  }
  if(!z){hideAim();return}
  const dT=Math.hypot(z.x-p.x,z.z-p.z),far=weapon===0&&dT>THROW_MAX;
- const col=weapon===1?0xff6b6b:(far?0xff3b3b:new THREE.Color(0xffd166).lerp(new THREE.Color(0xff8a3c),Math.min(1,dT/THROW_MAX)).getHex());
+ const col=weapon===2?0xffa94d:(weapon===1?0xff6b6b:(far?0xff3b3b:new THREE.Color(0xffd166).lerp(new THREE.Color(0xff8a3c),Math.min(1,dT/THROW_MAX)).getHex()));
  aimLine.material.color.setHex(col);aimRing.material.color.setHex(col);
  aimLine.material.opacity=far?.5+.4*Math.abs(Math.sin(T*7)):.9;
- if(weapon===1){
+ if(weapon===1||weapon===2){
   const y0=hAt(p.x,p.z)+.95,y1=hAt(z.x,z.z)+.75;
   for(let i=0;i<AIM_N;i++){const t=i/(AIM_N-1);aimPos[i*3]=p.x+(z.x-p.x)*t;aimPos[i*3+1]=y0+(y1-y0)*t;aimPos[i*3+2]=p.z+(z.z-p.z)*t}
  }else{
@@ -8791,9 +9177,11 @@ function attackAt(e){
  let z=null,zd=1e9;
  for(const q of zs){if(q.dead)continue;if(near(e,q.x,hAt(q.x,q.z)+.6,q.z,R0)){const d=Math.hypot(q.x-lp.x,q.z-lp.z);if(d<zd){zd=d;z=q}}}
  if(z){
-  if(weapon===0&&Math.hypot(z.x-lp.x,z.z-lp.z)>THROW_MAX){netToast('🎯 Demasiado lejos · alcance máx. '+THROW_MAX,2200);return true}
-  if(isGuest()){if(weapon===1)netSend({t:'shoot',id:z.id});else netSend({t:'throw',x:+z.x.toFixed(2),z:+z.z.toFixed(2)})}
-  else if(weapon===1)shootAt(z,lp);else throwAt(z.x,z.z,lp);
+  const dz0=Math.hypot(z.x-lp.x,z.z-lp.z);
+  if(weapon===0&&dz0>THROW_MAX){netToast('🎯 Demasiado lejos · alcance máx. '+THROW_MAX,2200);return true}
+  if(weapon===2&&dz0>SHOT_RANGE+2){netToast('💥 Demasiado lejos · alcance máx. '+SHOT_RANGE,2200);return true}
+  if(isGuest()){if(weapon===2)netSend({t:'shotgun',x:+z.x.toFixed(2),z:+z.z.toFixed(2)});else if(weapon===1)netSend({t:'shoot',id:z.id});else netSend({t:'throw',x:+z.x.toFixed(2),z:+z.z.toFixed(2)})}
+  else if(weapon===2)shotgunAt(z.x,z.z,lp);else if(weapon===1)shootAt(z,lp);else throwAt(z.x,z.z,lp);
   return true;
  }
  for(let k=0;k<heals.length;k++){const h=heals[k];if(h.landed&&near(e,h.x,h.y+.1,h.z,R0)){if(isGuest())netSend({t:'heal',id:h.id});else pickHealFor(h,lp);return true}}
@@ -8806,14 +9194,34 @@ function attackAt(e){
 function handleAttackClick(e,fallbackWall){
  if(attackAt(e))return;
  const q=terr(e);if(!q)return;
+ const lp2=localBoy();
+ if(weapon===2&&(!isClassic()||mode===2)){
+  const d=Math.hypot(q.x-lp2.x,q.z-lp2.z);
+  if(d>SHOT_RANGE+1){netToast('💥 Demasiado lejos · alcance máx. '+SHOT_RANGE,2200);return}
+  if(isGuest())netSend({t:'shotgun',x:+q.x.toFixed(2),z:+q.z.toFixed(2)});
+  else shotgunAt(q.x,q.z,lp2);
+  return;
+ }
  if(mode===2){const lp=localBoy();if(isGuest()){if(Math.hypot(q.x-lp.x,q.z-lp.z)>THROW_MAX){netToast('🎯 Demasiado lejos · alcance máx. '+THROW_MAX,2200);return}netSend({t:'throw',x:+q.x.toFixed(2),z:+q.z.toFixed(2)})}else throwAt(q.x,q.z,lp);return}
  if(fallbackWall)startWallDrag(e);
 }
 cv.addEventListener('pointerdown',e=>{
- if(over||paused)return;
+ if(over||paused||upgradeOpen)return;
+ lastPointer.x=e.clientX;lastPointer.y=e.clientY;
  const lp=localBoy();if(lp.dead)return;
  cv.setPointerCapture(e.pointerId);
  if(viewMode){viewDrag={x:e.clientX,y:e.clientY};return}
+ if(trapMode&&(e.button===(isClassic()?0:controls.mouse.attack))){
+  const q=terr(e);
+  if(q){
+   if(isGuest()){
+    if(wood<TRAP_COST)netToast('🪤 Faltan '+(TRAP_COST-wood)+' 🪵 para la trampa',2200);
+    else netSend({t:'trap',x:+q.x.toFixed(2),z:+q.z.toFixed(2)});
+   }
+   else placeTrap(q.x,q.z,lp);
+  }
+  return;
+ }
  if(isClassic()){
   if(e.button===2){const q=terr(e);if(q)requestMove(ci(q.x,q.z));return}
   if(e.button===0)handleAttackClick(e,true);
@@ -8887,7 +9295,10 @@ function lobbySetCfg(ms,df){
 document.querySelectorAll('#lobbyMap button').forEach(b=>b.onclick=()=>lobbySetCfg(+b.dataset.lms,null));
 document.querySelectorAll('#lobbyDiff button').forEach(b=>b.onclick=()=>lobbySetCfg(null,+b.dataset.llv));
 $('mode').onclick=()=>{mode=(mode+1)%3;$('mode').textContent=['✏️ Trazo libre','📏 Línea recta','🥢 Lanzar donde toque'][mode]};
-$('weapon').onclick=()=>{weapon=weapon?0:1;hud()};
+$('weapon').onclick=()=>{weapon=(weapon+1)%3;hud()};
+$('nadeBtn').onclick=throwNadeLocal;
+$('trapBtn').onclick=toggleTrapMode;
+$('infBtn').onclick=requestInfinite;
 $('pause').onclick=()=>setPause(!paused);$('resume').onclick=()=>setPause(false);
 $('view').onclick=()=>setViewMode(!viewMode);
 $('restart').onclick=()=>{leaveNet(false);paused=false;$('pz').style.display='none';$('pause').textContent='⏸ Pausa';over=true;menu(tr('title'),tr('choose'),'',true)};
@@ -8934,6 +9345,7 @@ addEventListener('keydown',e=>{
   if(e.code==='Escape'){e.preventDefault();closeControls()}
   return;
  }
+ if(upgradeOpen)return;
  if(e.code==='Escape'&&!over){e.preventDefault();setPause(!paused);return}
  if(over)return;
  if(paused){
@@ -8953,6 +9365,9 @@ addEventListener('keydown',e=>{
  else if(e.code===controls.keys.view)setViewMode(!viewMode);
  else if(e.code==='Digit1'){weapon=0;hud()}
  else if(e.code==='Digit2'){weapon=1;hud()}
+ else if(e.code==='Digit3'){weapon=2;hud()}
+ else if(e.code==='KeyQ')throwNadeLocal();
+ else if(e.code==='KeyT')toggleTrapMode();
  else if(e.code==='KeyZ')sendEmote('wave');
  else if(e.code==='KeyX')sendEmote('yes');
  else if(e.code==='KeyC')sendEmote('no');
