@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Juego isométrico 3D: traza muros, sube a las montañas y lanza palos para proteger al chico de los zombis.">
-<title>Muros · Protege al chico</title>
+<meta name="description" content="Muros y Ballenas: juego isométrico 3D de supervivencia. Traza muros, defiende al chico y sobrevive a los zombis.">
+<title>Muros y Ballenas · Protege al chico</title>
 <style>
 :root{--bg:#e8e4d9;--ink:#2b3440;--card:rgba(255,255,255,.78);--bar:#c7cfc2;--hp:#e5484d;--hu:#f2a134}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d242c;--ink:#e6e9ec;--card:rgba(24,31,38,.82);--bar:#36414d}}
@@ -37,6 +37,12 @@ body.view-mode canvas{cursor:grab}
 #over h2,#pz h2{margin:0 0 8px;font-size:28px}
 #over h2{font-size:clamp(42px,7.2vw,78px);line-height:.95;letter-spacing:.16em;color:#f7f3e9;text-transform:uppercase;font-weight:800;text-shadow:0 10px 40px rgba(0,0,0,.45)}
 #over h2.small{font-size:clamp(26px,4.6vw,46px);letter-spacing:.06em;line-height:1.05}
+#over h2.title-main{font-size:clamp(30px,5.2vw,58px);letter-spacing:.06em;line-height:1.02}
+#over #menuBtc{display:flex;gap:7px;align-items:baseline;justify-content:center;margin:12px 0 0;color:#ffd166;font-size:13px;letter-spacing:.14em;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+#menuBtc .glyph{font-size:17px;line-height:1;color:#f2a134;font-weight:800}
+#menuBtc #menuBtcVal{font-weight:700}
+#langBtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);right:16px;z-index:2;background:rgba(247,243,233,.08);color:#f7f3e9;border:1px solid rgba(247,243,233,.3);border-radius:999px;padding:8px 13px;font-size:12px;letter-spacing:.12em;font-weight:700;backdrop-filter:blur(4px)}
+#langBtn:hover{background:#f2a134;border-color:#f2a134;color:#241700}
 #over p{margin:4px 0;color:rgba(247,243,233,.78)}
 #over #res{font-size:15px;max-width:420px;line-height:1.5}
 #over #best{font-size:12.5px;color:rgba(247,243,233,.55)}
@@ -99,26 +105,28 @@ Online: crea una sala y comparte su nombre y contraseña con tu compañero.</div
 <button id="view">🎥 Vista</button>
 <div id="pz"><div><h2>Pausa</h2><div class="lv"><button id="resume">Continuar</button><button id="restart">Reiniciar</button></div></div></div>
 <div id="over"><div id="shot"></div><div class="menu-inner">
-<p class="tag">SUPERVIVENCIA 3D</p>
-<h2 id="ot">Muros</h2>
+<button id="langBtn" type="button" aria-label="Cambiar idioma">EN</button>
+<p class="tag" data-i18n="tag">SUPERVIVENCIA 3D</p>
+<h2 id="ot" class="title-main">Muros y Ballenas</h2>
+<p id="menuBtc" aria-live="polite"><span class="glyph">₿</span><span id="menuBtcVal">—</span></p>
 <p id="res"></p>
 <p id="best"></p>
 <span class="menu-rule"></span>
-<div class="lv"><button data-l="0">Fácil</button><button data-l="1">Medio</button><button data-l="2">Difícil</button></div>
-<div class="lv" style="margin-top:10px"><button id="onlineBtn">🌐 Cooperativo online</button></div>
-<p class="menu-hint">DIBUJA MUROS · ATACA · SOBREVIVE</p>
+<div class="lv"><button data-l="0" data-i18n="easy">Fácil</button><button data-l="1" data-i18n="medium">Medio</button><button data-l="2" data-i18n="hard">Difícil</button></div>
+<div class="lv" style="margin-top:10px"><button id="onlineBtn" data-i18n="online">🌐 Cooperativo online</button></div>
+<p class="menu-hint" data-i18n="hint">DIBUJA MUROS · ATACA · SOBREVIVE</p>
 </div></div>
 <div id="netbar"><span>🌐 <b id="netRoom">—</b></span><span id="netWho">Esperando jugador…</span><button id="netLeave">Salir</button></div>
 <div id="toast"></div>
 <div id="online"><div class="card">
-<h3>Cooperativo online</h3>
-<p>El anfitrión crea la sala automáticamente. Solo puede entrar un jugador más, con el nombre de la sala y la contraseña.</p>
-<label>Tu nombre<input id="onName" maxlength="16" placeholder="Ej. Choco" autocomplete="off"></label>
-<label>Nombre de la sala<input id="onRoom" maxlength="20" placeholder="Ej. refugio" autocomplete="off"></label>
-<label>Contraseña de la sala<input id="onPass" type="password" maxlength="24" placeholder="Secreta" autocomplete="off"></label>
-<div class="nrow"><button id="onHost" class="primary">Crear sala</button><button id="onJoin">Unirse</button></div>
+<h3 data-i18n="onlineTitle">Cooperativo online</h3>
+<p data-i18n="onlineDesc">El anfitrión crea la sala automáticamente. Solo puede entrar un jugador más, con el nombre de la sala y la contraseña.</p>
+<label><span data-i18n="nameLabel">Tu nombre</span><input id="onName" maxlength="16" placeholder="Ej. Choco" data-i18n-ph="namePh" autocomplete="off"></label>
+<label><span data-i18n="roomLabel">Nombre de la sala</span><input id="onRoom" maxlength="20" placeholder="Ej. refugio" data-i18n-ph="roomPh" autocomplete="off"></label>
+<label><span data-i18n="passLabel">Contraseña de la sala</span><input id="onPass" type="password" maxlength="24" placeholder="Secreta" data-i18n-ph="passPh" autocomplete="off"></label>
+<div class="nrow"><button id="onHost" class="primary" data-i18n="createRoom">Crear sala</button><button id="onJoin" data-i18n="joinRoom">Unirse</button></div>
 <div id="netStatus"></div>
-<button id="netBack">← Volver al menú</button>
+<button id="netBack" data-i18n="backMenu">← Volver al menú</button>
 </div></div>
 <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>/**
@@ -319,6 +327,8 @@ function drawBtc(){
  x.fillText((delta>=0?'+':'')+'$'+Math.round(delta).toLocaleString('en-US')+' en la vela',w/2,h-24);
  btcTex.needsUpdate=true;
  setBtcDigits(btcPrice);
+ const mv=$('menuBtcVal');
+ if(mv)mv.textContent=btcPrice?'$'+Math.round(btcPrice).toLocaleString('en-US'):'—';
 }
 drawBtc();
 function checkBtc(){
@@ -867,18 +877,51 @@ function step(dt){
  if(!alive&&!over){
   over=true;let best=0;
   try{best=Math.max(+(localStorage.getItem('muros-best'+lv)||0),T);localStorage.setItem('muros-best'+lv,best)}catch(e){best=T}
-  const res='Sobrevivisteis '+tf(T)+' · '+kills+' zombis abatidos';
-  menu('Los dos habéis caído',res,'Mejor marca en este nivel: '+tf(best));
-  if(online()&&net.isHost)netSend({t:'over',title:'Los dos habéis caído',res,best:'Mejor marca en este nivel: '+tf(best)});
+  const both=b2.active?1:0;
+  menu(tr(both?'bothFell':'boyFell'),tr('survived',{time:tf(T),kills}),tr('bestLevel',{time:tf(best)}),false);
+  if(online()&&net.isHost)netSend({t:'over',time:+T.toFixed(1),kills,best:+best.toFixed(1),both});
  }
  if(online()&&net.isHost&&net.joined&&!over)netHostTick(dt);
 }
 function captureShot(){
  try{renderFrame();$('shot').style.backgroundImage='url("'+R.domElement.toDataURL('image/jpeg',.82)+'")'}catch(e){}
 }
-function menu(t,r,bs){
+const I18N={
+ es:{tag:'SUPERVIVENCIA 3D',title:'Muros y Ballenas',subtitle:'Dibuja muros. Defiende al chico. Sobrevive.',easy:'Fácil',medium:'Medio',hard:'Difícil',online:'🌐 Cooperativo online',hint:'DIBUJA MUROS · ATACA · SOBREVIVE',choose:'Elige dificultad:',bothFell:'Los dos habéis caído',boyFell:'Han podido con él',survived:'Sobrevivisteis {time} · {kills} zombis abatidos',bestLevel:'Mejor marca en este nivel: {time}',disconnected:'Desconectado',hostClosed:'El anfitrión ha cerrado la sala.',onlineTitle:'Cooperativo online',onlineDesc:'El anfitrión crea la sala automáticamente. Solo puede entrar un jugador más, con el nombre de la sala y la contraseña.',nameLabel:'Tu nombre',namePh:'Ej. Choco',roomLabel:'Nombre de la sala',roomPh:'Ej. refugio',passLabel:'Contraseña de la sala',passPh:'Secreta',createRoom:'Crear sala',joinRoom:'Unirse',backMenu:'← Volver al menú',docTitle:'Muros y Ballenas · Protege al chico'},
+ en:{tag:'3D SURVIVAL',title:'Walls & Whales',subtitle:'Draw walls. Defend the boy. Survive.',easy:'Easy',medium:'Medium',hard:'Hard',online:'🌐 Online co-op',hint:'DRAW WALLS · ATTACK · SURVIVE',choose:'Choose difficulty:',bothFell:'You both fell',boyFell:'They got him',survived:'You survived {time} · {kills} zombies defeated',bestLevel:'Best on this level: {time}',disconnected:'Disconnected',hostClosed:'The host closed the room.',onlineTitle:'Online co-op',onlineDesc:'The host creates the room automatically. Only one more player can join, using the room name and password.',nameLabel:'Your name',namePh:'e.g. Choco',roomLabel:'Room name',roomPh:'e.g. shelter',passLabel:'Room password',passPh:'Secret',createRoom:'Create room',joinRoom:'Join',backMenu:'← Back to menu',docTitle:'Walls & Whales · Protect the boy'}
+};
+let lang='es';
+try{const s=localStorage.getItem('muros-lang');if(s==='en'||s==='es')lang=s}catch(e){}
+function tr(k,vars){
+ let s=(I18N[lang]&&I18N[lang][k])||I18N.es[k]||k;
+ if(vars)for(const key in vars)s=s.split('{'+key+'}').join(vars[key]);
+ return s;
+}
+let menuMain=false;
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.title=tr('docTitle');
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(k)el.textContent=tr(k)});
+ document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const k=el.getAttribute('data-i18n-ph');if(k)el.setAttribute('placeholder',tr(k))});
+ const lb=$('langBtn');
+ if(lb){lb.textContent=lang==='es'?'EN':'ES';lb.setAttribute('aria-label',lang==='es'?'Switch to English':'Cambiar a español')}
+ if(menuMain&&$('over').style.display==='flex'){
+  $('ot').textContent=tr('title');
+  $('res').textContent=tr('subtitle');
+ }
+}
+function toggleLang(){
+ lang=lang==='es'?'en':'es';
+ try{localStorage.setItem('muros-lang',lang)}catch(e){}
+ applyLang();
+}
+function menu(t,r,bs,main){
+ menuMain=!!main;
  $('ot').textContent=t;$('res').textContent=r;$('best').textContent=bs;
- $('ot').classList.toggle('small',t!=='Muros');
+ $('ot').classList.toggle('small',!main);
+ $('ot').classList.toggle('title-main',!!main);
+ $('menuBtc').style.display=main?'flex':'none';
+ $('langBtn').style.display=main?'block':'none';
  hideAim();
  captureShot();
  document.body.classList.add('menu-open');
@@ -958,7 +1001,7 @@ function gridPairs(){
  return out;
 }
 function buildInit(){
- return {t:'init',lv,t:+T.toFixed(2),paused,hills:hills.map(q=>[+q.x.toFixed(2),+q.z.toFixed(2),+q.r.toFixed(2),+q.h.toFixed(2)]),
+ return {t:'init',lv,time:+T.toFixed(2),paused,hills:hills.map(q=>[+q.x.toFixed(2),+q.z.toFixed(2),+q.r.toFixed(2),+q.h.toFixed(2)]),
   grid:b64grid(),craters:net.craters.slice(),b:survivorState(b),b2:survivorState(b2),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),tr:treeList(),
   wood,food,sticks,ammo,kills,uid,host:net.name,room:net.room};
 }
@@ -1069,8 +1112,9 @@ function applyState(d){
   const id=a[0]|0;
   let z=zMap.get(id);
   if(!z){
-   z=mkZ();z.id=id;z.x=+a[1];z.z=+a[2];z.tx=z.x;z.tz=z.z;z.hp=+a[3];z.ph=Math.random()*6;z.fl=0;z.cd=0;z.v=1;
-   z.mat=z.m.userData.mat;Zg.add(z.m);zs.push(z);zMap.set(id,z);
+   const m=mkZ();
+   z={id,m,mat:m.userData.mat,x:+a[1],z:+a[2],tx:+a[1],tz:+a[2],hp:+a[3],ph:Math.random()*6,fl:0,cd:0,v:1};
+   Zg.add(m);zs.push(z);zMap.set(id,z);
   }
   z.tx=+a[1];z.tz=+a[2];z.hp=+a[3];
   zseen.add(id);
@@ -1211,7 +1255,7 @@ function leaveNet(showMenu){
  clearTags();
  $('netbar').style.display='none';
  netButtons(false);
- if(showMenu){over=true;menu('Muros','Dibuja muros. Defiende al chico. Sobrevive.','')}
+ if(showMenu){over=true;menu(tr('title'),tr('subtitle'),'',true)}
 }
 function hostRun(){
  over=false;paused=false;
@@ -1353,7 +1397,7 @@ function guestGone(){
  net.peer=null;
  clearTags();
  $('netbar').style.display='none';netButtons(false);
- if(!net.ended){over=true;menu('Desconectado','El anfitrión ha cerrado la sala.','')}
+ if(!net.ended){over=true;menu(tr('disconnected'),tr('hostClosed'),'',false)}
  netToast('El anfitrión ha cerrado la sala.');
 }
 function onGuestData(d){
@@ -1363,7 +1407,11 @@ function onGuestData(d){
  if(d.t==='init'){applyInit(d);return}
  if(!net.joined)return;
  if(d.t==='state')applyState(d);
- else if(d.t==='over'){net.ended=true;over=true;menu(d.title||'Fin de la partida',d.res||'',d.best||'')}
+ else if(d.t==='over'){
+  net.ended=true;over=true;
+  const both=d.both?1:0;
+  menu(tr(both?'bothFell':'boyFell'),tr('survived',{time:tf(+d.time||0),kills:+d.kills||0}),tr('bestLevel',{time:tf(+d.best||0)}),false);
+ }
  else if(d.t==='pause'){paused=!!d.v;if(paused)hideAim();netToast(paused?'El anfitrión ha pausado la partida':'Partida reanudada')}
 }
 function applyInit(d){
@@ -1378,7 +1426,7 @@ function applyInit(d){
  for(let i=0;i<N*N;i++){const c=ctr(i);elev[i]=hAt(c[0],c[1])/HM}
  g=gridFromB64(d.grid);whp=new Float32Array(N*N);
  wood=+d.wood||0;food=+d.food||0;sticks=+d.sticks||0;ammo=+d.ammo||0;kills=+d.kills||0;
- T=+d.t||0;over=false;paused=!!d.paused;uid=+d.uid||100000;cdT=0;weapon=0;nt=0;hT=0;ft=0;fl=1;
+ T=+d.time||0;over=false;paused=!!d.paused;uid=+d.uid||100000;cdT=0;weapon=0;nt=0;hT=0;ft=0;fl=1;
  flow=new Float32Array(N*N).fill(1e9);flow2=new Float32Array(N*N).fill(1e9);
  net.hostName=nName(d.host,16)||net.hostName||'Anfitrión';net.guestName=net.name;net.room=d.room||net.room;net.ended=false;
  b.active=true;b2.active=true;
@@ -1590,8 +1638,9 @@ $('mode').onclick=()=>{mode=(mode+1)%3;$('mode').textContent=['✏️ Trazo libr
 $('weapon').onclick=()=>{weapon=weapon?0:1;hud()};
 $('pause').onclick=()=>setPause(!paused);$('resume').onclick=()=>setPause(false);
 $('view').onclick=()=>setViewMode(!viewMode);
-$('restart').onclick=()=>{leaveNet(false);paused=false;$('pz').style.display='none';$('pause').textContent='⏸ Pausa';over=true;menu('Muros','Elige dificultad:','')};
+$('restart').onclick=()=>{leaveNet(false);paused=false;$('pz').style.display='none';$('pause').textContent='⏸ Pausa';over=true;menu(tr('title'),tr('choose'),'',true)};
 document.querySelectorAll('.lv button[data-l]').forEach(x=>x.onclick=()=>{leaveNet(false);reset(+x.dataset.l);$('pause').textContent='⏸ Pausa'});
+$('langBtn').onclick=toggleLang;
 $('onlineBtn').onclick=netOpen;
 $('onHost').onclick=startHost;
 $('onJoin').onclick=joinHost;
@@ -1599,7 +1648,8 @@ $('netBack').onclick=()=>{leaveNet(false);$('online').style.display='none'};
 $('netLeave').onclick=()=>leaveNet(true);
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='f')feed();if(k==='p'||e.key==='Escape')setPause(!paused);if(k==='r'){if(isGuest()){netSend({t:'reload'});b2.reloadT=1.35;hud()}else startReload(b)}if(k==='1'){weapon=0;hud()}if(k==='2'){weapon=1;hud()}if(k==='v')setViewMode(!viewMode)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!isGuest())setPause(true)});
-reset(1);over=true;menu('Muros','Dibuja muros. Defiende al chico. Sobrevive.','');
+applyLang();
+reset(1);over=true;menu(tr('title'),tr('subtitle'),'',true);
 requestAnimationFrame(loop);
 })();
 </script></body></html>
