@@ -12,7 +12,7 @@
   </p>
   <p>
     <img alt="Estado" src="https://img.shields.io/badge/estado-prototipo%20jugable-2ea44f">
-    <img alt="Mapas" src="https://img.shields.io/badge/mapas-3-2f81f7">
+    <img alt="Mapas" src="https://img.shields.io/badge/mapas-5-2f81f7">
     <img alt="Cooperativo" src="https://img.shields.io/badge/co--op-4%20jugadores-f2a134">
   </p>
 </div>
@@ -25,7 +25,7 @@
 
 El proyecto combina un render 3D ligero con sistemas de juego clásicos: pathfinding por flow field, muros destructibles, recursos, un ciclo de velas de Bitcoin con datos públicos o modo demo y cooperativo P2P para hasta cuatro jugadores.
 
-La dirección de diseño toma la supervivencia sistémica de Project Zomboid (moodles, heridas, profesiones y crafteo), la construcción de fortalezas de Rust (materiales, integridad, permisos y mantenimiento) y la presión de los infectados de DayZ (ruido, aggro por vista, infectados militares y eventos), adaptadas a runs cortas de tres velas y al estilo low-poly.
+La dirección de diseño toma la supervivencia sistémica de Project Zomboid (moodles, heridas, profesiones y crafteo), la construcción de fortalezas de Rust (materiales, integridad, permisos y mantenimiento) y la presión de los infectados de DayZ (ruido, aggro por vista, infectados militares y eventos), adaptadas a runs de varias velas, con una cadena de cinco mundos, y al estilo low-poly.
 
 La versión publicada es un **runtime autocontenido** en `muros-3d/index.html`: incluye el motor, la interfaz, los modelos GLB en base64 y la lógica del juego. La carpeta `muros-3d/src/` conserva módulos TypeScript del proceso de refactorización.
 
@@ -78,8 +78,8 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Puntos de interés | 2–3 puestos por partida (tienda, clínica, comisaría y depósito) con una caja de botín que se saquea al acercarse: comida, curación, munición o madera. |
 | Perro compañero | Sigue, ataca, vuelve, recibe daño, se alimenta y puede morir. Tiene HUD y estado propio. |
 | Hogueras | Tres hogueras voxel por mapa con llama animada, luz cálida parpadeante, chispas y humo. |
-| Cielo de Bitcoin | Velas de 5 minutos: 1 regalo al cambiar la vela; 2 si durante la vela el precio sube $100. |
-| Objetivo de run | Sobrevive 3 velas; cada cambio suelta un suministro y al completar la tercera se gana la partida. |
+| Mercado del móvil | Velas de 5 min: en verde +20 🪵, +1 🍎 y +8 ❤️; en rojo +1 💣 y +1 🔥. Sin objetos cayendo del cielo. |
+| Objetivo de run | Explora cinco mundos (Valle, Ceniza, Escarcha, Cavernas y Abismo). Cada vela da una pequeña ventaja de mercado y el portal exige refugio y bajas. |
 | Refugio | Casa desbloqueable a los 10 minutos por 500 de madera, con reparación y protección real. |
 | Audio procedural | Ambiente, música y efectos generados con WebAudio; volumen general, música y efectos, y silencio persistente. |
 | Cooperativo | Salas privadas por nombre y contraseña, lobby con estado listo y configuración de mapa/dificultad, ping, chat de equipo, emotes, avisos rápidos y hasta 4 jugadores con anfitrión autoritativo. |
@@ -409,6 +409,9 @@ Pendiente de ejecución manual: requiere navegador y GPU reales; no se puede med
 | Three.js r170 | threejs.org | MIT | Integrado |
 | PeerJS 1.5.4 | peerjs.com | MIT | Integrado |
 | GLB de personajes y zombis | Pendiente de documentar | Pendiente | Embebido en base64 |
+| Kenney Pirate Kit 2.1 | kenney.nl | CC0 1.0 | Evaluado; referencia visual y fuente opcional |
+| Quaternius LowPoly Ship Pack | opengameart.org / quaternius.com | CC0 | Evaluado; alternativa no integrada |
+| Poly Pizza (barcos) | poly.pizza | CC0/mixta por modelo | Evaluado; solo props verificados |
 | SVG del README | Propios | Uso del proyecto | Terminado |
 
 ## Matriz de pruebas
@@ -514,11 +517,38 @@ La validación de frame rate final debe hacerse en el navegador con `?perf=1`, p
 
 Este roadmap es la guía viva del proyecto. La regla principal es **cerrar una fase antes de abrir la siguiente**, salvo dependencias técnicas que se puedan preparar en paralelo. Cada fase incluye objetivos, tareas, criterios de aceptación y notas para solitario y cooperativo.
 
-La dirección a partir de la Fase 4 es clara: **supervivencia sistémica inspirada en Project Zomboid**, **infección y aggro inspirados en DayZ** y **construcción de fortalezas inspirada en Rust**, dentro de un runtime low-poly en Three.js y con los muros como centro del progreso. No se busca simular PZ ni DayZ al 100 %: se toman sus ideas legibles (moodles, heridas, profesiones, crafteo, mundo en declive, ruido, infectados armados y eventos) y se adaptan a runs de 3 velas.
+La dirección a partir de la Fase 4 es clara: **supervivencia sistémica inspirada en Project Zomboid**, **infección y aggro inspirados en DayZ** y **construcción de fortalezas inspirada en Rust**, dentro de un runtime low-poly en Three.js y con los muros como centro del progreso. No se busca simular PZ ni DayZ al 100 %: se toman sus ideas legibles (moodles, heridas, profesiones, crafteo, mundo en declive, ruido, infectados armados y eventos) y se adaptan a runs de varias velas y a la cadena de mundos.
 
 Las Fases 4 y 5 pueden tener prototipos técnicos en paralelo, pero se consideran cerradas solo al cumplir su definición de hecho.
 
 Estados: **Hecho**, **Parcial**, **Pendiente**, **Futuro**. Prioridades: **P0** bloquea la base, **P1** define el juego, **P2** amplía y pule.
+
+### Narrativa lineal: dos etapas
+
+La campaña se cuenta en dos etapas cerradas y consecutivas. No hay atajos ni finales que compitan entre sí: **para navegar hay que sobrevivir primero en tierra**.
+
+| Etapa | Nombre | Punto de entrada | Contenido | Salida |
+| --- | --- | --- | --- | --- |
+| 1 | Mundos terrenales | Run actual | Valle → Ceniza → Escarcha → Cavernas → Abismo: muros, refugio, recursos, jefes y portales | El último portal abre la costa y desbloquea la Etapa 2 |
+| 2 | Mundo marino | Playa y embarcadero | Barcos de 3 niveles, archipiélago, ballenas-índice, tormentas y economía del móvil | Fase principal de la campaña; no es un final |
+
+Reglas de la narrativa:
+
+- **Progresión lineal:** la Etapa 2 no se abre por atajos. Se desbloquea al cerrar la cadena terrenal (último jefe y portal). El mar es la recompensa y el nuevo mundo, no una pantalla de victoria.
+- **El escape actual cambia de significado:** la Fase 1.7 (barco y final alternativo) queda como base técnica y tutorial de navegación. En campaña, zarpar pasa a ser la transición a la Etapa 2; la run arcade conserva la victoria actual como cierre.
+- **Una sola prioridad:** la Etapa 1 debe estar pulida —mecánicas, equilibrio y rendimiento— antes de abrir el desarrollo extensivo del mar. El contenido marino se diseña ahora y se implementa después del hito H0.
+- **Coherencia de tono:** la etapa marítima mantiene la sátira del móvil y el mercado, pero la economía ahora sirve para navegar más lejos, no para recibir objetos del cielo.
+- **Nomenclatura:** «Etapa» es la estructura narrativa; «Fase» e «hito» son unidades de desarrollo. La Etapa 1 agrupa la run terrenal (Fases 0–1.10) y su pulido; la Etapa 2 agrupa los hitos H0–H5.
+
+**Hitos de la Etapa 1 (gate H0):**
+
+| Hito | Fases | Qué se valida | Estado |
+| --- | --- | --- | --- |
+| E1-A · Base jugable | 0–1 | Tutorial, run completa y sin errores de consola | Parcial |
+| E1-B · Rejugabilidad | 1.5 | Tres formas de afrontar la run y modificadores útiles | Parcial |
+| E1-C · Mundos | 1.6 y 1.10 | Cinco mundos, portales y tema correcto al viajar | Hecho |
+| E1-D · Móvil y mercado | 1.9 | Abrir/cerrar, navegador, bonus por vela y coop pendiente | Parcial |
+| E1-E · Cierre y pulido (H0) | Todas | Balance 35–55 %, baseline `?perf=1`, matriz de pruebas y QA | Pendiente |
 
 ### Referencias de diseño
 
@@ -579,9 +609,10 @@ Referencias: [Project Zomboid Build 42](https://projectzomboid.com/blog/features
 | 4. Supervivencia profunda | Moodles, heridas, profesiones, crafteo, loot y clima | Foco principal | Estados compartidos | P1 | Parcial |
 | 5. Construcción y fortalezas | Materiales, piezas, integridad, permisos, mantenimiento y asedios | Foco principal | Permisos compartidos | P1 | Parcial |
 | 6. Personajes, jefes y destrucción | Nuevos supervivientes, especiales, jefes, mundo roto y animaciones | Foco principal | Contenido compartido | P1 | Parcial |
-| 7. Historia, diálogos y mundo vivo | Campaña por velas, NPCs, facciones, eventos y finales | Foco principal | Historia compartida | P2 | Pendiente |
+| 7. Historia, diálogos y mundo vivo | Historia de las dos etapas, NPCs, facciones y eventos | Foco principal | Historia compartida | P2 | Pendiente |
 | 8. XL y rendimiento | Worker, streaming, pooling, batching y presupuestos | Base compartida | Snapshots optimizados | P1 | Parcial |
 | 9. Cooperativo robusto | Reconexión, predicción, delta y validación | Paridad | Foco principal | P2 | Parcial |
+| Etapa 2. Mundo marino (tras H0) | Transición costera, barcos de 3 niveles, ballenas-índice y archipiélago | Foco principal | Contenido compartido | P1 | Pendiente (diseño listo) |
 | 10. Meta, retención y lanzamiento | Desbloqueos, logros, pulido, PWA y release | Ambos | Ambos | P2 | Pendiente |
 | Post-lanzamiento | Nuevos biomas, eventos y herramientas | Ambos | Ambos | P3 | Futuro |
 
@@ -612,7 +643,7 @@ Lo que ya existe y sirve como base:
 - [x] Chat de equipo, emotes con animación y avisos rápidos con burbujas sobre el personaje.
 - [x] Lobby con estado listo, configuración de mapa/dificultad y avisos de sistema al conectar o salir.
 - [x] Audio procedural con mezclador de volumen, música, efectos y silencio persistente.
-- [x] Objetivo de run de 3 velas con victoria, derrota y resumen de estadísticas.
+- [x] Objetivo de run con cadena de mundos, victoria, derrota y resumen de estadísticas.
 - [x] Resumen de resultados con tiempo, velas, oleadas, zombis, nivel, recursos, perro, dificultad, mapa, récord y victorias.
 - [x] Tutorial contextual de primera partida (madera, muros y objetivo) con opción de reinicio.
 - [x] Accesibilidad base: escala de interfaz, reducir movimiento, alto contraste y avisos legibles.
@@ -634,6 +665,9 @@ Lo que falta para considerarlo un juego completo:
 - [ ] Puertas y props destructibles, y animaciones de construcción, alimentación y perro.
 - [ ] Historia, diálogos, facciones y finales.
 - [x] Puntos de interés con botín, sincronizados en cooperativo.
+- [ ] Etapa 2 (mundo marino): transición costera, barcos de 3 niveles, archipiélago y ballenas-índice.
+- [ ] Escáner de ballenas en el móvil y economía del mar integrada con la supervivencia.
+- [ ] Rendimiento marino medido contra la línea base terrenal.
 - [ ] Biomas y mapas seleccionables.
 - [ ] Más opciones de juego: revivir en cooperativo, rol de espectador y desbloqueos meta (ver Fase 1.5).
 - [ ] XL optimizado en generación, memoria, draw calls y red.
@@ -667,7 +701,7 @@ Lo que falta para considerarlo un juego completo:
 **Objetivo:** convertir el prototipo en una partida completa y repetible en solitario.
 
 - [x] Estructurar la run en **tres actos** ligados a velas o hitos, con dificultad creciente (primera versión: cada vela es un acto y la dificultad escala con el tiempo).
-- [x] Añadir un **objetivo final**: sobrevivir a 3 velas (primera versión: el cambio de vela suelta suministros y la tercera cierra la run con victoria).
+- [x] Añadir un **objetivo final**: completar la cadena de mundos (primera versión: 3 velas; hoy: cinco mundos y la última vela).
 - [x] Ampliar la **pantalla de resultados** con tiempo, velas, oleadas, kills, recursos, nivel, perro, dificultad, mapa, récord y victorias. Los desbloqueos quedan para la Fase 10.
 - [x] Implementar **victoria y derrota** con reinicio rápido y resumen de progreso.
 - [x] Añadir un **élite o jefe** de final de run con patrón propio (El Muro: golpe sísmico, carga destructora; La Ballena: asedio aéreo con bombas que rompen muros; ambos se enfurecen al 50 %).
@@ -717,18 +751,18 @@ Lo que falta para considerarlo un juego completo:
 - [x] Tres mundos encadenados: **Valle**, **Ceniza** y **Escarcha**, con color de cielo, niebla, luces y tinte de post-proceso propios.
 - [x] Reglas por mundo: Ceniza acelera a los infectados; Escarcha los frena pero les da más vida.
 - [x] Portal visual (anillo cian con núcleo) y transición a pantalla completa con remolino.
-- [x] **3 velas = 3 mundos**: vela 1 abre Ceniza, vela 2 abre Escarcha y la vela 3 gana la partida.
+- [x] **Velas y mundos encadenados**: cada vela abre el siguiente mundo; la cadena actual es Valle → Ceniza → Escarcha → Cavernas → Abismo y se gana tras el último mundo.
 - [x] El viaje conserva recursos, arsenal, casa, perro, jugadores y dificultad; el jefe final aparece en el último mundo.
 - [x] Sincronización en cooperativo: el invitado ve el portal, recibe el nuevo mapa y el mundo autoritativo del anfitrión.
 - [ ] Túneles físicos entre mapas con colisión y física de empuje al cruzar.
 - [ ] Variantes de enemigos y recursos exclusivos por mundo.
 - [ ] Transición cinemática breve (cámara hacia el portal) antes de cargar el mundo.
 
-**Definición de hecho:** una run completa atraviesa los tres mundos, cada uno se siente distinto y el jugador entiende que la vela es la llave del siguiente mundo.
+**Definición de hecho:** una run completa atraviesa los cinco mundos, cada uno se siente distinto y el jugador entiende que la vela es la llave del siguiente mundo.
 
 ### Fase 1.7 — Mar, barco y final alternativo (hecho)
 
-**Objetivo:** dar una vía de escape narrativa y un final distinto que no dependa de aguantar las tres velas.
+**Objetivo:** dar una vía de escape narrativa y un final distinto que no dependa de aguantar la última vela.
 
 - [x] **Costa real en el este del mapa**: el terreno desciende a una playa y el mar se extiende más allá del borde del mapa.
 - [x] **Agua animada sin lag**: un único plano con shader propio (olas en vértices, normales, fresnel, brillos, espuma de orilla, niebla y tinte por mundo). Sin reflejos ni texturas externas: 1 draw call.
@@ -741,6 +775,8 @@ Lo que falta para considerarlo un juego completo:
 
 **Definición de hecho:** el jugador entiende que el mar es una salida real, puede elegir escapar antes de la tercera vela y la partida termina con una pantalla de final propia.
 
+> **Nota de narrativa (Etapa 2):** esta fase es la base técnica del mar. En la campaña final, el escape deja de ser un final y se convierte en la transición a la Etapa 2; la pantalla de victoria se conserva para la run arcade. Ver «Etapa 2 — Mundo marino».
+
 ### Fase 1.8 — Física (propuesta)
 
 **Objetivo:** que el mundo reaccione con impulso y masa, no solo con animaciones.
@@ -751,6 +787,149 @@ Lo que falta para considerarlo un juego completo:
 - [ ] **Túneles con momento**: entrar a un túnel conservando velocidad, cámara con inercia y salida con impulso.
 - [ ] **Escombros**: los muros destruidos lanzan piezas con física simple que dañan un instante.
 - [ ] **Buoyancy del jugador**: nadar/bracear con flotación, fatiga y rescate en la orilla (si se decide abrir el agua al juego).
+
+### Fase 1.9 — Móvil pixel art y mercado (en curso)
+
+**Objetivo:** retirar el cartel 3D de Bitcoin y convertir el mercado en un objeto de juego: un móvil 2D pixel art abierto como menú, con apps y un navegador propio.
+
+- [x] **Móvil 2D pixel art** con carcasa, bisel, muesca, barra de estado, pantalla de inicio, iconos de píxeles y botón de cerrar.
+- [x] **Navegador "mercado.btc"**: precio en vivo o demo, cambio de la vela, gráfico de línea, cuenta atrás y previsión de la bonificación.
+- [x] **Apps secundarias**: mensajes con humor, cámara con visor pixel art y notas con los requisitos del portal y las bajas.
+- [x] **Sin objetos cayendo del cielo**: se eliminan cruces, comida, bolas rojas y el cartel 3D. Cada vela de 5 min da una ventaja pequeña y directa: verde +20 🪵, +1 🍎 y +8 ❤️; rojo +1 💣 y +1 🔥.
+- [x] El móvil se abre con `J` o desde el botón del reloj, pausa la simulación en solitario y respeta el movimiento reducido.
+- [ ] **App de notificaciones**: avisos de vela, eventos, portal listo y subidas/bajadas con badge y tono propio.
+- [ ] **Teléfono en cooperativo**: mercado autoritativo del anfitrión, mensajes compartidos y llamadas entre jugadores.
+- [ ] **Galería de fotos**: guardar capturas del visor, selfies con el perro y fondo de pantalla desbloqueable.
+- [ ] **Más páginas del navegador**: noticias del mundo, tutorial interactivo, mapa de recursos y guía del refugio.
+- [ ] **Cartera y compras**: moneda de partida, compra de suministros pequeños y límite para no romper el equilibrio.
+- [ ] **Market profundo**: historial de velas, máximos/mínimos, alertas de precio y rachas; siempre con bonus pequeños.
+- [ ] **Contenido por mundo**: fondos, apps y mensajes distintos en Valle, Ceniza y Escarcha.
+- [ ] **Accesibilidad del móvil**: navegación completa por teclado, foco visible, lector de pantalla y alto contraste.
+- [ ] **Rendimiento**: congelar el gráfico y los timers del móvil cuando está cerrado y limitar el redibujado al abrirlo.
+
+**Definición de hecho:** el jugador puede jugar una run entera sin ver el antiguo cartel 3D, entiende el mercado desde el móvil y el teléfono se siente como un objeto del juego, no como un panel de depuración.
+
+### Fase 1.10 — Subsuelo y Valle de arena (hecho)
+
+**Objetivo:** ampliar la cadena de mundos con un sistema subterráneo de dos capas y convertir el mundo inicial en una costa de arena con montañas del estilo antiguo.
+
+- [x] **Valle de arena**: el llano del mundo inicial usa la paleta de arena de la playa y las montañas altas conservan el suelo antiguo (pradera, roca y nieve).
+- [x] **Cadena de cinco mundos**: Valle → Ceniza → Escarcha → Cavernas → Abismo, con el portal como llave de cada salto.
+- [x] **Cavernas y Abismo**: roca oscura, niebla cerrada, luces cálida y violeta, y el mar convertido en un lago de lava con shader propio.
+- [x] **Setas gigantes** como fuente de madera en el subsuelo, sin arbustos verdes, y **cristales luminosos** decorativos.
+- [x] **Portal de descenso**: anillo ámbar y rótulo "Descendiendo" al entrar en Cavernas o Abismo.
+- [x] **Sin barco en el subsuelo**: el embarcadero y el barco se ocultan y no se puede escapar por la lava.
+- [x] **Dificultad escalada**: los zombis de Cavernas y Abismo tienen más vida y velocidad propia.
+- [x] **Tema por mundo en los chunks**: el color del terreno se regenera con el destino al viajar, no se queda el del mundo anterior.
+- [ ] **Túneles físicos** entre capas, con descenso por cueva y cámara con inercia.
+- [ ] **Techo de cueva** o cámara que oculte el cielo, gotas de agua y ecos propios.
+- [ ] **Más capas y biomas subterráneos** (cristal, hongos, ruinas enanas) con recursos y enemigos propios.
+- [ ] **Minerales y crafteo subterráneo**: piedra, cristal y aleaciones con recetas nuevas.
+- [ ] **Mapa del subsuelo** en el móvil y brújula para volver a la salida.
+
+**Definición de hecho:** el jugador reconoce el Valle por su arena, entiende que Cavernas y Abismo son un descenso real y puede completar la cadena de cinco mundos sin que el tema visual se quede pegado al mundo anterior.
+
+### Etapa 2 — Mundo marino (fase principal, planificada)
+
+> Estado: **Pendiente**. Diseño cerrado en este documento; implementación bloqueada por el hito **H0** (cierre y pulido de la Etapa 1). No confundir con la «Fase 2 — Assets y contenido»: **Etapa** es narrativa; **hito** es desarrollo.
+
+**Objetivo:** convertir el mar en la segunda mitad real de la campaña. Tras cerrar los mundos terrenales, el jugador llega a una costa, construye un barco, explora el archipiélago y entiende la economía de las ballenas desde el móvil. No es un final alternativo: es la fase que abre el juego.
+
+**Regla de prioridad:** no se empieza el desarrollo extensivo del mar hasta que la Etapa 1 cumpla su definición de hecho. Antes solo se permiten prototipos técnicos aislados, pruebas de rendimiento y este diseño.
+
+#### 2.1 Transición y playa
+
+- [ ] El último portal de la cadena terrenal desemboca en una **llegada costera** con cinemática breve (cámara, sonido y rótulo «Etapa 2 · El mar»).
+- [ ] La playa es el punto de entrada: embarcadero, primer cobertizo y tutorial de navegación.
+- [ ] La run conserva recursos, mejoras, perro y jugadores; el mar se guarda como nuevo estado de campaña.
+- [ ] En cooperativo, la transición la manda el anfitrión y los invitados ven la misma secuencia.
+- [ ] La victoria arcade actual se mantiene como final de run; en campaña, el cierre terrenal desbloquea el mar.
+
+#### 2.2 Construcción de barcos en 3 niveles
+
+Sistema único de construcción naval que reutiliza la cuadrícula, la vista previa, la madera, la reparación y la autoridad del anfitrión. Cada nivel se construye por **componentes de madera visibles** (casco, cubierta, mástil, vela, timón, bodega y cabina); no es una tienda de modelos, es una mejora por etapas.
+
+| Nivel | Barco | Coste inicial | Componentes de madera | Plazas | Vida | Velocidad | Carga | Acceso |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Bote de remos (económico) | 60 🪵 + 8 palos | 6 piezas: casco, 2 bancos, 2 remos y estiba | 1–2 | 120 | 4.0 | 2 | Costa y aguas someras; tutorial |
+| 2 | Velero de casco (medio) | 150 🪵 + 20 palos + 2 telas | 12 piezas: casco, cubierta, mástil, vela, timón y bodega | 4 | 260 | 6.0 | 6 | Islas cercanas y medias |
+| 3 | Goleta de lujo | 320 🪵 + 45 palos + 5 telas + 3 cristales | 20 piezas: casco reforzado, doble cubierta, 2 mástiles, velas, timón, cabina, farol y soporte de escáner | 4 | 450 | 7.5 | 10 | Mar abierto y migración de ballenas |
+
+Reglas:
+
+- **Mismo lenguaje visual:** prismas y cajas low-poly con la paleta del juego, ≤3.000 triángulos por barco y un solo material/atlas. Sin texturas fotorrealistas.
+- **Compatibilidad:** misma moneda, previsualización válida/no válida, reparación con madera y sincronización de red que los muros.
+- **Progresión:** el nivel 2 pide el embarcadero reparado; el nivel 3 pide el escáner y al menos 3 avistamientos verificados. No se compra con dinero real ni se salta con atajos.
+- **Daño y hundimiento:** el barco tiene vida, se repara en el embarcadero y, si se hunde, vuelve al último puerto perdiendo parte de la carga (nunca la run).
+- **Valores iniciales:** costes, velocidad y vida son punto de partida para el balance de H2, no cifras finales.
+
+#### 2.3 Evaluación de assets de barcos low poly
+
+Búsqueda y evaluación de kits públicos (revisión: 2026-12). Criterios: licencia comercial, presupuesto de triángulos, un solo material/atlas, estilo low-poly y facilidad para integrarlo en el runtime autocontenido.
+
+| Fuente | Licencia | Qué aporta | Encaje | Decisión |
+| --- | --- | --- | --- | --- |
+| [Kenney Pirate Kit 2.1](https://kenney.nl/assets/pirate-kit) | CC0 1.0 | 70 piezas: barcos con vela, botes, islas, fuertes y props; un material | Muy alto: silueta y proporciones ideales para los 3 niveles | **Referencia visual y fuente externa recomendada**; los barcos jugables se construyen proceduralmente con el sistema actual |
+| [Quaternius LowPoly Ship Pack](https://opengameart.org/content/lowpoly-ship-pack) | CC0 | Barcos low-poly variados (veleros, pirata, crucero) | Medio: estilos y escalas dispares; requiere recorte | Alternativa si se necesita una malla externa |
+| [Poly Pizza · barcos](https://poly.pizza/search/boat) | CC0/mixta por modelo | Modelos sueltos de Kenney, Quaternius y Google Poly | Bajo para runtime: licencia y calidad variable por pieza | Solo para props verificados uno a uno |
+
+**Selección:** los tres barcos se construyen con el sistema procedural existente (cajas, prismas y la paleta actual) para garantizar compatibilidad, licencia propia y cero peso extra. Kenney Pirate Kit queda como referencia de siluetas y como fuente CC0 si más adelante se decide usar mallas; Quaternius y Poly Pizza no entran al runtime sin revisión individual.
+
+#### 2.4 Ballenas como Bitcoin
+
+La economía del mar es satírica y coherente con el título: las ballenas no se cazan, se **escuchan**. Cada avistamiento confirmado es un «bloque» que mueve el índice del móvil.
+
+- **Herramienta:** nueva app del móvil **«ballena.btc»** con escáner de proximidad (ping de sonar), cámara de avistamiento y cartera de datos. Sustituye al mercado BTC en la Etapa 2 sin borrar el mercado terrenal.
+- **Bucle:** navegar → detectar una manada → escanear sin embestir → sube el índice → al cierre de vela (5 min) el mercado da una ventaja pequeña (madera, comida, reparación o datos) → desbloquear aguas y barcos mejores.
+- **Reglas:** máximo 2 escaneos por vela, rendimiento decreciente y bonus ≤20 % de los ingresos de una vela. Si se acosa a la manada, se sumerge: el índice cae y la vela cierra en rojo.
+- **Progresión:** la goleta de lujo exige datos de ballena; la economía no sustituye la supervivencia (comida, madera y reparaciones siguen saliendo de islas y costa).
+- **Cooperativo:** el anfitrión es autoritativo; los escaneos se comparten y el índice se sincroniza.
+- **Anti-abuso:** sin compras reales, sin duplicar datos al reconectar y con índice acotado por vela.
+
+#### 2.5 Archipiélago y contenido marino
+
+- [ ] 3 tipos de isla (arena, roca y ruina) con recursos, POIs y peligros costeros.
+- [ ] Eventos: banco de niebla, tormenta, marea de restos y migración de ballenas.
+- [ ] Amenazas: tiburones y ballenas alteradas, zombis que llegan en balsas y tormentas que dañan el barco.
+- [ ] Puertos seguros con embarcadero y reparación; mapa del archipiélago en el móvil.
+- [ ] El mar abierto se genera por sectores y se puede volver al puerto sin perder la run.
+
+#### 2.6 Rendimiento del entorno marino
+
+El mar debe rendir **igual o mejor** que los mundos terrenales. Presupuesto inicial:
+
+| Sistema | Técnica | Límite |
+| --- | --- | --- |
+| Agua | Shader propio actual (`seaMat`), olas en vértices, niebla y espuma en el mismo material | 1–2 draw calls |
+| Islas | Mallas low-poly por sector con LOD y niebla; sin texturas externas | ≤25 draw calls visibles |
+| Ballenas | `InstancedMesh` + animación por vértices; sin esqueletos ni luces | ≤2 draw calls y ≤3 manadas |
+| Barco | Malla procedural reutilizada; partículas en pool | ≤10 draw calls |
+| Cámara y lógica | Paso fijo, actualización por distancia y pausa fuera de pantalla | Sin picos > 80 ms |
+| Móvil | Calidad media, pixel ratio limitado y gráfico congelado al cerrar | 30 fps estables |
+
+Validación: misma semilla y tamaño de mapa, ruta de 5 minutos con `?perf=1` y comparación contra la línea base terrenal. Se acepta si el mar mantiene el FPS medio y el p95 de frame time no empeora.
+
+#### Hitos de desarrollo de la Etapa 2
+
+| Hito | Alcance | Pruebas de funcionalidad | Equilibrio | Rendimiento | DoD |
+| --- | --- | --- | --- | --- | --- |
+| H0 · Cierre terrenal | Etapa 1 pulida | Run completa de 5 mundos, guardado y coop | 3 dificultades, win rate objetivo 35–55 % | Baseline con `?perf=1` | Sin bloqueos ni errores; el mar solo se desbloquea al cerrar |
+| H1 · Transición y playa | Llegada costera y tutorial | Portal → costa, recursos y coop | Sin pico de dificultad | Carga ≤3 s extra | El jugador entiende que empieza la Etapa 2 |
+| H2 · Barcos 3 niveles | Construcción, daño y reparación | Cada nivel se construye, repara y sincroniza | Retorno de coste en 2–4 velas; cada nivel +40 % de alcance | ≤3.000 triángulos por barco | Los 3 niveles son útiles y compatibles |
+| H3 · Ballenas y escáner | App, índice y bonus | Escanear → índice → cierre de vela | Bonus ≤20 %; sin bucle infinito | Escáner sin coste de frame | El bucle se explica en una vela |
+| H4 · Archipiélago | Islas, eventos y amenazas | Viaje, puerto, hundimiento y vuelta | Recursos suficientes sin farmeo | Sectores estables | El mar tiene variedad y riesgo |
+| H5 · Cierre marino | Pulido y release | Matriz de pruebas y coop 4 | Curva final validada | Mar ≥ terreno | Criterios de éxito cumplidos |
+
+#### Criterios de éxito de la Etapa 2
+
+| Criterio | Métrica verificable |
+| --- | --- |
+| Progresión intuitiva | ≥80 % de testers llega al mar sin ayuda; el objetivo de la Etapa 2 se ve en el HUD tras la transición; no hay callejones sin salida |
+| Barcos low poly y compatibles | ≤3.000 triángulos, un material, misma moneda, vista previa, reparación y red que los muros; licencia registrada |
+| Economía de ballenas integrada | El escáner se usa cada 2–3 velas, los bonus no superan el 20 % de ingresos y la goleta exige datos; ningún bug permite duplicar |
+| Rendimiento marino | FPS medio ≥ terreno, p95 de frame ≤16,6 ms en escritorio y ≤33 ms en móvil, ≤120 draw calls y ≤250 MB de memoria |
+
+**Definición de hecho:** un jugador cierra la Etapa 1, llega a la costa, construye los tres barcos, entiende el índice de ballenas desde el móvil y navega el archipiélago sin que el rendimiento caiga respecto a tierra.
 
 ### Fase 2 — Assets y contenido
 
@@ -805,7 +984,7 @@ Tareas:
 
 ### Fase 4 — Supervivencia profunda, objetos y profesiones
 
-**Objetivo:** convertir el prototipo en un sandbox de supervivencia legible: necesidades, heridas, objetos y crafteo con decisiones, inspirado en Project Zomboid pero con runs de 3 velas.
+**Objetivo:** convertir el prototipo en un sandbox de supervivencia legible: necesidades, heridas, objetos y crafteo con decisiones, inspirado en Project Zomboid pero con runs de varias velas y una cadena de mundos.
 
 - [ ] Añadir **moodles**: hambre, sed, fatiga, dolor, pánico, temperatura, sangrado y suciedad, con tooltip y penalizaciones claras.
 - [ ] Implementar **salud e infección**: cortes, mordiscos y sangrado; vendas, desinfectante y riesgo de infección con aviso; estados propios del perro.
@@ -817,7 +996,7 @@ Tareas:
 - [ ] Añadir **clima y mundo en declive**: lluvia, frío, apagón de luz y agua; generador ruidoso, recolector de lluvia y velas.
 - [x] Conectar **ruido de acciones**: disparos (18 m), palos (10 m), tala (8 m), construcción (7 m), ladridos (9 m) y grito del chillón (18 m).
 - [ ] Añadir **sigilo**: agacharse reduce el ruido y la velocidad, con pasos de radio propio e indicador de visibilidad.
-- [ ] Equilibrar necesidades, precios y ritmo para runs de 3 velas.
+- [ ] Equilibrar necesidades, precios y ritmo para runs de varias velas y cinco mundos.
 
 **Definición de hecho:** se puede sobrevivir con varias estrategias (cazar, craftear, atrincherarse o comerciar), cada necesidad tiene feedback claro y ninguna carencia bloquea la run sin alternativa.
 
@@ -869,17 +1048,17 @@ Tareas:
 
 ### Fase 7 — Historia, diálogos, facciones y mundo vivo
 
-**Objetivo:** dar un motivo narrativo a las tres velas y un mundo que reaccione a las decisiones.
+**Objetivo:** dar un motivo narrativo a las velas y a la cadena de mundos, y un mundo que reaccione a las decisiones.
 
 - [ ] Escribir la **premisa**: el chico, el perro, las ballenas y el evento de cuarentena; introducción y cierre.
-- [ ] Estructurar la **campaña en tres actos** (una por vela) con objetivos, giros y al menos dos finales (escapar, aguantar o activar la baliza).
+- [ ] Escribir la **campaña en dos etapas** (terrenal y marina) con objetivos y giros; la estructura está cerrada en «Narrativa lineal: dos etapas» y la Etapa 2 es la fase principal, no un final.
 - [ ] Añadir **diálogos y NPCs**: supervivientes en POIs, trueques, misiones simples y barks; texto en español e inglés.
 - [ ] Añadir **facciones y reputación**: colonos, militares y saqueadores con consecuencias en el mapa y los precios.
 - [ ] Añadir **eventos de mundo**: helicóptero, tormenta, apagón, caravana y asedio, anunciados por radio.
 - [ ] Repartir **lore coleccionable**: cintas, diarios, notas y huesos de ballena.
 - [ ] Hacer **rejugable la narrativa**: decisiones que cambian aliados, base o final.
 
-**Definición de hecho:** una run cuenta una historia comprensible, tiene al menos dos finales y el jugador puede explicar qué pasó y por qué.
+**Definición de hecho:** una run cuenta una historia comprensible, la transición a la Etapa 2 se entiende y el jugador puede explicar qué pasó y por qué.
 
 **Solitario:** la historia principal y los NPCs deben funcionar sin compañeros.
 **Cooperativo:** decisiones compartidas por votación o por el anfitrión.
@@ -995,14 +1174,14 @@ Tareas:
 ### Backlog priorizado
 
 1. **P0 — Medir la línea base de rendimiento en navegador** (preferencias y progreso ya separados).
-2. **P1 — Fase 1 completa:** balance y curva de dificultad.
+2. **P1 — Etapa 1 completa (H0):** balance y curva de dificultad; es el gate del mar.
 3. **P1 — Fase 1.5:** escopeta/rifle, granadas, trampas, eventos, modificadores, modo infinito y revivir en co-op.
 4. **P1 — Fases 2–3:** assets base, esqueleto de ballena, biomas, semillas y más POIs.
 5. **P1 — Fase 5:** piezas, integridad, tótem, puertas, trampas y mantenimiento.
 6. **P1 — Fase 4:** moodles, heridas, profesiones y crafteo por estaciones.
 7. **P1 — Fase 4:** clima, apagones, sigilo y equilibrio de necesidades.
 8. **P1 — Fase 6 restante:** puertas/props destructibles, animaciones de construcción/perro, sonidos de criaturas y presupuestos.
-9. **P2 — Fase 7:** campaña de 3 actos, diálogos, facciones y finales.
+9. **P2 — Fase 7:** campaña de dos etapas, diálogos, facciones y transición al mar.
 10. **P2 — Fases 8–9:** XL en Worker, pooling, reconexión y snapshots delta.
 11. **P2 — Fase 10:** meta, logros, accesibilidad final y lanzamiento.
 
@@ -1039,12 +1218,13 @@ Tareas:
 | Decisión | Opciones | Cuándo cerrarla |
 | --- | --- | --- |
 | Fuente de runtime | `muros-3d/index.html` o migración a Vite/TypeScript | **Cerrada en Fase 0:** `muros-3d/index.html` es la fuente única; `muros-3d/src/` queda como referencia modular |
-| Condición de victoria | Sobrevivir a 3 velas, reparar baliza, escapar o defensa final | **Cerrada:** sobrevivir 3 velas como primera versión; la Fase 7 añade finales alternativos |
+| Condición de victoria | Completar la cadena de mundos, reparar baliza, escapar o defensa final | **Cerrada:** cinco mundos y aguantar la última vela en la run arcade; en campaña, el cierre terrenal desbloquea la Etapa 2 marina |
+| Mundo marino | Final alternativo o fase principal | **Cerrada:** fase principal de la campaña; el escape actual pasa a ser la transición |
 | Dirección de arte | Low-poly/voxel actual o GLB más detallado | **Cerrada:** low-poly estilizado con GLB simples y voxel; sin assets fotorrealistas |
 | Profundidad de supervivencia | Moodles mínimos o simulador tipo Project Zomboid | Fase 4 |
 | Construcción | Piezas simples o estructura voxel completa | Fase 5 |
 | Infección | Arcade con aviso o muerte a los dos días | Fase 4 |
-| Narrativa | Campaña lineal de tres actos o eventos sistémicos | Fase 7 |
+| Narrativa | Campaña lineal de tres actos o eventos sistémicos | **Cerrada por diseño:** dos etapas lineales (terrenal → marino); la Etapa 2 es fase principal, no final. Implementación por hitos |
 | Escala de cooperativo | P2P 4 jugadores o relay/servidor dedicado | Fase 9 |
 | Soporte móvil | Completo, limitado o solo escritorio | Fase 10 |
 | Persistencia | Solo local o cuenta/cloud opcional | Fase 10 |
@@ -1052,8 +1232,8 @@ Tareas:
 ### Próximos cinco pasos
 
 - [ ] Medir la línea base de rendimiento en navegador; preferencias y progreso ya separados.
-- [ ] Terminar Fase 1: balance y curva de dificultad.
-- [ ] Fase 1.5 (lotes 1-4 hechos: escopeta, rifle, granadas, molotov, trampas, barricadas, torreta, sigilo, esquiva, órdenes al perro, mejoras por vela, modo infinito, eventos y modificadores): revivir en cooperativo con espectador y desbloqueos meta. **Fase 1.6:** portal y tres mundos hechos; quedan túneles físicos y variantes por mundo. **Fase 1.7:** mar, barco y final alternativo hechos. Siguiente: Fase 1.8 (física de empuje, escombros y balística compartida).
+- [ ] **Cerrar la Etapa 1 (H0):** balance, curva de dificultad y rendimiento; es el gate que desbloquea el desarrollo marino.
+- [ ] Fase 1.5 (lotes 1-4 hechos: escopeta, rifle, granadas, molotov, trampas, barricadas, torreta, sigilo, esquiva, órdenes al perro, mejoras por vela, modo infinito, eventos y modificadores): revivir en cooperativo con espectador y desbloqueos meta. **Fase 1.6:** portal y cinco mundos hechos; quedan túneles físicos y variantes por mundo. **Fase 1.7:** mar, barco y final alternativo hechos. **Fase 1.9:** móvil pixel art, navegador de mercado y bonificaciones por vela hechos; quedan notificaciones, coop, galería y más apps. **Fase 1.10:** Valle de arena y dos mundos subterráneos hechos; quedan túneles, techo de cueva, minerales y más capas. Siguiente: Fase 1.8 (física de empuje, escombros y balística compartida) y ampliar el móvil y el subsuelo. **Etapa 2:** diseño y hitos H0–H5 definidos; no se implementa hasta cerrar la Etapa 1.
 - [ ] Fase 5 restante: piezas, integridad, tótem, puertas y mantenimiento (materiales y reparación ya hechos).
 - [ ] Fase 4: moodles, heridas, crafteo por estaciones, clima y sigilo.
 
@@ -1071,6 +1251,7 @@ Tareas:
 - **PeerJS**: transporte WebRTC para el cooperativo.
 - **Binance**: datos públicos de velas BTCUSDT.
 - **Modelos GLB**: personajes embebidos en el runtime.
+- **Kits evaluados**: Kenney Pirate Kit y Quaternius LowPoly Ship Pack (CC0), solo referencia visual; no integrados en el runtime.
 - **Arte y esquemas del README**: SVG y Mermaid creados para el proyecto.
 
 Proyecto privado (`"private": true`). No se distribuye como paquete de npm.
