@@ -53,7 +53,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #help{left:50%;top:50%;right:auto;width:min(430px,calc(100vw - 28px));max-height:min(72vh,540px);overflow:auto;font-size:13.5px;line-height:1.45;display:none;pointer-events:auto;z-index:8;box-shadow:0 24px 60px rgba(0,0,0,.28);transform:translate(-50%,-50%) scale(var(--ui-scale,1))}
 #help.open{display:block}
 #help .help-title{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--hu);margin:0 0 7px;font-weight:800}
-#clock{position:fixed;right:10px;left:auto;top:calc(env(safe-area-inset-top,0px) + 17vh + 12px);z-index:4;display:grid;gap:4px;width:150px;padding:10px 12px;border-radius:16px;background:var(--card);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.18);color:var(--ink);text-align:center;transform:scale(var(--ui-scale,1));transform-origin:top right}
+#clock{display:none}
 #clock .clock-top{display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--hu)}
 #clock .clock-led{width:8px;height:8px;border-radius:50%;background:var(--hu);box-shadow:0 0 0 3px rgba(242,161,52,.16),0 0 10px rgba(242,161,52,.55);animation:led 1.5s infinite alternate}
 #clock b{font-size:30px;font-weight:900;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -81,8 +81,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #zcap{opacity:.62}
 #candle.warn{color:#ffd166;font-weight:800}
 button{font:inherit;border:0;cursor:pointer;color:#2b1a00}
-#pause{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);border-radius:999px;padding:10px 16px;background:var(--card);color:var(--ink);backdrop-filter:blur(6px)}
-#view{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 68px);border-radius:999px;padding:10px 16px;background:var(--card);color:var(--ink);backdrop-filter:blur(6px)}
+#topActions{position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:6;display:flex;gap:8px;align-items:center;transform:scale(var(--ui-scale,1));transform-origin:top right}
+#pause,#view{position:static;border-radius:999px;padding:9px 14px;background:var(--card);color:var(--ink);backdrop-filter:blur(6px);font-size:13px}
+@media(max-width:520px){#topActions{gap:6px}#topActions button{padding:8px 11px;font-size:12px}}
 #view.on{background:var(--hu);color:#2b1a00}
 body.view-mode canvas{cursor:grab}
 /* Consola de mandos integrada con el resto de la interfaz. */
@@ -131,11 +132,20 @@ body.view-mode canvas{cursor:grab}
 html[data-contrast="high"] #hotbar .hb-slot{border:1px solid rgba(128,128,128,.75)}
 @media (max-width:1100px){#hotbar .hb-slot{width:46px;height:56px}#hotbar .hb-slot .ico{font-size:18px}}
 @media (max-width:1000px){#hotbar{left:calc(50% + 60px);bottom:calc(env(safe-area-inset-bottom,0px) + 64px)}}
+@media (max-width:700px){#hotbar{bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}}
 @media (max-width:760px){#hotbar .hb-slot{width:38px;height:48px;padding:6px 1px 4px}#hotbar .hb-slot .ico{font-size:17px}#hotbar .hb-slot small{display:none}#hotbar .hb-slot .key{top:3px;left:3px;font-size:7px}#hotbar .hb-slot em{right:2px;bottom:2px;font-size:8px}}
 /* Móvil 2D pixel art: menú con navegador, mensajes, cámara y notas. */
-#clock #phoneBtn{width:100%;min-height:30px;margin-top:2px;border-radius:9px;background:rgba(242,161,52,.14);border:1px solid rgba(242,161,52,.32);color:var(--hu);font:800 10.5px/1 system-ui,-apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-#clock #phoneBtn:hover{background:var(--hu);border-color:var(--hu);color:#241700}
-#clock #phoneBtn em{font-style:normal;opacity:.75}
+#phoneBtn{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:6;width:78px;height:78px;border-radius:26px;border:1px solid rgba(242,161,52,.42);background:linear-gradient(160deg,rgba(28,36,44,.96),rgba(10,14,20,.96));color:#f7f3e9;display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.38),0 0 0 4px rgba(242,161,52,.08);backdrop-filter:blur(8px);cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;transform-origin:bottom right}
+#phoneBtn:hover{transform:translateY(-2px);border-color:var(--hu);box-shadow:0 18px 40px rgba(0,0,0,.42),0 0 0 5px rgba(242,161,52,.14)}
+#phoneBtn .ph-ico{font-size:40px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));transition:transform .25s}
+#phoneBtn .ph-badge{position:absolute;top:8px;right:8px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#e5484d;color:#fff;font:800 10.5px/19px system-ui,-apple-system,sans-serif;text-align:center;display:none;box-shadow:0 0 0 3px rgba(13,17,22,.92)}
+#phoneBtn .ph-badge.on{display:block}
+#phoneBtn.notify{border-color:#ffd166;box-shadow:0 0 0 4px rgba(255,209,102,.18),0 14px 34px rgba(0,0,0,.4);animation:phPulse 1.7s ease-in-out infinite}
+#phoneBtn.notify .ph-ico{animation:phIco 1.15s ease-in-out infinite}
+@keyframes phPulse{0%,100%{box-shadow:0 0 0 4px rgba(255,209,102,.14),0 14px 34px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 9px rgba(255,209,102,.04),0 18px 40px rgba(0,0,0,.45)}}
+@keyframes phIco{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(-5deg)}}
+body.phone-open #phoneBtn{opacity:0;pointer-events:none}
+@media(max-width:600px){#phoneBtn{right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:68px;height:68px;border-radius:22px}#phoneBtn .ph-ico{font-size:34px}}
 #phone{position:fixed;inset:0;z-index:12;display:none;place-items:center;padding:14px;background:rgba(4,7,10,.68);backdrop-filter:blur(5px)}
 #phone.on{display:grid}
 #phone.on .ph-shell{animation:phIn .24s cubic-bezier(.2,.8,.2,1)}
@@ -220,7 +230,7 @@ html[data-motion="reduced"] #phone.on .ph-shell{animation:none}
 body.menu-open #phone{display:none!important}
 @media (max-height:720px){.ph-shell{height:94vh}.ph-app canvas{width:38px;height:38px}}
 @media (max-width:380px){.ph-shell{width:96vw;height:92vh}.ph-app canvas{width:38px;height:38px}}
-body.escaping #console,body.escaping #hotbar,body.escaping #hud,body.escaping #clock,body.escaping #pause,body.escaping #view,body.escaping #help,body.escaping #helpBtn{opacity:0!important;pointer-events:none!important;transition:opacity .7s ease}
+body.escaping #console,body.escaping #hotbar,body.escaping #hud,body.escaping #clock,body.escaping #phoneBtn,body.escaping #pause,body.escaping #view,body.escaping #help,body.escaping #helpBtn{opacity:0!important;pointer-events:none!important;transition:opacity .7s ease}
 html[data-motion="reduced"] #console #boatBtn{animation:none}
 @keyframes p{to{transform:scale(1.06)}}
 #over,#pz{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px}
@@ -228,7 +238,7 @@ html[data-motion="reduced"] #console #boatBtn{animation:none}
 #over{background:#080a0e;overflow:hidden}
 #shot{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(18px) saturate(.9) brightness(.5);transform:scale(1.06)}
 #over::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(8,10,14,.1) 0%,rgba(8,10,14,.78) 100%)}
-.menu-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:840px;max-height:calc(100vh - 24px);overflow-y:auto;padding:12px 6px}
+.menu-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:1100px;max-height:calc(100vh - 24px);overflow-y:auto;padding:12px 6px}
 .menu-inner .tag{margin:0 0 10px;font-size:11px;letter-spacing:.42em;color:#f2a134;font-weight:700}
 #over h2,#pz h2{margin:0 0 8px;font-size:28px}
 #over h2{font-size:clamp(42px,7.2vw,78px);line-height:.95;letter-spacing:.16em;color:#f7f3e9;text-transform:uppercase;font-weight:800;text-shadow:0 10px 40px rgba(0,0,0,.45)}
@@ -275,11 +285,11 @@ html[data-motion="reduced"] #console #boatBtn{animation:none}
 @keyframes mfStepIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
 .mf-label{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:rgba(247,243,233,.48)}
 .mf-carousel{position:relative;height:clamp(66px,8vw,96px);margin:0 0 2px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}
-.mf-slide{position:absolute;top:50%;left:50%;width:76%;border:0;background:none;color:#f7f3e9;font:inherit;cursor:pointer;padding:6px 0;transform:translate(-50%,-50%) translateX(52%) scale(.62);opacity:.32;filter:blur(3px);transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .32s,filter .42s;white-space:nowrap;z-index:1}
+.mf-slide{position:absolute;top:50%;left:50%;width:76%;border:0;background:none;color:#f7f3e9;font:inherit;text-align:center;cursor:pointer;padding:6px 0;transform:translate(-50%,-50%) translateX(52%) scale(.62);opacity:.32;filter:blur(3px);transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .32s,filter .42s;white-space:nowrap;z-index:1;pointer-events:none}
 .mf-slide.posL{transform:translate(-50%,-50%) translateX(-52%) scale(.62)}
 .mf-slide.posR{transform:translate(-50%,-50%) translateX(52%) scale(.62)}
 .mf-slide.pos0{opacity:1;filter:none;z-index:3;transform:translate(-50%,-50%) scale(1)}
-.mf-slide span{display:block;font-size:clamp(30px,4.6vw,54px);font-weight:800;letter-spacing:.01em;line-height:1.1;text-shadow:0 10px 30px rgba(0,0,0,.4)}
+.mf-slide span{display:inline-block;font-size:clamp(30px,4.6vw,54px);font-weight:800;letter-spacing:.01em;line-height:1.1;text-shadow:0 10px 30px rgba(0,0,0,.4);pointer-events:auto;cursor:pointer}
 .mf-slide.pos0 span{animation:mfPulse 2.3s ease-in-out infinite}
 .mf-slide.pos0::after{content:"";position:absolute;left:50%;bottom:-3px;width:38px;height:3px;border-radius:3px;background:var(--hu);transform:translateX(-50%);box-shadow:0 0 18px rgba(242,161,52,.9)}
 .mf-slide.posL:hover,.mf-slide.posR:hover{opacity:.66;filter:blur(1.4px)}
@@ -313,8 +323,8 @@ html[data-motion="reduced"] #console #boatBtn{animation:none}
  .mf-carousel{height:64px}
  .mf-slide{width:86%}
  .mf-slide span{font-size:clamp(24px,7vw,38px)}
- .mf-slide.posL{transform:translate(-50%,-50%) translateX(-56%) scale(.58)}
- .mf-slide.posR{transform:translate(-50%,-50%) translateX(56%) scale(.58)}
+ .mf-slide.posL{transform:translate(-50%,-50%) translateX(-46%) scale(.58)}
+ .mf-slide.posR{transform:translate(-50%,-50%) translateX(46%) scale(.58)}
  #over #mods button{padding:9px 11px;font-size:12.5px}
  .mf-start{width:100%;min-width:0}
 }
@@ -323,7 +333,7 @@ html[data-motion="reduced"] #console #boatBtn{animation:none}
 #madeBy .badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--hu);box-shadow:0 0 8px rgba(242,161,52,.8)}
 #madeBy .badge:hover{background:var(--hu);border-color:var(--hu);color:#241700;transform:translateY(-1px)}
 #madeBy .badge:hover::before{background:#241700;box-shadow:none}
-body.menu-open #hud,body.menu-open #help,body.menu-open #helpBtn,body.menu-open #clock,body.menu-open #console,body.menu-open #hotbar,body.menu-open #pause,body.menu-open #view{display:none}
+body.menu-open #hud,body.menu-open #help,body.menu-open #helpBtn,body.menu-open #clock,body.menu-open #phoneBtn,body.menu-open #console,body.menu-open #hotbar,body.menu-open #pause,body.menu-open #view{display:none}
 .lv{display:flex;gap:10px;justify-content:center;margin-top:18px}
 .lv button{border-radius:999px;padding:12px 22px;font-size:16px;background:var(--hu)}
 #netbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);display:none;gap:10px;align-items:center;background:var(--card);border-radius:999px;padding:8px 8px 8px 16px;backdrop-filter:blur(6px);z-index:5;font-size:12.5px;max-width:calc(100vw - 640px);white-space:nowrap}
@@ -446,9 +456,9 @@ body.house-place canvas{cursor:crosshair}
 #hud{transform-origin:top left}
 #help,#helpBtn{transform-origin:center}
 #perf{transform-origin:top right}
-#pause,#view,#chat{transform-origin:bottom right}
+#chat{transform-origin:bottom right}
 #toast,#netbar,#shareTip{transform-origin:top center}
-#hud,#pause,#view,#perf,#chat{transform:scale(var(--ui-scale,1))}
+#hud,#perf,#chat{transform:scale(var(--ui-scale,1))}
 #netbar,#toast,#shareTip{transform:translateX(-50%) scale(var(--ui-scale,1))}
 #portalFx{position:fixed;inset:0;z-index:11;display:none;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at center,rgba(8,16,24,.55),rgba(3,6,10,.94))}
 #portalFx.on{display:grid;animation:pfIn .5s ease-out both}
@@ -472,7 +482,7 @@ body.menu-open #portalFx{display:none!important}
 #cineTitle{display:block;font-size:clamp(24px,4.4vw,46px);line-height:1.05;letter-spacing:.04em;color:#f7f3e9;text-transform:uppercase;text-shadow:0 10px 34px rgba(0,0,0,.65)}
 #cineSub{display:block;margin-top:8px;font-size:clamp(12px,1.7vw,15px);font-weight:600;color:rgba(247,243,233,.72)}
 #cineSkip{position:absolute;right:20px;bottom:3.4vh;font-style:normal;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(247,243,233,.5)}
-body.cinematic #console,body.cinematic #hotbar,body.cinematic #hud,body.cinematic #clock,body.cinematic #pause,body.cinematic #view,body.cinematic #help,body.cinematic #helpBtn,body.cinematic #toast{opacity:0!important;pointer-events:none!important;transition:opacity .35s ease}
+body.cinematic #console,body.cinematic #hotbar,body.cinematic #hud,body.cinematic #clock,body.cinematic #phoneBtn,body.cinematic #pause,body.cinematic #view,body.cinematic #help,body.cinematic #helpBtn,body.cinematic #toast{opacity:0!important;pointer-events:none!important;transition:opacity .35s ease}
 body.menu-open #cine{display:none!important}
 html[data-motion="reduced"] #cine{display:none!important}
 </style></head><body>
@@ -490,19 +500,22 @@ html[data-motion="reduced"] #cine{display:none!important}
  <div id="goalrow"><span>🎯</span><b id="goal">Mundo 1/5</b></div>
  <div class="chips"><span>🪵 <em id="wood">0</em></span><span>🥢 <em id="stk">0</em></span><span>🔫 <em id="ammo">24</em></span><span title="Cartuchos de escopeta">💥 <em id="shells">6</em></span><span title="Balas de rifle">🎯 <em id="rifle">8</em></span><span title="Granadas · aparecen en los suministros">💣 <em id="nades">2</em></span><span title="Cócteles molotov">🔥 <em id="molos">1</em></span><span>🍎 <em id="food">0</em></span><span>☠️ <em id="kills">0</em></span><span id="wavechip" title="Oleada actual y próxima"><span>🌊</span> <em id="wave">0</em></span><span id="zchip" title="La horda crece según tu rendimiento">🧟 <em id="zcount">0</em>/<em id="zcap">28</em></span><span id="spdchip" style="display:none" title="Velocidad extra por haber comido">⚡ <em id="spd">0</em></span><span id="modchip" style="display:none" title="Modificadores activos · el récord se multiplica">🧪 <em id="modMultChip">×1.00</em></span><span id="vischip" style="display:none" title="Sigilo: te mueves más lento y haces mucho menos ruido">🤫 Sigilo</span><span id="hchip" style="display:none" title="Salud de la casa · los zombis la golpean">🏠 <em id="hhp">0</em></span></div>
 </div>
-<div id="clock" role="status" aria-live="off" title="Cada 5 min cierra la vela del mercado. Si sube: +20 🪵 y +1 🍎. Si baja: +1 💣 y +1 🔥. Abre el móvil (J) para ver el gráfico.">
+<div id="clock" role="status" aria-live="off" aria-hidden="true" title="Cada 5 min cierra la vela del mercado. Si sube: +20 🪵 y +1 🍎. Si baja: +1 💣 y +1 🔥. Abre el móvil (J) para ver el gráfico.">
  <div class="clock-top"><span>📈 Mercado</span><span class="clock-led" aria-hidden="true"></span></div>
  <b id="candle">—</b>
  <div class="clock-time"><span>⏱️</span><em id="time">0:00</em></div>
- <button id="phoneBtn" type="button" title="Abrir el móvil · J">📱 Móvil <em>J</em></button>
 </div>
+<button id="phoneBtn" type="button" aria-label="Abrir el móvil" title="Abrir el móvil · J">
+ <span class="ph-ico" aria-hidden="true">📱</span>
+ <span id="phoneBadge" class="ph-badge" aria-hidden="true"></span>
+</button>
 <div id="help"><b class="help-title">Cómo jugar</b><span id="helpControls"></span><br>
 Objetivo: explora los 5 mundos, incluidos Cavernas y Abismo en el subsuelo. Cada 5 min cierra la vela del mercado y te da una ventaja pequeña: en verde +20 🪵, +1 🍎 y +8 ❤️; en rojo +1 💣 y +1 🔥. Abre el móvil con J para ver el gráfico y el tiempo restante.<br>
 Muros: usa el botón de muros o la rueda. Cambia con el botón 🪵/🪨/⚙️/🧹 o la tecla M: madera cuesta 1 🪵 y aguanta 40, piedra 2 🪵 y 110, metal 4 🪵 y 240 golpes. Con el mismo material reparas un muro dañado (1 🪵 = +40); con uno mejor lo mejoras pagando la diferencia; con 🧹 lo borras y recuperas su coste.<br>
 Mar ⛵: el este del mapa es una costa con agua animada. Acércate al embarcadero: tras el primer cambio de vela (5 min) puedes construir un barco con 120 🪵 y zarpar (tecla V) para escapar sin zombis. Es un final alternativo: termina la partida con tu puntuación actual. En Cavernas y Abismo el mar es lava: no hay embarcadero ni barco.<br>
 Ataca a un zombi con el arma activa: 🥢 palo perforante, 🔫 pistola, 💥 escopeta (cono brutal de cerca, gasta cartuchos 💥) o 🎯 rifle (precisión a larga distancia, perfora hasta 3 zombis).<br>
 Cambia de arma en la barra inferior · 1/2/3/4 cambio rápido · recarga con tu tecla configurada.<br>
-La barra central reúne armas y objetos; la consola de abajo a la izquierda guarda casa, reparar, sigilo, rodar, material de muro y comida.<br>
+La barra central reúne armas y objetos; la consola de abajo a la izquierda guarda casa, hoguera, reparar, sigilo, rodar, material de muro y comida.<br>
 Granadas 💣 con Q: daño en área, ruido alto y golpe a los muros cercanos. Trampas 🪤 con T: cuestan 6 🪵, pinchan y frenan a los infectados.<br>
 Molotov 🔥 con Y: fuego persistente que daña a los infectados y quema muros de madera. Barricadas 🛡️ con B (8 🪵): frenan a los que pasan cerca y aguantan hasta romperse. Torretas 🔫 con L (10 🪵): disparan solas gastando tu munición y los zombis pueden destruirlas.<br>
 Sigilo 🤫 con N: te mueves más lento pero haces mucho menos ruido. Esquivar 🌀 con Espacio: cuesta 8 🍖 y te da un instante sin recibir daño.<br>
@@ -510,14 +523,14 @@ Al cambiar de vela eliges 1 de 3 mejoras. Si ganas, puedes seguir en ♾️ modo
 Eventos aleatorios: caja de suministros aérea, manada errante, apagón y mercader ambulante (15 🪵 por suministro; haz clic en él cuando esté cerca).<br>
 Modificadores en el menú: horda doble, sin suministros y jefe temprano. Cada uno aumenta el multiplicador del récord de puntuación. El clima (🌫️ niebla siempre activa, 🌧️ lluvia o 🌙 noche) se elige aparte con iconos y solo cambia el ambiente, no la puntuación.<br>
 Las montañas frenan a los zombis.<br>
-Mercado 5m: cada vela cierra con una ventaja pequeña y directa. En verde: +20 🪵, +1 🍎 y +8 ❤️; en rojo: +1 💣 y +1 🔥. El reloj 📈 marca la siguiente vela y el móvil (J) muestra el gráfico, el precio y el tiempo restante.<br>
+Mercado 5m: cada vela cierra con una ventaja pequeña y directa. En verde: +20 🪵, +1 🍎 y +8 ❤️; en rojo: +1 💣 y +1 🔥. El botón 📱 de la esquina inferior derecha abre el móvil (J) con el gráfico, el precio y el tiempo restante; avisará con un badge cuando haya novedades.<br>
 La horda crece poco a poco y se adapta a tu rendimiento: si vas bien aprieta, si vas justo se relaja, pero siempre tiende a subir.<br>
 Las oleadas cambian: caminantes, corredores, brutos y soldados armados con pistola a partir de media partida; con el tiempo se suman escupidores ácidos, chillones que alertan a la horda y blindados que resisten los palos. Cada cinco oleadas llega La Horda en tres fases: avanzadilla, asedio y estampida final. En la última vela despierta un jefe final: 💀 El Muro, que aplasta el suelo y carga rompiendo muros, o 🐋 La Ballena, que sobrevuela los muros y bombardea desde el aire. Disparos, talas y muros hacen ruido y atraen a los infectados.<br>
 Cambia el esquema, las teclas, el audio y la accesibilidad en ⚙️ Controles (portada o pausa).<br>
 Pasa el ratón por un zombi para ver la línea de tiro.<br>
 Ataca un árbol para talarlo: +1 🪵 por golpe y cae al vaciarlo. Por el mapa también aparecen ramas 🥢: recógelas para sumar palos.<br>
 El perro 🐕 te acompaña, persigue y muerde a los zombis cercanos y vuelve a tu lado si se aleja. Pulsa su orden 🐾 para alternar entre seguir, quedarse, atacar o buscar suministros. Aliméntalo con 🦴 (1 🍎) para mantener su salud y saciedad; si recibe demasiados mordiscos, puede caer.<br>
-Las hogueras 🔥 iluminan de noche y sueltan chispas y humo: son refugio visual, no curan por sí solas.<br>
+Construye hogueras 🔥 con el botón de la consola (15 🪵, máximo 3): iluminan de noche y sueltan chispas y humo, pero no curan por sí solas.<br>
 Cada partida reparte 2–3 puestos de interés (tienda 🟠, clínica 🔴, comisaría 🔵 y depósito 🟤): acércate a su caja para saquear comida, curación, munición o madera.<br>
 Las bolas abren cráteres: si el chico o un zombi pisa dentro, cae.<br>
 Toca una 🍎 o 📦 para recogerla y al chico (o la tecla de comer) para darle de comer: además de saciar, come y corre más rápido unos segundos (⚡).<br>
@@ -531,6 +544,7 @@ Online: crea una sala, comparte su nombre y contraseña y juega con hasta 3 comp
  <button id="boatBtn" type="button" title="Barco de escape · se desbloquea al primer cambio de vela">⛵ Barco</button>
  <button id="houseBtn" type="button" title="Casa refugio · se desbloquea a los 10 min"><span id="houseFill"></span><span id="houseIco">🏠</span><em id="houseCd">Faltan 500 🪵</em><em id="houseTime">10:00</em></button>
  <button id="repairBtn" type="button" title="Reparar la casa"><span data-i18n="repair">🔨 Reparar</span> <em id="repairCost">5 🪵 = +60 ❤️</em></button>
+ <button id="campfireBtn" type="button" title="Construir una hoguera a tu lado">🔥 Hoguera · <em id="campfireCost">15 🪵</em></button>
  <button id="mode" type="button">✏️ Trazo libre</button>
  <div class="con-grid">
   <button id="sneakBtn" type="button" title="Sigilo (N) · más lento pero haces mucho menos ruido">🤫 Sigilo</button>
@@ -617,8 +631,10 @@ Online: crea una sala, comparte su nombre y contraseña y juega con hasta 3 comp
   </div>
  </div>
 </div>
-<button id="pause">⏸ Pausa</button>
-<button id="view">🎥 Vista</button>
+<div id="topActions" role="group" aria-label="Vista y pausa">
+ <button id="pause" type="button">⏸ Pausa</button>
+ <button id="view" type="button">🎥 Vista</button>
+</div>
 <div id="pz"><div><h2>Pausa</h2><div class="lv"><button id="resume">Continuar</button><button id="ctrlPause">⚙️ Controles</button><button id="restart">Reiniciar</button></div></div></div>
 <div id="over"><div id="shot"></div><div class="menu-inner">
 <button id="ctrlBtn" type="button" aria-label="Controles">⚙️</button>
@@ -4943,11 +4959,11 @@ const WEATHERS=[
 ];
 let weather=(+STORE.prefs.weather===1||+STORE.prefs.weather===2)?+STORE.prefs.weather:0;
 const WORLDS=[
- {name:'Valle',tint:0xffffff},
- {name:'Ceniza',bg:0x1a100d,fog:1,fogCol:0x2a1712,near:20,far:58,ambI:.55,ambCol:0xffd8c2,sunI:.62,sunCol:0xffc09a,tint:0xffb59a},
- {name:'Escarcha',bg:0x9fb6c4,fog:1,fogCol:0xa9c2cf,near:22,far:62,ambI:.74,ambCol:0xeaf4ff,sunI:.72,sunCol:0xd7efff,tint:0xbcd4ff},
- {name:'Cavernas',bg:0x05070a,fog:1,fogCol:0x0b0f13,near:26,far:86,ambI:.42,ambCol:0xffc29a,sunI:.34,sunCol:0xff8a4c,tint:0xd99a76},
- {name:'Abismo',bg:0x03040a,fog:1,fogCol:0x080512,near:22,far:78,ambI:.3,ambCol:0xb08aff,sunI:.3,sunCol:0x6affe0,tint:0x9a88c8}
+ {name:'Valle',tint:0xffffff,near:26,far:74},
+ {name:'Ceniza',bg:0x1a100d,fog:1,fogCol:0x2a1712,near:26,far:70,ambI:.55,ambCol:0xffd8c2,sunI:.62,sunCol:0xffc09a,tint:0xffb59a},
+ {name:'Escarcha',bg:0x9fb6c4,fog:1,fogCol:0xa9c2cf,near:28,far:74,ambI:.74,ambCol:0xeaf4ff,sunI:.72,sunCol:0xd7efff,tint:0xbcd4ff},
+ {name:'Cavernas',bg:0x05070a,fog:1,fogCol:0x0b0f13,near:32,far:98,ambI:.42,ambCol:0xffc29a,sunI:.34,sunCol:0xff8a4c,tint:0xd99a76},
+ {name:'Abismo',bg:0x03040a,fog:1,fogCol:0x080512,near:28,far:90,ambI:.3,ambCol:0xb08aff,sunI:.3,sunCol:0x6affe0,tint:0x9a88c8}
 ];
 let mods=(STORE.prefs.mods&&typeof STORE.prefs.mods==='object')?STORE.prefs.mods:{};
 const $=id=>document.getElementById(id);
@@ -5739,8 +5755,9 @@ const cineDone={zombie:0,boss:0};
 function startCine(kind,spec){
  if(cine||over||paused||upgradeOpen||escaping||traveling||online()||PREFS.motion||viewMode||phoneOpen)return false;
  if(!spec||!isFinite(spec.x)||!isFinite(spec.z))return false;
- camZoom=1;applyCamFrustum();
- cine={kind,t:0,x:+spec.x,z:+spec.z,fx:camT.x,fz:camT.z,zoom:Math.max(1.05,Math.min(1.5,+spec.zoom||1.2)),dur:Math.max(1,Math.min(4,+spec.dur||2)),title:spec.title||'',sub:spec.sub||''};
+ const z0=Math.max(.7,Math.min(1.2,+spec.fromZoom||1));
+ camZoom=z0;applyCamFrustum();
+ cine={kind,t:0,x:+spec.x,z:+spec.z,fx:camT.x,fz:camT.z,zoom:Math.max(1.05,Math.min(2,+spec.zoom||1.2)),fromZoom:z0,dur:Math.max(1,Math.min(7,+spec.dur||2)),az0:camAz,el0:camEl,orbit:Math.max(-.5,Math.min(.5,+spec.orbit||0)),elDrop:Math.max(0,Math.min(.18,+spec.elDrop||0)),title:spec.title||'',sub:spec.sub||''};
  $('cineTag').textContent=tr('cineTag');
  $('cineTitle').textContent=cine.title;
  $('cineSub').textContent=cine.sub;
@@ -5755,16 +5772,21 @@ function updateCine(dt){
  if(!cine)return;
  cine.t+=dt;
  const t=Math.min(1,cine.t/cine.dur);
- const inK=1-Math.pow(1-Math.min(1,t/.24),3);
+ const inP=cine.kind==='intro'?Math.min(1,Math.max(0,(t-.05)/.35)):Math.min(1,t/.24);
+ const inK=1-Math.pow(1-inP,3);
  const outK=Math.pow(Math.max(0,Math.min(1,(t-.76)/.24)),2);
+ const bell=Math.sin(t*Math.PI);
  camT.x=cine.fx+(cine.x-cine.fx)*inK;
  camT.z=cine.fz+(cine.z-cine.fz)*inK;
- camZoom=1+(cine.zoom-1)*inK*(1-outK);
+ if(cine.orbit)camAz=cine.az0+cine.orbit*bell;
+ if(cine.elDrop)camEl=cine.el0-cine.elDrop*bell;
+ camZoom=1+(cine.fromZoom-1)*(1-inK)+(cine.zoom-1)*inK*(1-outK);
  applyCamFrustum();updateCam();
  if(t>=1)endCine();
 }
 function endCine(){
  if(!cine)return;
+ camAz=cine.az0;camEl=cine.el0;
  cine=null;
  document.body.classList.remove('cinematic');
  const el=$('cine');if(el)el.classList.remove('on');
@@ -5778,8 +5800,8 @@ function skipCine(){if(cine)endCine()}
 function maybeIntroCine(){
  if(introDone||online()||over||paused||upgradeOpen||cine||escaping||traveling||PREFS.motion||viewMode||phoneOpen)return;
  const fb=focusBoy()||localBoy();if(!fb||!isFinite(fb.x))return;
- camT.set(fb.x-4.5,0,fb.z-4.5);camZoom=1;applyCamFrustum();updateCam();
- const ok=startCine('intro',{x:fb.x,z:fb.z,zoom:1.14,dur:2.35,title:tr('cineIntroT'),sub:tr('cineIntroS')});
+ camT.set(fb.x-7.5,0,fb.z-7.5);camZoom=.9;applyCamFrustum();updateCam();
+ const ok=startCine('intro',{x:fb.x,z:fb.z,fromZoom:.9,zoom:1.55,dur:4.8,orbit:.22,elDrop:.05,title:tr('cineIntroT'),sub:tr('cineIntroS')});
  if(ok)introDone=1;
 }
 function firstZombieCine(z){
@@ -5816,6 +5838,7 @@ const stG=new THREE.CylinderGeometry(.045,.045,.75,6).rotateZ(Math.PI/2),mStick=
 // --- Hogueras voxel: piedra, troncos, brasas, llama animada y luz cálida ---
 const campfireGroup=new THREE.Group();S.add(campfireGroup);
 const campfires=[];
+const CAMPFIRE_COST=15,CAMPFIRE_MAX=3;
 let fireSndT=0;
 const cfStone=new THREE.MeshLambertMaterial({color:0x8d9198});
 const cfWood=new THREE.MeshLambertMaterial({color:0x6b4528});
@@ -5931,22 +5954,31 @@ function applyPois(list){
  }
  for(const p of pois.slice())if(!seen.has(p.id))removePoi(p);
 }
-function spawnCampfires(){
- clearCampfires();
- if(!hf)return;
- const rnd=mulberry32((terrainSeed^0x9e3779b9)>>>0);
- let placed=0;
- for(let t=0;t<180&&placed<3;t++){
-  const a=rnd()*6.2832,rad=4.5+rnd()*11;
-  const x=Math.cos(a)*rad,z=Math.sin(a)*rad;
-  if(Math.abs(x)>N*K/2-1.2||Math.abs(z)>N*K/2-1.2)continue;
-  if(seaAt(x,z))continue;
-  if(hAt(x,z)>.9)continue;
-  const sx=hAt(x+.35,z)-hAt(x-.35,z),sz=hAt(x,z+.35)-hAt(x,z-.35);
-  if(Math.hypot(sx,sz)/.7>.45)continue;
-  if(campfires.some(c=>Math.hypot(c.x-x,c.z-z)<5.5))continue;
-  makeCampfire(x,z);placed++;
+function buildCampfire(){
+ if(over||paused||upgrading()||escaping||traveling||cine||isGuest())return;
+ if(campfires.length>=CAMPFIRE_MAX){netToast('🔥 Máximo de hogueras · '+CAMPFIRE_MAX,3000);return}
+ if(wood<CAMPFIRE_COST){netToast('🔥 Necesitas '+CAMPFIRE_COST+' 🪵 para la hoguera (tienes '+wood+')',3400);return}
+ const b=localBoy();if(!b||b.dead||!b.active)return;
+ const tries=[[1.1,0],[0,1.1],[-1.1,0],[0,-1.1],[1,1],[-1,1],[1,-1],[-1,-1],[0,0]];
+ const lim=N*K/2-1.2;
+ let spot=null;
+ for(const off of tries){
+  const x=b.x+off[0],z=b.z+off[1];
+  if(Math.abs(x)>lim||Math.abs(z)>lim||seaAt(x,z))continue;
+  // Cualquier zona llana sirve, también en cuevas y mesetas.
+  const sx=hAt(x+.45,z)-hAt(x-.45,z),sz=hAt(x,z+.45)-hAt(x,z-.45);
+  if(Math.hypot(sx,sz)/.9>.5)continue;
+  if(g[ci(x,z)]!==0||inHouseZone(x,z))continue;
+  if(nearCampfire(x,z,1.8)||trapAt(x,z,1.1)||barricadeAt(x,z,1.2)||turretAt(x,z,1.2))continue;
+  if(pois.some(p=>Math.hypot(p.x-x,p.z-z)<2))continue;
+  spot=[x,z];break;
  }
+ if(!spot){netToast('🔥 Busca un sitio llano y libre para la hoguera',3400);return}
+ wood-=CAMPFIRE_COST;
+ makeCampfire(spot[0],spot[1]);
+ burst(spot[0],hAt(spot[0],spot[1])+.5,spot[1],0xffb347,14,2.4,.7,.09,8);
+ sfx('build');hud();
+ netToast('🔥 Hoguera construida · -'+CAMPFIRE_COST+' 🪵',2800);
 }
 function nearCampfire(x,z,r){for(const c of campfires)if(Math.hypot(c.x-x,c.z-z)<r)return true;return false}
 function updateCampfires(dt){
@@ -6440,7 +6472,7 @@ function updateBtcDemo(dt){
  btcPrice=Math.max(1000,btcPrice+dir*(40+Math.random()*160));
 }
 // ================= MÓVIL 2D PIXEL ART =================
-let phoneOpen=0,phoneApp='home',phoneLiveT=0,phoneHistT=0,phoneShots=0,btcHist=[];
+let phoneOpen=0,phoneApp='home',phoneLiveT=0,phoneHistT=0,phoneShots=0,phoneNotif=0,btcHist=[];
 const PH_ICONS={
  browser:{c:['#2b6cb0','#5fc8ff','#dff8ff'],p:['..1111..','.122221.','12233221','12333321','12333321','12233221','.122221.','..1111..']},
  messages:{c:['#1f5f8b','#bfe6ff','#ffffff'],p:['.111111.','12222221','12233221','12222221','12233221','.122221.','..1221..','...11...']},
@@ -6535,11 +6567,25 @@ function showPhoneView(v){
  document.querySelectorAll('#phone .ph-view').forEach(el=>el.classList.toggle('on',el.dataset.view===phoneApp));
  renderPhone();
 }
+function updatePhoneBadge(){
+ const b=$('phoneBtn');if(!b)return;
+ const ico=b.querySelector('.ph-ico'),badge=$('phoneBadge');
+ b.classList.toggle('notify',phoneNotif>0);
+ if(ico)ico.textContent=phoneNotif>0?'📳':'📱';
+ if(badge){badge.textContent=phoneNotif>1?String(Math.min(9,phoneNotif)):'';badge.classList.toggle('on',phoneNotif>0)}
+ b.title=phoneNotif>0?('Abrir el móvil · '+phoneNotif+' aviso'+(phoneNotif>1?'s':'')):'Abrir el móvil · J';
+ b.setAttribute('aria-label',phoneNotif>0?('Abrir el móvil, '+phoneNotif+' notificaciones'):'Abrir el móvil');
+}
+function phoneNotify(n){
+ if(phoneOpen||over)return;
+ phoneNotif=Math.min(9,phoneNotif+(+n||1));
+ updatePhoneBadge();
+}
 function openPhone(){
  if(phoneOpen)return;
  if(over||paused||upgradeOpen||cine||escaping||traveling||houseDrag)return;
  if(online()){netToast('📱 El móvil no tiene cobertura en cooperativo',2800);return}
- phoneOpen=1;hideAim();setHelp(false);resetMovement();drag=null;viewDrag=null;prev();
+ phoneOpen=1;phoneNotif=0;updatePhoneBadge();hideAim();setHelp(false);resetMovement();drag=null;viewDrag=null;prev();
  const el=$('phone');if(el){el.classList.add('on');el.setAttribute('aria-hidden','false')}
  document.body.classList.add('phone-open');
  showPhoneView('home');sfx('click');
@@ -6709,7 +6755,7 @@ function onCandleChange(dir){
  btcWarn30=0;btcWarn10=0;
  if(over||runWon)return;
  if(net.mode==='guest'){sfx('supply');netToast(runMods.nosupply?'🚫 Sin suministros (modificador)':'🕯️ La vela ha cambiado',4500);return}
- if(phoneOpen)closePhone(1);
+ if(phoneOpen)closePhone(1);else phoneNotify(1);
  runCandles++;marketBonus(dir);hud();
  if(infinite){
   const n=runCandles;
@@ -6991,7 +7037,7 @@ function reset(l){
  ensureChunks(true);
  layoutSea();resetBoat();markSeaCells();
  g=new Uint8Array(N*N);whp=new Float32Array(N*N);wmat=new Uint8Array(N*N);objs=[];zs=[];fs=[];sk=[];pops=[];clearBushes();
- spawnCampfires();
+ clearCampfires();
  wood=cfg.w+(parseFloat(new URLSearchParams(location.search).get('wood'))||0);food=1;sticks=6;kills=0;T=0;over=false;paused=false;trT=0;nt=0;drag=null;hT=0;ft=0;fl=1;cdT=0;weapon=0;ammo=24;shells=6;nades=2;rifleAmmo=8;molos=1;uid=1;dynCap=Math.min(cfg.mz,mapSize===2?XL_ZCAP:cfg.mz);perf=0;dynT=0;lastDmgT=0;btcPending=0;btcPendingExtra=0;houseReadyDone=0;runCandles=0;runWon=0;bossSpawned=0;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;tutArmed=true;waveN=0;waveT=8;waveLabel='Marea';zNoises.length=0;clearBubbles();resetHouseVisuals();resetEffects();resetSky();trapMode=false;barMode=false;turretMode=false;sneak=false;upgradeOpen=false;upgPending=0;infinite=0;dmgMul=1;closeUpgrade();clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();removeMerchant();applyFog();evtT=55;blackoutT=0;evtLast='';
  flow=new Float32Array(N*N).fill(1e9);flow2=new Float32Array(N*N).fill(1e9);flow3=new Float32Array(N*N).fill(1e9);flow4=new Float32Array(N*N).fill(1e9);
  for(const p of boys)Object.assign(p,{x:K/2,z:K/2,hp:100,maxhp:100,hu:100,spdT:0,mst:0,path:null,goal:-1,goal2:-1,work:0,rep:0,fl:0,hurt:0,bob:0,manual:0,falling:0,fallT:0,dead:0,active:false,shotCd:0,reloadT:0,reloadW:0,nadeCd:0,moloCd:0,rollT:0,rollCd:0,invT:0,rollDir:null,sneak:0,spdUp:0,tx:null,tz:null,dir:{x:0,z:0}});
@@ -7008,6 +7054,7 @@ function reset(l){
  resetDog();
  camT.set(mapSize===0?0:b.x,0,mapSize===0?0:b.z);updateCam();
  $('over').style.display='none';$('pz').style.display='none';setHelp(false);prev();document.body.classList.remove('menu-open');setViewMode(false);hud();hideAim();lastPointer.x=-1;lastPointer.y=-1;
+ phoneNotif=1;updatePhoneBadge();
  if(!traveling&&Object.keys(runMods).length)netToast('🧪 Modificadores activos · récord ×'+modMult().toFixed(2),4200);
 }
 function addTree(){
@@ -8553,6 +8600,14 @@ function updateHouseHud(){
    rb.title=tr('repair')+' · '+REPAIR_WOOD+' 🪵 = +'+REPAIR_HP+' ❤️';
   }
  }
+ const cfb=$('campfireBtn');
+ if(cfb){
+  const lb2=localBoy(),full=campfires.length>=CAMPFIRE_MAX;
+  cfb.disabled=!(lb2&&!lb2.dead&&!over&&!paused&&!full&&wood>=CAMPFIRE_COST);
+  const cc=$('campfireCost');
+  if(cc)cc.textContent=full?('Máx. '+CAMPFIRE_MAX):(CAMPFIRE_COST+' 🪵');
+  cfb.title=full?'Máximo de hogueras alcanzado':(wood<CAMPFIRE_COST?'Faltan '+(CAMPFIRE_COST-wood)+' 🪵 para la hoguera':'Construir hoguera · '+CAMPFIRE_COST+' 🪵 · ilumina la noche');
+ }
  const hc=$('hchip');
  if(hc){
   if(house&&!house.dead){hc.style.display='';$('hhp').textContent=house.built?Math.ceil(house.hp):'…'}
@@ -9642,7 +9697,7 @@ function renderRunSummary(s){
  html+='<div class="rs-sub">'+esc(tr('rsBest',{time:tf(s.best),wins:s.wins}))+'</div>';
  el.innerHTML=html;el.classList.add('on');
 }
-let mfStep=0,mfDiffSel=0;
+let mfStep=0,mfDiffSel=(+STORE.prefs.diff===1||+STORE.prefs.diff===2)?+STORE.prefs.diff:0;
 function mfLayout(){
  const ds=document.querySelectorAll('#mfDiffTrack .mf-slide');
  ds.forEach(b=>{const i=+b.dataset.mfL||0,d=(i-mfDiffSel+3)%3;b.classList.toggle('pos0',d===0);b.classList.toggle('posR',d===1);b.classList.toggle('posL',d===2);b.setAttribute('aria-pressed',d===0?'true':'false')});
@@ -10953,7 +11008,7 @@ function applyInit(d){
  ensureChunks(true);
  layoutSea();resetBoat();markSeaCells();
  g=gridFromB64(d.grid);whp=new Float32Array(N*N);
- spawnCampfires();
+ clearCampfires();
  wood=+d.wood||0;food=+d.food||0;sticks=+d.sticks||0;ammo=+d.ammo||0;shells=+d.shells||0;nades=+d.nades||0;rifleAmmo=d.rifle==null?8:+d.rifle||0;molos=d.molos==null?1:+d.molos||0;kills=+d.kills||0;
  T=+d.time||0;over=false;paused=!!d.paused;uid=+d.uid||100000;cdT=0;weapon=0;nt=0;hT=0;ft=0;fl=1;infinite=+d.inf?1:0;dmgMul=Math.max(.5,+d.dmg||1);
  flow=new Float32Array(N*N).fill(1e9);flow2=new Float32Array(N*N).fill(1e9);flow3=new Float32Array(N*N).fill(1e9);flow4=new Float32Array(N*N).fill(1e9);
@@ -11295,6 +11350,7 @@ cv.addEventListener('wheel',e=>{
 },{passive:false});
 $('feed').onclick=feed;
 $('boatBtn').onclick=tryBoat;
+$('campfireBtn').onclick=buildCampfire;
 $('wallMat').onclick=cycleWallMat;
 $('dogFeed').onclick=feedDog;
 $('dogOrder').onclick=cycleDogOrder;
@@ -11347,7 +11403,7 @@ $('phShutter').onclick=()=>{
  sfx('shot');
 };
 $('phone').addEventListener('pointerdown',e=>{if(e.target===$('phone'))closePhone()});
-$('restart').onclick=()=>{leaveNet(false);paused=false;$('pz').style.display='none';$('pause').textContent='⏸ Pausa';over=true;menu(tr('title'),tr('choose'),'',true)};
+$('restart').onclick=()=>{leaveNet(false);paused=false;$('pz').style.display='none';$('pause').textContent='⏸ Pausa';over=true;menu(tr('title'),tr('subtitle'),'',true)};
 document.querySelectorAll('#mfDiffTrack .mf-slide').forEach(b=>b.onclick=()=>{mfDiffSel=+b.dataset.mfL||0;lv=mfDiffSel;STORE.savePrefs({diff:mfDiffSel});mfShow(1)});
 function applyMapChoice(){document.querySelectorAll('#mapSize button').forEach(b=>b.classList.toggle('on',(+b.dataset.ms)===mapSize))}
 function renderMods(){

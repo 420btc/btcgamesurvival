@@ -21,15 +21,15 @@
 
 ## Qué es Muros y Ballenas
 
-**Muros y Ballenas** es un juego de supervivencia isométrico en 3D hecho para navegador. El jugador protege a un chico de una horda de zombis levantando muros con la madera que consigue, mientras administra comida, munición, palos y un refugio que aparece a los 10 minutos.
+**Muros y Ballenas** es un juego de supervivencia isométrico en 3D hecho para navegador. El jugador protege a un chico de una horda de zombis levantando muros con la madera que consigue, mientras administra comida, munición, palos, construye hogueras y levanta un refugio a los 10 minutos.
 
-El proyecto combina un render 3D ligero con sistemas de juego clásicos: pathfinding por flow field, muros destructibles, recursos, un ciclo de velas de Bitcoin con datos públicos o modo demo y cooperativo P2P para hasta cuatro jugadores.
+El proyecto combina un render 3D ligero con sistemas de juego clásicos: pathfinding por flow field, muros destructibles, recursos, un mercado del móvil con velas de Bitcoin de 5 minutos (datos públicos o modo demo) y una base cooperativa P2P para hasta cuatro jugadores, hoy sin entrada en el menú principal.
 
-La dirección de diseño toma la supervivencia sistémica de Project Zomboid (moodles, heridas, profesiones y crafteo), la construcción de fortalezas de Rust (materiales, integridad, permisos y mantenimiento) y la presión de los infectados de DayZ (ruido, aggro por vista, infectados militares y eventos), adaptadas a runs de varias velas, con una cadena de cinco mundos, y al estilo low-poly.
+La dirección de diseño toma la supervivencia sistémica de Project Zomboid (moodles, heridas, profesiones y crafteo), la construcción de fortalezas de Rust (materiales, integridad, permisos y mantenimiento) y la presión de los infectados de DayZ (ruido, aggro por vista, infectados militares y eventos), adaptadas a runs de varias velas, a una cadena de cinco mundos que desemboca en el mar de las ballenas y al estilo low-poly.
 
 La versión publicada es un **runtime autocontenido** en `muros-3d/index.html`: incluye el motor, la interfaz, los modelos GLB en base64 y la lógica del juego. La carpeta `muros-3d/src/` conserva módulos TypeScript del proceso de refactorización.
 
-> El mundo se genera de nuevo en cada partida. Las montañas, hogueras, árboles y ramas cambian de posición.
+> El mundo se genera de nuevo en cada partida. Las montañas, árboles y ramas cambian de posición; las hogueras las construyes tú.
 
 ## Contenido
 
@@ -68,21 +68,21 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Supervivencia | Vida, hambre, velocidad temporal al comer, niveles cada 5 minutos y muerte permanente de la partida. |
 | Muros dibujables | Traza líneas con el ratón o coloca bloques con la rueda: madera (1 🪵 · 40 de aguante), piedra (2 🪵 · 110) o metal (4 🪵 · 240). Puedes reparar muros dañados con el mismo material (1 🪵 = +40), mejorarlos pagando la diferencia o borrarlos con 🧹 recuperando su coste. |
 | Horda adaptativa | La capacidad de zombis crece con el tiempo y se ajusta al rendimiento del jugador: presión cuando va bien, respiro cuando va justo. |
-| Zombis variados | Caminante, corredor, bruto, soldado armado, escupidor, chillón y blindado, cada uno con color, tamaño, vida, daño y equipo propios. En la última vela aparece un jefe final: **El Muro** o **La Ballena**. |
+| Zombis variados | Caminante, corredor, bruto, soldado armado, escupidor, chillón y blindado, cada uno con color, tamaño, vida, daño y equipo propios. En el último mundo aparece un jefe final: **El Muro** o **La Ballena**. |
 | Oleadas dirigidas | Marea, cacería, asedio, patrulla armada y La Horda en tres fases, con composición propia, aviso en pantalla y escala de dificultad. |
 | Flow field | Los zombis calculan rutas hacia el superviviente más cercano evitando árboles y muros, y penalizando los desniveles. |
-| Armas | Palos balísticos con perforación y onda al caer, o pistola hitscan con cargador y recarga. |
+| Armas | Palos balísticos, pistola, escopeta de cono y rifle de precisión, con recarga y munición propia. |
 | Terreno procedural | Cordilleras repartidas por el mapa, picos con nieve, laderas de roca y zona central despejada. |
 | LOD por chunks | El terreno se divide en chunks de 16 celdas con tres niveles de detalle para sostener el rendimiento. |
 | Recursos | Madera de árboles, comida, munición y ramas de palo repartidas por el mundo. |
 | Puntos de interés | 2–3 puestos por partida (tienda, clínica, comisaría y depósito) con una caja de botín que se saquea al acercarse: comida, curación, munición o madera. |
 | Perro compañero | Sigue, ataca, vuelve, recibe daño, se alimenta y puede morir. Tiene HUD y estado propio. |
-| Hogueras | Tres hogueras voxel por mapa con llama animada, luz cálida parpadeante, chispas y humo. |
+| Hogueras | Se construyen con 15 🪵 (máximo 3) y dan llama animada, luz cálida parpadeante, chispas y humo; no curan. |
 | Mercado del móvil | Velas de 5 min: en verde +20 🪵, +1 🍎 y +8 ❤️; en rojo +1 💣 y +1 🔥. Sin objetos cayendo del cielo. |
-| Objetivo de run | Explora cinco mundos (Valle, Ceniza, Escarcha, Cavernas y Abismo). Cada vela da una pequeña ventaja de mercado y el portal exige refugio y bajas. |
+| Objetivo de run | Explora cinco mundos (Valle, Ceniza, Escarcha, Cavernas y Abismo). Cada vela da una pequeña ventaja de mercado y el portal exige refugio y bajas. El mar de las ballenas es la Etapa 2 planificada. |
 | Refugio | Casa desbloqueable a los 10 minutos por 500 de madera, con reparación y protección real. |
 | Audio procedural | Ambiente, música y efectos generados con WebAudio; volumen general, música y efectos, y silencio persistente. |
-| Cooperativo | Salas privadas por nombre y contraseña, lobby con estado listo y configuración de mapa/dificultad, ping, chat de equipo, emotes, avisos rápidos y hasta 4 jugadores con anfitrión autoritativo. |
+| Cooperativo | Base P2P de hasta 4 jugadores con lobby, ping, chat y emotes; queda fuera del menú principal actual hasta la Fase 9. |
 | Mapas | Pequeño, Grande y XL con generación por chunks y seguimiento de cámara. |
 | Monitor de rendimiento | Overlay opcional con FPS, milisegundos, draw calls, triángulos y chunks activos. |
 
@@ -96,7 +96,7 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Empaquetado | Script Node | `npm run build` copia el runtime autocontenido a `muros-3d/dist/`. |
 | Red P2P | PeerJS `1.5.4` | Salas WebRTC, lobby, envío de estado del anfitrión y órdenes de los invitados. |
 | Datos de mercado | WebSocket público de Binance | Velas de BTCUSDT de 5 minutos; incluye modo demo si no hay conexión. |
-| Persistencia local | `localStorage` | Mejor marca, nombre, ajustes de controles, idioma y tamaño de mapa. |
+| Persistencia local | `localStorage` | Mejor marca, nombre, ajustes de controles, idioma, mapa, dificultad, clima y modificadores. |
 | Despliegue | Vercel | Publicación estática de `dist/`. |
 | Gráficos | SVG + Mermaid | Arte del README y diagramas de arquitectura y estados. |
 
@@ -157,14 +157,14 @@ sequenceDiagram
 
 ### Flujo de una partida
 
-1. Se elige dificultad y tamaño de mapa.
+1. En el menú se elige dificultad, tamaño de mapa, modificadores y clima.
 2. El anfitrión sortea una semilla y genera el terreno.
 3. El chico aparece en la zona central despejada.
 4. Los zombis aparecen en el borde en el mapa Pequeño, o alrededor del jugador en Grande/XL, y el flow field calcula su ruta.
-5. El jugador tala árboles, recoge ramas, construye muros y administra comida.
-6. Cada 5 minutos se activa una vela de Bitcoin y cae un suministro.
+5. El jugador tala árboles, recoge ramas, construye muros, hogueras y defensas, y administra comida.
+6. Cada 5 minutos cierra una vela del mercado del móvil y da una ventaja pequeña y directa: no caen objetos del cielo.
 7. A los 10 minutos se desbloquea la casa refugio.
-8. La partida termina cuando cae el último superviviente.
+8. La cadena de cinco mundos se recorre con portales. La run arcade termina al caer o al cerrar el último mundo; el escape por mar es un final alternativo actual y la transición prevista a la Etapa 2.
 
 ## Generación del mundo
 
@@ -191,7 +191,7 @@ sequenceDiagram
 - Cada chunk cubre 16 celdas y se reconstruye como máximo **2 veces por frame** cuando cambia el LOD.
 - Los chunks nuevos se crean por cercanía, hasta **6 por frame** en XL.
 - La densidad cerca del jugador es mayor que la resolución original del terreno.
-- El terreno usa colores por vértice: pradera, roca por pendiente y nieve en los picos.
+- El terreno usa colores por vértice: arena y dunas en el Valle, montañas antiguas en los picos y paletas propias en Ceniza, Escarcha, Cavernas y Abismo.
 
 ## Sistemas de juego
 
@@ -267,11 +267,11 @@ stateDiagram-v2
 
 ### Hogueras
 
-- Tres hogueras voxel por mapa, colocadas de forma determinista a partir de la semilla.
+- Se construyen con el botón 🔥 de la consola: **15 🪵** y un máximo de **3** por partida.
+- Se colocan junto al jugador en una zona llana y libre; ya no se generan solas en el mapa.
 - Modelo de piedras, troncos, brasas y tres llamas animadas.
-- `PointLight` cálida con parpadeo suave.
-- Partículas de chispas y humo reutilizando el pool de efectos.
-- No curan por sí solas: son refugio visual y ambiental.
+- `PointLight` cálida con parpadeo suave y partículas de chispas y humo.
+- No curan por sí solas: son refugio visual y ambiental. La hoguera será estación de crafteo en la Fase 4.
 
 ### Ramas y palos
 
@@ -280,13 +280,12 @@ stateDiagram-v2
 - El **62 %** aparece junto a árboles; el resto en claros transitables.
 - Cada rama recogida da **+2 palos**.
 
-### Suministro por vela
+### Mercado y velas
 
-- Cada cambio de vela de 5 minutos lanza un suministro del cielo.
-- **1 objeto** al cambiar la vela: una cruz de curación.
-- **2 objetos** si durante la vela el precio llegó a subir $100: una cruz y una comida.
-- Una caída de −100 durante la vela genera la bola roja y su cráter.
-- El panel superior explica la dirección actual, la cuenta atrás, los regalos asegurados y el riesgo de bola.
+- Cada 5 minutos cierra una vela del mercado del móvil.
+- En verde: +20 🪵, +1 🍎 y +8 ❤️ al equipo. En rojo: +1 💣 y +1 🔥.
+- Ya no caen objetos del cielo: la ventaja es directa y pequeña.
+- El botón 📱 de la esquina inferior derecha muestra precio, gráfico, cuenta atrás y previsión del bonus, con badge e icono de aviso.
 - El modo `?btcdemo=1` acelera las velas para probar el sistema.
 
 ### Casa refugio
@@ -298,6 +297,8 @@ stateDiagram-v2
 - La casa se vuelve translúcida cuando el jugador está dentro.
 
 ### Cooperativo
+
+> La base P2P sigue en el runtime, pero el botón de online está fuera del menú principal actual; se reactivará al cerrar la Fase 9.
 
 - Salas privadas con nombre y contraseña; hasta 4 jugadores.
 - Lobby con anfitrión, invitados y botón de inicio.
@@ -323,6 +324,7 @@ stateDiagram-v2
 | Cambiar arma | <kbd>1</kbd> palos · <kbd>2</kbd> pistola | Igual |
 | Recargar | <kbd>R</kbd> | <kbd>R</kbd> |
 | Dar de comer al chico | <kbd>F</kbd> | <kbd>F</kbd> |
+| Construir hoguera | Botón 🔥 de la consola (15 🪵) | Igual |
 | Dar de comer al perro | Botón del perro o clic sobre él | Igual |
 | Modo vista | <kbd>V</kbd> | <kbd>V</kbd> |
 | Pausa | <kbd>Esc</kbd> o <kbd>P</kbd> | <kbd>Esc</kbd> o <kbd>P</kbd> |
@@ -340,7 +342,7 @@ Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje 
 - **Controles remapeables** y esquemas nuevo, clásico o personalizado.
 - **Subtítulos de eventos**: los avisos de suministro, nivel, casa, perro y victoria/derrota se muestran como texto legible.
 - **Audio**: mezclador general/música/efectos y silencio persistente.
-- Las preferencias se guardan en `muros-prefs` v2 (audio, controles, idioma, mapa, nombre, tutorial y accesibilidad) y el progreso en `muros-progress` (récords y victorias por dificultad y mapa).
+- Las preferencias se guardan en `muros-prefs` v2 (audio, controles, idioma, mapa, dificultad, clima, modificadores, nombre, tutorial y accesibilidad) y el progreso en `muros-progress` (récords y victorias por dificultad y mapa).
 
 ## Mapas y rendimiento
 
@@ -494,7 +496,7 @@ La build copia `index.html`, `robots.txt`, `sitemap.xml` y `og.png` a `muros-3d/
 | Parámetro | Efecto |
 | --- | --- |
 | `?perf=1` | Muestra el overlay de rendimiento. |
-| `?btcdemo=1` | Acelera las velas de Bitcoin para probar los suministros. |
+| `?btcdemo=1` | Acelera las velas del mercado para probar los bonus. |
 | `?wood=500` | Empieza con madera extra. |
 | `?house=60` | Cambia el tiempo de desbloqueo de la casa. |
 | `?mstep=60` | Cambia el intervalo de los hitos de nivel. |
@@ -505,7 +507,7 @@ Comprobaciones realizadas durante el desarrollo:
 
 - **Sintaxis**: el bloque principal de `muros-3d/index.html` compila sin errores de parseo.
 - **Terreno**: probado en los tres tamaños de mapa y varias semillas; las esquinas alternan entre libres y con montaña.
-- **Hogueras**: tres hogueras válidas en las pruebas de colocación de los tres mapas.
+- **Hogueras**: construcción junto al jugador con coste y límite de 3; falta validarla visualmente en los tres mapas.
 - **Perro**: simulación de ataque, muerte por impactos, alimentación y seguimiento; se mantiene dentro del radio objetivo.
 - **Rendimiento**: presupuesto de triángulos y benchmark de generación incluidos arriba.
 
@@ -539,6 +541,15 @@ Reglas de la narrativa:
 - **Una sola prioridad:** la Etapa 1 debe estar pulida —mecánicas, equilibrio y rendimiento— antes de abrir el desarrollo extensivo del mar. El contenido marino se diseña ahora y se implementa después del hito H0.
 - **Coherencia de tono:** la etapa marítima mantiene la sátira del móvil y el mercado, pero la economía ahora sirve para navegar más lejos, no para recibir objetos del cielo.
 - **Nomenclatura:** «Etapa» es la estructura narrativa; «Fase» e «hito» son unidades de desarrollo. La Etapa 1 agrupa la run terrenal (Fases 0–1.10) y su pulido; la Etapa 2 agrupa los hitos H0–H5.
+
+**Hilo narrativo (canon):**
+
+1. **Valle de arena** — el chico despierta en una costa de arena. Aprende a talar, a levantar muros y a encender su primera hoguera: nada viene dado.
+2. **Ceniza y Escarcha** — el mundo se apaga. Las velas del móvil son la única señal de vida y cada portal abre una tierra peor.
+3. **Cavernas y Abismo** — el descenso revela que el mar de las ballenas no es un mito, sino el destino al que llevan los tres mundos de superficie.
+4. **Etapa 2 · Mar de las ballenas** — la costa es la salida. El archipiélago, los barcos y el índice de ballenas convierten el final de la Etapa 1 en el comienzo del verdadero mundo.
+
+Los tres mundos de superficie, las dos capas subterráneas y el mar forman una sola línea temporal; no son contenido intercambiable ni escenarios nuevos sin relación entre sí.
 
 **Hitos de la Etapa 1 (gate H0):**
 
@@ -624,7 +635,7 @@ Lo que ya existe y sirve como base:
 - [x] Superviviente, hambre, niveles, árboles, madera, comida, munición y palos recogibles.
 - [x] Horda adaptativa con flow field, colisiones y muros destructibles.
 - [x] Cuatro tipos de zombi (caminante, corredor, bruto y soldado armado) con color y equipo propios.
-- [x] Jefes de prueba **El Muro** y **La Ballena**: aparecen al empezar la última vela (uno de los dos por partida). El Muro aplasta el suelo, carga rompiendo muros y se enfurece al 50 %; la Ballena sobrevuela los muros, bombardea desde el aire con daño en área, destruye muros y casa, y también se enfurece al 50 %. Ambos anuncian su llegada en cooperativo.
+- [x] Jefes de prueba **El Muro** y **La Ballena**: aparecen al entrar en el último mundo (uno de los dos por partida). El Muro aplasta el suelo, carga rompiendo muros y se enfurece al 50 %; la Ballena sobrevuela los muros, bombardea desde el aire con daño en área, destruye muros y casa, y también se enfurece al 50 %. Ambos anuncian su llegada en cooperativo.
 - [x] IA de infectados con vista, ruido, memoria del objetivo, deambular y separación.
 - [x] Oleadas dirigidas (marea, cacería, asedio, patrulla armada y La Horda) con anuncio, puntos de aparición y dificultad creciente.
 - [x] Animaciones GLB de ataque, daño y muerte de zombi, sincronizadas en cooperativo.
@@ -635,10 +646,11 @@ Lo que ya existe y sirve como base:
 - [x] Eventos aleatorios (suministro aéreo, manada errante, apagón y mercader ambulante) y modificadores de partida (horda doble, sin suministros y jefe temprano) con multiplicador de puntuación. La niebla deja de ser modificador: pasa a **clima siempre activo** con selector de iconos (niebla, lluvia y noche).
 - [x] Perro compañero con seguimiento, ataque, alimentación, daño, muerte, HUD y órdenes (seguir, quedarse, atacar y buscar suministros).
 - [x] Sigilo que reduce ruido y velocidad con indicador, y esquiva con invulnerabilidad breve y coste de hambre.
-- [x] Hogueras voxel con luz y partículas.
-- [x] Suministro por vela limitado a 1 o 2 objetos.
+- [x] Hogueras construibles (15 🪵, máximo 3) con luz y partículas.
+- [x] Mercado del móvil con velas de 5 min y bonus directos; sin objetos cayendo del cielo.
+- [x] Botón 📱 grande en la esquina inferior derecha, sin mercado ni reloj en el HUD, con badge, cambio de icono y pulso cuando hay avisos.
 - [x] Casa refugio, reparación y protección.
-- [x] Cooperativo P2P base para 4 jugadores con anfitrión autoritativo.
+- [x] Base P2P para 4 jugadores con anfitrión autoritativo, hoy sin entrada en el menú principal (ver Fase 9).
 - [x] Indicador de ping y estabilidad de conexión durante el cooperativo.
 - [x] Chat de equipo, emotes con animación y avisos rápidos con burbujas sobre el personaje.
 - [x] Lobby con estado listo, configuración de mapa/dificultad y avisos de sistema al conectar o salir.
@@ -700,8 +712,8 @@ Lo que falta para considerarlo un juego completo:
 
 **Objetivo:** convertir el prototipo en una partida completa y repetible en solitario.
 
-- [x] Estructurar la run en **tres actos** ligados a velas o hitos, con dificultad creciente (primera versión: cada vela es un acto y la dificultad escala con el tiempo).
-- [x] Añadir un **objetivo final**: completar la cadena de mundos (primera versión: 3 velas; hoy: cinco mundos y la última vela).
+- [x] Estructurar la run en **actos** ligados a velas e hitos, con dificultad creciente (primera versión: cada vela es un acto y la dificultad escala con el tiempo).
+- [x] Añadir un **objetivo final**: completar la cadena de mundos (primera versión: 3 velas; hoy: cinco mundos y el jefe del último).
 - [x] Ampliar la **pantalla de resultados** con tiempo, velas, oleadas, kills, recursos, nivel, perro, dificultad, mapa, récord y victorias. Los desbloqueos quedan para la Fase 10.
 - [x] Implementar **victoria y derrota** con reinicio rápido y resumen de progreso.
 - [x] Añadir un **élite o jefe** de final de run con patrón propio (El Muro: golpe sísmico, carga destructora; La Ballena: asedio aéreo con bombas que rompen muros; ambos se enfurecen al 50 %).
@@ -748,7 +760,7 @@ Lo que falta para considerarlo un juego completo:
 
 **Objetivo:** romper la repetición con un viaje real entre escenarios: cada vela abre una grieta y la run avanza a un mundo distinto, con otro ambiente, otra niebla y otros peligros.
 
-- [x] Tres mundos encadenados: **Valle**, **Ceniza** y **Escarcha**, con color de cielo, niebla, luces y tinte de post-proceso propios.
+- [x] Tres mundos de superficie: **Valle**, **Ceniza** y **Escarcha**, con color de cielo, niebla, luces y tinte de post-proceso propios.
 - [x] Reglas por mundo: Ceniza acelera a los infectados; Escarcha los frena pero les da más vida.
 - [x] Portal visual (anillo cian con núcleo) y transición a pantalla completa con remolino.
 - [x] **Velas y mundos encadenados**: cada vela abre el siguiente mundo; la cadena actual es Valle → Ceniza → Escarcha → Cavernas → Abismo y se gana tras el último mundo.
@@ -762,7 +774,7 @@ Lo que falta para considerarlo un juego completo:
 
 ### Fase 1.7 — Mar, barco y final alternativo (hecho)
 
-**Objetivo:** dar una vía de escape narrativa y un final distinto que no dependa de aguantar la última vela.
+**Objetivo:** dar una vía de escape narrativa y un final distinto que no dependa de llegar al último mundo.
 
 - [x] **Costa real en el este del mapa**: el terreno desciende a una playa y el mar se extiende más allá del borde del mapa.
 - [x] **Agua animada sin lag**: un único plano con shader propio (olas en vértices, normales, fresnel, brillos, espuma de orilla, niebla y tinte por mundo). Sin reflejos ni texturas externas: 1 draw call.
@@ -773,7 +785,7 @@ Lo que falta para considerarlo un juego completo:
 - [x] Sincronización cooperativa del barco y de la cinemática de escape (anfitrión autoritativo).
 - [x] El barco se balancea con las mismas olas que el shader (física de flotación visual).
 
-**Definición de hecho:** el jugador entiende que el mar es una salida real, puede elegir escapar antes de la tercera vela y la partida termina con una pantalla de final propia.
+**Definición de hecho:** el jugador entiende que el mar es una salida real, puede elegir escapar antes de cerrar la cadena de mundos y la partida termina con una pantalla de final propia.
 
 > **Nota de narrativa (Etapa 2):** esta fase es la base técnica del mar. En la campaña final, el escape deja de ser un final y se convierte en la transición a la Etapa 2; la pantalla de victoria se conserva para la run arcade. Ver «Etapa 2 — Mundo marino».
 
@@ -796,8 +808,8 @@ Lo que falta para considerarlo un juego completo:
 - [x] **Navegador "mercado.btc"**: precio en vivo o demo, cambio de la vela, gráfico de línea, cuenta atrás y previsión de la bonificación.
 - [x] **Apps secundarias**: mensajes con humor, cámara con visor pixel art y notas con los requisitos del portal y las bajas.
 - [x] **Sin objetos cayendo del cielo**: se eliminan cruces, comida, bolas rojas y el cartel 3D. Cada vela de 5 min da una ventaja pequeña y directa: verde +20 🪵, +1 🍎 y +8 ❤️; rojo +1 💣 y +1 🔥.
-- [x] El móvil se abre con `J` o desde el botón del reloj, pausa la simulación en solitario y respeta el movimiento reducido.
-- [ ] **App de notificaciones**: avisos de vela, eventos, portal listo y subidas/bajadas con badge y tono propio.
+- [x] El móvil se abre con `J` o con el botón grande 📱 de la esquina inferior derecha, pausa la simulación en solitario y respeta el movimiento reducido. El botón muestra badge y cambia de icono cuando hay novedades.
+- [ ] **Bandeja de notificaciones dentro del móvil**: historial de avisos y tono propio; el badge exterior ya existe.
 - [ ] **Teléfono en cooperativo**: mercado autoritativo del anfitrión, mensajes compartidos y llamadas entre jugadores.
 - [ ] **Galería de fotos**: guardar capturas del visor, selfies con el perro y fondo de pantalla desbloqueable.
 - [ ] **Más páginas del navegador**: noticias del mundo, tutorial interactivo, mapa de recursos y guía del refugio.
@@ -973,7 +985,7 @@ Tareas:
 - [ ] Añadir un **mapa de vista previa** generado a partir de la semilla.
 - [ ] Mejorar el terreno: erosión, estratos, bandas de roca, acantilados y pendientes más creíbles.
 - [ ] Resolver **costuras de LOD** con faldones o unión de bordes.
-- [ ] Hacer que la colocación de muros, árboles y hogueras tenga en cuenta la pendiente.
+- [ ] Hacer que la colocación de muros y árboles tenga en cuenta la pendiente; las hogueras ya validan zona llana.
 - [ ] Revisar la navegación en pendientes y la seguridad de los puntos de aparición.
 - [ ] Añadir variantes de clima o iluminación por bioma.
 
@@ -1031,7 +1043,7 @@ Tareas:
 - [x] Base de **zombis especiales**: caminante, corredor, bruto y soldado armado con color, equipo y reglas de aparición propios.
 - [x] Añadir **escupidor, chillón y blindado**: escupido ácido telegrafiado con daño en área, grito que alerta a la horda en 18 m y armadura que resiste palos y perro pero cae ante las balas.
 - [x] **Director de oleadas** con cinco composiciones (marea, cacería, asedio, patrulla armada y La Horda) y anuncio en pantalla. La Horda se despliega en tres fases con pausa entre oleadas.
-- [x] Dos **jefes grandes** alternativos en la última vela: **El Muro**, bruto que rompe bases con golpe sísmico en área, carga destructora y enfurecimiento al 50 %; y **La Ballena**, asedio aéreo que sobrevuela muros, lanza bombas de área que destruyen muros y casa, y se enfurece al 50 %.
+- [x] Dos **jefes grandes** alternativos en el último mundo: **El Muro**, bruto que rompe bases con golpe sísmico en área, carga destructora y enfurecimiento al 50 %; y **La Ballena**, asedio aéreo que sobrevuela muros, lanza bombas de área que destruyen muros y casa, y se enfurece al 50 %.
 - [x] **Jefe de evento La Horda** en tres fases: avanzadilla, asedio y estampida final, con avisos propios, oleadas en pausa durante el evento y reanudación del ritmo al terminar.
 - [x] **Mundo destructible básico**: muros por material, árboles, casa derrumbable, cráteres y escombros.
 - [ ] Añadir **puertas, props y colapsos**: puertas golpeables, cajas y barriles, y colapso parcial de estructuras.
@@ -1207,7 +1219,7 @@ Tareas:
 | Assets sin licencia | Alto | Registro y revisión antes de integrar |
 | Supervivencia tipo PZ multiplica el alcance | Alto | Moodles mínimos, sin vehículos ni NPCs complejos |
 | Construcción con integridad y permisos | Alto | Prototipo aislado con piezas simples; medir antes de ampliar |
-| Narrativa y diálogos disparan el contenido | Alto | Tres actos cortos, texto es/en y reutilizar POIs |
+| Narrativa y diálogos disparan el contenido | Alto | Dos etapas cortas, texto es/en y reutilizar POIs |
 | Jefes y animaciones cuestan rendimiento | Medio | Presupuesto por enemigo, clips cortos y LOD |
 | Alcance demasiado grande | Alto | Fases, DoD y una sola fase activa |
 | Balance frustrante | Medio | Playtests, telemetría local y ajustes por dificultad |
@@ -1218,13 +1230,13 @@ Tareas:
 | Decisión | Opciones | Cuándo cerrarla |
 | --- | --- | --- |
 | Fuente de runtime | `muros-3d/index.html` o migración a Vite/TypeScript | **Cerrada en Fase 0:** `muros-3d/index.html` es la fuente única; `muros-3d/src/` queda como referencia modular |
-| Condición de victoria | Completar la cadena de mundos, reparar baliza, escapar o defensa final | **Cerrada:** cinco mundos y aguantar la última vela en la run arcade; en campaña, el cierre terrenal desbloquea la Etapa 2 marina |
+| Condición de victoria | Completar la cadena de mundos, reparar baliza, escapar o defensa final | **Cerrada:** cinco mundos y cerrar el último en la run arcade; en campaña, el cierre terrenal desbloquea la Etapa 2 marina |
 | Mundo marino | Final alternativo o fase principal | **Cerrada:** fase principal de la campaña; el escape actual pasa a ser la transición |
 | Dirección de arte | Low-poly/voxel actual o GLB más detallado | **Cerrada:** low-poly estilizado con GLB simples y voxel; sin assets fotorrealistas |
 | Profundidad de supervivencia | Moodles mínimos o simulador tipo Project Zomboid | Fase 4 |
 | Construcción | Piezas simples o estructura voxel completa | Fase 5 |
 | Infección | Arcade con aviso o muerte a los dos días | Fase 4 |
-| Narrativa | Campaña lineal de tres actos o eventos sistémicos | **Cerrada por diseño:** dos etapas lineales (terrenal → marino); la Etapa 2 es fase principal, no final. Implementación por hitos |
+| Narrativa | Campaña lineal por etapas o eventos sistémicos | **Cerrada por diseño:** dos etapas lineales (terrenal → marino); la Etapa 2 es fase principal, no final. Implementación por hitos |
 | Escala de cooperativo | P2P 4 jugadores o relay/servidor dedicado | Fase 9 |
 | Soporte móvil | Completo, limitado o solo escritorio | Fase 10 |
 | Persistencia | Solo local o cuenta/cloud opcional | Fase 10 |
