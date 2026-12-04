@@ -25,7 +25,7 @@
 
 El proyecto combina un render 3D ligero con sistemas de juego clásicos: pathfinding por flow field, muros destructibles, recursos, un ciclo de velas de Bitcoin con datos públicos o modo demo y cooperativo P2P para hasta cuatro jugadores.
 
-La versión publicada es un **runtime autocontenido** en `index.html`: incluye el motor, la interfaz, los modelos GLB en base64 y la lógica del juego. La carpeta `src/` conserva módulos TypeScript del proceso de refactorización.
+La versión publicada es un **runtime autocontenido** en `muros-3d/index.html`: incluye el motor, la interfaz, los modelos GLB en base64 y la lógica del juego. La carpeta `muros-3d/src/` conserva módulos TypeScript del proceso de refactorización.
 
 > El mundo se genera de nuevo en cada partida. Las montañas, hogueras, árboles y ramas cambian de posición.
 
@@ -79,9 +79,9 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Capa | Tecnología | Uso en el proyecto |
 | --- | --- | --- |
 | Render 3D | Three.js `0.170` | Escena, cámara ortográfica, materiales, geometrías, luces, raycasting y render targets. |
-| Lenguaje | TypeScript `5.6` | Tipos y módulos de la carpeta `src/`; el runtime principal está en JavaScript dentro de `index.html`. |
+| Lenguaje | TypeScript `5.6` | Tipos y módulos de `muros-3d/src/`; el runtime principal está en JavaScript dentro de `muros-3d/index.html`. |
 | Build y servidor | Vite `6` | Servidor de desarrollo y previsualización. |
-| Empaquetado | Script Node | `npm run build` copia el runtime autocontenido a `dist/`. |
+| Empaquetado | Script Node | `npm run build` copia el runtime autocontenido a `muros-3d/dist/`. |
 | Red P2P | PeerJS `1.5.4` | Salas WebRTC, lobby, envío de estado del anfitrión y órdenes de los invitados. |
 | Datos de mercado | WebSocket público de Binance | Velas de BTCUSDT de 5 minutos; incluye modo demo si no hay conexión. |
 | Persistencia local | `localStorage` | Mejor marca, nombre, ajustes de controles, idioma y tamaño de mapa. |
@@ -319,36 +319,44 @@ Los valores varían según la máquina y la semilla. El overlay `?perf=1` es la 
 ## Estructura del proyecto
 
 ```text
-muros-3d/
-├─ index.html                  Runtime autocontenido: motor, UI, assets GLB y lógica
-├─ src/                        Módulos TypeScript del proceso de refactorización
-│  ├─ config.ts                Constantes, paletas y dificultades
-│  ├─ terrain.ts               Terreno modular y alturas
-│  ├─ grid.ts                  Grid, ocupación y flow field
-│  ├─ player.ts                Lógica del superviviente
-│  ├─ zombies.ts               Horda y colisiones
-│  ├─ weapons.ts               Palos y pistola
-│  ├─ pickups.ts               Comida y munición
-│  ├─ effects.ts               Partículas y trazadoras
-│  ├─ walls.ts                 Muros y previsualización
-│  ├─ trees.ts                 Árboles y tala
-│  ├─ hud.ts                   HUD modular
-│  ├─ game.ts                  Orquestación de la versión modular
-│  └─ main.ts                  Entrada de la versión modular
-├─ docs/                       Arte vectorial y esquemas del README
-├─ package.json                Scripts y dependencias
-├─ tsconfig.json               Configuración TypeScript estricta
-├─ vercel.json                 Build estático para Vercel
-└─ ../muros-zombis-offline.html Variante offline del juego
+intento/
+├─ README.md                    Esta guía
+├─ docs/                        Arte vectorial y esquemas del README
+│  ├─ hero.svg
+│  ├─ hud.svg
+│  ├─ terrain-schema.svg
+│  ├─ dog-ai.svg
+│  └─ roadmap.svg
+├─ muros-3d/                    Proyecto ejecutable
+│  ├─ index.html                Runtime autocontenido: motor, UI, assets GLB y lógica
+│  ├─ src/                      Módulos TypeScript del proceso de refactorización
+│  │  ├─ config.ts              Constantes, paletas y dificultades
+│  │  ├─ terrain.ts             Terreno modular y alturas
+│  │  ├─ grid.ts                Grid, ocupación y flow field
+│  │  ├─ player.ts              Lógica del superviviente
+│  │  ├─ zombies.ts             Horda y colisiones
+│  │  ├─ weapons.ts             Palos y pistola
+│  │  ├─ pickups.ts             Comida y munición
+│  │  ├─ effects.ts             Partículas y trazadoras
+│  │  ├─ walls.ts               Muros y previsualización
+│  │  ├─ trees.ts               Árboles y tala
+│  │  ├─ hud.ts                 HUD modular
+│  │  ├─ game.ts                Orquestación de la versión modular
+│  │  └─ main.ts                Entrada de la versión modular
+│  ├─ package.json              Scripts y dependencias
+│  ├─ tsconfig.json             Configuración TypeScript estricta
+│  └─ vercel.json               Build estático para Vercel
+└─ muros-zombis-offline.html    Variante offline del juego
 ```
 
-> La build actual publica `index.html` como runtime principal. `src/` se conserva como base de la refactorización modular.
+> La build actual publica `muros-3d/index.html` como runtime principal. `muros-3d/src/` se conserva como base de la refactorización modular.
 
 ## Puesta en marcha
 
 Requisitos: Node.js 18 o superior y un navegador con WebGL2.
 
 ```bash
+cd muros-3d
 npm install
 npm run dev
 ```
@@ -356,10 +364,11 @@ npm run dev
 Para publicar:
 
 ```bash
+cd muros-3d
 npm run build
 ```
 
-La build crea `dist/index.html`. En Vercel, `vercel.json` ya apunta a `dist`.
+La build crea `muros-3d/dist/index.html`. En Vercel, `muros-3d/vercel.json` ya apunta a `dist`.
 
 ### Parámetros de desarrollo
 
@@ -375,7 +384,7 @@ La build crea `dist/index.html`. En Vercel, `vercel.json` ya apunta a `dist`.
 
 Comprobaciones realizadas durante el desarrollo:
 
-- **Sintaxis**: el bloque principal de `index.html` compila sin errores de parseo.
+- **Sintaxis**: el bloque principal de `muros-3d/index.html` compila sin errores de parseo.
 - **Terreno**: probado en los tres tamaños de mapa y varias semillas; las esquinas alternan entre libres y con montaña.
 - **Hogueras**: tres hogueras válidas en las pruebas de colocación de los tres mapas.
 - **Perro**: simulación de ataque, muerte por impactos, alimentación y seguimiento; se mantiene dentro del radio objetivo.
@@ -439,7 +448,7 @@ Lo que falta para considerarlo un juego completo:
 
 **Objetivo:** que el proyecto sea fácil de mantener, medir y ampliar antes de añadir más contenido.
 
-- [ ] Elegir una **fuente única de runtime**: `index.html` autocontenido o migración completa a `src/` con Vite. Documentar la decisión y el flujo de build.
+- [ ] Elegir una **fuente única de runtime**: `muros-3d/index.html` autocontenido o migración completa a `muros-3d/src/` con Vite. Documentar la decisión y el flujo de build.
 - [ ] Crear un **pipeline de assets**: Blender o editor → glTF/GLB → optimización → carpeta `assets/` o embebido → registro de licencias.
 - [ ] Definir una **guía de estilo**: paleta, escala, presupuesto de polígonos, animaciones permitidas y nombres de archivos.
 - [ ] Añadir **audio**: música de fondo, efectos de muros, golpes, mordidas, hoguera, pasos y UI; mezclador con volumen general, música y efectos.
@@ -684,7 +693,7 @@ Tareas:
 
 | Decisión | Opciones | Cuándo cerrarla |
 | --- | --- | --- |
-| Fuente de runtime | `index.html` o migración a Vite/TypeScript | Fase 0 |
+| Fuente de runtime | `muros-3d/index.html` o migración a Vite/TypeScript | Fase 0 |
 | Condición de victoria | Sobrevivir a 3 velas, reparar baliza, escapar o defensa final | Fase 0-1 |
 | Dirección de arte | Low-poly/voxel actual o GLB más detallado | Fase 2 |
 | Escala de cooperativo | P2P 4 jugadores o relay/servidor dedicado | Fase 5 |
