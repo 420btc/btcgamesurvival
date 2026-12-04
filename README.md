@@ -304,7 +304,7 @@ Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje 
 - **Controles remapeables** y esquemas nuevo, clásico o personalizado.
 - **Subtítulos de eventos**: los avisos de suministro, nivel, casa, perro y victoria/derrota se muestran como texto legible.
 - **Audio**: mezclador general/música/efectos y silencio persistente.
-- Las preferencias se guardan en el navegador: `muros-prefs`, `muros-audio`, `muros-controls`, `muros-lang`, `muros-tut` y `muros-best*`.
+- Las preferencias se guardan en `muros-prefs` v2 (audio, controles, idioma, mapa, nombre, tutorial y accesibilidad) y el progreso en `muros-progress` (récords y victorias).
 
 ## Mapas y rendimiento
 
@@ -336,6 +336,16 @@ Medidos en Node con el bloque real de generación del terreno, sin GPU:
 | XL | ~95–130 ms | ~86k |
 
 Los valores varían según la máquina y la semilla. El overlay `?perf=1` es la referencia para medir el frame rate real en el navegador.
+
+### Protocolo de baseline
+
+1. Abrir `muros-3d/index.html?perf=1` en Pequeño, Grande y XL.
+2. Jugar 2 minutos por mapa sin pausas.
+3. Anotar FPS medio, frame time, draw calls, triángulos y chunks del overlay.
+4. Repetir en un equipo de escritorio y un móvil de gama media.
+5. Guardar los resultados con fecha, navegador, GPU y resolución.
+
+Pendiente de ejecución manual: requiere navegador y GPU reales; no se puede medir desde Node.
 
 ## Guía de estilo visual
 
@@ -460,6 +470,8 @@ Este roadmap es la guía viva del proyecto. La regla principal es **cerrar una f
 
 La dirección a partir de la Fase 4 es clara: **supervivencia sistémica inspirada en Project Zomboid** y **construcción de fortalezas inspirada en Rust**, dentro de un runtime low-poly en Three.js y con los muros como centro del progreso. No se busca simular PZ al 100 %: se toman sus ideas legibles (moodles, heridas, profesiones, crafteo, mundo en declive) y se adaptan a runs de 3 velas.
 
+Las Fases 4 y 5 pueden tener prototipos técnicos en paralelo, pero se consideran cerradas solo al cumplir su definición de hecho.
+
 Estados: **Hecho**, **Parcial**, **Pendiente**, **Futuro**. Prioridades: **P0** bloquea la base, **P1** define el juego, **P2** amplía y pule.
 
 ### Referencias de diseño
@@ -529,6 +541,7 @@ Lo que ya existe y sirve como base:
 - [x] Objetivo de run de 3 velas con victoria, derrota y resumen de estadísticas.
 - [x] Tutorial contextual de primera partida (madera, muros y objetivo) con opción de reinicio.
 - [x] Accesibilidad base: escala de interfaz, reducir movimiento, alto contraste y avisos legibles.
+- [x] Preferencias y progreso separados en `muros-prefs` v2 y `muros-progress`, con migración de ajustes, audio, controles, idioma, mapa, tutorial y récords.
 - [x] Tres tamaños de mapa: Pequeño, Grande y XL con chunks.
 - [x] Overlay de rendimiento `?perf=1` y parámetros de desarrollo.
 - [x] Documentación visual y esquemas técnicos.
@@ -560,9 +573,9 @@ Lo que falta para considerarlo un juego completo:
 - [x] Añadir **onboarding**: tutorial contextual, primer objetivo, explicación de controles y primer cambio de vela.
 - [x] Definir la **condición de victoria** y la estructura de una run (ver decisiones abiertas).
 - [x] Añadir **ajustes y accesibilidad**: escala de UI, reducir movimiento, remapeo, subtítulos de eventos y alternativas de color.
-- [ ] Separar **preferencias** de **progreso**: ajustes, idioma, controles, desbloqueos y estadísticas (parcial: accesibilidad en `muros-prefs`).
+- [x] Separar **preferencias** de **progreso**: todo se guarda en `muros-prefs` v2 y `muros-progress`, con migración automática de las claves antiguas.
 - [x] Crear una **matriz de pruebas** para solitario, cooperativo, mapas y navegadores.
-- [ ] Medir una **línea base de rendimiento** con `?perf=1` en escritorio y móvil.
+- [ ] Medir una **línea base de rendimiento** con `?perf=1` en escritorio y móvil (protocolo listo; falta ejecución manual en navegador).
 
 **Definición de hecho:** una persona nueva puede abrir el juego, entender el objetivo, completar el tutorial, cambiar ajustes y cerrar la partida sin errores de consola ni bloqueos.
 
@@ -823,7 +836,7 @@ Tareas:
 
 ### Backlog priorizado
 
-1. **P0 — Cerrar Fase 0:** separar preferencias y medir la línea base de rendimiento.
+1. **P0 — Medir la línea base de rendimiento en navegador** (preferencias y progreso ya separados).
 2. **P1 — Fase 1 completa:** resultados, jefe de prueba y balance.
 3. **P1 — Fases 2–3:** assets base, esqueleto de ballena, biomas, POIs y semillas.
 4. **P1 — Fase 5:** prototipo de construcción por materiales, piezas e integridad (identidad del juego).
@@ -879,7 +892,7 @@ Tareas:
 
 ### Próximos cinco pasos
 
-- [ ] Cerrar Fase 0: separar preferencias de progreso y medir la línea base de rendimiento.
+- [ ] Medir la línea base de rendimiento en navegador; preferencias y progreso ya separados.
 - [ ] Terminar Fase 1: pantalla de resultados completa, jefe de prueba y balance.
 - [ ] Completar Fases 2–3: assets base, esqueleto de ballena, biomas, POIs y semillas.
 - [ ] Prototipo de Fase 5: construcción por materiales, piezas e integridad (identidad del juego).
