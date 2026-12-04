@@ -84,7 +84,7 @@
 
     <g font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#d8d0c3">
       <text x="450" y="306">✓ Run solitaria con inicio y final</text>
-      <text x="450" y="331">- Resultados, jefe de prueba y balance</text>
+      <text x="450" y="331">✓ Resultados y jefes · - balance</text>
       <text x="450" y="356">- Assets base y esqueleto de ballena</text>
       <text x="450" y="381">- Biomas y transiciones</text>
       <text x="450" y="406">- Mapas, semillas y POIs</text>
@@ -107,17 +107,17 @@
     <text x="864" y="270" fill="#8fc2ff" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">P1 · NUEVO FOCO</text>
 
     <g font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#c9d6e2">
-      <text x="826" y="306">- Moodles, heridas y profesiones</text>
+      <text x="826" y="306">- Moodles, heridas e infección</text>
       <text x="826" y="331">- Crafteo, loot y clima</text>
       <text x="826" y="356">- Muros: madera, piedra y metal</text>
       <text x="826" y="381">- Tótem, permisos y mantenimiento</text>
-      <text x="826" y="406">- Jefes, especiales y asedios</text>
+      <text x="826" y="406">✓ Especiales, IA de ruido y oleadas</text>
       <text x="826" y="431">- Mundo destructible y animaciones</text>
     </g>
     <rect x="826" y="464" width="120" height="28" rx="14" fill="#172d46" stroke="#31567d"/>
     <text x="886" y="483" text-anchor="middle" fill="#8fc2ff" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">SOLO + CO-OP</text>
     <rect x="956" y="464" width="164" height="28" rx="14" fill="#172d46" stroke="#31567d"/>
-    <text x="1038" y="483" text-anchor="middle" fill="#8fc2ff" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">PZ + RUST</text>
+    <text x="1038" y="483" text-anchor="middle" fill="#8fc2ff" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">PZ + DAYZ + RUST</text>
     <text x="826" y="526" fill="#7e93a4" font-family="Segoe UI, Arial, sans-serif" font-size="11">DoD: muros y supervivencia son el corazón del juego.</text>
   </g>
 
@@ -134,7 +134,7 @@
       <text x="1202" y="306">- Campaña de 3 actos y diálogos</text>
       <text x="1202" y="331">- Facciones, eventos y finales</text>
       <text x="1202" y="356">- XL en Worker y streaming</text>
-      <text x="1202" y="381">- Reconexión, predicción y delta</text>
+      <text x="1202" y="381">- Chat, emotes, lobby y reconexión</text>
       <text x="1202" y="406">- Meta, logros y semillas diarias</text>
       <text x="1202" y="431">- Pulido, PWA y release</text>
     </g>

@@ -25,7 +25,7 @@
 
 El proyecto combina un render 3D ligero con sistemas de juego clásicos: pathfinding por flow field, muros destructibles, recursos, un ciclo de velas de Bitcoin con datos públicos o modo demo y cooperativo P2P para hasta cuatro jugadores.
 
-La dirección de diseño toma la supervivencia sistémica de Project Zomboid (moodles, heridas, profesiones y crafteo) y la construcción de fortalezas de Rust (materiales, integridad, permisos y mantenimiento), adaptadas a runs cortas de tres velas y al estilo low-poly.
+La dirección de diseño toma la supervivencia sistémica de Project Zomboid (moodles, heridas, profesiones y crafteo), la construcción de fortalezas de Rust (materiales, integridad, permisos y mantenimiento) y la presión de los infectados de DayZ (ruido, aggro por vista, infectados militares y eventos), adaptadas a runs cortas de tres velas y al estilo low-poly.
 
 La versión publicada es un **runtime autocontenido** en `muros-3d/index.html`: incluye el motor, la interfaz, los modelos GLB en base64 y la lógica del juego. La carpeta `muros-3d/src/` conserva módulos TypeScript del proceso de refactorización.
 
@@ -68,6 +68,8 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Supervivencia | Vida, hambre, velocidad temporal al comer, niveles cada 5 minutos y muerte permanente de la partida. |
 | Muros dibujables | Traza líneas con el ratón o coloca bloques con la rueda. Cada bloque cuesta madera y los zombis lo rompen a golpes. |
 | Horda adaptativa | La capacidad de zombis crece con el tiempo y se ajusta al rendimiento del jugador: presión cuando va bien, respiro cuando va justo. |
+| Zombis variados | Caminante, corredor, bruto, soldado armado, escupidor, chillón y blindado, cada uno con color, tamaño, vida, daño y equipo propios. En la última vela aparece un jefe final: **El Muro** o **La Ballena**. |
+| Oleadas dirigidas | Marea, cacería, asedio, patrulla armada y La Horda en tres fases, con composición propia, aviso en pantalla y escala de dificultad. |
 | Flow field | Los zombis calculan rutas hacia el superviviente más cercano evitando árboles y muros, y penalizando los desniveles. |
 | Armas | Palos balísticos con perforación y onda al caer, o pistola hitscan con cargador y recarga. |
 | Terreno procedural | Cordilleras repartidas por el mapa, picos con nieve, laderas de roca y zona central despejada. |
@@ -79,7 +81,7 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Objetivo de run | Sobrevive 3 velas; cada cambio suelta un suministro y al completar la tercera se gana la partida. |
 | Refugio | Casa desbloqueable a los 10 minutos por 500 de madera, con reparación y protección real. |
 | Audio procedural | Ambiente, música y efectos generados con WebAudio; volumen general, música y efectos, y silencio persistente. |
-| Cooperativo | Salas privadas por nombre y contraseña, lobby y hasta 4 jugadores con anfitrión autoritativo. |
+| Cooperativo | Salas privadas por nombre y contraseña, lobby con estado listo y configuración de mapa/dificultad, ping, chat de equipo, emotes, avisos rápidos y hasta 4 jugadores con anfitrión autoritativo. |
 | Mapas | Pequeño, Grande y XL con generación por chunks y seguimiento de cámara. |
 | Monitor de rendimiento | Overlay opcional con FPS, milisegundos, draw calls, triángulos y chunks activos. |
 
@@ -132,6 +134,8 @@ flowchart TD
 
 La arquitectura es **host-authoritative** en cooperativo: el anfitrión simula zombis, muros, recursos, perro, casa y suministros; los invitados envían intenciones (`dir`, `build`, `throw`, `pick`, `feedDog`) y reciben snapshots con el estado autoritativo.
 
+El **chat y los emotes** viajan como eventos (`chat`, `emote` y `sys`): el invitado los envía al anfitrión, este valida y limita su frecuencia y los reemite a toda la sala. El texto se limpia, se recorta a 80 caracteres y se muestra con burbuja sobre el personaje.
+
 ```mermaid
 sequenceDiagram
     participant H as Anfitrion
@@ -144,6 +148,8 @@ sequenceDiagram
         H->>G: state (jugadores, zombis, recursos, perro, casa)
     end
     G->>H: dir / build / throw / pick / feedDog
+    G->>H: chat / emote
+    H->>G: chat / emote / sys (a todos)
     H->>H: valida y simula
     H->>G: state actualizado
 ```
@@ -201,7 +207,27 @@ sequenceDiagram
 - Se pueden dibujar trazos libres, líneas rectas o colocar bloques con la rueda.
 - Los zombis atacan muros cuando su ruta queda bloqueada.
 - La horda se adapta: si el jugador rinde bien, sube la capacidad; si va justo, se relaja.
-- Los choques rápidos entre zombis pueden hacer daño en cadena.
+- Los choques rápidos entre zombis pueden hacer daño en cadena y la separación evita que se apilen.
+
+**Tipos de infectado**
+
+| Tipo | Color | Rasgos | Aparición |
+| --- | --- | --- | --- |
+| Caminante | Verde claro | Equilibrado; presión base y 9 de daño por segundo a muros. | Marea y cacería |
+| Corredor | Verde lima | Rápido y frágil; alcanza al jugador y castiga muros a 7/s. | Cacería |
+| Bruto | Verde oscuro | Lento, mucha vida y daño; castiga muros a 16/s. | Asedio |
+| Soldado | Verde oliva | Casco, chaleco y pistola; detecta a 22 m y dispara entre 3,2 y 11 m. | Patrulla armada pasados ~100 s |
+
+**IA y oleadas**
+
+- La vista usa línea de visión por rejilla: muros y árboles bloquean la detección.
+- El ruido atrae: disparos (18 m), palos (10 m), tala (8 m), construcción (7 m) y ladridos (9 m). El zombi investiga el último punto y recuerda al objetivo 2,6 s. El grito del chillón alerta a todos los infectados en 18 m.
+- Sin objetivo deambulan por el mapa; los corredores animan con `Run` y el resto con `Walk`.
+- Las oleadas se anuncian en pantalla y alternan **Marea**, **Cacería**, **Asedio**, **Patrulla armada** y **La Horda** cada cinco oleadas, cada una con su composición. La Horda es un evento de tres fases: **avanzadilla** de caminantes y corredores, **asedio** con brutos, blindados y escupidores, y **estampida final** con soldados, chillones y el resto de la horda.
+- Cada composición elige su punto de aparición: frente amplio, dos flancos, cerco a la casa, patrulla única o cerco completo.
+- El director acorta el intervalo entre oleadas y aumenta el número con el tiempo; el soldado entra pasada la primera fase y el escupidor, el chillón y el blindado se suman con la partida avanzada y en La Horda tardía.
+- Las animaciones GLB cubren caminar, correr, reposo, ataque, daño y muerte, y se sincronizan en cooperativo.
+
 
 ### Perro compañero
 
@@ -274,10 +300,15 @@ stateDiagram-v2
 
 - Salas privadas con nombre y contraseña; hasta 4 jugadores.
 - Lobby con anfitrión, invitados y botón de inicio.
-- El anfitrión decide pausa, dificultad y mapa.
+- **Estado listo** por jugador en la sala de espera; el anfitrión ve cuántos están preparados antes de comenzar.
+- El anfitrión elige **mapa y dificultad en el lobby**; la configuración se comparte con los invitados y se aplica al iniciar.
 - El estado del perro, terreno, horda, muros, casa y suministros viaja por snapshots.
 - Los palos lanzados pueden herir a otros jugadores: fuego amigo activado.
 - Indicador minimalista arriba en pantalla con latencia en ms y estabilidad de la conexión (estable, irregular o inestable).
+- **Chat de equipo** con Enter, mensajes limitados a 80 caracteres y burbuja sobre el personaje.
+- **Emotes** de saludo, sí, no y ánimo con clips GLB disponibles (`Working`, `Jump`, `Punch`), gestos de cabeza procedurales para sí/no y atajos Z/X/C/G.
+- **Avisos rápidos** de ayuda y zombis con H, 🆘 y 🧟, reenviados por el anfitrión a toda la sala.
+- El anfitrión valida y limita la frecuencia de chat y emotes; los mensajes de sistema avisan de conexiones y salidas.
 
 ## Controles
 
@@ -293,6 +324,9 @@ stateDiagram-v2
 | Dar de comer al perro | Botón del perro o clic sobre él | Igual |
 | Modo vista | <kbd>V</kbd> | <kbd>V</kbd> |
 | Pausa | <kbd>Esc</kbd> o <kbd>P</kbd> | <kbd>Esc</kbd> o <kbd>P</kbd> |
+| Chat de equipo | <kbd>Enter</kbd> para escribir | Igual |
+| Emotes | <kbd>Z</kbd> saludar · <kbd>X</kbd> sí · <kbd>C</kbd> no · <kbd>G</kbd> ánimo | Igual |
+| Aviso rápido | <kbd>H</kbd> pedir ayuda | Igual |
 
 Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje de la portada o de la pausa.
 
@@ -304,7 +338,7 @@ Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje 
 - **Controles remapeables** y esquemas nuevo, clásico o personalizado.
 - **Subtítulos de eventos**: los avisos de suministro, nivel, casa, perro y victoria/derrota se muestran como texto legible.
 - **Audio**: mezclador general/música/efectos y silencio persistente.
-- Las preferencias se guardan en `muros-prefs` v2 (audio, controles, idioma, mapa, nombre, tutorial y accesibilidad) y el progreso en `muros-progress` (récords y victorias).
+- Las preferencias se guardan en `muros-prefs` v2 (audio, controles, idioma, mapa, nombre, tutorial y accesibilidad) y el progreso en `muros-progress` (récords y victorias por dificultad y mapa).
 
 ## Mapas y rendimiento
 
@@ -382,6 +416,7 @@ Pendiente de ejecución manual: requiere navegador y GPU reales; no se puede med
 | Solitario: inicio, victoria, derrota y reinicio | Pendiente | Pendiente | Pendiente |
 | Cooperativo 2 jugadores con latencia moderada | Pendiente | Pendiente | Pendiente |
 | Cooperativo 4 jugadores y cierre del anfitrión | Pendiente | Pendiente | Pendiente |
+| Cooperativo: lobby listo, chat, emotes, avisos y límites | Pendiente | Pendiente | Pendiente |
 | Ajustes: escala, contraste, movimiento y audio | Pendiente | — | — |
 | Táctil y ventanas estrechas | Pendiente | — | — |
 | Navegadores: Chrome, Edge, Firefox y Safari | Pendiente | Pendiente | Pendiente |
@@ -468,7 +503,7 @@ La validación de frame rate final debe hacerse en el navegador con `?perf=1`, p
 
 Este roadmap es la guía viva del proyecto. La regla principal es **cerrar una fase antes de abrir la siguiente**, salvo dependencias técnicas que se puedan preparar en paralelo. Cada fase incluye objetivos, tareas, criterios de aceptación y notas para solitario y cooperativo.
 
-La dirección a partir de la Fase 4 es clara: **supervivencia sistémica inspirada en Project Zomboid** y **construcción de fortalezas inspirada en Rust**, dentro de un runtime low-poly en Three.js y con los muros como centro del progreso. No se busca simular PZ al 100 %: se toman sus ideas legibles (moodles, heridas, profesiones, crafteo, mundo en declive) y se adaptan a runs de 3 velas.
+La dirección a partir de la Fase 4 es clara: **supervivencia sistémica inspirada en Project Zomboid**, **infección y aggro inspirados en DayZ** y **construcción de fortalezas inspirada en Rust**, dentro de un runtime low-poly en Three.js y con los muros como centro del progreso. No se busca simular PZ ni DayZ al 100 %: se toman sus ideas legibles (moodles, heridas, profesiones, crafteo, mundo en declive, ruido, infectados armados y eventos) y se adaptan a runs de 3 velas.
 
 Las Fases 4 y 5 pueden tener prototipos técnicos en paralelo, pero se consideran cerradas solo al cumplir su definición de hecho.
 
@@ -490,6 +525,21 @@ Estados: **Hecho**, **Parcial**, **Pendiente**, **Futuro**. Prioridades: **P0** 
 | Loot y puntos de interés | Casas, tienda, clínica y comisaría con tablas de botín. |
 | Radio, TV y notas | Narrativa ambiental, pistas y avisos de eventos durante las velas. |
 
+**DayZ — infección, ruido y mundo hostil**
+
+| Idea original | Adaptación a Muros y Ballenas |
+| --- | --- |
+| Infectados que se alertan por vista y sonido y persiguen | Aggro por línea de visión y ruido, memoria breve del último avistamiento, investigación y deambular. **Implementado.** |
+| Disparos y armas ruidosas atraen hordas; los supresores atraen menos | Disparar, talar, construir y los ladridos generan ruido con radio propio; los supresores quedan para más adelante. **Implementado el ruido.** |
+| Infectados militares con chaleco, casco y arma | Soldado con equipo y pistola que aparece pasada la primera fase de la partida. **Implementado.** |
+| Variedad de infectados por entorno | Siete tipos con tintes, gear y reglas propias: caminante, corredor, bruto, soldado, escupidor, chillón y blindado. **Implementado.** |
+| Heridas, sangrado y condición de ropa y armas | Vendajes, desinfectante y deterioro de equipo en la Fase 4. |
+| Infección por heridas mal tratadas, no por mordisco | Riesgo de infección al curar mal una herida, con aviso, fiebre y tratamiento. |
+| Estamina, peso y temperatura | Resistencia al correr, peso del inventario y frío por bioma en la Fase 4. |
+| CLE y eventos dinámicos: helicópteros, convoyes y zonas militares | Tablas de botín por POI y eventos anunciados por radio en las Fases 3 y 7. |
+| Construcción de bases y reparación de ruinas | Muros por materiales, tótem de refugio y mantenimiento en la Fase 5. |
+| Día/noche y clima dinámico | Ciclo de luz y tormentas que cambian la visibilidad y el comportamiento de los infectados en la Fase 4. |
+
 **Rust — construcción y asedio**
 
 | Idea original | Adaptación a Muros y Ballenas |
@@ -504,7 +554,7 @@ Estados: **Hecho**, **Parcial**, **Pendiente**, **Futuro**. Prioridades: **P0** 
 
 **Fuera de alcance por ahora:** vehículos, ciudad enorme, NPCs simulados al detalle, armas de fuego realistas, PvP con explosivos y servidores masivos. Se prioriza que cada sistema se lea en pantalla y quepa en el presupuesto low-poly.
 
-Referencias: [Project Zomboid Build 42](https://projectzomboid.com/blog/features-overview-build-42-20/) · [PZwiki Survival Guide](https://pzwiki.net/wiki/Survival_Guide) · [Rust Base Building Guide](https://rustly.com/guides/rust-base-building-guide/). Las cifras de Rust cambian con los parches: aquí se usan como inspiración de diseño, no como valores finales.
+Referencias: [Project Zomboid Build 42](https://projectzomboid.com/blog/features-overview-build-42-20/) · [PZwiki Survival Guide](https://pzwiki.net/wiki/Survival_Guide) · [DayZ Infected Wiki](https://dayz.fandom.com/wiki/Infected) · [DayZ Update 1.29 y plan 2026](https://dayz.com/article/game-update/DayZ-Update-129) · [Rust Base Building Guide](https://rustly.com/guides/rust-base-building-guide/). Las cifras de DayZ y Rust cambian con los parches: aquí se usan como inspiración de diseño, no como valores finales.
 
 ### Resumen de fases
 
@@ -516,7 +566,7 @@ Referencias: [Project Zomboid Build 42](https://projectzomboid.com/blog/features
 | 3. Mundo y mapas | Biomas, más mapas, semillas, POIs y mejor terreno | Foco principal | Mismo mundo para todos | P1-P2 | Parcial |
 | 4. Supervivencia profunda | Moodles, heridas, profesiones, crafteo, loot y clima | Foco principal | Estados compartidos | P1 | Pendiente |
 | 5. Construcción y fortalezas | Materiales, piezas, integridad, permisos, mantenimiento y asedios | Foco principal | Permisos compartidos | P1 | Pendiente |
-| 6. Personajes, jefes y destrucción | Nuevos supervivientes, especiales, jefes, mundo roto y animaciones | Foco principal | Contenido compartido | P1 | Pendiente |
+| 6. Personajes, jefes y destrucción | Nuevos supervivientes, especiales, jefes, mundo roto y animaciones | Foco principal | Contenido compartido | P1 | Parcial |
 | 7. Historia, diálogos y mundo vivo | Campaña por velas, NPCs, facciones, eventos y finales | Foco principal | Historia compartida | P2 | Pendiente |
 | 8. XL y rendimiento | Worker, streaming, pooling, batching y presupuestos | Base compartida | Snapshots optimizados | P1 | Parcial |
 | 9. Cooperativo robusto | Reconexión, predicción, delta y validación | Paridad | Foco principal | P2 | Parcial |
@@ -530,6 +580,11 @@ Lo que ya existe y sirve como base:
 - [x] Terreno procedural con cordilleras repartidas, esquinas aleatorias, colores geológicos y LOD por chunks.
 - [x] Superviviente, hambre, niveles, árboles, madera, comida, munición y palos recogibles.
 - [x] Horda adaptativa con flow field, colisiones y muros destructibles.
+- [x] Cuatro tipos de zombi (caminante, corredor, bruto y soldado armado) con color y equipo propios.
+- [x] Jefes de prueba **El Muro** y **La Ballena**: aparecen al empezar la última vela (uno de los dos por partida). El Muro aplasta el suelo, carga rompiendo muros y se enfurece al 50 %; la Ballena sobrevuela los muros, bombardea desde el aire con daño en área, destruye muros y casa, y también se enfurece al 50 %. Ambos anuncian su llegada en cooperativo.
+- [x] IA de infectados con vista, ruido, memoria del objetivo, deambular y separación.
+- [x] Oleadas dirigidas (marea, cacería, asedio, patrulla armada y La Horda) con anuncio, puntos de aparición y dificultad creciente.
+- [x] Animaciones GLB de ataque, daño y muerte de zombi, sincronizadas en cooperativo.
 - [x] Armas de palos y pistola con recarga.
 - [x] Perro compañero con seguimiento, ataque, alimentación, daño, muerte y HUD.
 - [x] Hogueras voxel con luz y partículas.
@@ -537,8 +592,11 @@ Lo que ya existe y sirve como base:
 - [x] Casa refugio, reparación y protección.
 - [x] Cooperativo P2P base para 4 jugadores con anfitrión autoritativo.
 - [x] Indicador de ping y estabilidad de conexión durante el cooperativo.
+- [x] Chat de equipo, emotes con animación y avisos rápidos con burbujas sobre el personaje.
+- [x] Lobby con estado listo, configuración de mapa/dificultad y avisos de sistema al conectar o salir.
 - [x] Audio procedural con mezclador de volumen, música, efectos y silencio persistente.
 - [x] Objetivo de run de 3 velas con victoria, derrota y resumen de estadísticas.
+- [x] Resumen de resultados con tiempo, velas, oleadas, zombis, nivel, recursos, perro, dificultad, mapa, récord y victorias.
 - [x] Tutorial contextual de primera partida (madera, muros y objetivo) con opción de reinicio.
 - [x] Accesibilidad base: escala de interfaz, reducir movimiento, alto contraste y avisos legibles.
 - [x] Preferencias y progreso separados en `muros-prefs` v2 y `muros-progress`, con migración de ajustes, audio, controles, idioma, mapa, tutorial y récords.
@@ -588,14 +646,14 @@ Lo que falta para considerarlo un juego completo:
 
 - [x] Estructurar la run en **tres actos** ligados a velas o hitos, con dificultad creciente (primera versión: cada vela es un acto y la dificultad escala con el tiempo).
 - [x] Añadir un **objetivo final**: sobrevivir a 3 velas (primera versión: el cambio de vela suelta suministros y la tercera cierra la run con victoria).
-- [ ] Añadir **pantalla de resultados** completa con desbloqueos. Base integrada: tiempo, kills, recursos, nivel y estado del perro.
+- [x] Ampliar la **pantalla de resultados** con tiempo, velas, oleadas, kills, recursos, nivel, perro, dificultad, mapa, récord y victorias. Los desbloqueos quedan para la Fase 10.
 - [x] Implementar **victoria y derrota** con reinicio rápido y resumen de progreso.
-- [ ] Añadir un **élite o jefe** de final de run con patrón propio.
+- [x] Añadir un **élite o jefe** de final de run con patrón propio (El Muro: golpe sísmico, carga destructora; La Ballena: asedio aéreo con bombas que rompen muros; ambos se enfurecen al 50 %).
 - [ ] Equilibrar hambre, madera, palos, munición, curación y presión de la horda.
 - [ ] Validar la **curva de dificultad** en Fácil, Medio y Difícil con varias partidas.
 - [x] Integrar el **tutorial** dentro del primer acto, sin menús separados innecesarios.
-- [ ] Añadir **guardado de progreso meta** separado de la run.
-- [ ] Añadir **estadísticas locales** y mejores marcas por dificultad y mapa.
+- [x] Añadir **guardado de progreso meta** separado de la run (mejor tiempo y victorias por dificultad y mapa en `muros-progress`).
+- [x] Añadir **estadísticas locales**: récord y victorias por cada combinación de dificultad y mapa, visibles en la tarjeta de resultados.
 
 **Definición de hecho:** se puede jugar una run de principio a fin, ganar o perder con claridad, entender por qué y volver a intentarlo con una estrategia distinta.
 
@@ -609,7 +667,7 @@ Lo que falta para considerarlo un juego completo:
 | Categoría | Assets necesarios | Prioridad |
 | --- | --- | --- |
 | Personajes | Variantes del chico, colores y animaciones de idle, carrera, daño y muerte | P1 |
-| Zombis | Caminante, corredor, bruto y una variante especial | P1 |
+| Zombis | Siete tipos con color, tamaño y gear propios (base jugable); pendientes variantes por bioma | P1 |
 | Perro | Dos o tres razas o skins, animaciones de ataque, alerta y muerte | P1 |
 | Entorno | Árboles, rocas, hogueras, ruinas, campamentos y huesos de ballena | P1 |
 | Biomas | Pradera, bosque, roca/nieve y costa | P2 |
@@ -621,7 +679,7 @@ Lo que falta para considerarlo un juego completo:
 Tareas:
 
 - [x] Crear la guía visual y el registro de licencias.
-- [ ] Modelar y animar las variantes de personajes y zombis.
+- [ ] Modelar y animar las variantes de personajes y zombis (los cuatro tipos de zombi ya tienen gear y clips base).
 - [ ] Añadir al menos dos variantes de perro y sus animaciones.
 - [ ] Crear un set de props de entorno reutilizables.
 - [ ] Añadir un hito visual: **esqueleto de ballena** como punto de interés.
@@ -697,10 +755,14 @@ Tareas:
 **Objetivo:** subir la variedad y el espectáculo sin salir del low-poly ni romper el rendimiento.
 
 - [ ] Añadir **nuevos supervivientes** (4–6) con modelo o skin propia, habilidad pasiva y línea de presentación.
-- [ ] Añadir **zombis especiales**: corredor, bruto, escupidor, chillón y blindado, con reglas de aparición y contadores claros.
-- [ ] Diseñar **jefes grandes**: El Muro (bruto que rompe bases), La Ballena (asedio a distancia) y La Horda (evento de tres fases), con ataques telegrafiados.
+- [x] Base de **zombis especiales**: caminante, corredor, bruto y soldado armado con color, equipo y reglas de aparición propios.
+- [x] Añadir **escupidor, chillón y blindado**: escupido ácido telegrafiado con daño en área, grito que alerta a la horda en 18 m y armadura que resiste palos y perro pero cae ante las balas.
+- [x] **Director de oleadas** con cinco composiciones (marea, cacería, asedio, patrulla armada y La Horda) y anuncio en pantalla. La Horda se despliega en tres fases con pausa entre oleadas.
+- [x] Dos **jefes grandes** alternativos en la última vela: **El Muro**, bruto que rompe bases con golpe sísmico en área, carga destructora y enfurecimiento al 50 %; y **La Ballena**, asedio aéreo que sobrevuela muros, lanza bombas de área que destruyen muros y casa, y se enfurece al 50 %.
+- [x] **Jefe de evento La Horda** en tres fases: avanzadilla, asedio y estampida final, con avisos propios, oleadas en pausa durante el evento y reanudación del ritmo al terminar.
 - [ ] Añadir **mundo destructible**: muros, puertas, props, árboles y casas; cráteres, escombros y colapsos.
-- [ ] Mejorar **animaciones**: clips GLB para ataque, daño, muerte, construcción, alimentación y perro, con transiciones cortas.
+- [x] Mejorar las **animaciones de zombi**: clips GLB de caminar, correr, reposo, ataque, daño y muerte.
+- [ ] Extender las animaciones a construcción, alimentación, supervivientes y perro, con transiciones cortas.
 - [ ] Pulir **impacto y cámara**: sangre low-poly, polvo, escombros y sacudidas opcionales.
 - [ ] Añadir **sonido de criaturas y jefes**: rugidos, pasos pesados y música por fase.
 - [ ] Medir el presupuesto de cada enemigo y jefe en los tres mapas.
@@ -786,11 +848,11 @@ Tareas:
 - [ ] Implementar snapshots delta y cuantización de posiciones.
 - [ ] Añadir área de interés para no enviar todo el mapa XL.
 - [ ] Validar todas las órdenes de invitados en el anfitrión.
-- [ ] Añadir límites de frecuencia y protección básica contra spam.
+- [x] Límites de frecuencia y validación básica en chat y emotes; falta extenderlos al resto de órdenes.
 - [ ] Sincronizar tutorial, pausa, victoria y derrota.
 - [ ] Definir propiedad y comportamiento del perro con varios jugadores.
-- [ ] Añadir ping, chat rápido o marcadores de comunicación.
-- [ ] Añadir lobby con estado listo y cambio de mapa/dificultad.
+- [x] Añadir ping, chat de texto, emotes y avisos rápidos de equipo.
+- [x] Lobby con estado listo, cambio de mapa y dificultad desde la sala.
 - [ ] Probar 2 y 4 jugadores con latencia, pérdida de paquetes y cierre de host.
 - [ ] Decidir si se necesita relay o servidor dedicado opcional.
 
@@ -837,12 +899,12 @@ Tareas:
 ### Backlog priorizado
 
 1. **P0 — Medir la línea base de rendimiento en navegador** (preferencias y progreso ya separados).
-2. **P1 — Fase 1 completa:** resultados, jefe de prueba y balance.
+2. **P1 — Fase 1 completa:** resultados, jefes y balance.
 3. **P1 — Fases 2–3:** assets base, esqueleto de ballena, biomas, POIs y semillas.
 4. **P1 — Fase 5:** prototipo de construcción por materiales, piezas e integridad (identidad del juego).
 5. **P1 — Fase 4:** moodles, heridas, profesiones y crafteo por estaciones.
 6. **P1 — Fase 4:** loot, clima, apagones y ruido.
-7. **P1 — Fase 6:** especiales, jefe de prueba, mundo destructible y animaciones.
+7. **P1 — Fase 6:** especiales, jefes, mundo destructible y animaciones.
 8. **P2 — Fase 7:** campaña de 3 actos, diálogos, facciones y finales.
 9. **P2 — Fases 8–9:** XL en Worker, pooling, reconexión y snapshots delta.
 10. **P2 — Fase 10:** meta, logros, accesibilidad final y lanzamiento.
@@ -893,8 +955,8 @@ Tareas:
 ### Próximos cinco pasos
 
 - [ ] Medir la línea base de rendimiento en navegador; preferencias y progreso ya separados.
-- [ ] Terminar Fase 1: pantalla de resultados completa, jefe de prueba y balance.
-- [ ] Completar Fases 2–3: assets base, esqueleto de ballena, biomas, POIs y semillas.
+- [ ] Terminar Fase 1: balance y curva de dificultad.
+- [ ] Completar Fases 2–3: esqueleto de ballena, biomas, POIs y semillas.
 - [ ] Prototipo de Fase 5: construcción por materiales, piezas e integridad (identidad del juego).
 - [ ] Prototipo de Fase 4: moodles, heridas, profesiones y crafteo por estaciones.
 
