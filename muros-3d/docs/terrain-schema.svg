@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" width="1400" height="820" role="img" aria-labelledby="title desc">
+  <title id="title">Esquema de generacion procedural del terreno</title>
+  <desc id="desc">Mapa cuadrado con cordilleras repartidas, esquinas aleatorias, zona central despejada y anillos de nivel de detalle.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1218"/>
+      <stop offset="1" stop-color="#101f27"/>
+    </linearGradient>
+    <linearGradient id="map" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d342c"/>
+      <stop offset="1" stop-color="#14251f"/>
+    </linearGradient>
+    <linearGradient id="peak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aebbc4"/>
+      <stop offset="0.55" stop-color="#6e7d88"/>
+      <stop offset="1" stop-color="#3e4c57"/>
+    </linearGradient>
+    <linearGradient id="peak2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f9da8"/>
+      <stop offset="1" stop-color="#35434e"/>
+    </linearGradient>
+    <radialGradient id="clear" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7ee0b0" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#7ee0b0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#9ec7b6" stroke-opacity="0.10" stroke-width="1"/>
+    </pattern>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1.1" fill="#9ec7d4" opacity="0.08"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="1400" height="820" fill="url(#bg)"/>
+  <rect width="1400" height="820" fill="url(#dots)"/>
+
+  <text x="52" y="58" fill="#7fd8c8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="4">SISTEMA DE TERRENO</text>
+  <text x="50" y="106" fill="#f2f6f8" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="800">Generación procedural por partida</text>
+  <text x="52" y="136" fill="#9fb7c2" font-family="Segoe UI, Arial, sans-serif" font-size="16">Cordilleras repartidas, esquinas aleatorias y LOD por chunks de 16 celdas.</text>
+
+  <!-- map panel -->
+  <rect x="48" y="168" width="680" height="590" rx="18" fill="#0d1a21" stroke="#24414a"/>
+  <text x="76" y="203" fill="#cfe3e7" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">MAPA CUADRADO · VISTA GENERAL</text>
+  <rect x="112" y="226" width="104" height="26" rx="13" fill="#12252b" stroke="#2f5a62"/>
+  <text x="164" y="244" text-anchor="middle" fill="#89d8c9" font-family="Consolas, monospace" font-size="12" font-weight="700">seed 0x6A09E667</text>
+
+  <g>
+    <rect x="112" y="278" width="520" height="440" rx="10" fill="url(#map)"/>
+    <rect x="112" y="278" width="520" height="440" rx="10" fill="url(#grid)"/>
+    <circle cx="372" cy="498" r="120" fill="url(#clear)"/>
+    <circle cx="372" cy="498" r="52" fill="#204537" stroke="#7ee0b0" stroke-width="1.4" stroke-dasharray="4 5"/>
+    <text x="372" y="494" text-anchor="middle" fill="#a9f0cd" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">ZONA DE</text>
+    <text x="372" y="509" text-anchor="middle" fill="#a9f0cd" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">APARICIÓN</text>
+
+    <!-- LOD rings -->
+    <rect x="212" y="358" width="320" height="280" rx="12" fill="none" stroke="#f2a134" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="8 7"/>
+    <rect x="112" y="278" width="520" height="440" rx="10" fill="none" stroke="#5a8c98" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="2 7"/>
+    <text x="380" y="349" fill="#ffc46b" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">LOD 1</text>
+    <text x="590" y="330" fill="#83b8c3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">LOD 2</text>
+
+    <!-- chunks -->
+    <g stroke="#8dc8b4" stroke-opacity="0.14" stroke-width="1">
+      <path d="M 242 278 V 718 M 372 278 V 718 M 502 278 V 718"/>
+      <path d="M 112 408 H 632 M 112 538 H 632 M 112 668 H 632"/>
+    </g>
+
+    <!-- mountain clusters, distributed -->
+    <g>
+      <polygon points="170,390 214,334 246,370 278,318 314,382 246,404" fill="url(#peak)"/>
+      <polygon points="214,334 238,368 214,382 196,364" fill="#e8f1f5"/>
+      <polygon points="278,318 298,350 278,362 262,346" fill="#dce8ee"/>
+    </g>
+    <g>
+      <polygon points="468,356 510,304 540,342 578,296 606,350 540,376" fill="url(#peak2)"/>
+      <polygon points="510,304 532,336 510,350 492,332" fill="#dfeaf0"/>
+      <polygon points="578,296 596,324 578,336 562,320" fill="#cddde5"/>
+    </g>
+    <g>
+      <polygon points="190,586 232,532 266,568 294,526 326,578 254,602" fill="url(#peak2)"/>
+      <polygon points="232,532 254,562 232,578 214,558" fill="#d5e4eb"/>
+      <polygon points="294,526 312,554 294,568 278,550" fill="#c3d5df"/>
+    </g>
+    <g>
+      <polygon points="486,628 522,584 548,612 574,582 602,622 548,642" fill="url(#peak)"/>
+      <polygon points="522,584 540,610 522,620 508,606" fill="#e4eff4"/>
+      <polygon points="574,582 590,604 574,614 560,602" fill="#d0e0e8"/>
+    </g>
+    <g>
+      <polygon points="360,318 384,286 402,308 420,292 438,318 400,330" fill="#53636f"/>
+      <polygon points="384,286 396,304 384,312 374,302" fill="#d8e5eb"/>
+    </g>
+
+    <!-- corner markers -->
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">
+      <rect x="118" y="286" width="82" height="22" rx="11" fill="#102a24" stroke="#5fbf8b"/>
+      <text x="159" y="301" text-anchor="middle" fill="#9de8bd">esquina libre</text>
+      <rect x="530" y="286" width="94" height="22" rx="11" fill="#2b2113" stroke="#d89a45"/>
+      <text x="577" y="301" text-anchor="middle" fill="#ffcb7d">esquina monte</text>
+      <rect x="118" y="690" width="82" height="22" rx="11" fill="#102a24" stroke="#5fbf8b"/>
+      <text x="159" y="705" text-anchor="middle" fill="#9de8bd">esquina libre</text>
+      <rect x="534" y="690" width="90" height="22" rx="11" fill="#102a24" stroke="#5fbf8b"/>
+      <text x="579" y="705" text-anchor="middle" fill="#9de8bd">esquina libre</text>
+    </g>
+
+    <!-- legend -->
+    <g transform="translate(118,608)" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">
+      <rect x="0" y="0" width="142" height="24" rx="8" fill="#0f1d23" opacity="0.88"/>
+      <rect x="9" y="7" width="10" height="10" fill="#6e7d88"/>
+      <text x="26" y="16" fill="#c8d6dc">cordillera</text>
+      <rect x="98" y="7" width="10" height="10" fill="#204537" stroke="#7ee0b0"/>
+      <text x="114" y="16" fill="#c8d6dc">centro</text>
+    </g>
+  </g>
+
+  <text x="112" y="746" fill="#7e98a4" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Cada partida sortea posiciones y orientaciones. No hay montañas fijas en las esquinas.</text>
+
+  <!-- right pipeline -->
+  <rect x="758" y="168" width="594" height="590" rx="18" fill="#0d1a21" stroke="#24414a"/>
+  <text x="788" y="204" fill="#cfe3e7" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">PIPELINE DE GENERACIÓN</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <g>
+      <rect x="788" y="228" width="534" height="74" rx="13" fill="#102129" stroke="#244650"/>
+      <circle cx="818" cy="265" r="15" fill="#1f4a44"/>
+      <text x="818" y="270" text-anchor="middle" fill="#8fe0cf" font-size="13" font-weight="800">1</text>
+      <text x="846" y="258" fill="#e9f1f3" font-size="15" font-weight="700">Semilla aleatoria</text>
+      <text x="846" y="280" fill="#9fb7c2" font-size="12.5">Se comparte en cooperativo para generar el mismo mundo.</text>
+    </g>
+    <g>
+      <rect x="788" y="314" width="534" height="74" rx="13" fill="#102129" stroke="#244650"/>
+      <circle cx="818" cy="351" r="15" fill="#1f4a44"/>
+      <text x="818" y="356" text-anchor="middle" fill="#8fe0cf" font-size="13" font-weight="800">2</text>
+      <text x="846" y="344" fill="#e9f1f3" font-size="15" font-weight="700">Campo de altura</text>
+      <text x="846" y="366" fill="#9fb7c2" font-size="12.5">4 muestras por celda en pequeño; 2 en grande y XL.</text>
+    </g>
+    <g>
+      <rect x="788" y="400" width="534" height="74" rx="13" fill="#102129" stroke="#244650"/>
+      <circle cx="818" cy="437" r="15" fill="#1f4a44"/>
+      <text x="818" y="442" text-anchor="middle" fill="#8fe0cf" font-size="13" font-weight="800">3</text>
+      <text x="846" y="430" fill="#e9f1f3" font-size="15" font-weight="700">Cordilleras elípticas y crestas</text>
+      <text x="846" y="452" fill="#9fb7c2" font-size="12.5">Ruido ridged multiescala, picos dentados y laderas variables.</text>
+    </g>
+    <g>
+      <rect x="788" y="486" width="534" height="74" rx="13" fill="#102129" stroke="#244650"/>
+      <circle cx="818" cy="523" r="15" fill="#1f4a44"/>
+      <text x="818" y="528" text-anchor="middle" fill="#8fe0cf" font-size="13" font-weight="800">4</text>
+      <text x="846" y="516" fill="#e9f1f3" font-size="15" font-weight="700">Máscara central</text>
+      <text x="846" y="538" fill="#9fb7c2" font-size="12.5">El punto de aparición queda despejado; sin esquinas fijas.</text>
+    </g>
+    <g>
+      <rect x="788" y="572" width="534" height="74" rx="13" fill="#102129" stroke="#244650"/>
+      <circle cx="818" cy="609" r="15" fill="#1f4a44"/>
+      <text x="818" y="614" text-anchor="middle" fill="#8fe0cf" font-size="13" font-weight="800">5</text>
+      <text x="846" y="602" fill="#e9f1f3" font-size="15" font-weight="700">Chunks y LOD</text>
+      <text x="846" y="624" fill="#9fb7c2" font-size="12.5">48/32/16 segmentos en pequeño; 32/24/16 en grande y XL.</text>
+    </g>
+  </g>
+
+  <!-- LOD table -->
+  <rect x="788" y="662" width="534" height="66" rx="13" fill="#0f1d23" stroke="#2b4b55"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="11.5">
+    <text x="808" y="686" fill="#8fe0cf" font-weight="700">LOD 0 · cerca</text>
+    <text x="918" y="686" fill="#d7e4e9">más densidad</text>
+    <text x="1036" y="686" fill="#ffc46b" font-weight="700">LOD 1</text>
+    <text x="1096" y="686" fill="#d7e4e9">equilibrio</text>
+    <text x="1186" y="686" fill="#83b8c3" font-weight="700">LOD 2</text>
+    <text x="1246" y="686" fill="#d7e4e9">borde</text>
+    <text x="808" y="710" fill="#7e98a4">Se reconstruyen como máximo 2 chunks por frame; los nuevos se crean por cercanía.</text>
+  </g>
+</svg>

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" width="1600" height="620" role="img" aria-labelledby="title desc">
+  <title id="title">Roadmap de Muros y Ballenas</title>
+  <desc id="desc">Cuatro carriles de desarrollo: ahora, siguiente, despues y futuro, con fases, prioridades y foco solitario o cooperativo.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#091117"/>
+      <stop offset="0.6" stop-color="#0e1d24"/>
+      <stop offset="1" stop-color="#132831"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7ee0b0"/>
+      <stop offset="0.35" stop-color="#f2a134"/>
+      <stop offset="0.7" stop-color="#6aa9ff"/>
+      <stop offset="1" stop-color="#9b7cff"/>
+    </linearGradient>
+    <linearGradient id="cardA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#122a28"/>
+      <stop offset="1" stop-color="#0d1b21"/>
+    </linearGradient>
+    <linearGradient id="cardB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2314"/>
+      <stop offset="1" stop-color="#151a1d"/>
+    </linearGradient>
+    <linearGradient id="cardC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15273d"/>
+      <stop offset="1" stop-color="#101a23"/>
+    </linearGradient>
+    <linearGradient id="cardD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241b3b"/>
+      <stop offset="1" stop-color="#161620"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1" fill="#bad7df" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="620" fill="url(#bg)"/>
+  <rect width="1600" height="620" fill="url(#dots)"/>
+
+  <text x="52" y="58" fill="#7fd8c8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="5">GUÍA DE DESARROLLO</text>
+  <text x="50" y="108" fill="#f2f6f8" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="800">Roadmap del juego</text>
+  <text x="52" y="140" fill="#9fb7c2" font-family="Segoe UI, Arial, sans-serif" font-size="16">De prototipo jugable a juego completo, en solitario y cooperativo.</text>
+
+  <line x1="70" y1="190" x2="1530" y2="190" stroke="url(#line)" stroke-width="2.5" opacity="0.8"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800">
+    <text x="70" y="181" fill="#9de8bd">AHORA</text>
+    <text x="430" y="181" fill="#ffc46b">SIGUIENTE</text>
+    <text x="790" y="181" fill="#8fc2ff">DESPUÉS</text>
+    <text x="1150" y="181" fill="#c2a8ff">FUTURO</text>
+  </g>
+
+  <!-- card 0 -->
+  <g>
+    <rect x="50" y="214" width="356" height="348" rx="18" fill="url(#cardA)" stroke="#2e6b5d"/>
+    <rect x="50" y="214" width="356" height="6" rx="3" fill="#7ee0b0"/>
+    <circle cx="84" cy="252" r="17" fill="#173c34"/>
+    <text x="84" y="257" text-anchor="middle" fill="#9de8bd" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800">0</text>
+    <text x="112" y="250" fill="#f2f6f8" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">Cimientos</text>
+    <text x="112" y="270" fill="#8fdecf" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">P0 · EN CURSO</text>
+
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#c6d8de">
+      <text x="74" y="306">- Fuente única de runtime</text>
+      <text x="74" y="331">- Pipeline de assets y licencias</text>
+      <text x="74" y="356">- Audio, mezcla y volumen</text>
+      <text x="74" y="381">- Tutorial y objetivo de partida</text>
+      <text x="74" y="406">- Accesibilidad y ajustes</text>
+      <text x="74" y="431">- Baseline de rendimiento y QA</text>
+    </g>
+    <rect x="74" y="464" width="120" height="28" rx="14" fill="#102a24" stroke="#3d7d6d"/>
+    <text x="134" y="483" text-anchor="middle" fill="#9de8bd" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">SOLO + CO-OP</text>
+    <rect x="204" y="464" width="164" height="28" rx="14" fill="#102a24" stroke="#3d7d6d"/>
+    <text x="286" y="483" text-anchor="middle" fill="#9de8bd" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">BASE COMPARTIDA</text>
+    <text x="74" y="526" fill="#7e98a4" font-family="Segoe UI, Arial, sans-serif" font-size="11">DoD: runtime reproducible, audio, onboarding y presupuesto medido.</text>
+  </g>
+
+  <!-- card 1 -->
+  <g>
+    <rect x="426" y="214" width="356" height="348" rx="18" fill="url(#cardB)" stroke="#8a642d"/>
+    <rect x="426" y="214" width="356" height="6" rx="3" fill="#f2a134"/>
+    <circle cx="460" cy="252" r="17" fill="#3e2d14"/>
+    <text x="460" y="257" text-anchor="middle" fill="#ffc46b" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800">1-2</text>
+    <text x="488" y="250" fill="#f2f6f8" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">Vertical slice</text>
+    <text x="488" y="270" fill="#ffc46b" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">P1 · PRÓXIMO</text>
+
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#d8d0c3">
+      <text x="450" y="306">- Run solitaria con inicio y final</text>
+      <text x="450" y="331">- Tres actos y oleada final</text>
+      <text x="450" y="356">- Progresión y desbloqueos</text>
+      <text x="450" y="381">- Más assets y variantes</text>
+      <text x="450" y="406">- Biomas, ruinas y huesos de ballena</text>
+      <text x="450" y="431">- Balance y curva de dificultad</text>
+    </g>
+    <rect x="450" y="464" width="120" height="28" rx="14" fill="#2b2113" stroke="#8a642d"/>
+    <text x="510" y="483" text-anchor="middle" fill="#ffc46b" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">SOLITARIO</text>
+    <rect x="580" y="464" width="164" height="28" rx="14" fill="#2b2113" stroke="#8a642d"/>
+    <text x="662" y="483" text-anchor="middle" fill="#ffc46b" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">CONTENIDO BASE</text>
+    <text x="450" y="526" fill="#8a8378" font-family="Segoe UI, Arial, sans-serif" font-size="11">DoD: una partida completa, divertida y rejugable.</text>
+  </g>
+
+  <!-- card 2 -->
+  <g>
+    <rect x="802" y="214" width="356" height="348" rx="18" fill="url(#cardC)" stroke="#31567d"/>
+    <rect x="802" y="214" width="356" height="6" rx="3" fill="#6aa9ff"/>
+    <circle cx="836" cy="252" r="17" fill="#172d46"/>
+    <text x="836" y="257" text-anchor="middle" fill="#8fc2ff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800">3-4</text>
+    <text x="864" y="250" fill="#f2f6f8" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">Mundo y XL</text>
+    <text x="864" y="270" fill="#8fc2ff" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">P1-P2 · DESPUÉS</text>
+
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#c9d6e2">
+      <text x="826" y="306">- Mapas y semillas seleccionables</text>
+      <text x="826" y="331">- Biomas y transiciones</text>
+      <text x="826" y="356">- Costas, ríos y desniveles</text>
+      <text x="826" y="381">- XL en Worker y por tiempos</text>
+      <text x="826" y="406">- Streaming, pooling y batching</text>
+      <text x="826" y="431">- Snapshots XL por área de interés</text>
+    </g>
+    <rect x="826" y="464" width="120" height="28" rx="14" fill="#172d46" stroke="#31567d"/>
+    <text x="886" y="483" text-anchor="middle" fill="#8fc2ff" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">SOLO + CO-OP</text>
+    <rect x="956" y="464" width="164" height="28" rx="14" fill="#172d46" stroke="#31567d"/>
+    <text x="1038" y="483" text-anchor="middle" fill="#8fc2ff" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">MUNDO ESCALABLE</text>
+    <text x="826" y="526" fill="#7e93a4" font-family="Segoe UI, Arial, sans-serif" font-size="11">DoD: XL estable, mapas diversos y navegación fiable.</text>
+  </g>
+
+  <!-- card 3 -->
+  <g>
+    <rect x="1178" y="214" width="356" height="348" rx="18" fill="url(#cardD)" stroke="#5c4a8c"/>
+    <rect x="1178" y="214" width="356" height="6" rx="3" fill="#9b7cff"/>
+    <circle cx="1212" cy="252" r="17" fill="#2a2144"/>
+    <text x="1212" y="257" text-anchor="middle" fill="#c2a8ff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800">5-7</text>
+    <text x="1240" y="250" fill="#f2f6f8" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">Co-op y lanzamiento</text>
+    <text x="1240" y="270" fill="#c2a8ff" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">P2 · FUTURO</text>
+
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#d5cee4">
+      <text x="1202" y="306">- Reconexión y migración de host</text>
+      <text x="1202" y="331">- Predicción y snapshots delta</text>
+      <text x="1202" y="356">- Progresión compartida</text>
+      <text x="1202" y="381">- Logros, retos y semillas diarias</text>
+      <text x="1202" y="406">- Accesibilidad, táctil y gamepad</text>
+      <text x="1202" y="431">- Lanzamiento, PWA y soporte</text>
+    </g>
+    <rect x="1202" y="464" width="120" height="28" rx="14" fill="#2a2144" stroke="#5c4a8c"/>
+    <text x="1262" y="483" text-anchor="middle" fill="#c2a8ff" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">CO-OP</text>
+    <rect x="1332" y="464" width="164" height="28" rx="14" fill="#2a2144" stroke="#5c4a8c"/>
+    <text x="1414" y="483" text-anchor="middle" fill="#c2a8ff" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">PRODUCTO FINAL</text>
+    <text x="1202" y="526" fill="#857b96" font-family="Segoe UI, Arial, sans-serif" font-size="11">DoD: cooperativo sólido, meta clara y release verificable.</text>
+  </g>
+
+  <text x="52" y="598" fill="#7e98a4" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Orden recomendado: cerrar cimientos, validar el vertical slice solitario y optimizar XL antes de escalar el cooperativo.</text>
+</svg>

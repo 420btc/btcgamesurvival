@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" width="1400" height="800" role="img" aria-labelledby="title desc">
+  <title id="title">Mockup del HUD del juego</title>
+  <desc id="desc">Interfaz con barras de vida, hambre y perro, recursos, botones de accion y aviso de suministro.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1218"/>
+      <stop offset="0.55" stop-color="#12252b"/>
+      <stop offset="1" stop-color="#1a2c33"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c4b3d"/>
+      <stop offset="1" stop-color="#172a23"/>
+    </linearGradient>
+    <linearGradient id="hp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6f74"/>
+      <stop offset="1" stop-color="#e5484d"/>
+    </linearGradient>
+    <linearGradient id="hu" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffc46b"/>
+      <stop offset="1" stop-color="#f2a134"/>
+    </linearGradient>
+    <linearGradient id="dhp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9de8bd"/>
+      <stop offset="1" stop-color="#5fbf8b"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.035"/>
+    </linearGradient>
+    <radialGradient id="fire" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#b7d4de" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1400" height="800" fill="url(#bg)"/>
+  <!-- abstract game background -->
+  <polygon points="700,300 1400,560 700,800 0,560" fill="url(#ground)" opacity="0.85"/>
+  <polygon points="700,300 950,398 700,496 450,398" fill="#31543f" opacity="0.65"/>
+  <polygon points="110,470 220,330 280,392 350,300 430,430 330,470" fill="#3b4c56" opacity="0.6"/>
+  <polygon points="1140,430 1240,320 1300,380 1360,330 1400,430 1260,470" fill="#3b4c56" opacity="0.55"/>
+  <circle cx="780" cy="570" r="150" fill="url(#fire)" filter="url(#blur)"/>
+  <rect x="0" y="0" width="1400" height="800" fill="url(#dots)"/>
+
+  <!-- toast -->
+  <g>
+    <rect x="520" y="28" width="360" height="44" rx="22" fill="#0d1c22" stroke="#2c5a62" opacity="0.96"/>
+    <circle cx="548" cy="50" r="10" fill="#1f4a44"/>
+    <path d="M 542 50 L 554 44 L 554 56 Z" fill="#8fe0cf"/>
+    <text x="570" y="55" fill="#d7e4e9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Rama recogida · +2 palos</text>
+  </g>
+
+  <!-- HUD panel -->
+  <g>
+    <rect x="42" y="42" width="390" height="326" rx="18" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="66" y="72" fill="#9db3bc" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="3">SUPERVIVIENTE</text>
+
+    <g font-family="Segoe UI, Arial, sans-serif">
+      <text x="66" y="100" fill="#ff9b9b" font-size="15">❤</text>
+      <rect x="92" y="88" width="286" height="12" rx="6" fill="#26343b"/>
+      <rect x="92" y="88" width="214" height="12" rx="6" fill="url(#hp)"/>
+      <text x="386" y="99" fill="#d7e4e9" font-size="11" font-weight="700">74</text>
+
+      <text x="66" y="132" fill="#ffc46b" font-size="15">■</text>
+      <rect x="92" y="120" width="286" height="12" rx="6" fill="#26343b"/>
+      <rect x="92" y="120" width="186" height="12" rx="6" fill="url(#hu)"/>
+      <text x="386" y="131" fill="#d7e4e9" font-size="11" font-weight="700">65</text>
+
+      <text x="66" y="164" fill="#9de8bd" font-size="15">◆</text>
+      <rect x="92" y="152" width="286" height="12" rx="6" fill="#26343b"/>
+      <rect x="92" y="152" width="244" height="12" rx="6" fill="url(#dhp)"/>
+      <text x="386" y="163" fill="#d7e4e9" font-size="11" font-weight="700">51</text>
+    </g>
+
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="11.5">
+      <rect x="66" y="180" width="154" height="30" rx="9" fill="#0f1d23" stroke="#2a4a52"/>
+      <text x="78" y="200" fill="#9de8bd" font-weight="700">Sigue</text>
+      <text x="212" y="200" text-anchor="end" fill="#9fb7c2">perro</text>
+
+      <rect x="230" y="180" width="148" height="30" rx="9" fill="#0f1d23" stroke="#2a4a52"/>
+      <text x="242" y="200" fill="#ffc46b" font-weight="700">Hambre 65</text>
+    </g>
+
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">
+      <rect x="66" y="226" width="78" height="30" rx="9" fill="#0f1d23" stroke="#2a4a52"/>
+      <text x="79" y="246" fill="#a9c1ca">madera</text>
+      <text x="132" y="246" text-anchor="end" fill="#f2f6f8">110</text>
+
+      <rect x="152" y="226" width="72" height="30" rx="9" fill="#0f1d23" stroke="#2a4a52"/>
+      <text x="164" y="246" fill="#a9c1ca">palos</text>
+      <text x="212" y="246" text-anchor="end" fill="#f2f6f8">18</text>
+
+      <rect x="232" y="226" width="70" height="30" rx="9" fill="#0f1d23" stroke="#2a4a52"/>
+      <text x="244" y="246" fill="#a9c1ca">balas</text>
+      <text x="290" y="246" text-anchor="end" fill="#f2f6f8">24</text>
+
+      <rect x="310" y="226" width="68" height="30" rx="9" fill="#0f1d23" stroke="#2a4a52"/>
+      <text x="322" y="246" fill="#a9c1ca">comida</text>
+      <text x="366" y="246" text-anchor="end" fill="#f2f6f8">3</text>
+
+      <rect x="66" y="264" width="80" height="30" rx="9" fill="#0f1d23" stroke="#2a4a52"/>
+      <text x="78" y="284" fill="#a9c1ca">zombis</text>
+      <text x="134" y="284" text-anchor="end" fill="#f2f6f8">28/48</text>
+
+      <rect x="154" y="264" width="92" height="30" rx="9" fill="#0f1d23" stroke="#2a4a52"/>
+      <text x="166" y="284" fill="#a9c1ca">tiempo</text>
+      <text x="234" y="284" text-anchor="end" fill="#f2f6f8">06:42</text>
+
+      <rect x="254" y="264" width="124" height="30" rx="9" fill="#0f1d23" stroke="#2a4a52"/>
+      <text x="266" y="284" fill="#a9c1ca">vela</text>
+      <text x="366" y="284" text-anchor="end" fill="#ffc46b">02:18</text>
+    </g>
+
+    <rect x="66" y="308" width="312" height="38" rx="12" fill="#0b191f" stroke="#2b4b55" opacity="0.9"/>
+    <text x="80" y="332" fill="#8fe0cf" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700">Hogueras activas</text>
+    <text x="350" y="332" text-anchor="end" fill="#d7e4e9" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">3 · partículas y luz</text>
+  </g>
+
+  <!-- right info card -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="1010" y="42" width="348" height="208" rx="18" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="1034" y="72" fill="#9db3bc" font-size="10.5" font-weight="700" letter-spacing="3">SUMINISTRO POR VELA</text>
+    <text x="1034" y="106" fill="#f2f6f8" font-size="20" font-weight="800">1 objeto normal</text>
+    <text x="1034" y="134" fill="#ffc46b" font-size="17" font-weight="700">2 objetos si la vela sube</text>
+    <text x="1034" y="164" fill="#9fb7c2" font-size="12">Solo cae al cambiar la vela. Sin lluvias masivas.</text>
+    <rect x="1034" y="182" width="140" height="32" rx="10" fill="#0f1d23" stroke="#2a4a52"/>
+    <text x="1048" y="203" fill="#9de8bd" font-size="11.5" font-weight="700">cruz + comida</text>
+    <rect x="1184" y="182" width="150" height="32" rx="10" fill="#0f1d23" stroke="#2a4a52"/>
+    <text x="1198" y="203" fill="#ffc46b" font-size="11.5" font-weight="700">máx. 2 objetos</text>
+  </g>
+
+  <!-- dog card -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="1010" y="270" width="348" height="150" rx="18" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="1034" y="300" fill="#9db3bc" font-size="10.5" font-weight="700" letter-spacing="3">PERRO COMPAÑERO</text>
+    <rect x="1034" y="318" width="300" height="12" rx="6" fill="#26343b"/>
+    <rect x="1034" y="318" width="236" height="12" rx="6" fill="url(#dhp)"/>
+    <text x="1034" y="352" fill="#9de8bd" font-size="13" font-weight="700">Atacando</text>
+    <text x="1150" y="352" fill="#9fb7c2" font-size="12">mordida 2 · 0.7 s</text>
+    <text x="1034" y="378" fill="#d7e4e9" font-size="12">Sigue a 1.8–3.3 · correa 6.5</text>
+    <rect x="1034" y="390" width="122" height="18" rx="9" fill="#0f1d23"/>
+    <text x="1046" y="403" fill="#ffc46b" font-size="10.5" font-weight="700">alimentar con 1 comida</text>
+  </g>
+
+  <!-- performance overlay -->
+  <g>
+    <rect x="1010" y="440" width="348" height="64" rx="14" fill="#071016" opacity="0.92" stroke="#2a4a52"/>
+    <text x="1030" y="466" fill="#9ef0b0" font-family="Consolas, monospace" font-size="12" font-weight="700">60 fps · 16.6 ms · 38 draw</text>
+    <text x="1030" y="488" fill="#9ef0b0" font-family="Consolas, monospace" font-size="12" font-weight="700">86k tris · 121 chunks · LOD 0/1/2</text>
+  </g>
+
+  <!-- bottom actions -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">
+    <rect x="42" y="718" width="176" height="46" rx="23" fill="#0f1d23" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="130" y="746" text-anchor="middle" fill="#d7e4e9">Trazo libre</text>
+    <rect x="230" y="718" width="150" height="46" rx="23" fill="#0f1d23" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="305" y="746" text-anchor="middle" fill="#d7e4e9">Palos</text>
+    <rect x="392" y="718" width="184" height="46" rx="23" fill="#f2a134" stroke="#ffd08a"/>
+    <text x="484" y="746" text-anchor="middle" fill="#2b1a00">Dar de comer</text>
+    <rect x="588" y="718" width="166" height="46" rx="23" fill="#1b3a30" stroke="#5fbf8b"/>
+    <text x="671" y="746" text-anchor="middle" fill="#9de8bd">Alimentar perro</text>
+    <rect x="766" y="718" width="150" height="46" rx="23" fill="#0f1d23" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="841" y="746" text-anchor="middle" fill="#d7e4e9">Pausa</text>
+    <rect x="928" y="718" width="150" height="46" rx="23" fill="#0f1d23" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="1003" y="746" text-anchor="middle" fill="#d7e4e9">Vista</text>
+  </g>
+  <text x="42" y="700" fill="#7e98a4" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">HUD ilustrado: barras de vida/hambre/perro, recursos, acciones y monitor de rendimiento opcional con ?perf=1.</text>
+</svg>

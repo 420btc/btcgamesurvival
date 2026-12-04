@@ -4417,18 +4417,19 @@ const L=new THREE.DirectionalLight(0xffffff,.8);L.position.set(8,20,5);L.layers.
 function rs(){const w=innerWidth,h=innerHeight,a=w/h;let hw=29.5,hh=hw/a;if(hh<19){hh=19;hw=hh*a}
 C.left=-hw;C.right=hw;C.top=hh;C.bottom=-hh;C.updateProjectionMatrix();R.setSize(w,h)}
 addEventListener('resize',rs);rs();
-// --- Terreno procedural: crestas, picos y LOD ---------------------------------
+// --- Terreno procedural: cordilleras repartidas, picos y LOD -------------------
 // Generación documentada:
-// 1. Campo de altura con cuatro macizos garantizados en las esquinas, tres
-//    estribaciones intermedias y ruido ridged multiescala. Una máscara central
-//    mantiene llana la zona de juego y las laderas tienen pendientes variables.
+// 1. Cada partida sortea cordilleras en todo el mapa (sectores + radio aleatorio),
+//    con elipses inclinadas, crestas angulares y alturas variables. No hay
+//    montañas fijas en las esquinas: una esquina puede quedar libre o con monte.
+//    Una máscara central mantiene despejado el punto de aparición.
 // 2. hAt() interpola bilinealmente el campo: O(1) para IA y físicas, sin recorrer
 //    colinas circulares (sistema anterior).
 // 3. La malla se divide en chunks de 16 celdas con 3 niveles de detalle
 //    (48/32/16 en el mapa pequeño; 32/24/16 en grande/XL) según la distancia
 //    al jugador: más densidad cerca y menos triángulos en el borde.
 const CH_LOD_SMALL=[48,32,16],CH_LOD_BIG=[32,24,16];
-let terrainSeed=1,hf=null,hfN=0,hfRes=4;
+let terrainSeed=1,hf=null,hfN=0,hfRes=4,terrainMounts=[];
 let elev=new Float32Array(N*N);
 function smooth01(a,b,v){const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)}
 function hash2(x,y,s){
@@ -4445,43 +4446,53 @@ function vnoise(x,z,s){
 }
 function fbm(x,z,s,oct){let v=0,a=.5,f=1,t=0;for(let i=0;i<oct;i++){v+=vnoise(x*f,z*f,s+i*101)*a;t+=a;a*=.5;f*=2.03}return v/t}
 function ridged(x,z,s,oct){let v=0,a=.55,f=1,t=0;for(let i=0;i<oct;i++){const n=vnoise(x*f,z*f,s+i*131);v+=(1-Math.abs(n*2-1))*a;t+=a;a*=.52;f*=2.07}return v/t}
+function buildMountains(seed){
+ const half=N*K/2,scale=Math.max(1,half/24);
+ const rnd=mulberry32(((seed^0x6a09e667)>>>0)||1);
+ terrainMounts=[];
+ const push=(x,z,rx,rz,rot,h,teeth,phase,pw=1.35)=>terrainMounts.push({x,z,rx,rz,cs:Math.cos(rot),sn:Math.sin(rot),irx:1/rx,irz:1/rz,h,teeth,phase,pw});
+ // Cordilleras principales: reparto por sectores alrededor del mapa.
+ const nBig=6+mapSize;
+ const minR=Math.max(5.5,half*.2),maxR=half*.93;
+ for(let i=0;i<nBig;i++){
+  const a=((i+(rnd()-.5)*.65)/nBig)*Math.PI*2;
+  const dist=minR+(maxR-minR)*(.2+.8*rnd());
+  const x=Math.cos(a)*dist,z=Math.sin(a)*dist;
+  const size=(3.2+2.3*rnd())*scale;
+  const rx=size*(.8+.55*rnd()),rz=size*(.55+.35*rnd());
+  if(terrainMounts.some(m=>Math.hypot(m.x-x,m.z-z)<(m.rx+rx)*.42))continue;
+  push(x,z,rx,rz,rnd()*Math.PI,3.4+4.8*rnd(),2+((rnd()*3)|0),rnd()*6.283);
+ }
+ // Colinas menores entre cordilleras para romper la uniformidad.
+ const nSmall=3+mapSize;
+ for(let i=0;i<nSmall;i++){
+  const a=rnd()*6.2832,dist=Math.max(5,half*(.16+rnd()*.72));
+  const x=Math.cos(a)*dist,z=Math.sin(a)*dist;
+  const rx=(1.6+rnd()*2.4)*scale,rz=(1.3+rnd()*1.9)*scale;
+  if(terrainMounts.some(m=>Math.hypot(m.x-x,m.z-z)<(m.rx+rx)*.55))continue;
+  push(x,z,rx,rz,rnd()*Math.PI,1.1+2.1*rnd(),2+((rnd()*2)|0),rnd()*6.283);
+ }
+ // Las esquinas no están garantizadas: ~30 % de probabilidad por esquina.
+ const corners=[[-1,-1],[-1,1],[1,-1],[1,1]];
+ for(let i=0;i<4;i++){
+  if(rnd()>.3)continue;
+  const cx=corners[i][0]*(half-1-rnd()*2),cz=corners[i][1]*(half-1-rnd()*2);
+  const size=(4.2+2.4*rnd())*scale;
+  push(cx,cz,size*(.9+.4*rnd()),size*(.7+.3*rnd()),rnd()*Math.PI,4.5+2.8*rnd(),2+((rnd()*2)|0),rnd()*6.283,1);
+ }
+}
 function rawHeight(x,z){
- const W=N*K,half=W/2;
- const r=Math.hypot(x,z)/half;
- const open=smooth01(.16,.48,r);
+ const open=smooth01(2.8,6.2,Math.hypot(x,z));
  let h=0;
- // Macizos de esquina: siempre presentes, con crestas radiales y picos definidos.
- const cs=[[-1,-1],[1,-1],[-1,1],[1,1]];
- for(let i=0;i<4;i++){
-  const cx=cs[i][0]*half*.86,cz=cs[i][1]*half*.86;
-  const dx=x-cx,dz=z-cz,d=Math.hypot(dx,dz);
-  const R=half*(.42+.05*hash2(i,7,terrainSeed));
-  if(d>=R)continue;
-  const t=1-d/R;
-  const ang=Math.atan2(dz,dx);
-  const spur=.55+.45*Math.pow(.5+.5*Math.cos(ang*3+terrainSeed*.00013+i*1.9),1.6);
-  const peak=(6.2+2.4*hash2(i,3,terrainSeed))*Math.pow(t,1.3)*spur;
-  if(peak>h)h=peak;
- }
- // Estribaciones intermedias: laderas y collados de altura media.
- for(let i=0;i<3;i++){
-  const a=terrainSeed*.00007+i*2.094+.6;
-  const rr=half*(.34+.16*hash2(i,11,terrainSeed));
-  const cx=Math.cos(a)*rr,cz=Math.sin(a)*rr;
-  const R=half*(.13+.07*hash2(i,13,terrainSeed));
-  const d=Math.hypot(x-cx,z-cz);
-  if(d>=R)continue;
-  const t=1-d/R,ang=Math.atan2(z-cz,x-cx);
-  const slope=(2.2+1.6*hash2(i,17,terrainSeed))*Math.pow(t,1.2);
-  h=Math.max(h,slope*(.7+.3*Math.cos(ang*2+terrainSeed*.0002)));
- }
- // Picos de esquina garantizados: el borde del mapa siempre tiene montaña.
- for(let i=0;i<4;i++){
-  const cx=cs[i][0]*half,cz=cs[i][1]*half;
-  const d=Math.hypot(x-cx,z-cz),R=half*.34;
-  if(d>=R)continue;
-  const t=1-d/R;
-  const peak=(3.8+1.8*hash2(i,5,terrainSeed))*Math.pow(t,1.05);
+ for(const m of terrainMounts){
+  const dx=x-m.x,dz=z-m.z;
+  const ux=(dx*m.cs+dz*m.sn)*m.irx,uz=(-dx*m.sn+dz*m.cs)*m.irz;
+  const d2=ux*ux+uz*uz;
+  if(d2>=1)continue;
+  const t=1-Math.sqrt(d2);
+  const ang=Math.atan2(uz,ux);
+  const spur=.5+.5*Math.pow(.5+.5*Math.cos(ang*m.teeth+m.phase),1.5);
+  const peak=m.h*Math.pow(t,m.pw)*spur;
   if(peak>h)h=peak;
  }
  // Detalle geológico: crestas afiladas + pendientes suaves multiescala.
@@ -4492,6 +4503,7 @@ function rawHeight(x,z){
 }
 function generateHeightField(seed){
  terrainSeed=(seed>>>0)||1;
+ buildMountains(terrainSeed);
  // Pequeño: 4 muestras/celda. Grande y XL: 2 (suficiente para mallas y mucho más rápido).
  hfRes=mapSize===0?4:2;
  hfN=N*hfRes+1;
@@ -5107,7 +5119,7 @@ function rainSpot(){
  }
  return randomFlat();
 }
-function spawnBtcBlessing(crosses=3,foodN=2){
+function spawnBtcBlessing(crosses=1,foodN=0){
  if(over||paused||net.mode==='guest')return;
  for(let i=0;i<crosses;i++){
   const p=rainSpot(),m=mkCross();
@@ -5124,9 +5136,9 @@ function spawnBtcBlessing(crosses=3,foodN=2){
 function deliverSupply(extra){
  if(over)return;
  if(paused){btcPending=1;if(extra)btcPendingExtra=1;return}
- spawnBtcBlessing(3,2);
- if(extra)spawnBtcBlessing(3,2);
- netToast(extra?'📦 Suministro del cielo + extra':'📦 Suministro del cielo',5000);
+ // Solo cae 1 objeto por cambio de vela; 2 si la vela es positiva.
+ spawnBtcBlessing(1,extra?1:0);
+ netToast(extra?'📦 Suministro del cielo · 2 objetos':'📦 Suministro del cielo · 1 objeto',4500);
 }
 function onCandleChange(up){
  btcWarn30=0;btcWarn10=0;
@@ -5605,6 +5617,7 @@ const dogTailGeo=new THREE.BoxGeometry(.08,.08,.28).translate(0,0,-.14);
 let dog=null;
 function mkDog(){
  const gr=new THREE.Group();
+ gr.scale.setScalar(.58);
  const body=new THREE.Mesh(bx,dogBodyMat);body.scale.set(.42,.3,.72);body.position.y=.4;gr.add(body);
  const chest=new THREE.Mesh(bx,dogCreamMat);chest.scale.set(.3,.24,.26);chest.position.set(0,.36,.43);gr.add(chest);
  const head=new THREE.Group();head.position.set(0,.56,.5);gr.add(head);
@@ -5620,11 +5633,11 @@ function mkDog(){
   const leg=new THREE.Mesh(dogLegGeo,dogBodyMat);leg.position.set(.14*sx,.32,.24*sz);gr.add(leg);legs.push(leg);
  }
  const tail=new THREE.Mesh(dogTailGeo,dogBodyMat);tail.position.set(0,.5,-.35);tail.rotation.x=-.55;gr.add(tail);
- return {mesh:gr,legs,head,tail,mats:[dogBodyMat,dogDarkMat,dogCreamMat]};
+ return {mesh:gr,body,legs,head,tail,mats:[dogBodyMat,dogDarkMat,dogCreamMat]};
 }
 function ensureDog(){
  if(dog)return dog;
- dog=Object.assign(mkDog(),{x:0,z:0,tx:0,tz:0,hp:DOG_CFG.maxhp,maxhp:DOG_CFG.maxhp,hunger:100,dead:0,deadT:0,state:'follow',target:null,hurt:0,biteCd:0,hurtCd:0,gait:0,moving:false,lunge:0,stuck:0});
+ dog=Object.assign(mkDog(),{x:0,z:0,tx:0,tz:0,hp:DOG_CFG.maxhp,maxhp:DOG_CFG.maxhp,hunger:100,dead:0,deadT:0,state:'follow',target:null,hurt:0,biteCd:0,hurtCd:0,gait:0,moving:false,lunge:0,attackLock:0,lungeBit:0,stuck:0});
  S.add(dog.mesh);
  return dog;
 }
@@ -5632,9 +5645,10 @@ function resetDog(){
  const d=ensureDog(),owner=localBoy()||b;
  const cell=nearestFreeCell(ci(owner.x+1,owner.z+1));
  const c=cell>=0?ctr(cell):[owner.x+1,owner.z+1];
- Object.assign(d,{x:c[0],z:c[1],tx:c[0],tz:c[1],hp:DOG_CFG.maxhp,maxhp:DOG_CFG.maxhp,hunger:100,dead:0,deadT:0,state:'follow',target:null,hurt:0,biteCd:0,hurtCd:0,gait:0,moving:false,lunge:0,stuck:0});
+ Object.assign(d,{x:c[0],z:c[1],tx:c[0],tz:c[1],hp:DOG_CFG.maxhp,maxhp:DOG_CFG.maxhp,hunger:100,dead:0,deadT:0,state:'follow',target:null,hurt:0,biteCd:0,hurtCd:0,gait:0,moving:false,lunge:0,attackLock:0,lungeBit:0,stuck:0});
  d.mesh.position.set(c[0],hAt(c[0],c[1]),c[1]);
  d.mesh.rotation.set(0,0,0);
+ d.head.position.set(0,.56,.5);d.head.rotation.x=0;d.body.rotation.x=0;
  d.mesh.visible=true;
  for(const m of d.mats)m.emissive.setHex(0);
 }
@@ -5646,13 +5660,17 @@ function dogStateLabel(d){
  if(d.hunger<25)return '🍖 Hambriento';
  return '🐾 Sigue';
 }
-function dogState(){return dog?[+dog.x.toFixed(2),+dog.z.toFixed(2),Math.max(0,+dog.hp.toFixed(1)),Math.max(0,+dog.hunger.toFixed(1)),dog.dead?1:0,dog.state==='attack'?1:(dog.dead?2:0),dog.hurt>0?1:0]:null}
+function dogState(){return dog?[+dog.x.toFixed(2),+dog.z.toFixed(2),Math.max(0,+dog.hp.toFixed(1)),Math.max(0,+dog.hunger.toFixed(1)),dog.dead?1:0,dog.state==='attack'?1:(dog.dead?2:0),dog.hurt>0?1:0,dog.lunge>0?1:0,+dog.mesh.rotation.y.toFixed(2)]:null}
 function applyDogState(s,instant){
  if(!Array.isArray(s))return;
  const d=ensureDog();
  d.tx=+s[0];d.tz=+s[1];d.hp=+s[2];d.hunger=+s[3];d.dead=+s[4]?1:0;
  d.state=+s[5]===1?'attack':(+s[5]===2?'dead':'follow');
  if(+s[6])d.hurt=.2;
+ const lb=+s[7]?1:0;
+ if(lb&&!d.lungeBit&&!d.dead)d.lunge=.34;
+ d.lungeBit=lb;
+ if(Number.isFinite(+s[8]))d.mesh.rotation.y=+s[8];
  if(instant){d.x=d.tx;d.z=d.tz;d.mesh.position.set(d.x,hAt(d.x,d.z),d.z);d.mesh.rotation.set(0,d.mesh.rotation.y||0,d.dead?1.45:0)}
 }
 function updateDogHud(){
@@ -5700,9 +5718,11 @@ function updateDogVisual(dt){
  const d=dog;if(!d)return;
  d.lunge=Math.max(0,d.lunge-dt);
  d.hurt=Math.max(0,d.hurt-dt);
+ const pulse=d.lunge>0?Math.sin((1-d.lunge/.34)*Math.PI):0;
  for(const m of d.mats)m.emissive.setHex(d.hurt>0?0xaa2222:0);
  if(d.dead){
   d.deadT+=dt;
+  d.head.position.set(0,.56,.5);d.head.rotation.x=0;d.body.rotation.x=0;
   d.mesh.rotation.z=Math.min(1.45,d.deadT*4);
   d.mesh.position.set(d.x,hAt(d.x,d.z)+.02,d.z);
   return;
@@ -5711,13 +5731,17 @@ function updateDogVisual(dt){
  const swing=d.moving?Math.sin(d.gait)*.45:Math.sin(T*2+d.gait)*.04;
  for(let i=0;i<d.legs.length;i++){
   const leg=d.legs[i];
-  leg.rotation.x=(i===0||i===3)?swing:-swing;
+  leg.rotation.x=pulse>0?((i===1||i===3)?-pulse*.55:pulse*.18):((i===0||i===3)?swing:-swing);
  }
- d.head.rotation.x=d.lunge>0?-.55:0;
+ // Mordisco: estirón suave del cuello/cuerpo y vuelta, no vaivén constante.
+ d.head.position.set(0,.56-pulse*.03,.5+pulse*.2);
+ d.head.rotation.x=-pulse*.42;
+ d.body.rotation.x=-pulse*.08;
  d.tail.rotation.y=Math.sin(T*(d.hunger>30?10:5)+1)*.5;
  d.tail.rotation.x=-.55+(d.moving?.25:0);
  const bob=d.moving?Math.abs(Math.sin(d.gait))*.035:0;
- d.mesh.position.set(d.x,hAt(d.x,d.z)+bob,d.z);
+ const off=pulse*.16;
+ d.mesh.position.set(d.x+Math.sin(d.mesh.rotation.y)*off,hAt(d.x,d.z)+bob,d.z+Math.cos(d.mesh.rotation.y)*off);
 }
 function updateDog(dt){
  const d=dog;if(!d)return;
@@ -5725,7 +5749,7 @@ function updateDog(dt){
  d.hunger=Math.max(0,d.hunger-dt*DOG_CFG.hungerRate);
  if(d.hunger<=0)d.hp-=dt*1.4;
  else if(d.hunger>60)d.hp=Math.min(d.maxhp,d.hp+.4*dt);
- d.biteCd=Math.max(0,d.biteCd-dt);d.hurtCd=Math.max(0,d.hurtCd-dt);
+ d.biteCd=Math.max(0,d.biteCd-dt);d.hurtCd=Math.max(0,d.hurtCd-dt);d.attackLock=Math.max(0,(d.attackLock||0)-dt);
  const lb=localBoy();
  const owner=lb&&!lb.dead?lb:(partners().find(p=>p.active&&!p.dead)||lb||b);
  let target=null,td=DOG_CFG.aggro;
@@ -5739,10 +5763,10 @@ function updateDog(dt){
  let state='follow',tx=d.x,tz=d.z,speed=0;
  if(target&&d.hp>d.maxhp*.22&&(ownerDist<DOG_CFG.leash||Math.hypot(target.x-owner.x,target.z-owner.z)<3.5)){
   state='attack';tx=target.x;tz=target.z;speed=DOG_CFG.run;
-  if(td<1.05){
+  if(td<1.08){
    speed=0;
    if(d.biteCd<=0){
-    d.biteCd=DOG_CFG.biteCd;d.lunge=.22;
+    d.biteCd=DOG_CFG.biteCd;d.lunge=.34;d.attackLock=.4;
     const dx=target.x-d.x||1,dz=target.z-d.z,l=Math.hypot(dx,dz)||1;
     dmgZ(target,DOG_CFG.bite,dx/l*2.4,dz/l*2.4);
     burst(target.x,hAt(target.x,target.z)+.55,target.z,P.blood,5,1.8,.35,.06,9);
@@ -5754,7 +5778,8 @@ function updateDog(dt){
   tx=d.x+(d.x-owner.x);tz=d.z+(d.z-owner.z);speed=DOG_CFG.speed*.7;
  }
  d.state=state;
- if(speed>0)moveDog(d,tx,tz,dt,speed);
+ if(state==='attack'&&target)d.mesh.rotation.y=Math.atan2(target.x-d.x,target.z-d.z);
+ if(speed>0&&d.attackLock<=0)moveDog(d,tx,tz,dt,speed);
  else d.moving=false;
  // Mordiscos de zombis: daño por contacto con cadencia (puede morir).
  for(const z of zs){
@@ -5768,7 +5793,7 @@ function updateDog(dt){
  }
  // Si se queda atascado lejos del dueño, reaparece a su lado.
  if(ownerDist>9&&!target){d.stuck+=dt;if(d.stuck>2.5){const cell=nearestFreeCell(ci(owner.x,owner.z));if(cell>=0&&g[cell]!==3){const c=ctr(cell);d.x=c[0];d.z=c[1]}d.stuck=0}}else d.stuck=0;
- if(d.hp<=0){d.hp=0;d.dead=1;d.deadT=0;d.state='dead';d.moving=false;burst(d.x,hAt(d.x,d.z)+.5,d.z,P.blood,16,2.4,.6,.08,10);netToast(d.hunger<=0?'🐕 El perro se ha debilitado por el hambre':'🐕 El perro ha caído defendiéndote',4500);hud()}
+ if(d.hp<=0){d.hp=0;d.dead=1;d.deadT=0;d.state='dead';d.moving=false;d.lunge=0;d.attackLock=0;burst(d.x,hAt(d.x,d.z)+.5,d.z,P.blood,16,2.4,.6,.08,10);netToast(d.hunger<=0?'🐕 El perro se ha debilitado por el hambre':'🐕 El perro ha caído defendiéndote',4500);hud()}
  updateDogVisual(dt);
 }
 function updateGuestDog(dt){

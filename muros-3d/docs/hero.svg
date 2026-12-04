@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700" role="img" aria-labelledby="title desc">
+  <title id="title">Muros y Ballenas - supervivencia isometrica 3D</title>
+  <desc id="desc">Ilustracion del juego: un superviviente protege un fortin de muros, zombis verdes se acercan, montanas procedurales al fondo, un perro companero y una hoguera.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1720"/>
+      <stop offset="0.55" stop-color="#152733"/>
+      <stop offset="1" stop-color="#1f3540"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#43705a"/>
+      <stop offset="1" stop-color="#274438"/>
+    </linearGradient>
+    <linearGradient id="groundSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d332b"/>
+      <stop offset="1" stop-color="#101f1a"/>
+    </linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b98a3"/>
+      <stop offset="0.6" stop-color="#596874"/>
+      <stop offset="1" stop-color="#394753"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3f7f8"/>
+      <stop offset="1" stop-color="#b8cad4"/>
+    </linearGradient>
+    <linearGradient id="wallTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dbe5ec"/>
+      <stop offset="1" stop-color="#aebdc8"/>
+    </linearGradient>
+    <linearGradient id="wallSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e9daa"/>
+      <stop offset="1" stop-color="#647480"/>
+    </linearGradient>
+    <linearGradient id="boyBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc266"/>
+      <stop offset="1" stop-color="#e8892d"/>
+    </linearGradient>
+    <linearGradient id="zilla" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93d47d"/>
+      <stop offset="1" stop-color="#548d43"/>
+    </linearGradient>
+    <radialGradient id="fireGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#ff9a3c" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flameA" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff6a2b"/>
+      <stop offset="0.55" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#ffe29a"/>
+    </linearGradient>
+    <linearGradient id="bannerText" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f4c98b"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <pattern id="starGrid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#9ec7d4" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="700" fill="url(#sky)"/>
+  <rect width="1600" height="700" fill="url(#starGrid)"/>
+  <circle cx="1210" cy="120" r="190" fill="#52a7a0" opacity="0.09" filter="url(#soft)"/>
+  <circle cx="310" cy="210" r="170" fill="#f2a134" opacity="0.08" filter="url(#soft)"/>
+  <circle cx="140" cy="90" r="2.2" fill="#dff3f7" opacity="0.8"/>
+  <circle cx="330" cy="60" r="1.7" fill="#dff3f7" opacity="0.65"/>
+  <circle cx="520" cy="110" r="1.4" fill="#dff3f7" opacity="0.55"/>
+  <circle cx="980" cy="74" r="1.6" fill="#dff3f7" opacity="0.65"/>
+  <circle cx="1350" cy="170" r="1.5" fill="#dff3f7" opacity="0.5"/>
+  <circle cx="1460" cy="68" r="2" fill="#dff3f7" opacity="0.7"/>
+
+  <!-- isometric ground -->
+  <polygon points="800,244 1438,474 800,704 162,474" fill="url(#ground)"/>
+  <polygon points="162,474 800,704 800,788 162,558" fill="url(#groundSide)"/>
+  <polygon points="1438,474 800,704 800,788 1438,558" fill="#14241f"/>
+  <g stroke="#a9cbb5" stroke-opacity="0.11" stroke-width="1">
+    <path d="M 480 315 L 1120 545"/>
+    <path d="M 640 252 L 1280 482"/>
+    <path d="M 320 378 L 960 608"/>
+    <path d="M 480 545 L 1120 315"/>
+    <path d="M 640 608 L 1280 378"/>
+    <path d="M 320 482 L 960 252"/>
+  </g>
+
+  <!-- mountain ranges: procedural, spread across the back -->
+  <g>
+    <polygon points="190,455 292,306 360,362 446,250 540,374 624,310 700,455" fill="url(#rock)"/>
+    <polygon points="292,306 336,360 292,386 254,356" fill="url(#snow)"/>
+    <polygon points="446,250 500,326 446,354 398,318" fill="url(#snow)"/>
+    <polygon points="624,310 664,366 624,390 588,360" fill="url(#snow)"/>
+    <polygon points="960,448 1046,326 1108,382 1190,282 1270,394 1360,336 1438,458" fill="#4a5966"/>
+    <polygon points="1046,326 1084,376 1046,400 1012,372" fill="#c9d8e0"/>
+    <polygon points="1190,282 1236,350 1190,376 1150,342" fill="#e7f0f4"/>
+    <polygon points="1360,336 1398,388 1360,410 1326,382" fill="#c2d3dd"/>
+    <polygon points="830,430 900,350 950,392 1010,326 1070,416 1130,370 1200,444" fill="#3d4d59" opacity="0.85"/>
+    <polygon points="1010,326 1044,372 1010,394 978,366" fill="#d5e2e8" opacity="0.85"/>
+  </g>
+
+  <!-- trees -->
+  <g>
+    <rect x="340" y="426" width="8" height="26" rx="2" fill="#5a3d28"/>
+    <polygon points="344,374 378,434 310,434" fill="#2f8a5e"/>
+    <polygon points="344,398 372,444 316,444" fill="#3fa070"/>
+    <rect x="1244" y="430" width="8" height="24" rx="2" fill="#5a3d28"/>
+    <polygon points="1248,380 1280,438 1216,438" fill="#2f8a5e"/>
+    <polygon points="1248,404 1276,448 1220,448" fill="#49ad6e"/>
+    <rect x="1160" y="458" width="7" height="20" rx="2" fill="#5a3d28"/>
+    <circle cx="1163" cy="444" r="23" fill="#3d9a6b"/>
+    <circle cx="1150" cy="450" r="16" fill="#57b881"/>
+  </g>
+
+  <!-- fort walls -->
+  <g>
+    <g>
+      <polygon points="690,470 800,515 800,558 690,513" fill="url(#wallSide)"/>
+      <polygon points="800,515 910,470 910,513 800,558" fill="#778893"/>
+      <polygon points="690,470 800,426 910,470 800,515" fill="url(#wallTop)"/>
+      <polygon points="690,470 800,426 800,438 690,482" fill="#eef4f8" opacity="0.65"/>
+    </g>
+    <g>
+      <polygon points="800,515 910,470 910,558 800,603" fill="#0f1d18" opacity="0.22"/>
+    </g>
+    <g>
+      <polygon points="620,420 730,376 840,420 730,464" fill="url(#wallTop)"/>
+      <polygon points="620,420 730,464 730,507 620,463" fill="url(#wallSide)"/>
+      <polygon points="730,464 840,420 840,463 730,507" fill="#778893"/>
+    </g>
+    <g>
+      <polygon points="840,510 950,466 950,508 840,552" fill="#6e7f8b"/>
+      <polygon points="840,510 950,466 950,478 840,522" fill="#dbe6ed" opacity="0.55"/>
+    </g>
+  </g>
+
+  <!-- campfire -->
+  <g>
+    <circle cx="720" cy="545" r="86" fill="url(#fireGlow)"/>
+    <ellipse cx="720" cy="556" rx="43" ry="16" fill="#17231e" opacity="0.65"/>
+    <g fill="#8d9198">
+      <ellipse cx="686" cy="548" rx="10" ry="6"/>
+      <ellipse cx="705" cy="560" rx="10" ry="6"/>
+      <ellipse cx="735" cy="561" rx="10" ry="6"/>
+      <ellipse cx="754" cy="548" rx="10" ry="6"/>
+      <ellipse cx="748" cy="535" rx="9" ry="5"/>
+      <ellipse cx="692" cy="535" rx="9" ry="5"/>
+    </g>
+    <g fill="#6b4528">
+      <rect x="692" y="542" width="58" height="10" rx="4" transform="rotate(16 721 547)"/>
+      <rect x="692" y="542" width="58" height="10" rx="4" transform="rotate(-16 721 547)"/>
+    </g>
+    <path d="M 720 500 C 742 524 750 536 738 552 C 730 562 710 562 702 552 C 690 536 702 520 720 500 Z" fill="url(#flameA)"/>
+    <path d="M 721 516 C 733 530 736 540 728 548 C 723 553 713 552 709 546 C 703 537 711 526 721 516 Z" fill="#ffe7a8" opacity="0.9"/>
+  </g>
+
+  <!-- survivors boy and dog -->
+  <g>
+    <ellipse cx="800" cy="558" rx="32" ry="12" fill="#0e1a16" opacity="0.55"/>
+    <rect x="786" y="540" width="9" height="18" rx="3" fill="#a9642b"/>
+    <rect x="805" y="540" width="9" height="18" rx="3" fill="#a9642b"/>
+    <rect x="780" y="500" width="40" height="45" rx="13" fill="url(#boyBody)"/>
+    <rect x="792" y="512" width="16" height="14" rx="6" fill="#ffd08a" opacity="0.6"/>
+    <circle cx="800" cy="486" r="20" fill="#ffd0a0"/>
+    <path d="M 782 480 C 784 465 816 465 818 480 C 814 474 786 474 782 480 Z" fill="#7a4a2a"/>
+    <circle cx="793" cy="488" r="2.4" fill="#2b1a12"/>
+    <circle cx="808" cy="488" r="2.4" fill="#2b1a12"/>
+  </g>
+  <g>
+    <ellipse cx="872" cy="562" rx="25" ry="8" fill="#0e1a16" opacity="0.5"/>
+    <rect x="854" y="538" width="34" height="17" rx="8" fill="#9a6a43"/>
+    <rect x="880" y="528" width="20" height="19" rx="7" fill="#9a6a43"/>
+    <rect x="894" y="535" width="14" height="10" rx="4" fill="#e6d3ad"/>
+    <rect x="876" y="526" width="6" height="13" rx="2" fill="#4a3326"/>
+    <rect x="892" y="524" width="6" height="13" rx="2" fill="#4a3326"/>
+    <rect x="860" y="552" width="5" height="12" rx="2" fill="#7a5132"/>
+    <rect x="877" y="552" width="5" height="12" rx="2" fill="#7a5132"/>
+    <path d="M 854 540 L 842 530 L 842 540 L 854 546 Z" fill="#9a6a43"/>
+    <circle cx="897" cy="538" r="1.8" fill="#2b1a12"/>
+  </g>
+
+  <!-- zombies outside -->
+  <g>
+    <ellipse cx="570" cy="548" rx="27" ry="9" fill="#0e1a16" opacity="0.45"/>
+    <rect x="560" y="512" width="22" height="34" rx="6" fill="url(#zilla)"/>
+    <rect x="565" y="494" width="16" height="16" rx="4" fill="#8fcf79"/>
+    <rect x="548" y="518" width="12" height="8" rx="3" fill="#4d843d"/>
+    <rect x="582" y="518" width="12" height="8" rx="3" fill="#4d843d"/>
+    <rect x="562" y="544" width="7" height="12" rx="2" fill="#457a38"/>
+    <rect x="574" y="544" width="7" height="12" rx="2" fill="#457a38"/>
+    <circle cx="570" cy="500" r="2.2" fill="#1f3a1a"/>
+    <circle cx="577" cy="500" r="2.2" fill="#1f3a1a"/>
+  </g>
+  <g>
+    <ellipse cx="1050" cy="560" rx="30" ry="10" fill="#0e1a16" opacity="0.45"/>
+    <rect x="1038" y="520" width="24" height="38" rx="7" fill="url(#zilla)"/>
+    <rect x="1044" y="500" width="18" height="18" rx="4" fill="#8fcf79"/>
+    <rect x="1024" y="528" width="14" height="8" rx="3" fill="#4d843d"/>
+    <rect x="1062" y="528" width="14" height="8" rx="3" fill="#4d843d"/>
+    <rect x="1040" y="554" width="8" height="14" rx="2" fill="#457a38"/>
+    <rect x="1053" y="554" width="8" height="14" rx="2" fill="#457a38"/>
+    <circle cx="1050" cy="507" r="2.4" fill="#1f3a1a"/>
+    <circle cx="1058" cy="507" r="2.4" fill="#1f3a1a"/>
+  </g>
+  <g>
+    <ellipse cx="1210" cy="520" rx="24" ry="8" fill="#0e1a16" opacity="0.4"/>
+    <rect x="1200" y="488" width="20" height="30" rx="6" fill="#6aa84f"/>
+    <rect x="1204" y="472" width="14" height="14" rx="4" fill="#8fcf79"/>
+    <rect x="1188" y="494" width="12" height="7" rx="3" fill="#4d843d"/>
+    <rect x="1222" y="494" width="12" height="7" rx="3" fill="#4d843d"/>
+    <rect x="1202" y="516" width="6" height="11" rx="2" fill="#457a38"/>
+    <rect x="1212" y="516" width="6" height="11" rx="2" fill="#457a38"/>
+  </g>
+
+  <!-- title block -->
+  <g>
+    <text x="92" y="120" fill="#7fd8c8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="5">SUPERVIVENCIA ISOMÉTRICA 3D</text>
+    <text x="88" y="196" fill="url(#bannerText)" font-family="Segoe UI, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="1">MUROS Y BALLENAS</text>
+    <text x="92" y="238" fill="#b7cbd4" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="500">Dibuja muros. Defiende al chico. Sobrevive a la horda.</text>
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">
+      <rect x="92" y="272" width="152" height="34" rx="17" fill="#12232b" stroke="#2c5860"/>
+      <text x="168" y="294" text-anchor="middle" fill="#8fe0cf">TERRENO LOD</text>
+      <rect x="254" y="272" width="192" height="34" rx="17" fill="#12232b" stroke="#5c4a2b"/>
+      <text x="350" y="294" text-anchor="middle" fill="#ffcb7d">PERRO COMPAÑERO</text>
+      <rect x="456" y="272" width="142" height="34" rx="17" fill="#12232b" stroke="#2c5860"/>
+      <text x="527" y="294" text-anchor="middle" fill="#8fe0cf">CO-OP 4P</text>
+    </g>
+  </g>
+
+  <!-- bottom fade -->
+  <rect x="0" y="646" width="1600" height="54" fill="#0b1720" opacity="0.55"/>
+</svg>
