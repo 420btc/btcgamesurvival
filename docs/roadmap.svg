@@ -87,7 +87,7 @@
       <text x="450" y="331">✓ Resultados y jefes · - balance</text>
       <text x="450" y="356">- Assets base y esqueleto de ballena</text>
       <text x="450" y="381">- Biomas y transiciones</text>
-      <text x="450" y="406">- Mapas, semillas y POIs</text>
+      <text x="450" y="406">✓ POIs con botín · - mapas y semillas</text>
       <text x="450" y="431">- Navegación y spawns seguros</text>
     </g>
     <rect x="450" y="464" width="120" height="28" rx="14" fill="#2b2113" stroke="#8a642d"/>
@@ -109,7 +109,7 @@
     <g font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#c9d6e2">
       <text x="826" y="306">- Moodles, heridas e infección</text>
       <text x="826" y="331">- Crafteo, loot y clima</text>
-      <text x="826" y="356">- Muros: madera, piedra y metal</text>
+      <text x="826" y="356">✓ Muros: madera, piedra y metal</text>
       <text x="826" y="381">- Tótem, permisos y mantenimiento</text>
       <text x="826" y="406">✓ Especiales, IA de ruido y oleadas</text>
       <text x="826" y="431">- Mundo destructible y animaciones</text>

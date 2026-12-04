@@ -66,7 +66,7 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Sistema | Qué hace |
 | --- | --- |
 | Supervivencia | Vida, hambre, velocidad temporal al comer, niveles cada 5 minutos y muerte permanente de la partida. |
-| Muros dibujables | Traza líneas con el ratón o coloca bloques con la rueda. Cada bloque cuesta madera y los zombis lo rompen a golpes. |
+| Muros dibujables | Traza líneas con el ratón o coloca bloques con la rueda: madera (1 🪵 · 40 de aguante), piedra (2 🪵 · 110) o metal (4 🪵 · 240). Puedes reparar muros dañados con el mismo material (1 🪵 = +40), mejorarlos pagando la diferencia o borrarlos con 🧹 recuperando su coste. |
 | Horda adaptativa | La capacidad de zombis crece con el tiempo y se ajusta al rendimiento del jugador: presión cuando va bien, respiro cuando va justo. |
 | Zombis variados | Caminante, corredor, bruto, soldado armado, escupidor, chillón y blindado, cada uno con color, tamaño, vida, daño y equipo propios. En la última vela aparece un jefe final: **El Muro** o **La Ballena**. |
 | Oleadas dirigidas | Marea, cacería, asedio, patrulla armada y La Horda en tres fases, con composición propia, aviso en pantalla y escala de dificultad. |
@@ -75,6 +75,7 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Terreno procedural | Cordilleras repartidas por el mapa, picos con nieve, laderas de roca y zona central despejada. |
 | LOD por chunks | El terreno se divide en chunks de 16 celdas con tres niveles de detalle para sostener el rendimiento. |
 | Recursos | Madera de árboles, comida, munición y ramas de palo repartidas por el mundo. |
+| Puntos de interés | 2–3 puestos por partida (tienda, clínica, comisaría y depósito) con una caja de botín que se saquea al acercarse: comida, curación, munición o madera. |
 | Perro compañero | Sigue, ataca, vuelve, recibe daño, se alimenta y puede morir. Tiene HUD y estado propio. |
 | Hogueras | Tres hogueras voxel por mapa con llama animada, luz cálida parpadeante, chispas y humo. |
 | Cielo de Bitcoin | Velas de 5 minutos: 1 regalo al cambiar la vela; 2 si durante la vela el precio sube $100. |
@@ -318,6 +319,7 @@ stateDiagram-v2
 | Atacar / interactuar | Clic izquierdo | Clic izquierdo |
 | Mover cámara | Clic derecho y arrastrar | Clic derecho |
 | Colocar muros | Clic central o rueda | Clic izquierdo sobre el terreno |
+| Cambiar material o borrar muro | Botón de material o <kbd>M</kbd> | Igual |
 | Cambiar arma | <kbd>1</kbd> palos · <kbd>2</kbd> pistola | Igual |
 | Recargar | <kbd>R</kbd> | <kbd>R</kbd> |
 | Dar de comer al chico | <kbd>F</kbd> | <kbd>F</kbd> |
@@ -333,7 +335,7 @@ Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje 
 ## Accesibilidad y ajustes
 
 - **Escala de interfaz**: 100 %, 115 % o 130 % para HUD, avisos y botones de juego.
-- **Reducir movimiento**: cámara sin suavizado, sin sacudidas de árboles y sin animaciones de interfaz.
+- **Reducir movimiento**: cámara sin suavizado, sin sacudidas de cámara ni de árboles y sin animaciones de interfaz.
 - **Alto contraste**: paneles casi opacos, texto reforzado y bordes visibles en tema claro y oscuro.
 - **Controles remapeables** y esquemas nuevo, clásico o personalizado.
 - **Subtítulos de eventos**: los avisos de suministro, nivel, casa, perro y victoria/derrota se muestran como texto legible.
@@ -388,7 +390,7 @@ Pendiente de ejecución manual: requiere navegador y GPU reales; no se puede med
 | Paleta | Base piedra `#e8e4d9` / `#1d242c`; acento ámbar `#f2a134`; peligro rojo `#e5484d`; curación verde `#6ee7a8`. |
 | Escala | 1 celda = 0.5 unidades; chico 0.95; perro 58 % del chico; zombi 1.12. |
 | Presupuesto | Props ≤ 500 triángulos; personajes ≤ 10k; terreno ≤ 120k visibles; draw calls ≤ 150 en XL. |
-| Animación | Movimiento con impulso suave, sin vaivenes largos; sacudidas ≤ 0.22 s y solo en impactos. |
+| Animación | Movimiento con impulso suave, sin vaivenes largos; sacudidas de árbol ≤ 0.22 s y de cámara ≤ 0.5 s, solo en impactos. |
 | UI | Esquinas de 9–18 px, tipografía del sistema, emoji como icono y textos en español/inglés. |
 | Nombres | Runtime `muros-3d/index.html`; assets `assets/<categoría>/<nombre>.<ext>`, sin espacios ni mayúsculas. |
 | Legal | Cada asset externo registra autoría, licencia y fuente antes de integrarse. |
@@ -721,7 +723,7 @@ Tareas:
 - [ ] Crear **habilidades por uso**: carpintería, puntería, cuerpo a cuerpo, cocina, forrajeo y cuidado del perro; subir de nivel desbloquea recetas y mejoras.
 - [ ] Añadir **objetos y durabilidad**: armas con condición, kits de reparación, cantimplora, botiquín y comida que caduca.
 - [ ] Implementar **crafteo por estaciones**: hoguera, banco de carpintería y mesa de trabajo; recetas con ingredientes, tiempo y ruido.
-- [ ] Repartir **loot y POIs**: casas, tienda, clínica y comisaría con tablas de botín por contenedor.
+- [x] Repartir **loot y POIs** (primera versión): 2–3 puestos por partida con tienda, clínica, comisaría y depósito; cada uno tiene una caja de botín con comida, curación, munición o madera, sincronizada en cooperativo.
 - [ ] Añadir **clima y mundo en declive**: lluvia, frío, apagón de luz y agua; generador ruidoso, recolector de lluvia y velas.
 - [ ] Conectar **ruido y sigilo**: correr, disparar y construir atrae zombis; agacharse reduce el ruido.
 - [ ] Equilibrar necesidades, precios y ritmo para runs de 3 velas.
@@ -736,7 +738,8 @@ Tareas:
 **Objetivo:** hacer de los muros el sistema central de progresión y defensa, con materiales, piezas, integridad y mantenimiento.
 
 - [ ] Añadir **piezas de construcción**: cimiento, muro, puerta, ventana, suelo, escalera y techo, con snapping, rotación y vista previa.
-- [ ] Implementar **materiales y niveles**: madera → piedra → metal; vida, coste, peso, reparación y mejora con martillo.
+- [x] Implementar **materiales**: madera → piedra → metal con vida (40/110/240), coste (1/2/4 🪵), color propio, reembolso al borrar y sincronización de material en cooperativo.
+- [x] Añadir **reparación, mejora y borrado**: el mismo material repara 40 de aguante por 1 🪵, un material superior mejora el muro pagando la diferencia y el modo 🧹 lo borra devolviendo su coste; todo sincronizado en cooperativo.
 - [ ] Añadir **integridad estructural**: las piezas necesitan soporte y un colapso parcial si cae la base.
 - [ ] Crear el **Tótem de refugio**: reclama un área, da permisos a compañeros y cobra mantenimiento por vela en madera o piedra; sin pago, decadencia.
 - [ ] Añadir **puertas y cerraduras**: abrir/cerrar, dueño, permisos de co-op y zombis que las golpean.
@@ -763,7 +766,7 @@ Tareas:
 - [ ] Añadir **mundo destructible**: muros, puertas, props, árboles y casas; cráteres, escombros y colapsos.
 - [x] Mejorar las **animaciones de zombi**: clips GLB de caminar, correr, reposo, ataque, daño y muerte.
 - [ ] Extender las animaciones a construcción, alimentación, supervivientes y perro, con transiciones cortas.
-- [ ] Pulir **impacto y cámara**: sangre low-poly, polvo, escombros y sacudidas opcionales.
+- [x] Pulir **impacto y cámara**: sangre low-poly, polvo, escombros y sacudidas de cámara opcionales en golpes sísmicos, bombas de La Ballena, derrumbe de la casa y bola roja; «reducir movimiento» las desactiva.
 - [ ] Añadir **sonido de criaturas y jefes**: rugidos, pasos pesados y música por fase.
 - [ ] Medir el presupuesto de cada enemigo y jefe en los tres mapas.
 
@@ -900,8 +903,8 @@ Tareas:
 
 1. **P0 — Medir la línea base de rendimiento en navegador** (preferencias y progreso ya separados).
 2. **P1 — Fase 1 completa:** resultados, jefes y balance.
-3. **P1 — Fases 2–3:** assets base, esqueleto de ballena, biomas, POIs y semillas.
-4. **P1 — Fase 5:** prototipo de construcción por materiales, piezas e integridad (identidad del juego).
+3. **P1 — Fases 2–3:** assets base, esqueleto de ballena, biomas y semillas.
+4. **P1 — Fase 5:** piezas, integridad, tótem y mantenimiento (la base de materiales ya está).
 5. **P1 — Fase 4:** moodles, heridas, profesiones y crafteo por estaciones.
 6. **P1 — Fase 4:** loot, clima, apagones y ruido.
 7. **P1 — Fase 6:** especiales, jefes, mundo destructible y animaciones.
@@ -956,8 +959,8 @@ Tareas:
 
 - [ ] Medir la línea base de rendimiento en navegador; preferencias y progreso ya separados.
 - [ ] Terminar Fase 1: balance y curva de dificultad.
-- [ ] Completar Fases 2–3: esqueleto de ballena, biomas, POIs y semillas.
-- [ ] Prototipo de Fase 5: construcción por materiales, piezas e integridad (identidad del juego).
+- [ ] Completar Fases 2–3: esqueleto de ballena, biomas y semillas.
+- [ ] Prototipo de Fase 5: piezas, integridad, tótem y mantenimiento (materiales de muro ya implementados).
 - [ ] Prototipo de Fase 4: moodles, heridas, profesiones y crafteo por estaciones.
 
 ### Cómo mantener este roadmap

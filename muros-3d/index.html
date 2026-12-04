@@ -11,7 +11,7 @@
 html[data-contrast="high"]{--ink:#000;--card:rgba(255,255,255,.97);--bar:#9aa79a}
 @media (prefers-color-scheme:dark){html[data-contrast="high"]:not([data-theme="light"]){--ink:#fff;--card:rgba(10,14,18,.97);--bar:#4d5a66}}
 html[data-theme="dark"][data-contrast="high"]{--ink:#fff;--card:rgba(10,14,18,.97);--bar:#4d5a66}
-html[data-contrast="high"] #hud,html[data-contrast="high"] #help,html[data-contrast="high"] #helpBtn,html[data-contrast="high"] #mode,html[data-contrast="high"] #weapon,html[data-contrast="high"] #pause,html[data-contrast="high"] #view,html[data-contrast="high"] #feed{border:1px solid rgba(128,128,128,.75)}
+html[data-contrast="high"] #hud,html[data-contrast="high"] #help,html[data-contrast="high"] #helpBtn,html[data-contrast="high"] #mode,html[data-contrast="high"] #weapon,html[data-contrast="high"] #wallMat,html[data-contrast="high"] #pause,html[data-contrast="high"] #view,html[data-contrast="high"] #feed{border:1px solid rgba(128,128,128,.75)}
 html[data-motion="reduced"] *{animation:none!important;transition:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:600 14px/1.3 system-ui,-apple-system,sans-serif;-webkit-user-select:none;user-select:none}
 #app{position:fixed;inset:0}canvas{display:block;touch-action:none}
@@ -34,7 +34,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #goalrow{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:9px;background:rgba(242,161,52,.12);border:1px solid rgba(242,161,52,.3);color:var(--hu);font-size:11.5px;font-weight:800;line-height:1.2}
 #goalrow b{font-weight:800;letter-spacing:.01em}
 #goalrow.done{background:rgba(47,158,107,.14);border-color:rgba(47,158,107,.42);color:#2f9e6b}
-#perf{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);z-index:9;padding:6px 9px;border-radius:10px;background:rgba(8,12,18,.78);color:#9ef0b0;font:700 11px/1.35 ui-monospace,Consolas,monospace;pointer-events:none;white-space:nowrap}
+#perf{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 168px);z-index:9;padding:6px 9px;border-radius:10px;background:rgba(8,12,18,.78);color:#9ef0b0;font:700 11px/1.35 ui-monospace,Consolas,monospace;pointer-events:none;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:4px 12px;font-variant-numeric:tabular-nums}
 #zcap{opacity:.62}
 #candle.warn{color:#ffd166;font-weight:800}
@@ -43,6 +43,7 @@ button{font:inherit;border:0;cursor:pointer;color:#2b1a00}
 #mode,#pause{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);border-radius:999px;padding:10px 16px;background:var(--card);color:var(--ink);backdrop-filter:blur(6px)}
 #mode{left:10px}#pause{right:10px}#weapon{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 66px);border-radius:999px;padding:10px 16px;background:var(--card);color:var(--ink);backdrop-filter:blur(6px)}
 #view{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 68px);border-radius:999px;padding:10px 16px;background:var(--card);color:var(--ink);backdrop-filter:blur(6px)}
+#wallMat{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 116px);border-radius:999px;padding:10px 16px;background:var(--card);color:var(--ink);backdrop-filter:blur(6px);z-index:4}
 #view.on{background:var(--hu);color:#2b1a00}
 body.view-mode canvas{cursor:grab}
 #feed:disabled{opacity:.45}
@@ -103,7 +104,7 @@ body.view-mode canvas{cursor:grab}
 #over .lv.maps button{padding:9px 16px;font-size:13px}
 #over .lv.maps button.on{background:var(--hu);border-color:var(--hu);color:#241700}
 .menu-hint{margin-top:22px!important;font-size:11.5px!important;letter-spacing:.12em;color:rgba(247,243,233,.4)!important}
-body.menu-open #hud,body.menu-open #help,body.menu-open #helpBtn,body.menu-open #feed,body.menu-open #mode,body.menu-open #weapon,body.menu-open #pause,body.menu-open #view,body.menu-open #houseBtn,body.menu-open #repairBtn{display:none}
+body.menu-open #hud,body.menu-open #help,body.menu-open #helpBtn,body.menu-open #feed,body.menu-open #mode,body.menu-open #weapon,body.menu-open #wallMat,body.menu-open #pause,body.menu-open #view,body.menu-open #houseBtn,body.menu-open #repairBtn{display:none}
 .lv{display:flex;gap:10px;justify-content:center;margin-top:18px}
 .lv button{border-radius:999px;padding:12px 22px;font-size:16px;background:var(--hu)}
 #onlineBtn{background:rgba(247,243,233,.1);color:#f7f3e9;border:1px solid rgba(247,243,233,.28);backdrop-filter:blur(4px)}
@@ -208,11 +209,11 @@ body.house-place canvas{cursor:crosshair}
 @keyframes hb{to{transform:scale(1.07)}}
 #hud{transform-origin:top left}
 #help,#helpBtn{transform-origin:top right}
-#mode,#weapon,#houseBtn,#repairBtn,#perf{transform-origin:bottom left}
+#mode,#weapon,#wallMat,#houseBtn,#repairBtn,#perf{transform-origin:bottom left}
 #pause,#view,#chat{transform-origin:bottom right}
 #toast,#netbar,#shareTip{transform-origin:top center}
 #feed{transform-origin:top center}
-#hud,#help,#helpBtn,#mode,#weapon,#houseBtn,#repairBtn,#pause,#view,#perf,#chat{transform:scale(var(--ui-scale,1))}
+#hud,#help,#helpBtn,#mode,#weapon,#wallMat,#houseBtn,#repairBtn,#pause,#view,#perf,#chat{transform:scale(var(--ui-scale,1))}
 #netbar,#toast,#shareTip{transform:translateX(-50%) scale(var(--ui-scale,1))}
 #feed{transform:translateX(-50%) scale(var(--ui-scale,1))}
 </style></head><body>
@@ -228,7 +229,7 @@ body.house-place canvas{cursor:crosshair}
 </div>
 <div id="help"><b class="help-title">Cómo jugar</b><span id="helpControls"></span><br>
 Objetivo: sobrevive 3 velas. Cada 5 min cambia la vela y cae un regalo del cielo; al completar la tercera, ganas la partida.<br>
-Muros: usa el botón de muros o la rueda; empieza sobre un muro para borrarlo (1 🪵 por bloque).<br>
+Muros: usa el botón de muros o la rueda. Cambia con el botón 🪵/🪨/⚙️/🧹 o la tecla M: madera cuesta 1 🪵 y aguanta 40, piedra 2 🪵 y 110, metal 4 🪵 y 240 golpes. Con el mismo material reparas un muro dañado (1 🪵 = +40); con uno mejor lo mejoras pagando la diferencia; con 🧹 lo borras y recuperas su coste.<br>
 Ataca a un zombi con el arma activa: 🥢 palo perforante o 🔫 pistola.<br>
 Cambia de arma abajo a la izquierda · 1/2 cambio rápido · recarga con tu tecla configurada.<br>
 Las montañas frenan a los zombis.<br>
@@ -240,6 +241,7 @@ Pasa el ratón por un zombi para ver la línea de tiro.<br>
 Ataca un árbol para talarlo: +1 🪵 por golpe y cae al vaciarlo. Por el mapa también aparecen ramas 🥢: recógelas para sumar palos.<br>
 El perro 🐕 te acompaña, persigue y muerde a los zombis cercanos y vuelve a tu lado si se aleja. Aliméntalo con 🦴 (1 🍎) para mantener su salud y saciedad; si recibe demasiados mordiscos, puede caer.<br>
 Las hogueras 🔥 iluminan de noche y sueltan chispas y humo: son refugio visual, no curan por sí solas.<br>
+Cada partida reparte 2–3 puestos de interés (tienda 🟠, clínica 🔴, comisaría 🔵 y depósito 🟤): acércate a su caja para saquear comida, curación, munición o madera.<br>
 Las bolas abren cráteres: si el chico o un zombi pisa dentro, cae.<br>
 Toca una 🍎 o 📦 para recogerla y al chico (o la tecla de comer) para darle de comer: además de saciar, come y corre más rápido unos segundos (⚡).<br>
 Cada 5, 10 y 15 minutos de supervivencia subes de nivel: +25 de vida máxima, te curas entero y el hambre baja más despacio (💪).<br>
@@ -250,6 +252,7 @@ Online: crea una sala, comparte su nombre y contraseña y juega con hasta 3 comp
  <button id="helpBtn" type="button" aria-label="Cómo jugar" aria-controls="help" aria-expanded="false">?</button>
 <button id="mode">✏️ Trazo libre</button>
 <button id="weapon">🥢 Palos</button>
+<button id="wallMat" type="button" title="Material de muro (M)">🪵 Madera · 1 🪵</button>
 <button id="feed">🍎 Dar de comer</button>
 <button id="pause">⏸ Pausa</button>
 <button id="view">🎥 Vista</button>
@@ -4701,10 +4704,15 @@ const cv=R.domElement;$('app').appendChild(cv);
 const S=new THREE.Scene(),C=new THREE.OrthographicCamera(-1,1,1,-1,-150,300);
 const camT=new THREE.Vector3();
 let camAz=Math.PI/4,camEl=Math.atan(1/Math.SQRT2),camDist=52;
+let camShakeT=0,camShakeAmp=0;
+function camShake(a,d){if(PREFS.motion)return;camShakeAmp=Math.max(camShakeAmp,a);camShakeT=Math.max(camShakeT,d)}
 function updateCam(){
  const ce=Math.cos(camEl),se=Math.sin(camEl);
- C.position.set(camT.x+Math.cos(camAz)*ce*camDist,camT.y+se*camDist,camT.z+Math.sin(camAz)*ce*camDist);
- C.lookAt(camT);
+ const sh=camShakeT>0&&!PREFS.motion?camShakeAmp*Math.min(1,camShakeT/.3):0;
+ const q=performance.now()/1000;
+ const ox=sh?Math.sin(q*74.5)*sh:0,oy=sh?Math.sin(q*95.3+1.7)*sh*.65:0,oz=sh?Math.sin(q*61.2+3.1)*sh:0;
+ C.position.set(camT.x+Math.cos(camAz)*ce*camDist+ox,camT.y+se*camDist+oy,camT.z+Math.sin(camAz)*ce*camDist+oz);
+ C.lookAt(camT.x+ox*.5,camT.y+oy*.5,camT.z+oz*.5);
  C.updateMatrixWorld();
  C.matrixWorldInverse.copy(C.matrixWorld).invert();
 }
@@ -4952,7 +4960,9 @@ const Wg=new THREE.Group(),Zg=new THREE.Group(),Fg=new THREE.Group(),Pg=new THRE
 const M=c=>new THREE.MeshLambertMaterial({color:c}),FM=c=>new THREE.MeshPhongMaterial({color:c,flatShading:true,shininess:0,specular:0x000000});
 const bx=new THREE.BoxGeometry(1,1,1),wG=new THREE.BoxGeometry(K*.98,1.4,K*.98).translate(0,.3,0);
 const mWall=FM(P.wall),red=new THREE.Color(0xe5484d),mOk=new THREE.MeshBasicMaterial({color:0x4cc38a,transparent:true,opacity:.55}),mBad=new THREE.MeshBasicMaterial({color:0xe5484d,transparent:true,opacity:.55});
-const tg={tr:new THREE.CylinderGeometry(.06,.1,.5,7).translate(0,.25,0),c1:new THREE.ConeGeometry(.5,.7,7).translate(0,.7,0),c2:new THREE.ConeGeometry(.4,.65,7).translate(0,1.1,0),c3:new THREE.ConeGeometry(.28,.6,7).translate(0,1.5,0),ball:new THREE.IcosahedronGeometry(.42,0),sh:new THREE.CircleGeometry(.55,14).rotateX(-Math.PI/2).translate(0,.04,0)};
+const wMats=[FM(P.wall),FM(0x8d98a0),FM(0x6f8794)];
+const WMAT=[{n:'Madera',cost:1,hp:40,col:P.wall},{n:'Piedra',cost:2,hp:110,col:0x8d98a0},{n:'Metal',cost:4,hp:240,col:0x6f8794}];
+let wmatSel=0;const tg={tr:new THREE.CylinderGeometry(.06,.1,.5,7).translate(0,.25,0),c1:new THREE.ConeGeometry(.5,.7,7).translate(0,.7,0),c2:new THREE.ConeGeometry(.4,.65,7).translate(0,1.1,0),c3:new THREE.ConeGeometry(.28,.6,7).translate(0,1.5,0),ball:new THREE.IcosahedronGeometry(.42,0),sh:new THREE.CircleGeometry(.55,14).rotateX(-Math.PI/2).translate(0,.04,0)};
 const tm=P.t.map(FM),mTrunk=FM(0x7a4e2d),mTrunk2=FM(0xb9a98c),mLeafLite=FM(0x7fca8f),mSh=new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.16}),mFood=M(P.food),apple=new THREE.SphereGeometry(.17,10,8);
 const stG=new THREE.CylinderGeometry(.045,.045,.75,6).rotateZ(Math.PI/2),mStick=FM(0x9a6a3c);
 // --- Hogueras voxel: piedra, troncos, brasas, llama animada y luz cálida ---
@@ -4986,6 +4996,93 @@ function makeCampfire(x,z){
  campfires.push({x,z,group:gr,flames,light,phase:Math.random()*6,emberT:Math.random()*.2,smokeT:.6+Math.random()});
 }
 function clearCampfires(){for(const cf of campfires)campfireGroup.remove(cf.group);campfires.length=0}
+// --- Puntos de interés con botín (Fase 3) ---
+const pois=[];
+const POI_TYPES=[
+ {n:'Tienda',canopy:0xd9822b,crate:0xffc46b},
+ {n:'Clínica',canopy:0xe6ecec,crate:0xff6b6b},
+ {n:'Comisaría',canopy:0x3a5a8c,crate:0x6fb7ff},
+ {n:'Depósito',canopy:0x7a5a3a,crate:0xc9a06a}
+];
+const POI_LOOT=[
+ {food:3,sticks:2,msg:'+3 🍎 · +2 🥢'},
+ {heal:35,msg:'+35 ❤️ al equipo cercano'},
+ {ammo:8,msg:'+8 🔫 munición'},
+ {wood:8,msg:'+8 🪵'}
+];
+function mkPoi(type,x,z,id){
+ const t=POI_TYPES[type]||POI_TYPES[0];
+ const G=new THREE.Group();G.position.set(x,hAt(x,z),z);
+ const wood=M(0x6b4a2f),dark=M(0x3a2c20),mat=M(t.canopy);
+ const p=(w,h,d,px,py,pz,m)=>{const s=new THREE.Mesh(bx,m||wood);s.scale.set(w,h,d);s.position.set(px,py,pz);G.add(s);return s};
+ p(.08,1.5,.08,-.8,.75,-.8);p(.08,1.5,.08,.8,.75,-.8);p(.08,1.5,.08,-.8,.75,.8);p(.08,1.5,.08,.8,.75,.8);
+ p(1.9,.09,1.9,0,1.55,0,mat);
+ p(.62,.5,.62,-.32,.25,.22,dark);p(.5,.4,.5,.38,.2,.28,dark);
+ p(.4,.5,.4,0,.25,-.55,wood);
+ const crate=new THREE.Mesh(bx,M(t.crate));crate.scale.set(.55,.55,.55);crate.position.set(0,.28,.45);G.add(crate);
+ G.userData.crate=crate;
+ S.add(G);
+ const poi={id:id==null?uid++:id,x,z,type,looted:0,m:G};
+ pois.push(poi);
+ return poi;
+}
+function removePoi(p){
+ if(!p)return;
+ if(p.m)S.remove(p.m);
+ const i=pois.indexOf(p);if(i>=0)pois.splice(i,1);
+}
+function resetPois(){for(const p of pois)if(p.m)S.remove(p.m);pois.length=0}
+function spawnPois(){
+ resetPois();
+ const types=[0,1,2,3].sort(()=>Math.random()-.5);
+ const n=mapSize===0?2:3,used=[];
+ for(let t=0;t<n;t++){
+  let ok=null;
+  for(let k=0;k<50;k++){
+   const half=N*K/2-5;
+   const x=(Math.random()*2-1)*half,z=(Math.random()*2-1)*half;
+   if(Math.hypot(x,z)<8)continue;
+   if(!walkable(x,z))continue;
+   if(nearCampfire(x,z,4.5))continue;
+   if(used.some(u=>Math.hypot(u[0]-x,u[1]-z)<12))continue;
+   ok=[x,z];break;
+  }
+  if(ok){used.push(ok);mkPoi((types[t]||0)%4,ok[0],ok[1])}
+ }
+}
+function lootPoi(p){
+ p.looted=1;
+ if(p.m&&p.m.userData.crate)p.m.userData.crate.visible=false;
+ const l=POI_LOOT[p.type]||POI_LOOT[0],t=POI_TYPES[p.type]||POI_TYPES[0];
+ wood+=l.wood||0;food+=l.food||0;ammo+=l.ammo||0;sticks+=l.sticks||0;
+ if(l.heal)for(const q of partners()){if(q.active&&!q.dead&&Math.hypot(q.x-p.x,q.z-p.z)<3){q.hp=Math.min(q.maxhp||100,q.hp+l.heal);burst(q.x,hAt(q.x,q.z)+.8,q.z,0x6ee7a8,10,1.9,.45,.07,6)}}
+ netToast('📦 '+t.n+' saqueada · '+l.msg,3800);
+ sfx('supply');hud();
+ burst(p.x,hAt(p.x,p.z)+.6,p.z,t.crate,12,2.2,.5,.08,7);
+}
+function updatePois(){
+ for(const p of pois){
+  if(p.looted)continue;
+  for(const pl of partners()){
+   if(!pl.active||pl.dead)continue;
+   if(Math.hypot(pl.x-p.x,pl.z-p.z)>1.45)continue;
+   lootPoi(p);break;
+  }
+ }
+}
+function poiState(){return pois.map(p=>[p.id,+p.x.toFixed(2),+p.z.toFixed(2),p.type|0,p.looted?1:0])}
+function applyPois(list){
+ const seen=new Set();
+ for(const a of list){
+  const id=a[0]|0;
+  let p=pois.find(q=>q.id===id);
+  if(!p)p=mkPoi(+a[3]|0,+a[1],+a[2],id);
+  p.looted=+a[4]?1:0;
+  if(p.m&&p.m.userData.crate)p.m.userData.crate.visible=!p.looted;
+  seen.add(id);
+ }
+ for(const p of pois.slice())if(!seen.has(p.id))removePoi(p);
+}
 function spawnCampfires(){
  clearCampfires();
  if(!hf)return;
@@ -5487,6 +5584,7 @@ function holeFx(x,z){
  }
 }
 function makeHole(x,z){
+ camShake(.3,.3);
  holeFx(x,z);
  const cx=cl(x),cy=cl(z);
  for(let yy=cy-2;yy<=cy+2;yy++)for(let xx=cx-2;xx<=cx+2;xx++){
@@ -5777,10 +5875,10 @@ const HOUSE_HALF=1.7,HOUSE_WALL=.16,HOUSE_DOOR=.82,REPAIR_WOOD=5,REPAIR_HP=60;
 const THROW_MAX=28,THROW_HUNGER=.4,THROW_HUNGER_UNIT=.07;
 const SPAWNS=[[-1.8,-1.8],[1.8,-1.8],[-1.8,1.8],[1.8,1.8]];
 let house=null,houseG=null,houseUpper=null,houseMats=[],houseUsed=0,houseReadyDone=0,houseGhost=null,houseDrag=null;
-let g,whp,objs,zs,fs,sk,wood,food,sticks,kills,T,over=true,paused=false,trT,nt,flow,flow2,flow3,flow4,ft,pops,drag,hT,fl,cfg,lv=1,mode=0,cdT=0,weapon=0,ammo=24,uid=1,dynCap=28,perf=0,dynT=0,lastDmgT=0,runBest0=0;
+let g,whp,wmat,objs,zs,fs,sk,wood,food,sticks,kills,T,over=true,paused=false,trT,nt,flow,flow2,flow3,flow4,ft,pops,drag,hT,fl,cfg,lv=1,mode=0,cdT=0,weapon=0,ammo=24,uid=1,dynCap=28,perf=0,dynT=0,lastDmgT=0,runBest0=0;
 let waveN=0,waveT=8,waveLabel='Marea';
 let viewMode=false,viewDrag=null;
-const net={mode:null,isHost:false,peer:null,conn:null,joined:false,room:'',pass:'',name:'',guestName:'',hostName:'',lastGrid:null,acc:0,fx:[],craters:[],holeFx:[],treeSig:'',leaving:false,lastState:0,opened:false,ended:false,slot:0,names:['','','',''],slots:{},started:false,inLobby:false,pingT:0,pingUiT:0,ready:[0,0,0,0],readySelf:false,lobbyMs:0,lobbyLv:1};
+const net={mode:null,isHost:false,peer:null,conn:null,joined:false,room:'',pass:'',name:'',guestName:'',hostName:'',lastGrid:null,lastWmat:null,acc:0,fx:[],craters:[],holeFx:[],treeSig:'',leaving:false,lastState:0,opened:false,ended:false,slot:0,names:['','','',''],slots:{},started:false,inLobby:false,pingT:0,pingUiT:0,ready:[0,0,0,0],readySelf:false,lobbyMs:0,lobbyLv:1};
 let shareInt=0,shareLeft=0;
 function online(){return !!net.mode}
 function isGuest(){return net.mode==='guest'&&net.joined}
@@ -5805,7 +5903,7 @@ function reset(l){
  generateHeightField(terrainSeed);
  computeElev();
  ensureChunks(true);
- g=new Uint8Array(N*N);whp=new Float32Array(N*N);objs=[];zs=[];fs=[];sk=[];pops=[];clearBushes();
+ g=new Uint8Array(N*N);whp=new Float32Array(N*N);wmat=new Uint8Array(N*N);objs=[];zs=[];fs=[];sk=[];pops=[];clearBushes();
  spawnCampfires();
  wood=cfg.w+(parseFloat(new URLSearchParams(location.search).get('wood'))||0);food=1;sticks=6;kills=0;T=0;over=false;paused=false;trT=0;nt=0;drag=null;hT=0;ft=0;fl=1;cdT=0;weapon=0;ammo=24;uid=1;dynCap=Math.min(cfg.mz,mapSize===2?XL_ZCAP:cfg.mz);perf=0;dynT=0;lastDmgT=0;btcPending=0;btcPendingExtra=0;houseReadyDone=0;runCandles=0;runWon=0;bossSpawned=0;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;tutArmed=true;waveN=0;waveT=8;waveLabel='Marea';zNoises.length=0;clearBubbles();resetHouseVisuals();resetEffects();resetSky();
  flow=new Float32Array(N*N).fill(1e9);flow2=new Float32Array(N*N).fill(1e9);flow3=new Float32Array(N*N).fill(1e9);flow4=new Float32Array(N*N).fill(1e9);
@@ -5815,8 +5913,9 @@ function reset(l){
  heldKeys.clear();
  bm.visible=true;bm2.visible=false;bm3.visible=false;bm4.visible=false;
  for(const m of BMESH)m.rotation.set(0,0,0);
- net.fx.length=0;net.craters.length=0;net.holeFx.length=0;net.lastGrid=null;net.acc=0;net.treeSig='';
+ net.fx.length=0;net.craters.length=0;net.holeFx.length=0;net.lastGrid=null;net.lastWmat=null;net.acc=0;net.treeSig='';
  for(let i=0;i<MAPS[mapSize].trees;i++)addTree();
+ spawnPois();
  initSticks();
  resetDog();
  camT.set(mapSize===0?0:b.x,0,mapSize===0?0:b.z);updateCam();
@@ -5907,16 +6006,57 @@ function updateTreeFx(dt){
   if(u>=1){Wg.remove(f.m);objs[f.i]=null;g[f.i]=0;nt--;fl=1;falls.splice(k,1)}
  }
 }
-function addWall(i){const m=new THREE.Mesh(wG,mWall),c=ctr(i);m.position.set(c[0],hAt(c[0],c[1]),c[1]);m.scale.y=.01;Wg.add(m);
- g[i]=1;whp[i]=40;const o={m,a:0};objs[i]=o;pops.push(o);fl=1}
+function addWall(i,mat=0){
+ const mm=Math.max(0,Math.min(2,mat|0)),m=new THREE.Mesh(wG,wMats[mm]),c=ctr(i);m.position.set(c[0],hAt(c[0],c[1]),c[1]);m.scale.y=.01;Wg.add(m);
+ g[i]=1;wmat[i]=mm;whp[i]=WMAT[mm].hp;const o={m,a:0,mhp:WMAT[mm].hp};objs[i]=o;pops.push(o);fl=1}
 function delWall(i){Wg.remove(objs[i].m);g[i]=0;objs[i]=null;fl=1;sfx('break')}
 function line(a,b){const o=[a.x+a.y*N];let x=a.x,y=a.y;const dx=b.x-a.x,dy=b.y-a.y,nx=Math.abs(dx),ny=Math.abs(dy),sx=Math.sign(dx),sy=Math.sign(dy);
  for(let ix=0,iy=0;ix<nx||iy<ny;){if((.5+ix)/nx<(.5+iy)/ny){x+=sx;ix++}else{y+=sy;iy++}o.push(x+y*N)}return o}
-function prev(){pool.forEach(m=>m.visible=false);if(!drag)return;let w=wood;const lb=localBoy(),bc=ci(lb.x,lb.z);
- drag.cells.forEach((i,k)=>{const m=pool[k];if(!m)return;let ok;const c=ctr(i);
-  if(drag.er){if(g[i]!==1)return;ok=false}else{if(g[i])return;ok=i!==bc&&w>0&&!inHouseZone(c[0],c[1])&&!nearCampfire(c[0],c[1],.6);if(ok)w--}
+function prev(){
+ pool.forEach(m=>m.visible=false);if(!drag)return;
+ const erase=wmatSel>=3,lb=localBoy(),bc=ci(lb.x,lb.z);
+ let w=wood;const mcost=erase?0:WMAT[wmatSel].cost;
+ drag.cells.forEach((i,k)=>{const m=pool[k];if(!m)return;const c=ctr(i);let ok=false;
+  if(g[i]===1){
+   if(erase)ok=true;
+   else{
+    const cur=Math.max(0,Math.min(2,wmat[i]||0));
+    if(wmatSel>cur)ok=w>=Math.max(0,WMAT[wmatSel].cost-WMAT[cur].cost);
+    else if(wmatSel===cur){const mhp=(objs[i]&&objs[i].mhp)||WMAT[cur].hp;ok=whp[i]<mhp-.01&&w>=1}
+   }
+  }else if(!erase&&!g[i]&&i!==bc&&w>=mcost&&!inHouseZone(c[0],c[1])&&!nearCampfire(c[0],c[1],.6)){ok=true;w-=mcost}
+  if(erase&&g[i]!==1)return;
   m.position.set(c[0],hAt(c[0],c[1])+.02,c[1]);m.material=ok?mOk:mBad;m.visible=true})}
-function build(cells,p=b){const bc=ci(p.x,p.z);let n=0;for(const i of cells){if(g[i]||i===bc||wood<1)continue;const c=ctr(i);if(inHouseZone(c[0],c[1])||nearCampfire(c[0],c[1],.6))continue;wood--;p.hu=Math.max(0,p.hu-.2);addWall(i);n++}if(n){sfx('build');makeNoise(p.x,p.z,7)}}
+function build(cells,p=b,mat=wmatSel){
+ const sel=Math.max(0,Math.min(3,mat|0)),erase=sel>=3,bc=ci(p.x,p.z);let n=0;
+ for(const i of cells){
+  const c=ctr(i);
+  if(erase){
+   if(g[i]===1){const m0=wmat[i]||0;delWall(i);wood+=WMAT[m0].cost;n++}
+   continue;
+  }
+  if(g[i]===1){
+   const cur=Math.max(0,Math.min(2,wmat[i]||0)),o=objs[i],mhp=(o&&o.mhp)||WMAT[cur].hp;
+   if(sel>cur){
+    const diff=Math.max(0,WMAT[sel].cost-WMAT[cur].cost);
+    if(wood<diff)continue;
+    wood-=diff;wmat[i]=sel;whp[i]=WMAT[sel].hp;
+    if(o){o.m.material=wMats[sel];o.own=0;o.base=null;o.mhp=WMAT[sel].hp}
+    n++;
+   }else if(sel===cur){
+    if(whp[i]>=mhp-.01||wood<1)continue;
+    wood-=1;whp[i]=Math.min(mhp,whp[i]+40);
+    if(o){o.m.material=wMats[cur];o.own=0;o.base=null}
+    n++;
+   }
+   continue;
+  }
+  if(g[i]||i===bc||wood<WMAT[sel].cost)continue;
+  if(inHouseZone(c[0],c[1])||nearCampfire(c[0],c[1],.6))continue;
+  wood-=WMAT[sel].cost;p.hu=Math.max(0,p.hu-.2);addWall(i,sel);n++;
+ }
+ if(n){sfx(erase?'break':'build');makeNoise(p.x,p.z,7)}
+}
 function calcFlowOne(p,arr){arr.fill(1e9);const s=ci(p.x,p.z),q=[s],inq=new Uint8Array(N*N);arr[s]=0;inq[s]=1;
  for(let h=0;h<q.length;h++){const c=q[h];inq[c]=0;const x=c%N,y=(c/N)|0;
   for(const d of D){const n=nbr(x,y,d);if(n<0)continue;const w=arr[c]+d[2]*(g[n]===1?6:(g[n]===3?3.5:1))*(1+2.2*elev[n]);if(w<arr[n]){arr[n]=w;if(!inq[n]){inq[n]=1;q.push(n)}}}}}
@@ -6263,6 +6403,7 @@ function zUp(z,dt){
     }
     burst(z.x,hAt(z.x,z.z)+.25,z.z,P.dust,26,3.1,.75,.12,12);
     sfx('boss');
+    camShake(.35,.3);
     if(online()&&net.isHost&&net.joined)net.fx.push({k:'zslam',x:+z.x.toFixed(2),z:+z.z.toFixed(2)});
     z.bossCd=5.2;
    }
@@ -6414,7 +6555,7 @@ function zUp(z,dt){
  if(wallHit&&wallIdx>=0){
   whp[wallIdx]-=(z.kind===4?30:z.kind===7?20:z.kind===2?16:z.kind===1?7:9)*dt;
   const o=objs[wallIdx];
-  if(o){if(!o.own){o.m.material=mWall.clone();o.own=1}o.m.material.color.setHex(P.wall).lerp(red,1-Math.max(0,whp[wallIdx])/40)}
+  if(o){if(!o.own){o.m.material=wMats[wmat[wallIdx]||0].clone();o.own=1;o.base=o.m.material.color.clone()}o.m.material.color.copy(o.base||red).lerp(red,1-Math.max(0,whp[wallIdx])/(o.mhp||40))}
   if(whp[wallIdx]<=0)delWall(wallIdx);
  }
  if(speed>0&&(mvx||mvz)&&!wallHit){
@@ -6953,7 +7094,7 @@ function repairHouse(){
 function damageHouse(d){
  if(!house||!house.built||house.dead)return;
  house.hp-=d;house.flash=.16;
- if(house.hp<=0){house.hp=0;house.dead=1;house.deadt=0;sfx('collapse');netToast('💥 ¡La casa se ha derrumbado! Los zombis ya pueden alcanzarte',5000)}
+ if(house.hp<=0){house.hp=0;house.dead=1;house.deadt=0;sfx('collapse');camShake(.45,.5);netToast('💥 ¡La casa se ha derrumbado! Los zombis ya pueden alcanzarte',5000)}
 }
 function applyHouse(d){
  if(!d){
@@ -6970,7 +7111,7 @@ function applyHouse(d){
   if(hp2<house.hp)house.flash=.16;
   if(built&&!house.wasBuilt)netToast('🏠 ¡Casa terminada! Aguanta '+mhp+' golpes de zombi',4500);
   Object.assign(house,{x,z,hp:hp2,maxhp:mhp,built,building:!built&&!dead,buildT,wasBuilt:built||house.wasBuilt});
-  if(dead&&!house.dead){house.dead=1;house.deadt=0;netToast('💥 ¡La casa se ha derrumbado!',4500)}
+  if(dead&&!house.dead){house.dead=1;house.deadt=0;camShake(.45,.5);netToast('💥 ¡La casa se ha derrumbado!',4500)}
  }
 }
 function updateHouse(dt){
@@ -7085,6 +7226,7 @@ function updateDyn(){
  const base=cfg.mz+T*cfg.capGrow;
  const zmax=mapSize===2?Math.min(cfg.maxz,XL_ZCAP):cfg.maxz;
  dynCap=Math.max(cfg.minz,Math.min(zmax,Math.round(base*(1+cfg.adapt*perf))));
+ updatePois();
 }
 function stageNow(){return Math.min(MSTAGES,(T/MST)|0)}
 function checkMilestones(){
@@ -7182,8 +7324,8 @@ function captureShot(){
  try{renderFrame();$('shot').style.backgroundImage='url("'+R.domElement.toDataURL('image/jpeg',.82)+'")'}catch(e){}
 }
 const I18N={
- es:{tag:'SUPERVIVENCIA 3D',title:'Muros y Ballenas',subtitle:'Dibuja muros. Defiende al chico. Sobrevive.',easy:'Fácil',medium:'Medio',hard:'Difícil',online:'🌐 Cooperativo online',hint:'DIBUJA MUROS · ATACA · SOBREVIVE',choose:'Elige dificultad:',bothFell:'Habéis caído todos',boyFell:'Han podido con él',survived:'Sobrevivisteis {time} · {kills} zombis abatidos',bestLevel:'Mejor marca en este nivel: {time}',disconnected:'Desconectado',hostClosed:'El anfitrión ha cerrado la sala.',onlineTitle:'Cooperativo online',onlineDesc:'El anfitrión crea la sala automáticamente. Caben hasta 4 jugadores con el nombre de la sala y la contraseña.',nameLabel:'Tu nombre',namePh:'Ej. Choco',roomLabel:'Nombre de la sala',roomPh:'Ej. refugio',passLabel:'Contraseña de la sala',passPh:'Secreta',createRoom:'Crear sala',joinRoom:'Unirse',backMenu:'← Volver al menú',shareTitle:'Sala creada · comparte estos datos',shareRoomLabel:'Sala',sharePassLabel:'Contraseña',copy:'Copiar',copyAll:'Copiar todo',shareHide:'Se oculta en {s}s · copia ahora',shareAllText:'Sala: {room}\nContraseña: {pass}',lobbyTitle:'🕹️ Sala de espera',lobbyPlayer:'Jugador {n}',lobbyFree:'Libre',lobbyHost:'Anfitrión',lobbyStart:'▶ Comenzar partida',lobbyBack:'Salir',lobbyInfoHost:'Sala "{room}" · Contraseña "{pass}" · {n}/4 jugadores',lobbyInfoGuest:'Sala "{room}" · {n}/4 jugadores',lobbyWaitHost:'Esperando a que el anfitrión empiece…',lobbyHintHost:'Comparte el nombre y la contraseña. Puedes empezar con 1–4 jugadores.',mapLabel:'Tamaño del mapa',mapSmall:'Pequeño',mapLarge:'Grande',mapXL:'XL · chunks',repair:'🔨 Reparar',victory:'¡Victoria!',victorySub:'Sobreviviste 3 velas · {time} · {kills} zombis abatidos',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Nv.{level} · {dog}',dogAlive:'🐕 a tu lado',dogDead:'🐕 cayó',goal:'Sobrevive 3 velas · {n}/{max}',tutWood:'🌲 Consigue madera: ataca un árbol o recoge ramas 🥢 del suelo.',tutWall:'🧱 Dibuja muros con la rueda o el botón de muros para frenar a los zombis.',tutGoal:'🎯 Objetivo: sobrevive 3 velas. El reloj 🕯️ marca el cambio de vela y suelta un regalo.',tutReset:'♻️ Consejos reactivados',rsTime:'Tiempo',rsCandles:'Velas',rsWaves:'Oleadas',rsKills:'Zombis',rsLevel:'Nivel',rsWood:'Madera',rsFood:'Comida',rsDog:'Perro',rsDiff:'Dificultad',rsMap:'Mapa',rsRecord:'🏆 ¡Nuevo récord personal!',rsBest:'Mejor: {time} · {wins} victorias',docTitle:'Muros y Ballenas · Protege al chico'},
- en:{tag:'3D SURVIVAL',title:'Walls & Whales',subtitle:'Draw walls. Defend the boy. Survive.',easy:'Easy',medium:'Medium',hard:'Hard',online:'🌐 Online co-op',hint:'DRAW WALLS · ATTACK · SURVIVE',choose:'Choose difficulty:',bothFell:'You all fell',boyFell:'They got him',survived:'You survived {time} · {kills} zombies defeated',bestLevel:'Best on this level: {time}',disconnected:'Disconnected',hostClosed:'The host closed the room.',onlineTitle:'Online co-op',onlineDesc:'The host creates the room automatically. Up to 4 players can join with the room name and password.',nameLabel:'Your name',namePh:'e.g. Choco',roomLabel:'Room name',roomPh:'e.g. shelter',passLabel:'Room password',passPh:'Secret',createRoom:'Create room',joinRoom:'Join',backMenu:'← Back to menu',shareTitle:'Room created · share these details',shareRoomLabel:'Room',sharePassLabel:'Pass',copy:'Copy',copyAll:'Copy all',shareHide:'Hides in {s}s · copy now',shareAllText:'Room: {room}\nPassword: {pass}',lobbyTitle:'🕹️ Waiting room',lobbyPlayer:'Player {n}',lobbyFree:'Free',lobbyHost:'Host',lobbyStart:'▶ Start game',lobbyBack:'Leave',lobbyInfoHost:'Room "{room}" · Password "{pass}" · {n}/4 players',lobbyInfoGuest:'Room "{room}" · {n}/4 players',lobbyWaitHost:'Waiting for the host to start…',lobbyHintHost:'Share the room name and password. You can start with 1–4 players.',mapLabel:'Map size',mapSmall:'Small',mapLarge:'Large',mapXL:'XL · chunks',repair:'🔨 Repair',victory:'Victory!',victorySub:'You survived 3 candles · {time} · {kills} zombies defeated',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Lv.{level} · {dog}',dogAlive:'🐕 by your side',dogDead:'🐕 fell',goal:'Survive 3 candles · {n}/{max}',tutWood:'🌲 Get wood: hit a tree or pick up sticks 🥢 from the ground.',tutWall:'🧱 Draw walls with the wheel or the walls button to stop zombies.',tutGoal:'🎯 Goal: survive 3 candles. The 🕯️ clock marks each candle change and drops a gift.',tutReset:'♻️ Tips re-enabled',rsTime:'Time',rsCandles:'Candles',rsWaves:'Waves',rsKills:'Zombies',rsLevel:'Level',rsWood:'Wood',rsFood:'Food',rsDog:'Dog',rsDiff:'Difficulty',rsMap:'Map',rsRecord:'🏆 New personal best!',rsBest:'Best: {time} · {wins} wins',docTitle:'Walls & Whales · Protect the boy'}
+ es:{tag:'SUPERVIVENCIA 3D',title:'Muros y Ballenas',subtitle:'Dibuja muros. Defiende al chico. Sobrevive.',easy:'Fácil',medium:'Medio',hard:'Difícil',online:'🌐 Cooperativo online',hint:'DIBUJA MUROS · ATACA · SOBREVIVE',choose:'Elige dificultad:',bothFell:'Habéis caído todos',boyFell:'Han podido con él',survived:'Sobrevivisteis {time} · {kills} zombis abatidos',bestLevel:'Mejor marca en este nivel: {time}',disconnected:'Desconectado',hostClosed:'El anfitrión ha cerrado la sala.',onlineTitle:'Cooperativo online',onlineDesc:'El anfitrión crea la sala automáticamente. Caben hasta 4 jugadores con el nombre de la sala y la contraseña.',nameLabel:'Tu nombre',namePh:'Ej. Choco',roomLabel:'Nombre de la sala',roomPh:'Ej. refugio',passLabel:'Contraseña de la sala',passPh:'Secreta',createRoom:'Crear sala',joinRoom:'Unirse',backMenu:'← Volver al menú',shareTitle:'Sala creada · comparte estos datos',shareRoomLabel:'Sala',sharePassLabel:'Contraseña',copy:'Copiar',copyAll:'Copiar todo',shareHide:'Se oculta en {s}s · copia ahora',shareAllText:'Sala: {room}\nContraseña: {pass}',lobbyTitle:'🕹️ Sala de espera',lobbyPlayer:'Jugador {n}',lobbyFree:'Libre',lobbyHost:'Anfitrión',lobbyStart:'▶ Comenzar partida',lobbyBack:'Salir',lobbyInfoHost:'Sala "{room}" · Contraseña "{pass}" · {n}/4 jugadores',lobbyInfoGuest:'Sala "{room}" · {n}/4 jugadores',lobbyWaitHost:'Esperando a que el anfitrión empiece…',lobbyHintHost:'Comparte el nombre y la contraseña. Puedes empezar con 1–4 jugadores.',mapLabel:'Tamaño del mapa',mapSmall:'Pequeño',mapLarge:'Grande',mapXL:'XL · chunks',wmWood:'Madera',wmStone:'Piedra',wmMetal:'Metal',wmErase:'Borrar',wmatTitle:'Material de muro (M)',repair:'🔨 Reparar',victory:'¡Victoria!',victorySub:'Sobreviviste 3 velas · {time} · {kills} zombis abatidos',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Nv.{level} · {dog}',dogAlive:'🐕 a tu lado',dogDead:'🐕 cayó',goal:'Sobrevive 3 velas · {n}/{max}',tutWood:'🌲 Consigue madera: ataca un árbol o recoge ramas 🥢 del suelo.',tutWall:'🧱 Dibuja muros con la rueda o el botón de muros para frenar a los zombis.',tutGoal:'🎯 Objetivo: sobrevive 3 velas. El reloj 🕯️ marca el cambio de vela y suelta un regalo.',tutReset:'♻️ Consejos reactivados',rsTime:'Tiempo',rsCandles:'Velas',rsWaves:'Oleadas',rsKills:'Zombis',rsLevel:'Nivel',rsWood:'Madera',rsFood:'Comida',rsDog:'Perro',rsDiff:'Dificultad',rsMap:'Mapa',rsRecord:'🏆 ¡Nuevo récord personal!',rsBest:'Mejor: {time} · {wins} victorias',docTitle:'Muros y Ballenas · Protege al chico'},
+ en:{tag:'3D SURVIVAL',title:'Walls & Whales',subtitle:'Draw walls. Defend the boy. Survive.',easy:'Easy',medium:'Medium',hard:'Hard',online:'🌐 Online co-op',hint:'DRAW WALLS · ATTACK · SURVIVE',choose:'Choose difficulty:',bothFell:'You all fell',boyFell:'They got him',survived:'You survived {time} · {kills} zombies defeated',bestLevel:'Best on this level: {time}',disconnected:'Disconnected',hostClosed:'The host closed the room.',onlineTitle:'Online co-op',onlineDesc:'The host creates the room automatically. Up to 4 players can join with the room name and password.',nameLabel:'Your name',namePh:'e.g. Choco',roomLabel:'Room name',roomPh:'e.g. shelter',passLabel:'Room password',passPh:'Secret',createRoom:'Create room',joinRoom:'Join',backMenu:'← Back to menu',shareTitle:'Room created · share these details',shareRoomLabel:'Room',sharePassLabel:'Pass',copy:'Copy',copyAll:'Copy all',shareHide:'Hides in {s}s · copy now',shareAllText:'Room: {room}\nPassword: {pass}',lobbyTitle:'🕹️ Waiting room',lobbyPlayer:'Player {n}',lobbyFree:'Free',lobbyHost:'Host',lobbyStart:'▶ Start game',lobbyBack:'Leave',lobbyInfoHost:'Room "{room}" · Password "{pass}" · {n}/4 players',lobbyInfoGuest:'Room "{room}" · {n}/4 players',lobbyWaitHost:'Waiting for the host to start…',lobbyHintHost:'Share the room name and password. You can start with 1–4 players.',mapLabel:'Map size',mapSmall:'Small',mapLarge:'Large',mapXL:'XL · chunks',wmWood:'Wood',wmStone:'Stone',wmMetal:'Metal',wmErase:'Erase',wmatTitle:'Wall material (M)',repair:'🔨 Repair',victory:'Victory!',victorySub:'You survived 3 candles · {time} · {kills} zombies defeated',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Lv.{level} · {dog}',dogAlive:'🐕 by your side',dogDead:'🐕 fell',goal:'Survive 3 candles · {n}/{max}',tutWood:'🌲 Get wood: hit a tree or pick up sticks 🥢 from the ground.',tutWall:'🧱 Draw walls with the wheel or the walls button to stop zombies.',tutGoal:'🎯 Goal: survive 3 candles. The 🕯️ clock marks each candle change and drops a gift.',tutReset:'♻️ Tips re-enabled',rsTime:'Time',rsCandles:'Candles',rsWaves:'Waves',rsKills:'Zombies',rsLevel:'Level',rsWood:'Wood',rsFood:'Food',rsDog:'Dog',rsDiff:'Difficulty',rsMap:'Map',rsRecord:'🏆 New personal best!',rsBest:'Best: {time} · {wins} wins',docTitle:'Walls & Whales · Protect the boy'}
 };
 let lang=STORE.prefs.lang;
 let tutSeen={wood:0,wall:0,goal:0};
@@ -7197,11 +7339,23 @@ function tr(k,vars){
  return s;
 }
 let menuMain=false;
+function wallMatUI(){
+ const el=$('wallMat');if(!el)return;
+ const ico=['🪵','🪨','⚙️','🧹'],names=[tr('wmWood'),tr('wmStone'),tr('wmMetal'),tr('wmErase')];
+ el.textContent=ico[wmatSel]+' '+names[wmatSel]+(wmatSel<3?' · '+WMAT[wmatSel].cost+' 🪵':'');
+ el.title=tr('wmatTitle');
+}
+function cycleWallMat(){
+ wmatSel=(wmatSel+1)%4;
+ wallMatUI();
+ if(AU.ready)sfx('click');
+}
 function applyLang(){
  document.documentElement.lang=lang;
  document.title=tr('docTitle');
  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(k)el.textContent=tr(k)});
  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const k=el.getAttribute('data-i18n-ph');if(k)el.setAttribute('placeholder',tr(k))});
+ wallMatUI();
  if(shareInt){const scd=$('shareCd');if(scd)scd.textContent=shareHideText()}
  if($('lobby')&&$('lobby').style.display==='flex')renderLobby();
  const lb=$('langBtn');
@@ -7541,13 +7695,15 @@ function netSend(o,conn){
  try{if(c&&c.open)c.send(o)}catch(e){}
 }
 function b64grid(){
- let s='';const CH=4096;
- for(let i=0;i<g.length;i+=CH)s+=String.fromCharCode.apply(null,g.subarray(i,i+CH));
+ let s='';const CH=4096,buf=new Uint8Array(g.length);
+ for(let i=0;i<g.length;i++)buf[i]=(g[i]&3)|((wmat[i]||0)<<2);
+ for(let i=0;i<buf.length;i+=CH)s+=String.fromCharCode.apply(null,buf.subarray(i,i+CH));
  return btoa(s);
 }
 function gridFromB64(str){
  const bin=atob(str||''),out=new Uint8Array(N*N);
- for(let i=0;i<out.length;i++)out[i]=bin.charCodeAt(i)||0;
+ wmat=new Uint8Array(N*N);
+ for(let i=0;i<out.length;i++){const v=bin.charCodeAt(i)||0;out[i]=v&3;wmat[i]=(v>>2)&3}
  return out;
 }
 function treeList(){
@@ -7565,18 +7721,23 @@ function ballState(){return balls.map(b=>[b.id,+b.x.toFixed(2),+b.y.toFixed(2),+
 function skState(){return sk.map(s=>[s.id,+s.x.toFixed(2),+s.y.toFixed(2),+s.z.toFixed(2),+s.h.toFixed(2)])}
 function rfState(){return rainFood.map(f=>[+f.x.toFixed(2),+f.y.toFixed(2),+f.z.toFixed(2)])}
 function gridPairs(){
- if(!net.lastGrid){net.lastGrid=g.slice();return []}
+ if(!net.lastGrid){net.lastGrid=g.slice();net.lastWmat=wmat.slice();return []}
  const out=[];
- for(let i=0;i<g.length;i++)if(g[i]!==net.lastGrid[i]){out.push(i,g[i]);net.lastGrid[i]=g[i]}
+ for(let i=0;i<g.length;i++){
+  const ch=g[i]!==net.lastGrid[i]||(g[i]===1&&wmat[i]!==(net.lastWmat?net.lastWmat[i]:0));
+  if(!ch)continue;
+  out.push(i,g[i],g[i]===1?(wmat[i]||0):0);
+  net.lastGrid[i]=g[i];if(net.lastWmat)net.lastWmat[i]=wmat[i]||0;
+ }
  return out;
 }
 function buildInit(){
  return {t:'init',lv,time:+T.toFixed(2),paused,seed:terrainSeed,
-  grid:b64grid(),craters:net.craters.slice(),players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),tr:treeList(),
+  grid:b64grid(),craters:net.craters.slice(),players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),tr:treeList(),pois:poiState(),
    wood,food,sticks,ammo,kills,uid,cap:dynCap,host:net.name,room:net.room,house:houseState(),hu:houseUsed?1:0,ms:mapSize,dog:dogState(),candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel};
 }
 function buildState(){
- const tr=treeList(),sig=tr.length+':'+tr.map(a=>a.join('.')).join(','),st={t:'state',players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),grid:gridPairs(),wood,food,sticks,ammo,kills,cap:dynCap,paused,candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,fx:net.fx.splice(0,net.fx.length),house:houseState(),hu:houseUsed?1:0,dog:dogState()};
+ const tr=treeList(),sig=tr.length+':'+tr.map(a=>a.join('.')).join(','),st={t:'state',players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),grid:gridPairs(),wood,food,sticks,ammo,kills,cap:dynCap,paused,candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,fx:net.fx.splice(0,net.fx.length),house:houseState(),hu:houseUsed?1:0,dog:dogState(),pois:poiState()};
  if(sig!==net.treeSig){st.tr=tr;net.treeSig=sig}
  if(net.holeFx.length)st.holes=net.holeFx.splice(0,net.holeFx.length);
  return st;
@@ -7756,15 +7917,21 @@ function syncTrees(list){
  }
 }
 function applyGridPairs(pairs){
- for(let k=0;k+1<pairs.length;k+=2){
-  const i=pairs[k]|0,t=pairs[k+1]|0;
+ for(let k=0;k+2<pairs.length;k+=3){
+  const i=pairs[k]|0,t=pairs[k+1]|0,mm=Math.max(0,Math.min(2,pairs[k+2]|0));
   if(i<0||i>=N*N)continue;
   const old=g[i];
+  if(t===1&&old===1){
+   wmat[i]=mm;whp[i]=WMAT[mm].hp;
+   const o=objs[i];
+   if(o){o.m.material=wMats[mm];o.own=0;o.base=null;o.mhp=WMAT[mm].hp}
+   continue;
+  }
   if(t===old)continue;
   if(t===1){
    const o=objs[i];if(o&&o.m)Wg.remove(o.m);
-   const m=new THREE.Mesh(wG,mWall),c=ctr(i);
-   m.position.set(c[0],hAt(c[0],c[1]),c[1]);Wg.add(m);objs[i]={m,a:1};g[i]=1;
+   const m=new THREE.Mesh(wG,wMats[mm]),c=ctr(i);
+   m.position.set(c[0],hAt(c[0],c[1]),c[1]);Wg.add(m);objs[i]={m,a:1,mhp:WMAT[mm].hp};g[i]=1;wmat[i]=mm;whp[i]=WMAT[mm].hp;
   }else if(t===2){g[i]=2}
   else if(t===3){
    const o=objs[i];if(o&&o.m)Wg.remove(o.m);objs[i]=null;g[i]=3;whp[i]=0;
@@ -7779,6 +7946,7 @@ function applyGridPairs(pairs){
 function applyState(d){
  if(!d)return;
  if(Array.isArray(d.grid))applyGridPairs(d.grid);
+ if(Array.isArray(d.pois))applyPois(d.pois);
  if(Array.isArray(d.tr))syncTrees(d.tr);
  if(Array.isArray(d.holes))for(const h of d.holes)holeFx(+h[0],+h[1]);
  if(Array.isArray(d.players))for(let i=0;i<4;i++){const a=d.players[i];if(a){applySurvivor(boys[i],a,0);BMESH[i].visible=true}else if(boys[i].active){boys[i].active=false;BMESH[i].visible=false}}
@@ -7880,8 +8048,9 @@ function applyState(d){
    burst(e.sx,fy,e.sz,P.flash,4,2.2,.15,.05,4);
    sfx('zshot');
   }else if(e.k==='zslam'){
-   burst(e.x,hAt(e.x,e.z)+.25,e.z,P.dust,26,3.1,.75,.12,12);
-   sfx('boss');
+    burst(e.x,hAt(e.x,e.z)+.25,e.z,P.dust,26,3.1,.75,.12,12);
+    sfx('boss');
+    camShake(.35,.3);
   }else if(e.k==='zspit'){
    const fy=hAt(e.sx,e.sz)+.95,ty=hAt(e.zx,e.zz)+.55;
    tracer(e.sx,fy,e.sz,e.zx,ty,e.zz);
@@ -7901,6 +8070,7 @@ function applyState(d){
    burst(e.x,gy,e.z,P.ammo,22,3.4,.7,.12,11);
    burst(e.x,hAt(e.x,e.z)+.2,e.z,P.dust,14,2.6,.6,.1,9);
    sfx('wboom');
+   camShake(.4,.35);
   }
  }
  hudNetT+=1;
@@ -8269,8 +8439,8 @@ function onHostData(d,c){
  else if(d.t==='chop')orderChopFor(p,d.cell|0);
  else if(d.t==='build'){
   const cells=Array.isArray(d.cells)?d.cells.filter(i=>Number.isInteger(i)&&i>=0&&i<N*N).slice(0,400):[];
-  if(d.er){for(const i of cells)if(g[i]===1){delWall(i);wood++}}
-  else build(cells,p);
+  if(d.er){for(const i of cells)if(g[i]===1){const mat=wmat[i]||0;delWall(i);wood+=WMAT[mat].cost}}
+  else build(cells,p,+d.m|0);
  }
  else if(d.t==='shoot'){const z=zs.find(q=>q.id===d.id&&!q.dead);if(z)shootAt(z,p)}
  else if(d.t==='throw'){const x=+d.x,z=+d.z;if(Number.isFinite(x)&&Number.isFinite(z))throwAt(x,z,p)}
@@ -8393,7 +8563,7 @@ function applyInit(d){
  clearSel();falls.length=0;shakes.length=0;
  for(const G of [Wg,Zg,Fg,Sg,Hg])while(G.children.length)G.remove(G.children[0]);
  applyMapSize(d.ms==null?0:+d.ms);
- resetEffects();resetSky();resetHouseVisuals();clearNetMaps();clearBushes();
+ resetEffects();resetSky();resetHouseVisuals();resetPois();clearNetMaps();clearBushes();
  zs=[];fs=[];sk=[];pops=[];objs=[];selTree=-1;drag=null;viewDrag=null;
  cfg=LV[d.lv]||LV[1];lv=d.lv==null?1:d.lv;
  runBest0=STORE.best(lv,mapSize);
@@ -8421,8 +8591,8 @@ function applyInit(d){
  applyDogState(d.dog,1);
  const lb0=localBoy();camT.set(mapSize===0?0:lb0.x,0,mapSize===0?0:lb0.z);updateCam();
  for(let i=0;i<N*N;i++)if(g[i]===1){
-  const m=new THREE.Mesh(wG,mWall),c=ctr(i);
-  m.position.set(c[0],hAt(c[0],c[1]),c[1]);Wg.add(m);objs[i]={m,a:1};
+  const mm=Math.max(0,Math.min(2,wmat[i]||0)),m=new THREE.Mesh(wG,wMats[mm]),c=ctr(i);
+  m.position.set(c[0],hAt(c[0],c[1]),c[1]);Wg.add(m);objs[i]={m,a:1,mhp:WMAT[mm].hp};whp[i]=WMAT[mm].hp;wmat[i]=mm;
  }
  syncTrees(d.tr||[]);
  for(const h of d.craters||[])holeFx(+h[0],+h[1]);
@@ -8464,7 +8634,7 @@ function updatePerf(raw){
  perfEl.textContent=fps.toFixed(0)+' fps · '+(1000/Math.max(1,fps)).toFixed(1)+' ms · '+R.info.render.calls+' draw · '+(R.info.render.triangles/1000).toFixed(1)+'k tris · '+chunkList.length+' chunks';
  perfFrames=0;perfTime=0;
 }
-function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;updateBtcSign(dt);updateCandleClock();updateHouseHud();netPingTick(dt);auTick();if(isGuest()&&net.joined)syncGuestDirection();if(!over&&!paused){if(isGuest())guestTick(dt);else step(dt)}updateChunks(dt);followCam(dt);if(!paused)updateChars(dt);updateTags();R.info.reset();renderFrame();updatePerf(raw)}
+function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;updateBtcSign(dt);updateCandleClock();updateHouseHud();netPingTick(dt);auTick();if(isGuest()&&net.joined)syncGuestDirection();if(!over&&!paused){if(isGuest())guestTick(dt);else step(dt)}updateChunks(dt);if(camShakeT>0){camShakeT=Math.max(0,camShakeT-dt);if(camShakeT<=0)camShakeAmp=0}followCam(dt);if(!paused)updateChars(dt);updateTags();R.info.reset();renderFrame();updatePerf(raw)}
 // input
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),v3=new THREE.Vector3();
 function ndc(e){v2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1)}
@@ -8536,8 +8706,8 @@ function requestChop(cell){
 }
 function requestBuild(cells,er){
  const p=localBoy();if(p.dead)return;
- if(isGuest()){netSend({t:'build',cells:cells.slice(),er:er?1:0});return}
- if(er){for(const i of cells)if(g[i]===1){delWall(i);wood++}}
+ if(isGuest()){netSend({t:'build',cells:cells.slice(),er:er?1:0,m:wmatSel});return}
+ if(er){for(const i of cells)if(g[i]===1){const mat=wmat[i]||0;delWall(i);wood+=WMAT[mat].cost}}
  else build(cells,p);
 }
 function pickHealFor(h,p){
@@ -8614,7 +8784,7 @@ function treeAt(e){
 function startWallDrag(e){
  const q=terr(e);if(!q)return;
  const c0={x:cl(q.x),y:cl(q.z)},i0=c0.x+c0.y*N;
- drag={a:c0,l:c0,cells:[i0],set:new Set([i0]),er:g[i0]===1,st:mode===1||e.shiftKey};prev();
+ drag={a:c0,l:c0,cells:[i0],set:new Set([i0]),er:wmatSel>=3,st:mode===1||e.shiftKey};prev();
 }
 function attackAt(e){
  const lp=localBoy(),R0=Math.max(26,innerHeight*.045);
@@ -8681,11 +8851,18 @@ cv.addEventListener('wheel',e=>{
  wheelPlaceT=now;
  const q=terr(e);if(!q)return;
  const i=ci(q.x,q.z);
+ if(g[i]===1){
+  if(isGuest())netSend({t:'build',cells:[i],er:wmatSel>=3?1:0,m:wmatSel});
+  else{build([i],b);hud()}
+  return;
+ }
  if(g[i]||inHouseZone(q.x,q.z)||nearCampfire(q.x,q.z,.6))return;
- if(isGuest())netSend({t:'build',cells:[i],er:0});
+ if(wmatSel>=3)return;
+ if(isGuest())netSend({t:'build',cells:[i],er:0,m:wmatSel});
  else {build([i],b);hud()}
 },{passive:false});
 $('feed').onclick=feed;
+$('wallMat').onclick=cycleWallMat;
 $('dogFeed').onclick=feedDog;
 $('houseBtn').addEventListener('pointerdown',houseDragStart);
 $('repairBtn').onclick=repairHouse;
@@ -8781,6 +8958,7 @@ addEventListener('keydown',e=>{
  else if(e.code==='KeyC')sendEmote('no');
  else if(e.code==='KeyG')sendEmote('charge');
  else if(e.code==='KeyH')sendChat('🆘 ¡Ayuda!');
+ else if(e.code==='KeyM')cycleWallMat();
  else if(isClassic()&&e.code==='KeyP')setPause(!paused);
 });
 addEventListener('keyup',e=>{if(heldKeys.delete(e.code))syncGuestDirection()});
