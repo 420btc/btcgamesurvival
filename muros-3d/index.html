@@ -130,12 +130,14 @@ body.menu-open #netbar,body.menu-open #toast{display:none!important}
 #shareTip .cd{display:block;text-align:right;font:700 10.5px system-ui,sans-serif;font-style:normal;opacity:.55;margin-top:7px;font-variant-numeric:tabular-nums}
 #prow{display:none}
 #pchip{display:none}
-#houseBtn{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 116px);width:62px;height:62px;border-radius:16px;background:var(--card);color:var(--ink);padding:0;overflow:hidden;backdrop-filter:blur(6px);display:grid;place-items:center;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.15);touch-action:none;cursor:grab}
+#houseBtn{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 116px);width:104px;height:64px;border-radius:16px;background:var(--card);color:var(--ink);padding:6px 4px;overflow:hidden;backdrop-filter:blur(6px);display:grid;place-items:center;grid-template-rows:auto auto;gap:1px;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.15);touch-action:none;cursor:grab}
 #houseBtn.placing{box-shadow:0 0 0 3px #6ee7a8,0 6px 18px rgba(0,0,0,.3);cursor:grabbing}
 body.house-place canvas{cursor:crosshair}
 #houseBtn #houseFill{position:absolute;left:0;right:0;bottom:0;height:0%;background:rgba(242,161,52,.32);pointer-events:none}
-#houseBtn #houseIco{font-size:25px;line-height:1;position:relative;z-index:1;filter:grayscale(1);opacity:.55}
-#houseBtn #houseCd{position:relative;z-index:1;font-size:9.5px;letter-spacing:.03em;opacity:.75;font-weight:800;font-variant-numeric:tabular-nums}
+#houseBtn #houseIco{font-size:24px;line-height:1;position:relative;z-index:1;filter:grayscale(1);opacity:.55}
+#houseBtn #houseCd{position:relative;z-index:1;font-size:10.5px;letter-spacing:.01em;opacity:.95;font-weight:800;font-variant-numeric:tabular-nums;color:var(--hu);white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+#houseBtn #houseTime{position:absolute;top:4px;right:6px;z-index:2;font-size:8.5px;font-style:normal;font-weight:800;opacity:.7;font-variant-numeric:tabular-nums;color:var(--ink);pointer-events:none}
+#houseBtn.unlocked #houseIco{filter:none;opacity:.95}
 #houseBtn.ready{box-shadow:0 0 0 3px var(--hu),0 6px 18px rgba(0,0,0,.25);animation:hb 1.1s infinite alternate}
 #houseBtn.ready #houseIco{filter:none;opacity:1}
 #houseBtn.ready #houseCd{background:var(--hu);color:#2b1a00;border-radius:6px;padding:0 4px;opacity:1}
@@ -165,7 +167,7 @@ Ataca un árbol para talarlo: +1 🪵 por golpe y cae al vaciarlo.<br>
 Las bolas abren cráteres: si el chico o un zombi pisa dentro, cae.<br>
 Toca una 🍎 o 📦 para recogerla y al chico (o la tecla de comer) para darle de comer: además de saciar, come y corre más rápido unos segundos (⚡).<br>
 Cada 5, 10 y 15 minutos de supervivencia subes de nivel: +25 de vida máxima, te curas entero y el hambre baja más despacio (💪).<br>
-A los 10 min se desbloquea la casa refugio (🏠 abajo a la izquierda): arrastra el símbolo al mapa para elegir un trozo llano y libre, cuesta 250 🪵. Dentro no te atacan y la casa se vuelve translúcida para verte; solo se entra y sale por la puerta. Aguanta unos 600 golpes de zombi y puedes repararla cerca de ella con 🔨 (5 🪵 = +60 ❤️).<br>
+A los 10 min se desbloquea la casa refugio (🏠 abajo a la izquierda): arrastra el símbolo al mapa para elegir un trozo llano y libre, cuesta 500 🪵 (el icono te muestra cuánta madera te falta). Dentro no te atacan y la casa se vuelve translúcida para verte; solo se entra y sale por la puerta. Aguanta unos 600 golpes de zombi y puedes repararla cerca de ella con 🔨 (5 🪵 = +60 ❤️).<br>
 Online: crea una sala, comparte su nombre y contraseña y juega con hasta 3 compañeros (4 en total).<br>
  Fuego amigo: los palos lanzados también hacen daño a tus compañeros (12 ❤️).<br>
  Mapas: Pequeño (el de siempre), Grande y XL, que genera el terreno por chunks con animación mientras avanzas.</div>
@@ -175,7 +177,7 @@ Online: crea una sala, comparte su nombre y contraseña y juega con hasta 3 comp
 <button id="feed">🍎 Dar de comer</button>
 <button id="pause">⏸ Pausa</button>
 <button id="view">🎥 Vista</button>
-<button id="houseBtn" type="button" title="Casa refugio · se desbloquea a los 10 min"><span id="houseFill"></span><span id="houseIco">🏠</span><em id="houseCd">10:00</em></button>
+<button id="houseBtn" type="button" title="Casa refugio · se desbloquea a los 10 min"><span id="houseFill"></span><span id="houseIco">🏠</span><em id="houseCd">Faltan 500 🪵</em><em id="houseTime">10:00</em></button>
 <button id="repairBtn" type="button" title="Reparar la casa"><span data-i18n="repair">🔨 Reparar</span> <em id="repairCost">5 🪵 = +60 ❤️</em></button>
 <div id="pz"><div><h2>Pausa</h2><div class="lv"><button id="resume">Continuar</button><button id="ctrlPause">⚙️ Controles</button><button id="restart">Reiniciar</button></div></div></div>
 <div id="over"><div id="shot"></div><div class="menu-inner">
@@ -913,7 +915,7 @@ const b={},b2={},b3={},b4={};
 const boys=[b,b2,b3,b4];
 const MST=(()=>{const v=parseFloat(new URLSearchParams(location.search).get('mstep'));return v>0?v:300})();
 const MSTAGES=3;
-const HOUSE_COST=250,HOUSE_TIME=(()=>{const v=parseFloat(new URLSearchParams(location.search).get('house'));return v>0?v:600})();
+const HOUSE_COST=500,HOUSE_TIME=(()=>{const v=parseFloat(new URLSearchParams(location.search).get('house'));return v>0?v:600})();
 const HOUSE_HALF=1.7,HOUSE_WALL=.16,HOUSE_DOOR=.82,REPAIR_WOOD=5,REPAIR_HP=60;
 const SPAWNS=[[-1.8,-1.8],[1.8,-1.8],[-1.8,1.8],[1.8,1.8]];
 let house=null,houseG=null,houseUpper=null,houseMats=[],houseUsed=0,houseReadyDone=0,houseGhost=null,houseDrag=null;
@@ -1387,16 +1389,22 @@ function updateHouseHud(){
  const hb=$('houseBtn');
  if(hb){
   const hidden=!!house||!!houseUsed;
+  const unlocked=T>=HOUSE_TIME;
+  const missing=Math.max(0,HOUSE_COST-wood);
   hb.classList.toggle('built',hidden);
-  hb.classList.toggle('ready',!hidden&&T>=HOUSE_TIME);
-  const fill=$('houseFill');if(fill)fill.style.height=(hidden?100:Math.min(100,T/HOUSE_TIME*100))+'%';
+  hb.classList.toggle('unlocked',!hidden&&unlocked);
+  hb.classList.toggle('ready',!hidden&&unlocked&&missing===0);
+  const fill=$('houseFill');if(fill)fill.style.height=(hidden?100:(unlocked?Math.min(100,wood/HOUSE_COST*100):Math.min(100,T/HOUSE_TIME*100)))+'%';
+  const ht=$('houseTime');
+  if(ht){ht.style.display=(!hidden&&!unlocked)?'block':'none';if(!hidden&&!unlocked)ht.textContent=tf(HOUSE_TIME-T)}
   const cd=$('houseCd');
   if(cd){
    if(hidden)cd.textContent='';
-   else if(T>=HOUSE_TIME)cd.textContent=wood>=HOUSE_COST?'Arrastra':'250🪵';
-   else cd.textContent=tf(HOUSE_TIME-T);
+   else if(missing>0)cd.textContent='Faltan '+missing+' 🪵';
+   else if(!unlocked)cd.textContent='🪵 ✓';
+   else cd.textContent='Arrastra';
   }
-  hb.title=hidden?'Casa refugio':(T>=HOUSE_TIME?('Arrastra el símbolo 🏠 al mapa · '+HOUSE_COST+' 🪵 (tienes '+wood+')'):('Casa disponible en '+tf(HOUSE_TIME-T)+' · coste '+HOUSE_COST+' 🪵'));
+  hb.title=hidden?'Casa refugio':(unlocked?(missing>0?('Faltan '+missing+' 🪵 para construirla · coste '+HOUSE_COST):('Arrastra el símbolo 🏠 al mapa')):('Casa disponible en '+tf(HOUSE_TIME-T)+' · faltan '+missing+' 🪵 de '+HOUSE_COST));
  }
  const rb=$('repairBtn');
  if(rb){
