@@ -700,6 +700,22 @@ Lo que falta para considerarlo un juego completo:
 **Solitario:** todas las opciones deben ser útiles sin compañeros.
 **Cooperativo:** roles complementarios, revivir y modificadores elegidos en el lobby.
 
+### Fase 1.6 — Portales y mundos (en curso)
+
+**Objetivo:** romper la repetición con un viaje real entre escenarios: cada vela abre una grieta y la run avanza a un mundo distinto, con otro ambiente, otra niebla y otros peligros.
+
+- [x] Tres mundos encadenados: **Valle**, **Ceniza** y **Escarcha**, con color de cielo, niebla, luces y tinte de post-proceso propios.
+- [x] Reglas por mundo: Ceniza acelera a los infectados; Escarcha los frena pero les da más vida.
+- [x] Portal visual (anillo cian con núcleo) y transición a pantalla completa con remolino.
+- [x] **3 velas = 3 mundos**: vela 1 abre Ceniza, vela 2 abre Escarcha y la vela 3 gana la partida.
+- [x] El viaje conserva recursos, arsenal, casa, perro, jugadores y dificultad; el jefe final aparece en el último mundo.
+- [x] Sincronización en cooperativo: el invitado ve el portal, recibe el nuevo mapa y el mundo autoritativo del anfitrión.
+- [ ] Túneles físicos entre mapas con colisión y física de empuje al cruzar.
+- [ ] Variantes de enemigos y recursos exclusivos por mundo.
+- [ ] Transición cinemática breve (cámara hacia el portal) antes de cargar el mundo.
+
+**Definición de hecho:** una run completa atraviesa los tres mundos, cada uno se siente distinto y el jugador entiende que la vela es la llave del siguiente mundo.
+
 ### Fase 2 — Assets y contenido
 
 **Objetivo:** dar variedad visual y sonora sin romper el estilo ni el rendimiento.
@@ -1001,7 +1017,7 @@ Tareas:
 
 - [ ] Medir la línea base de rendimiento en navegador; preferencias y progreso ya separados.
 - [ ] Terminar Fase 1: balance y curva de dificultad.
-- [ ] Fase 1.5 (lotes 1-4 hechos: escopeta, rifle, granadas, molotov, trampas, barricadas, torreta, sigilo, esquiva, órdenes al perro, mejoras por vela, modo infinito, eventos y modificadores): revivir en cooperativo con espectador y desbloqueos meta.
+- [ ] Fase 1.5 (lotes 1-4 hechos: escopeta, rifle, granadas, molotov, trampas, barricadas, torreta, sigilo, esquiva, órdenes al perro, mejoras por vela, modo infinito, eventos y modificadores): revivir en cooperativo con espectador y desbloqueos meta. **Fase 1.6 en curso:** portal, tres mundos y transición hechos; quedan túneles físicos y variantes por mundo.
 - [ ] Fase 5 restante: piezas, integridad, tótem, puertas y mantenimiento (materiales y reparación ya hechos).
 - [ ] Fase 4: moodles, heridas, crafteo por estaciones, clima y sigilo.
 

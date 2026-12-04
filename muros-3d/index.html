@@ -270,8 +270,19 @@ body.house-place canvas{cursor:crosshair}
 #toast,#netbar,#shareTip{transform-origin:top center}
 #hud,#pause,#view,#perf,#chat{transform:scale(var(--ui-scale,1))}
 #netbar,#toast,#shareTip{transform:translateX(-50%) scale(var(--ui-scale,1))}
+#portalFx{position:fixed;inset:0;z-index:11;display:none;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at center,rgba(8,16,24,.55),rgba(3,6,10,.94))}
+#portalFx.on{display:grid;animation:pfIn .5s ease-out both}
+@keyframes pfIn{from{opacity:0}to{opacity:1}}
+#portalFx .pf-swirl{position:absolute;inset:0;margin:auto;width:min(150vw,150vh);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,rgba(95,200,255,0),rgba(95,200,255,.5),rgba(223,248,255,.9),rgba(95,200,255,.5),rgba(95,200,255,0));filter:blur(46px);opacity:.6;animation:pfSpin 2.6s linear infinite}
+#portalFx .pf-swirl::after{content:"";position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle,rgba(223,248,255,.85),rgba(95,200,255,.18) 55%,transparent 70%);animation:pfPulse 1.4s ease-in-out infinite}
+@keyframes pfSpin{to{transform:rotate(360deg)}}
+@keyframes pfPulse{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+#portalLabel{position:relative;font-size:clamp(26px,5.2vw,52px);font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#eafcff;text-shadow:0 0 24px rgba(95,200,255,.95),0 0 70px rgba(95,200,255,.5);text-align:center;padding:0 18px}
+body.menu-open #portalFx{display:none!important}
+@media (prefers-reduced-motion:reduce){#portalFx .pf-swirl,#portalFx .pf-swirl::after{animation:none}}
 </style></head><body>
 <div id="app"></div>
+<div id="portalFx" aria-hidden="true"><div class="pf-swirl"></div><b id="portalLabel">Entrando en el mundo…</b></div>
 <div id="hud">
  <div class="hud-head"><span id="powchip" title="Cada 5, 10 y 15 min ganas +25 de vida máxima">💪 Nv. <em id="pow">1</em></span><button id="helpBtn" type="button" aria-label="Cómo jugar" aria-controls="help" aria-expanded="false">?</button></div>
  <div class="row"><span>❤️</span><i class="bar"><b id="hp"></b></i></div>
@@ -4634,6 +4645,11 @@ const STORE=(()=>{
 })();
 let mapSize=STORE.prefs.map;
 const MOD_DEFS=[{id:'horde',label:'👥 Horda doble',mult:.35},{id:'nosupply',label:'🚫 Sin suministros',mult:.3},{id:'earlyboss',label:'💀 Jefe temprano',mult:.35},{id:'fog',label:'🌫️ Niebla',mult:.25}];
+const WORLDS=[
+ {name:'Valle',tint:0xffffff},
+ {name:'Ceniza',bg:0x1a100d,fog:1,fogCol:0x2a1712,near:18,far:52,ambI:.55,ambCol:0xffd8c2,sunI:.62,sunCol:0xffc09a,tint:0xffb59a},
+ {name:'Escarcha',bg:0x9fb6c4,fog:1,fogCol:0xa9c2cf,near:20,far:58,ambI:.74,ambCol:0xeaf4ff,sunI:.72,sunCol:0xd7efff,tint:0xbcd4ff}
+];
 let mods=(STORE.prefs.mods&&typeof STORE.prefs.mods==='object')?STORE.prefs.mods:{};
 const $=id=>document.getElementById(id);
 const D=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
@@ -5792,8 +5808,7 @@ function deliverSupply(extra){
 function onCandleChange(up){
  btcWarn30=0;btcWarn10=0;
  if(over||runWon)return;
- if(net.mode==='guest'){sfx('supply');netToast(runMods.nosupply?'🚫 Sin suministros (modificador)':'📦 Suministro del cielo',4500);return}
- deliverSupply(!!up);
+ if(net.mode==='guest'){sfx('supply');netToast(runMods.nosupply?'🚫 Sin suministros (modificador)':'🕯️ La vela ha cambiado · el portal se abre',4500);return}
  runCandles++;nades=Math.min(9,nades+1);molos=Math.min(9,molos+1);hud();
  if(infinite){
   const n=runCandles;
@@ -5802,10 +5817,7 @@ function onCandleChange(up){
   return;
  }
  if(runCandles>=GOAL_CANDLES){winRun();return}
- const n=runCandles;
- if(n===(runMods.earlyboss?1:GOAL_CANDLES-1))spawnBoss(Math.random()<.45?8:4);
- setTimeout(()=>{if(!over&&!infinite&&runCandles===n)netToast('🕯️ Vela '+n+'/'+GOAL_CANDLES+' completada · quedan '+(GOAL_CANDLES-n),4200)},2300);
- setTimeout(()=>{if(!over&&!infinite&&runCandles===n)openUpgradeChoice()},1600);
+ beginWorldTravel(!!up);
 }
 function updateCandleClock(){
  const el=$('candle');if(!el)return;
@@ -5954,10 +5966,10 @@ void main(){
  depthTest:false,depthWrite:false
 });
 const postMat=new THREE.ShaderMaterial({
- uniforms:{tSharp:{value:rtScene.texture},tBlur:{value:rtBlurB.texture},uFocus:{value:new THREE.Vector2(.5,.5)},uAspect:{value:1},uRadius:{value:.16},uFeather:{value:.58}},
+ uniforms:{tSharp:{value:rtScene.texture},tBlur:{value:rtBlurB.texture},uFocus:{value:new THREE.Vector2(.5,.5)},uAspect:{value:1},uRadius:{value:.16},uFeather:{value:.58},uTint:{value:new THREE.Color(0xffffff)}},
  vertexShader:`varying vec2 vUv;
 void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,
- fragmentShader:`uniform sampler2D tSharp;uniform sampler2D tBlur;uniform vec2 uFocus;uniform float uAspect;uniform float uRadius;uniform float uFeather;varying vec2 vUv;
+ fragmentShader:`uniform sampler2D tSharp;uniform sampler2D tBlur;uniform vec2 uFocus;uniform float uAspect;uniform float uRadius;uniform float uFeather;uniform vec3 uTint;varying vec2 vUv;
 void main(){
  vec2 d=vUv-uFocus;d.x*=uAspect;
  float dist=length(d);
@@ -5971,6 +5983,7 @@ void main(){
  float lum=dot(soft,vec3(.299,.587,.114));
  soft=mix(vec3(lum),soft,.88);
  vec3 col=mix(sharp,soft,m);
+ col*=uTint;
  float vig=1.0-smoothstep(.35,1.1,dist);
  col*=mix(.82,1.,vig);
  gl_FragColor=vec4(col,1.);
@@ -6039,6 +6052,7 @@ const SHOT_RANGE=9.5,SHOT_CONE=Math.PI/7,SHOT_PELLETS=7,NADE_MAX=20,TRAP_COST=6,
 const RIFLE_MAG=8,RIFLE_RANGE=24,RIFLE_PIERCE=3,MOLO_FIRE_R=2.4,MOLO_FIRE_T=9,BARR_COST=8,BARR_HP=90,BARR_CAP=12,TURRET_COST=10,TURRET_HP=60,TURRET_RANGE=9.5,TURRET_CAP=4;
 let waveN=0,waveT=8,waveLabel='Marea';
 let runMods={},evtT=55,blackoutT=0,merchant=null,evtLast='';
+let world=0,traveling=0,portal=null;
 let viewMode=false,viewDrag=null;
 const net={mode:null,isHost:false,peer:null,conn:null,joined:false,room:'',pass:'',name:'',guestName:'',hostName:'',lastGrid:null,lastWmat:null,acc:0,fx:[],craters:[],holeFx:[],treeSig:'',leaving:false,lastState:0,opened:false,ended:false,slot:0,names:['','','',''],slots:{},started:false,inLobby:false,pingT:0,pingUiT:0,ready:[0,0,0,0],readySelf:false,lobbyMs:0,lobbyLv:1};
 let shareInt=0,shareLeft=0;
@@ -6059,6 +6073,7 @@ function nbr(x,y,d){const X=x+d[0],Y=y+d[1];if(X<0||Y<0||X>=N||Y>=N)return -1;co
 function reset(l){
  clearSel();falls.length=0;shakes.length=0;
  applyMapSize(mapSize);
+ world=0;clearPortal();
  runMods={};for(const d of MOD_DEFS)if(mods[d.id])runMods[d.id]=1;
  cfg=LV[l];lv=l;runBest0=STORE.best(lv,mapSize);for(const G of[Wg,Zg,Fg,Sg,Hg])while(G.children.length)G.remove(G.children[0]);
  // Nueva semilla por partida; el anfitrión la comparte en cooperativo.
@@ -6083,7 +6098,7 @@ function reset(l){
  resetDog();
  camT.set(mapSize===0?0:b.x,0,mapSize===0?0:b.z);updateCam();
  $('over').style.display='none';$('pz').style.display='none';setHelp(false);prev();document.body.classList.remove('menu-open');setViewMode(false);hud();hideAim();lastPointer.x=-1;lastPointer.y=-1;
- if(Object.keys(runMods).length)netToast('🧪 Modificadores activos · récord ×'+modMult().toFixed(2),4200);
+ if(!traveling&&Object.keys(runMods).length)netToast('🧪 Modificadores activos · récord ×'+modMult().toFixed(2),4200);
 }
 function addTree(){
  const R=nt<26?30:(mapSize===0?30:N-8);
@@ -6543,6 +6558,8 @@ function spawn(kind=0,ax=null,az=null,force=false){
  const ty=ZTYPE[kind]||ZTYPE[0],m=mkZ(kind),c=ctr(x+y*N);Zg.add(m);
  const z={id:uid++,m,mat:m.userData.mat,x:c[0],z:c[1],vx:0,vz:0,kind,hp:(cfg.hp+((T/90)|0))*ty.hp,v:Math.min(1.9,1+T*.004)*cfg.v*ty.speed*(.85+Math.random()*.3),dmg:ty.dmg,gun:ty.gun,armor:ty.armor||0,fl:0,cd:0,atkCd:0,gunCd:1.2+Math.random()*1.8,aiming:0,aimT:0,alert:0,seen:0,lostT:0,aiT:Math.random()*.25,yaw:0,wanderT:0,wx:c[0],wz:c[1],lastHit:-9,ph:Math.random()*6,spitCd:1.4+Math.random()*1.6,spitT:0,screamCd:2+Math.random()*2,screamT:0};
  z.maxhp=z.hp;
+ if(world===1)z.v*=1.12;
+ else if(world===2){z.v*=.93;z.hp*=1.25;z.maxhp=z.hp}
  let near=null,nd=1e9;
  for(const p of boys){if(!p.active||p.dead)continue;const dd=Math.hypot(p.x-c[0],p.z-c[1]);if(dd<nd){nd=dd;near=p}}
  if(near){z.alert=1;z.lastX=near.x;z.lastZ=near.z;z.lostT=6}
@@ -8134,7 +8151,15 @@ function runScore(){
  return Math.round(base*modMult());
 }
 function applyFog(){
- S.fog=runMods.fog?new THREE.Fog(P.bg,24,62):null;
+ const w=WORLDS[world]||WORLDS[0];
+ const fogOn=runMods.fog||w.fog;
+ S.fog=fogOn?new THREE.Fog(w.fogCol!=null?w.fogCol:P.bg,w.near||24,w.far||62):null;
+ R.setClearColor(w.bg!=null?w.bg:P.bg);
+ if(postMat&&postMat.uniforms.uTint)postMat.uniforms.uTint.value.setHex(w.tint||0xffffff);
+ AL.color.setHex(w.ambCol||0xffffff);
+ L.color.setHex(w.sunCol||0xffffff);
+ AL.intensity=w.ambI!=null?w.ambI:.68;
+ L.intensity=w.sunI!=null?w.sunI:.8;
  btcSign.traverse(o=>{if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms)m.fog=false}});
 }
 function evtToast(text,snd){
@@ -8222,9 +8247,110 @@ function updateEvents(dt){
  }
  if(blackoutT>0)blackoutT=Math.max(0,blackoutT-dt);
  const k=1-Math.exp(-3*dt);
- AL.intensity+=((blackoutT>0?.12:.68)-AL.intensity)*k;
- L.intensity+=((blackoutT>0?.16:.8)-L.intensity)*k;
+ const w=WORLDS[world]||WORLDS[0];
+ const amb=w.ambI!=null?w.ambI:.68,sun=w.sunI!=null?w.sunI:.8;
+ AL.intensity+=((blackoutT>0?.12:amb)-AL.intensity)*k;
+ L.intensity+=((blackoutT>0?.16:sun)-L.intensity)*k;
  if(merchant&&merchant.m&&merchant.m.userData.coin)merchant.m.userData.coin.rotation.z+=dt*2.4;
+ if(portal&&portal.ring){portal.ring.rotation.z+=dt*2.2;portal.ring.scale.setScalar(1+.06*Math.sin(T*8));}
+}
+// --- portal entre mundos: cada vela abre una grieta al siguiente mundo ---
+function clearPortal(){
+ if(!portal)return;
+ S.remove(portal.group);
+ portal.group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});
+ portal=null;
+}
+function mkPortal(x,z){
+ clearPortal();
+ const gr=new THREE.Group();
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.13,8,26),new THREE.MeshBasicMaterial({color:0x8be9ff,transparent:true,opacity:.9,depthWrite:false}));
+ const inner=new THREE.Mesh(new THREE.CircleGeometry(.98,26),new THREE.MeshBasicMaterial({color:0x5fc8ff,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));
+ const core=new THREE.Mesh(new THREE.CircleGeometry(.55,22),new THREE.MeshBasicMaterial({color:0xdff8ff,transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false}));
+ gr.add(inner,core,ring);
+ gr.position.set(x,hAt(x,z)+1.25,z);
+ gr.rotation.y=Math.PI/2-camAz;
+ S.add(gr);
+ portal={group:gr,ring,inner,core};
+}
+function showPortalOverlay(text){
+ const fx=$('portalFx'),lb=$('portalLabel');
+ if(lb&&text)lb.textContent=text;
+ if(fx)fx.classList.add('on');
+}
+function hidePortalOverlay(){const fx=$('portalFx');if(fx)fx.classList.remove('on')}
+function beginWorldTravel(up){
+ if(traveling)return;
+ const next=Math.min(2,world+1),wn=(WORLDS[next]||WORLDS[0]).name;
+ traveling=1;
+ showPortalOverlay('🌍 Mundo '+(next+1)+' · '+wn);
+ const fb=focusBoy();if(fb)mkPortal(fb.x,fb.z);
+ for(const p of partners())if(p.active&&!p.dead)p.invT=Math.max(p.invT||0,2.4);
+ sfx('level');
+ if(online()&&net.isHost&&net.joined){const st=buildState();st.fx=[{k:'portal',w:next}];netSend(st)}
+ setTimeout(()=>{
+  if(over){traveling=0;hidePortalOverlay();clearPortal();return}
+  travelWorld(!!up);
+ },1500);
+}
+function travelWorld(up){
+ if(over){traveling=0;hidePortalOverlay();clearPortal();return}
+ const save={
+  nextWorld:Math.min(2,world+1),
+  T,wood,food,sticks,kills,weapon,ammo,shells,nades,rifleAmmo,molos,
+  runCandles,waveN,waveLabel,perf,dmgMul,infinite,
+  house:houseState(),
+  dog:dog?{hp:dog.hp,maxhp:dog.maxhp,hunger:dog.hunger,dead:dog.dead,order:dogOrder}:null,
+  players:boys.map(p=>({active:p.active,dead:p.dead,hp:p.hp,hu:p.hu,maxhp:p.maxhp,mst:p.mst,spdUp:p.spdUp,spdT:p.spdT,manual:p.manual}))
+ };
+ clearPortal();
+ reset(lv);
+ world=save.nextWorld;
+ T=save.T;wood=save.wood;food=save.food;sticks=save.sticks;kills=save.kills;weapon=save.weapon;
+ ammo=save.ammo;shells=save.shells;nades=save.nades;rifleAmmo=save.rifleAmmo;molos=save.molos;
+ runCandles=save.runCandles;waveN=save.waveN;waveLabel=save.waveLabel;perf=save.perf;dmgMul=save.dmgMul;infinite=save.infinite;
+ applyFog();
+ const off=[[-1.6,-1.6],[1.6,-1.6],[-1.6,1.6],[1.6,1.6]];
+ for(let i=0;i<4;i++){
+  const p=boys[i],s=save.players[i];
+  p.active=!!s.active;BMESH[i].visible=!!s.active;
+  if(!s.active)continue;
+  let x=K/2+off[i][0],z=K/2+off[i][1];
+  if(!walkable(x,z)){x=K/2;z=K/2}
+  Object.assign(p,{x,z,tx:null,tz:null,path:null,goal:-1,goal2:-1,work:0,rep:0,fl:0,falling:0,fallT:0,bob:0,hurt:0,dead:s.dead?1:0,hp:s.dead?0:Math.max(1,s.hp),maxhp:s.maxhp,hu:s.hu,mst:s.mst,spdUp:s.spdUp,spdT:s.spdT,manual:s.manual,reloadT:0,reloadW:0,shotCd:0,nadeCd:0,moloCd:0,rollT:0,rollCd:0,rollDir:null,invT:2,sneak:sneak?1:0,dir:{x:0,z:0}});
+ }
+ b.active=!!save.players[0].active;
+ const fb2=focusBoy()||localBoy();
+ if(fb2){camT.set(mapSize===0?0:fb2.x,0,mapSize===0?0:fb2.z);updateCam()}
+ if(dog&&save.dog){
+  Object.assign(dog,{hp:save.dog.hp,maxhp:save.dog.maxhp,hunger:save.dog.hunger,dead:save.dog.dead});
+  dogOrder=save.dog.order||'follow';
+  if(!dog.dead&&fb2){dog.x=fb2.x+1;dog.z=fb2.z+1;dog.tx=dog.x;dog.tz=dog.z;dog.mesh.position.set(dog.x,hAt(dog.x,dog.z),dog.z)}
+ }
+ if(save.house&&save.house[4]&&!save.house[6]){
+  let hx=null,hz=null;
+  for(let r=3;r<=12&&hx==null;r+=1.5)for(let a=0;a<16;a++){
+   const ang=a/16*Math.PI*2,x=Math.cos(ang)*r,z=Math.sin(ang)*r;
+   if(houseSpotValid(x,z)){hx=x;hz=z;break}
+  }
+  if(hx!=null){
+   house={x:hx,z:hz,hp:Math.max(1,save.house[2]),maxhp:save.house[3],built:1,building:0,buildT:save.house[5],dead:0,deadt:0,flash:0,wasBuilt:1};
+   mkHouseView();houseUsed=1;
+  }else wood+=Math.round(HOUSE_COST*.5);
+ }else if(save.house){houseUsed=1;if(!save.house[4])wood+=Math.round(HOUSE_COST*.5)}
+ houseReadyDone=(house||T>=HOUSE_TIME)?1:0;
+ bossSpawned=0;
+ const needBoss=(runMods.earlyboss&&runCandles===1)||(!runMods.earlyboss&&runCandles===2);
+ if(needBoss)spawnBoss(Math.random()<.45?8:4);
+ waveT=12;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;
+ evtT=45;blackoutT=0;evtLast='';lastDmgT=T;
+ hud();
+ netToast('🌍 Mundo '+(world+1)+' · '+WORLDS[world].name+(needBoss?' · jefe final':''),5200);
+ if(online()&&net.isHost&&net.joined)netSend(buildInit());
+ setTimeout(hidePortalOverlay,700);
+ setTimeout(()=>{traveling=0},700);
+ setTimeout(()=>{if(!over&&!paused)deliverSupply(!!up)},900);
+ setTimeout(()=>{if(!over&&!paused)openUpgradeChoice()},1900);
 }
 // sticks: ballistic flight, pierce, landing shockwave, rolling
 function throwAt(x,z,p=b){if(over||paused||sticks<1||cdT>0||p.dead)return;let dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz);
@@ -8957,12 +9083,12 @@ function gridPairs(){
  return out;
 }
 function buildInit(){
- return {t:'init',lv,time:+T.toFixed(2),paused,seed:terrainSeed,
+ return {t:'init',lv,time:+T.toFixed(2),paused,seed:terrainSeed,w:world,
   grid:b64grid(),craters:net.craters.slice(),players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),tr:treeList(),pois:poiState(),
    wood,food,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,uid,cap:dynCap,host:net.name,room:net.room,house:houseState(),hu:houseUsed?1:0,ms:mapSize,dog:dogState(),candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),mods:runMods,bo:+blackoutT.toFixed(1),merchant:merchantState(),upgOpen:upgradeOpen};
 }
 function buildState(){
- const tr=treeList(),sig=tr.length+':'+tr.map(a=>a.join('.')).join(','),st={t:'state',players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),grid:gridPairs(),wood,food,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,cap:dynCap,paused,upgOpen:upgradeOpen,candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,fx:net.fx.splice(0,net.fx.length),house:houseState(),hu:houseUsed?1:0,dog:dogState(),pois:poiState(),inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),bo:+blackoutT.toFixed(1),merchant:merchantState()};
+ const tr=treeList(),sig=tr.length+':'+tr.map(a=>a.join('.')).join(','),st={t:'state',w:world,players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),grid:gridPairs(),wood,food,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,cap:dynCap,paused,upgOpen:upgradeOpen,candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,fx:net.fx.splice(0,net.fx.length),house:houseState(),hu:houseUsed?1:0,dog:dogState(),pois:poiState(),inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),bo:+blackoutT.toFixed(1),merchant:merchantState()};
  if(sig!==net.treeSig){st.tr=tr;net.treeSig=sig}
  if(net.holeFx.length)st.holes=net.holeFx.splice(0,net.holeFx.length);
  return st;
@@ -9170,6 +9296,7 @@ function applyGridPairs(pairs){
 }
 function applyState(d){
  if(!d)return;
+ if(d.w!=null&&(+d.w|0)!==world){world=Math.max(0,Math.min(2,+d.w||0));clearPortal();hidePortalOverlay();applyFog()}
  if(Array.isArray(d.grid))applyGridPairs(d.grid);
  if(Array.isArray(d.pois))applyPois(d.pois);
  if(Array.isArray(d.tr))syncTrees(d.tr);
@@ -9303,6 +9430,11 @@ function applyState(d){
    burst(e.sx,fy,e.sz,P.flash,4,2.2,.15,.05,4);
    burst(e.zx,ty,e.zz,P.blood,6,1.6,.3,.06,8);
    sfx('shot');
+  }else if(e.k==='portal'){
+   const nw=Math.max(0,Math.min(2,+e.w||0)),wn=(WORLDS[nw]||WORLDS[0]).name;
+   showPortalOverlay('🌍 Mundo '+(nw+1)+' · '+wn);
+   const pfb=focusBoy();if(pfb)mkPortal(pfb.x,pfb.z);
+   sfx('level');
   }else if(e.k==='evt'){
    netToast(e.s,4800);
    sfx('supply');
@@ -9855,6 +9987,7 @@ function applyInit(d){
  zs=[];fs=[];sk=[];pops=[];objs=[];selTree=-1;drag=null;viewDrag=null;clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();closeUpgrade();trapMode=false;barMode=false;turretMode=false;upgradeOpen=false;upgPending=0;
  cfg=LV[d.lv]||LV[1];lv=d.lv==null?1:d.lv;
  runMods=(d.mods&&typeof d.mods==='object')?{...d.mods}:{};
+ world=Math.max(0,Math.min(2,+d.w||0));clearPortal();hidePortalOverlay();
  applyFog();blackoutT=0;removeMerchant();
  runBest0=STORE.best(lv,mapSize);
  terrainSeed=+d.seed||1;
