@@ -71,6 +71,7 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Hogueras | Tres hogueras voxel por mapa con llama animada, luz cálida parpadeante, chispas y humo. |
 | Cielo de Bitcoin | Velas de 5 minutos: 1 regalo al cambiar la vela; 2 si durante la vela el precio sube $100. |
 | Refugio | Casa desbloqueable a los 10 minutos por 500 de madera, con reparación y protección real. |
+| Audio procedural | Ambiente, música y efectos generados con WebAudio; volumen general, música y efectos, y silencio persistente. |
 | Cooperativo | Salas privadas por nombre y contraseña, lobby y hasta 4 jugadores con anfitrión autoritativo. |
 | Mapas | Pequeño, Grande y XL con generación por chunks y seguimiento de cámara. |
 | Monitor de rendimiento | Overlay opcional con FPS, milisegundos, draw calls, triángulos y chunks activos. |
@@ -269,6 +270,7 @@ stateDiagram-v2
 - El anfitrión decide pausa, dificultad y mapa.
 - El estado del perro, terreno, horda, muros, casa y suministros viaja por snapshots.
 - Los palos lanzados pueden herir a otros jugadores: fuego amigo activado.
+- Indicador minimalista arriba en pantalla con latencia en ms y estabilidad de la conexión (estable, irregular o inestable).
 
 ## Controles
 
@@ -285,7 +287,7 @@ stateDiagram-v2
 | Modo vista | <kbd>V</kbd> | <kbd>V</kbd> |
 | Pausa | <kbd>Esc</kbd> o <kbd>P</kbd> | <kbd>Esc</kbd> o <kbd>P</kbd> |
 
-Los controles se pueden reasignar desde el engranaje de la portada o de la pausa.
+Los controles y el audio se pueden ajustar desde el engranaje de la portada o de la pausa.
 
 ## Mapas y rendimiento
 
@@ -429,14 +431,16 @@ Lo que ya existe y sirve como base:
 - [x] Suministro por vela limitado a 1 o 2 objetos.
 - [x] Casa refugio, reparación y protección.
 - [x] Cooperativo P2P base para 4 jugadores con anfitrión autoritativo.
+- [x] Indicador de ping y estabilidad de conexión durante el cooperativo.
+- [x] Audio procedural con mezclador de volumen, música, efectos y silencio persistente.
 - [x] Tres tamaños de mapa: Pequeño, Grande y XL con chunks.
 - [x] Overlay de rendimiento `?perf=1` y parámetros de desarrollo.
 - [x] Documentación visual y esquemas técnicos.
 
 Lo que falta para considerarlo un juego completo:
 
-- [ ] Fuente única de runtime y pipeline de assets reproducible.
-- [ ] Audio, tutorial, objetivo de partida y condición de victoria.
+- [ ] Pipeline de assets reproducible y registro de licencias.
+- [ ] Tutorial, objetivo de partida y condición de victoria.
 - [ ] Curva de dificultad validada con partidas reales.
 - [ ] Más variedad de enemigos, personajes, perro y entorno.
 - [ ] Biomas, mapas seleccionables y puntos de interés.
@@ -450,10 +454,10 @@ Lo que falta para considerarlo un juego completo:
 
 **Objetivo:** que el proyecto sea fácil de mantener, medir y ampliar antes de añadir más contenido.
 
-- [ ] Elegir una **fuente única de runtime**: `muros-3d/index.html` autocontenido o migración completa a `muros-3d/src/` con Vite. Documentar la decisión y el flujo de build.
+- [x] Elegir una **fuente única de runtime**: decidido `muros-3d/index.html` autocontenido como fuente de verdad y `muros-3d/src/` como referencia de la refactorización. El build copia ese HTML a `dist/index.html`.
 - [ ] Crear un **pipeline de assets**: Blender o editor → glTF/GLB → optimización → carpeta `assets/` o embebido → registro de licencias.
 - [ ] Definir una **guía de estilo**: paleta, escala, presupuesto de polígonos, animaciones permitidas y nombres de archivos.
-- [ ] Añadir **audio**: música de fondo, efectos de muros, golpes, mordidas, hoguera, pasos y UI; mezclador con volumen general, música y efectos.
+- [x] Añadir **audio**: música ambiente, efectos de muros, golpes, mordidas, hoguera, pasos y UI; mezclador con volumen general, música y efectos.
 - [ ] Añadir **onboarding**: tutorial contextual, primer objetivo, explicación de controles y primer cambio de vela.
 - [ ] Definir la **condición de victoria** y la estructura de una run (ver decisiones abiertas).
 - [ ] Añadir **ajustes y accesibilidad**: escala de UI, reducir movimiento, remapeo, subtítulos y alternativas de color.
@@ -657,7 +661,7 @@ Tareas:
 ### Backlog priorizado
 
 1. **P0 — Fuente única de runtime** y build reproducible.
-2. **P0 — Audio, tutorial, objetivo y condición de victoria.**
+2. **P0 — Tutorial, objetivo y condición de victoria** (audio y ajustes de volumen listos).
 3. **P0 — Pipeline de assets, guía de estilo y licencias.**
 4. **P1 — Vertical slice solitario completo.**
 5. **P1 — Perfilado de XL y generación en Worker.**
@@ -695,7 +699,7 @@ Tareas:
 
 | Decisión | Opciones | Cuándo cerrarla |
 | --- | --- | --- |
-| Fuente de runtime | `muros-3d/index.html` o migración a Vite/TypeScript | Fase 0 |
+| Fuente de runtime | `muros-3d/index.html` o migración a Vite/TypeScript | **Cerrada en Fase 0:** `muros-3d/index.html` es la fuente única; `muros-3d/src/` queda como referencia modular |
 | Condición de victoria | Sobrevivir a 3 velas, reparar baliza, escapar o defensa final | Fase 0-1 |
 | Dirección de arte | Low-poly/voxel actual o GLB más detallado | Fase 2 |
 | Escala de cooperativo | P2P 4 jugadores o relay/servidor dedicado | Fase 5 |
@@ -704,9 +708,9 @@ Tareas:
 
 ### Próximos cinco pasos
 
-- [ ] Decidir la fuente única de runtime y documentar el build.
+- [x] Decidir la fuente única de runtime y documentar el build.
 - [ ] Diseñar la condición de victoria y el flujo de una run.
-- [ ] Añadir audio, tutorial y ajustes mínimos.
+- [ ] Añadir tutorial, objetivo y ajustes de accesibilidad (audio y volumen ya listos).
 - [ ] Crear la guía de estilo y el pipeline de assets.
 - [ ] Perfilar XL y mover la generación de altura a un Worker.
 

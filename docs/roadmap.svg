@@ -59,9 +59,9 @@
     <text x="112" y="270" fill="#8fdecf" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">P0 · EN CURSO</text>
 
     <g font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#c6d8de">
-      <text x="74" y="306">- Fuente única de runtime</text>
+      <text x="74" y="306">✓ Fuente única de runtime</text>
       <text x="74" y="331">- Pipeline de assets y licencias</text>
-      <text x="74" y="356">- Audio, mezcla y volumen</text>
+      <text x="74" y="356">✓ Audio, mezcla y volumen</text>
       <text x="74" y="381">- Tutorial y objetivo de partida</text>
       <text x="74" y="406">- Accesibilidad y ajustes</text>
       <text x="74" y="431">- Baseline de rendimiento y QA</text>
