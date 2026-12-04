@@ -25,6 +25,8 @@
 
 El proyecto combina un render 3D ligero con sistemas de juego clásicos: pathfinding por flow field, muros destructibles, recursos, un ciclo de velas de Bitcoin con datos públicos o modo demo y cooperativo P2P para hasta cuatro jugadores.
 
+La dirección de diseño toma la supervivencia sistémica de Project Zomboid (moodles, heridas, profesiones y crafteo) y la construcción de fortalezas de Rust (materiales, integridad, permisos y mantenimiento), adaptadas a runs cortas de tres velas y al estilo low-poly.
+
 La versión publicada es un **runtime autocontenido** en `muros-3d/index.html`: incluye el motor, la interfaz, los modelos GLB en base64 y la lógica del juego. La carpeta `muros-3d/src/` conserva módulos TypeScript del proceso de refactorización.
 
 > El mundo se genera de nuevo en cada partida. Las montañas, hogueras, árboles y ramas cambian de posición.
@@ -38,7 +40,11 @@ La versión publicada es un **runtime autocontenido** en `muros-3d/index.html`: 
 - [Generación del mundo](#generación-del-mundo)
 - [Sistemas de juego](#sistemas-de-juego)
 - [Controles](#controles)
+- [Accesibilidad y ajustes](#accesibilidad-y-ajustes)
 - [Mapas y rendimiento](#mapas-y-rendimiento)
+- [Guía de estilo visual](#guía-de-estilo-visual)
+- [Pipeline de assets y licencias](#pipeline-de-assets-y-licencias)
+- [Matriz de pruebas](#matriz-de-pruebas)
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Puesta en marcha](#puesta-en-marcha)
 - [Validación técnica](#validación-técnica)
@@ -70,6 +76,7 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Perro compañero | Sigue, ataca, vuelve, recibe daño, se alimenta y puede morir. Tiene HUD y estado propio. |
 | Hogueras | Tres hogueras voxel por mapa con llama animada, luz cálida parpadeante, chispas y humo. |
 | Cielo de Bitcoin | Velas de 5 minutos: 1 regalo al cambiar la vela; 2 si durante la vela el precio sube $100. |
+| Objetivo de run | Sobrevive 3 velas; cada cambio suelta un suministro y al completar la tercera se gana la partida. |
 | Refugio | Casa desbloqueable a los 10 minutos por 500 de madera, con reparación y protección real. |
 | Audio procedural | Ambiente, música y efectos generados con WebAudio; volumen general, música y efectos, y silencio persistente. |
 | Cooperativo | Salas privadas por nombre y contraseña, lobby y hasta 4 jugadores con anfitrión autoritativo. |
@@ -287,7 +294,17 @@ stateDiagram-v2
 | Modo vista | <kbd>V</kbd> | <kbd>V</kbd> |
 | Pausa | <kbd>Esc</kbd> o <kbd>P</kbd> | <kbd>Esc</kbd> o <kbd>P</kbd> |
 
-Los controles y el audio se pueden ajustar desde el engranaje de la portada o de la pausa.
+Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje de la portada o de la pausa.
+
+## Accesibilidad y ajustes
+
+- **Escala de interfaz**: 100 %, 115 % o 130 % para HUD, avisos y botones de juego.
+- **Reducir movimiento**: cámara sin suavizado, sin sacudidas de árboles y sin animaciones de interfaz.
+- **Alto contraste**: paneles casi opacos, texto reforzado y bordes visibles en tema claro y oscuro.
+- **Controles remapeables** y esquemas nuevo, clásico o personalizado.
+- **Subtítulos de eventos**: los avisos de suministro, nivel, casa, perro y victoria/derrota se muestran como texto legible.
+- **Audio**: mezclador general/música/efectos y silencio persistente.
+- Las preferencias se guardan en el navegador: `muros-prefs`, `muros-audio`, `muros-controls`, `muros-lang`, `muros-tut` y `muros-best*`.
 
 ## Mapas y rendimiento
 
@@ -319,6 +336,45 @@ Medidos en Node con el bloque real de generación del terreno, sin GPU:
 | XL | ~95–130 ms | ~86k |
 
 Los valores varían según la máquina y la semilla. El overlay `?perf=1` es la referencia para medir el frame rate real en el navegador.
+
+## Guía de estilo visual
+
+| Área | Regla |
+| --- | --- |
+| Paleta | Base piedra `#e8e4d9` / `#1d242c`; acento ámbar `#f2a134`; peligro rojo `#e5484d`; curación verde `#6ee7a8`. |
+| Escala | 1 celda = 0.5 unidades; chico 0.95; perro 58 % del chico; zombi 1.12. |
+| Presupuesto | Props ≤ 500 triángulos; personajes ≤ 10k; terreno ≤ 120k visibles; draw calls ≤ 150 en XL. |
+| Animación | Movimiento con impulso suave, sin vaivenes largos; sacudidas ≤ 0.22 s y solo en impactos. |
+| UI | Esquinas de 9–18 px, tipografía del sistema, emoji como icono y textos en español/inglés. |
+| Nombres | Runtime `muros-3d/index.html`; assets `assets/<categoría>/<nombre>.<ext>`, sin espacios ni mayúsculas. |
+| Legal | Cada asset externo registra autoría, licencia y fuente antes de integrarse. |
+
+## Pipeline de assets y licencias
+
+1. Modelar o editar en Blender.
+2. Exportar glTF/GLB con escala en metros y pivote en el suelo.
+3. Optimizar con gltf-transform o Draco/meshopt y revisar el conteo de triángulos.
+4. Registrar autoría y licencia en la tabla de esta sección.
+5. Integrar como archivo en `assets/` o embebido en base64 en el runtime autocontenido.
+6. Validar carga, LOD y rendimiento en Pequeño, Grande y XL.
+
+| Asset | Fuente | Licencia | Estado |
+| --- | --- | --- | --- |
+| Three.js r170 | threejs.org | MIT | Integrado |
+| PeerJS 1.5.4 | peerjs.com | MIT | Integrado |
+| GLB de personajes y zombis | Pendiente de documentar | Pendiente | Embebido en base64 |
+| SVG del README | Propios | Uso del proyecto | Terminado |
+
+## Matriz de pruebas
+
+| Caso | Pequeño | Grande | XL |
+| --- | --- | --- | --- |
+| Solitario: inicio, victoria, derrota y reinicio | Pendiente | Pendiente | Pendiente |
+| Cooperativo 2 jugadores con latencia moderada | Pendiente | Pendiente | Pendiente |
+| Cooperativo 4 jugadores y cierre del anfitrión | Pendiente | Pendiente | Pendiente |
+| Ajustes: escala, contraste, movimiento y audio | Pendiente | — | — |
+| Táctil y ventanas estrechas | Pendiente | — | — |
+| Navegadores: Chrome, Edge, Firefox y Safari | Pendiente | Pendiente | Pendiente |
 
 ## Estructura del proyecto
 
@@ -398,25 +454,62 @@ La validación de frame rate final debe hacerse en el navegador con `?perf=1`, p
 
 ## Roadmap
 
-<img src="docs/roadmap.svg" alt="Roadmap por fases: cimientos, vertical slice, mundo y XL, cooperativo y lanzamiento" width="100%">
+<img src="docs/roadmap.svg" alt="Roadmap por fases: cimientos, vertical slice, mundo, supervivencia, fortalezas, jefes, historia, XL, cooperativo y lanzamiento" width="100%">
 
 Este roadmap es la guía viva del proyecto. La regla principal es **cerrar una fase antes de abrir la siguiente**, salvo dependencias técnicas que se puedan preparar en paralelo. Cada fase incluye objetivos, tareas, criterios de aceptación y notas para solitario y cooperativo.
 
+La dirección a partir de la Fase 4 es clara: **supervivencia sistémica inspirada en Project Zomboid** y **construcción de fortalezas inspirada en Rust**, dentro de un runtime low-poly en Three.js y con los muros como centro del progreso. No se busca simular PZ al 100 %: se toman sus ideas legibles (moodles, heridas, profesiones, crafteo, mundo en declive) y se adaptan a runs de 3 velas.
+
 Estados: **Hecho**, **Parcial**, **Pendiente**, **Futuro**. Prioridades: **P0** bloquea la base, **P1** define el juego, **P2** amplía y pule.
+
+### Referencias de diseño
+
+**Project Zomboid — supervivencia legible**
+
+| Idea original | Adaptación a Muros y Ballenas |
+| --- | --- |
+| Moodles de hambre, sed, fatiga, pánico, dolor, temperatura y sangrado | Iconos compactos con tooltip y penalizaciones claras; el chico y el perro tienen estados propios. |
+| Heridas, vendajes e infección | Cortes y mordiscos con sangrado, vendas, desinfectante y riesgo de infección con aviso. |
+| Profesiones y rasgos | 6–8 arquetipos con ventaja, desventaja y equipo inicial; se elige al empezar. |
+| Habilidades por uso | Carpintería, puntería, cuerpo a cuerpo, cocina, forrajeo y cuidado del perro. |
+| Crafteo por estaciones | Hoguera, banco de carpintería y mesa de trabajo; recetas con ingredientes y tiempo. |
+| Mundo en declive | Apagón de luz y agua, generador ruidoso, recolector de lluvia y velas. |
+| Ruido y sigilo | Correr, disparar y construir atrae hordas; agacharse reduce el ruido. |
+| Loot y puntos de interés | Casas, tienda, clínica y comisaría con tablas de botín. |
+| Radio, TV y notas | Narrativa ambiental, pistas y avisos de eventos durante las velas. |
+
+**Rust — construcción y asedio**
+
+| Idea original | Adaptación a Muros y Ballenas |
+| --- | --- |
+| Plan de construcción y martillo | Ya existe el trazo y la vista previa; se añaden piezas, rotación y mejora de material. |
+| Madera → piedra → metal | Muros por niveles con vida, coste, reparación y peso. |
+| Tool cupboard | **Tótem de refugio**: reclama un área, da permisos a compañeros y cobra mantenimiento. |
+| Integridad estructural | Las piezas necesitan soporte; si cae la base, se derrumba una sección. |
+| Puertas, cerraduras y airlocks | Puertas, candados, doble puerta y muros de sacrificio. |
+| Soft/hard side y asedios | Los zombis atacan la pieza más débil y abren brechas; sin PvP con explosivos. |
+| Upkeep y decadencia | Mantenimiento por vela y decadencia si falta material; sin wipes mensuales. |
+
+**Fuera de alcance por ahora:** vehículos, ciudad enorme, NPCs simulados al detalle, armas de fuego realistas, PvP con explosivos y servidores masivos. Se prioriza que cada sistema se lea en pantalla y quepa en el presupuesto low-poly.
+
+Referencias: [Project Zomboid Build 42](https://projectzomboid.com/blog/features-overview-build-42-20/) · [PZwiki Survival Guide](https://pzwiki.net/wiki/Survival_Guide) · [Rust Base Building Guide](https://rustly.com/guides/rust-base-building-guide/). Las cifras de Rust cambian con los parches: aquí se usan como inspiración de diseño, no como valores finales.
 
 ### Resumen de fases
 
 | Fase | Objetivo | Solitario | Cooperativo | Prioridad | Estado |
 | --- | --- | --- | --- | --- | --- |
 | 0. Cimientos | Fuente única, audio, tutorial, objetivo, accesibilidad y QA base | Base compartida | Base compartida | P0 | Parcial |
-| 1. Vertical slice | Una run completa, divertida y rejugable | Foco principal | Compatible | P1 | Pendiente |
+| 1. Vertical slice | Una run completa, divertida y rejugable | Foco principal | Compatible | P1 | Parcial |
 | 2. Assets y contenido | Estilo, personajes, zombis, perro, entorno, UI y audio | Foco principal | Contenido compartido | P1 | Parcial |
 | 3. Mundo y mapas | Biomas, más mapas, semillas, POIs y mejor terreno | Foco principal | Mismo mundo para todos | P1-P2 | Parcial |
-| 4. XL y rendimiento | Worker, streaming, pooling, batching y presupuestos | Base compartida | Snapshots optimizados | P1 | Parcial |
-| 5. Cooperativo robusto | Reconexión, predicción, delta y validación | Paridad | Foco principal | P2 | Parcial |
-| 6. Meta y retención | Desbloqueos, logros, retos y semillas diarias | Foco principal | Progresión compartida | P2 | Pendiente |
-| 7. Pulido y lanzamiento | Accesibilidad, localización, táctil, PWA y release | Ambos | Ambos | P2 | Pendiente |
-| 8. Post-lanzamiento | Nuevos biomas, eventos y herramientas | Ambos | Ambos | P3 | Futuro |
+| 4. Supervivencia profunda | Moodles, heridas, profesiones, crafteo, loot y clima | Foco principal | Estados compartidos | P1 | Pendiente |
+| 5. Construcción y fortalezas | Materiales, piezas, integridad, permisos, mantenimiento y asedios | Foco principal | Permisos compartidos | P1 | Pendiente |
+| 6. Personajes, jefes y destrucción | Nuevos supervivientes, especiales, jefes, mundo roto y animaciones | Foco principal | Contenido compartido | P1 | Pendiente |
+| 7. Historia, diálogos y mundo vivo | Campaña por velas, NPCs, facciones, eventos y finales | Foco principal | Historia compartida | P2 | Pendiente |
+| 8. XL y rendimiento | Worker, streaming, pooling, batching y presupuestos | Base compartida | Snapshots optimizados | P1 | Parcial |
+| 9. Cooperativo robusto | Reconexión, predicción, delta y validación | Paridad | Foco principal | P2 | Parcial |
+| 10. Meta, retención y lanzamiento | Desbloqueos, logros, pulido, PWA y release | Ambos | Ambos | P2 | Pendiente |
+| Post-lanzamiento | Nuevos biomas, eventos y herramientas | Ambos | Ambos | P3 | Futuro |
 
 ### Estado actual
 
@@ -433,6 +526,9 @@ Lo que ya existe y sirve como base:
 - [x] Cooperativo P2P base para 4 jugadores con anfitrión autoritativo.
 - [x] Indicador de ping y estabilidad de conexión durante el cooperativo.
 - [x] Audio procedural con mezclador de volumen, música, efectos y silencio persistente.
+- [x] Objetivo de run de 3 velas con victoria, derrota y resumen de estadísticas.
+- [x] Tutorial contextual de primera partida (madera, muros y objetivo) con opción de reinicio.
+- [x] Accesibilidad base: escala de interfaz, reducir movimiento, alto contraste y avisos legibles.
 - [x] Tres tamaños de mapa: Pequeño, Grande y XL con chunks.
 - [x] Overlay de rendimiento `?perf=1` y parámetros de desarrollo.
 - [x] Documentación visual y esquemas técnicos.
@@ -440,9 +536,12 @@ Lo que ya existe y sirve como base:
 Lo que falta para considerarlo un juego completo:
 
 - [ ] Pipeline de assets reproducible y registro de licencias.
-- [ ] Tutorial, objetivo de partida y condición de victoria.
 - [ ] Curva de dificultad validada con partidas reales.
 - [ ] Más variedad de enemigos, personajes, perro y entorno.
+- [ ] Supervivencia profunda al estilo Project Zomboid: moodles, heridas, profesiones y crafteo.
+- [ ] Construcción al estilo Rust: materiales, piezas, integridad y mantenimiento.
+- [ ] Jefes grandes, especiales, mundo destructible y mejores animaciones.
+- [ ] Historia, diálogos, facciones y finales.
 - [ ] Biomas, mapas seleccionables y puntos de interés.
 - [ ] XL optimizado en generación, memoria, draw calls y red.
 - [ ] Cooperativo con reconexión y mayor tolerancia a latencia.
@@ -455,14 +554,14 @@ Lo que falta para considerarlo un juego completo:
 **Objetivo:** que el proyecto sea fácil de mantener, medir y ampliar antes de añadir más contenido.
 
 - [x] Elegir una **fuente única de runtime**: decidido `muros-3d/index.html` autocontenido como fuente de verdad y `muros-3d/src/` como referencia de la refactorización. El build copia ese HTML a `dist/index.html`.
-- [ ] Crear un **pipeline de assets**: Blender o editor → glTF/GLB → optimización → carpeta `assets/` o embebido → registro de licencias.
-- [ ] Definir una **guía de estilo**: paleta, escala, presupuesto de polígonos, animaciones permitidas y nombres de archivos.
+- [x] Crear un **pipeline de assets**: flujo Blender → glTF/GLB → optimización → `assets/` o embebido → registro de licencias documentado en el README; falta integrar nuevos assets externos.
+- [x] Definir una **guía de estilo**: paleta, escala, presupuesto de polígonos, animaciones permitidas y nombres de archivos.
 - [x] Añadir **audio**: música ambiente, efectos de muros, golpes, mordidas, hoguera, pasos y UI; mezclador con volumen general, música y efectos.
-- [ ] Añadir **onboarding**: tutorial contextual, primer objetivo, explicación de controles y primer cambio de vela.
-- [ ] Definir la **condición de victoria** y la estructura de una run (ver decisiones abiertas).
-- [ ] Añadir **ajustes y accesibilidad**: escala de UI, reducir movimiento, remapeo, subtítulos y alternativas de color.
-- [ ] Separar **preferencias** de **progreso**: ajustes, idioma, controles, desbloqueos y estadísticas.
-- [ ] Crear una **matriz de pruebas** para solitario, cooperativo, mapas y navegadores.
+- [x] Añadir **onboarding**: tutorial contextual, primer objetivo, explicación de controles y primer cambio de vela.
+- [x] Definir la **condición de victoria** y la estructura de una run (ver decisiones abiertas).
+- [x] Añadir **ajustes y accesibilidad**: escala de UI, reducir movimiento, remapeo, subtítulos de eventos y alternativas de color.
+- [ ] Separar **preferencias** de **progreso**: ajustes, idioma, controles, desbloqueos y estadísticas (parcial: accesibilidad en `muros-prefs`).
+- [x] Crear una **matriz de pruebas** para solitario, cooperativo, mapas y navegadores.
 - [ ] Medir una **línea base de rendimiento** con `?perf=1` en escritorio y móvil.
 
 **Definición de hecho:** una persona nueva puede abrir el juego, entender el objetivo, completar el tutorial, cambiar ajustes y cerrar la partida sin errores de consola ni bloqueos.
@@ -474,21 +573,21 @@ Lo que falta para considerarlo un juego completo:
 
 **Objetivo:** convertir el prototipo en una partida completa y repetible en solitario.
 
-- [ ] Estructurar la run en **tres actos** ligados a velas o hitos, con dificultad creciente.
-- [ ] Añadir un **objetivo final**: defender un punto, reparar una baliza, sobrevivir a una oleada o escapar.
-- [ ] Añadir **pantalla de resultados** con tiempo, kills, recursos, perro y desbloqueos.
-- [ ] Implementar **victoria y derrota** con reinicio rápido y resumen de progreso.
+- [x] Estructurar la run en **tres actos** ligados a velas o hitos, con dificultad creciente (primera versión: cada vela es un acto y la dificultad escala con el tiempo).
+- [x] Añadir un **objetivo final**: sobrevivir a 3 velas (primera versión: el cambio de vela suelta suministros y la tercera cierra la run con victoria).
+- [ ] Añadir **pantalla de resultados** completa con desbloqueos. Base integrada: tiempo, kills, recursos, nivel y estado del perro.
+- [x] Implementar **victoria y derrota** con reinicio rápido y resumen de progreso.
 - [ ] Añadir un **élite o jefe** de final de run con patrón propio.
 - [ ] Equilibrar hambre, madera, palos, munición, curación y presión de la horda.
 - [ ] Validar la **curva de dificultad** en Fácil, Medio y Difícil con varias partidas.
-- [ ] Integrar el **tutorial** dentro del primer acto, sin menús separados innecesarios.
+- [x] Integrar el **tutorial** dentro del primer acto, sin menús separados innecesarios.
 - [ ] Añadir **guardado de progreso meta** separado de la run.
 - [ ] Añadir **estadísticas locales** y mejores marcas por dificultad y mapa.
 
 **Definición de hecho:** se puede jugar una run de principio a fin, ganar o perder con claridad, entender por qué y volver a intentarlo con una estrategia distinta.
 
 **Solitario:** prioridad absoluta.
-**Cooperativo:** la estructura de actos debe funcionar con 2–4 jugadores, pero el balance de co-op se ajusta en la Fase 5.
+**Cooperativo:** la estructura de actos debe funcionar con 2–4 jugadores, pero el balance de co-op se ajusta en la Fase 9.
 
 ### Fase 2 — Assets y contenido
 
@@ -508,13 +607,13 @@ Lo que falta para considerarlo un juego completo:
 
 Tareas:
 
-- [ ] Crear la guía visual y el registro de licencias.
+- [x] Crear la guía visual y el registro de licencias.
 - [ ] Modelar y animar las variantes de personajes y zombis.
 - [ ] Añadir al menos dos variantes de perro y sus animaciones.
 - [ ] Crear un set de props de entorno reutilizables.
 - [ ] Añadir un hito visual: **esqueleto de ballena** como punto de interés.
 - [ ] Crear iconos y estados visuales que falten en el HUD.
-- [ ] Incorporar música y efectos con mezclador y opción de silencio.
+- [x] Incorporar música y efectos con mezclador y opción de silencio (audio procedural; falta ampliar con más sonidos de criaturas).
 - [ ] Optimizar cada asset con LOD y compresión antes de integrarlo.
 - [ ] Añadir pantallas de carga o fundidos para assets externos.
 
@@ -541,7 +640,81 @@ Tareas:
 **Solitario:** los biomas condicionan la estrategia de recursos.
 **Cooperativo:** todos reciben la misma semilla y el mismo mapa.
 
-### Fase 4 — XL y rendimiento
+### Fase 4 — Supervivencia profunda, objetos y profesiones
+
+**Objetivo:** convertir el prototipo en un sandbox de supervivencia legible: necesidades, heridas, objetos y crafteo con decisiones, inspirado en Project Zomboid pero con runs de 3 velas.
+
+- [ ] Añadir **moodles**: hambre, sed, fatiga, dolor, pánico, temperatura, sangrado y suciedad, con tooltip y penalizaciones claras.
+- [ ] Implementar **salud e infección**: cortes, mordiscos y sangrado; vendas, desinfectante y riesgo de infección con aviso; estados propios del perro.
+- [ ] Añadir **profesiones y rasgos**: Carpintero, Veterinario, Exmilitar, Cocinero, Manitas y Superviviente, con ventaja, desventaja y equipo inicial.
+- [ ] Crear **habilidades por uso**: carpintería, puntería, cuerpo a cuerpo, cocina, forrajeo y cuidado del perro; subir de nivel desbloquea recetas y mejoras.
+- [ ] Añadir **objetos y durabilidad**: armas con condición, kits de reparación, cantimplora, botiquín y comida que caduca.
+- [ ] Implementar **crafteo por estaciones**: hoguera, banco de carpintería y mesa de trabajo; recetas con ingredientes, tiempo y ruido.
+- [ ] Repartir **loot y POIs**: casas, tienda, clínica y comisaría con tablas de botín por contenedor.
+- [ ] Añadir **clima y mundo en declive**: lluvia, frío, apagón de luz y agua; generador ruidoso, recolector de lluvia y velas.
+- [ ] Conectar **ruido y sigilo**: correr, disparar y construir atrae zombis; agacharse reduce el ruido.
+- [ ] Equilibrar necesidades, precios y ritmo para runs de 3 velas.
+
+**Definición de hecho:** se puede sobrevivir con varias estrategias (cazar, craftear, atrincherarse o comerciar), cada necesidad tiene feedback claro y ninguna carencia bloquea la run sin alternativa.
+
+**Solitario:** foco absoluto; los sistemas deben ser legibles sin tutoriales largos.
+**Cooperativo:** estados individuales por jugador y recursos compartidos con validación del anfitrión.
+
+### Fase 5 — Construcción y fortalezas (Rust)
+
+**Objetivo:** hacer de los muros el sistema central de progresión y defensa, con materiales, piezas, integridad y mantenimiento.
+
+- [ ] Añadir **piezas de construcción**: cimiento, muro, puerta, ventana, suelo, escalera y techo, con snapping, rotación y vista previa.
+- [ ] Implementar **materiales y niveles**: madera → piedra → metal; vida, coste, peso, reparación y mejora con martillo.
+- [ ] Añadir **integridad estructural**: las piezas necesitan soporte y un colapso parcial si cae la base.
+- [ ] Crear el **Tótem de refugio**: reclama un área, da permisos a compañeros y cobra mantenimiento por vela en madera o piedra; sin pago, decadencia.
+- [ ] Añadir **puertas y cerraduras**: abrir/cerrar, dueño, permisos de co-op y zombis que las golpean.
+- [ ] Añadir **trampas y defensas**: pinchos, barricadas, refuerzos y sacos de arena, con colocación previsualizada.
+- [ ] Implementar **asedios**: la horda elige la pieza más débil, abre brechas y rodea la base; eventos de asedio al cambiar de vela.
+- [ ] Mejorar la **UX de construcción**: plano, multi-pieza, deshacer, contador de materiales y modo táctil.
+- [ ] Persistir la base entre velas o partidas si se decide en la fase.
+
+**Definición de hecho:** una base de 50+ piezas resiste varias oleadas, el mantenimiento importa y el co-op puede construir con permisos sin duplicar materiales.
+
+**Solitario:** la base compite por recursos con el consumo diario.
+**Cooperativo:** permisos por tótem y construcción simultánea sin conflictos.
+
+### Fase 6 — Personajes, jefes, destrucción y animaciones
+
+**Objetivo:** subir la variedad y el espectáculo sin salir del low-poly ni romper el rendimiento.
+
+- [ ] Añadir **nuevos supervivientes** (4–6) con modelo o skin propia, habilidad pasiva y línea de presentación.
+- [ ] Añadir **zombis especiales**: corredor, bruto, escupidor, chillón y blindado, con reglas de aparición y contadores claros.
+- [ ] Diseñar **jefes grandes**: El Muro (bruto que rompe bases), La Ballena (asedio a distancia) y La Horda (evento de tres fases), con ataques telegrafiados.
+- [ ] Añadir **mundo destructible**: muros, puertas, props, árboles y casas; cráteres, escombros y colapsos.
+- [ ] Mejorar **animaciones**: clips GLB para ataque, daño, muerte, construcción, alimentación y perro, con transiciones cortas.
+- [ ] Pulir **impacto y cámara**: sangre low-poly, polvo, escombros y sacudidas opcionales.
+- [ ] Añadir **sonido de criaturas y jefes**: rugidos, pasos pesados y música por fase.
+- [ ] Medir el presupuesto de cada enemigo y jefe en los tres mapas.
+
+**Definición de hecho:** cada enemigo nuevo se lee, se puede contrarrestar y no rompe el presupuesto; los jefes tienen fases claras y las animaciones no se ven bugeadas.
+
+**Solitario:** los jefes deben ser justos sin compañeros.
+**Cooperativo:** los jefes escalan con el número de jugadores y el perro sigue siendo útil.
+
+### Fase 7 — Historia, diálogos, facciones y mundo vivo
+
+**Objetivo:** dar un motivo narrativo a las tres velas y un mundo que reaccione a las decisiones.
+
+- [ ] Escribir la **premisa**: el chico, el perro, las ballenas y el evento de cuarentena; introducción y cierre.
+- [ ] Estructurar la **campaña en tres actos** (una por vela) con objetivos, giros y al menos dos finales (escapar, aguantar o activar la baliza).
+- [ ] Añadir **diálogos y NPCs**: supervivientes en POIs, trueques, misiones simples y barks; texto en español e inglés.
+- [ ] Añadir **facciones y reputación**: colonos, militares y saqueadores con consecuencias en el mapa y los precios.
+- [ ] Añadir **eventos de mundo**: helicóptero, tormenta, apagón, caravana y asedio, anunciados por radio.
+- [ ] Repartir **lore coleccionable**: cintas, diarios, notas y huesos de ballena.
+- [ ] Hacer **rejugable la narrativa**: decisiones que cambian aliados, base o final.
+
+**Definición de hecho:** una run cuenta una historia comprensible, tiene al menos dos finales y el jugador puede explicar qué pasó y por qué.
+
+**Solitario:** la historia principal y los NPCs deben funcionar sin compañeros.
+**Cooperativo:** decisiones compartidas por votación o por el anfitrión.
+
+### Fase 8 — XL y rendimiento
 
 **Objetivo:** sostener mapas XL y cooperativo sin tirones, con presupuestos medibles.
 
@@ -572,7 +745,7 @@ Tareas:
 - [ ] Reducir el coste del postproceso en calidad baja.
 - [ ] Medir memoria gráfica y liberar chunks no visibles.
 - [ ] Optimizar snapshots de red para XL y 4 jugadores.
-- [ ] Crear una matriz de pruebas con 3 equipos de escritorio, 2 portátiles y 2 móviles.
+- [ ] Ejecutar la matriz de pruebas de rendimiento con 3 equipos de escritorio, 2 portátiles y 2 móviles.
 
 **Presupuestos objetivo:**
 
@@ -590,7 +763,7 @@ Tareas:
 
 **Definición de hecho:** una partida XL de 4 jugadores se mantiene dentro del presupuesto, sin tirones visibles ni fugas de memoria, en la matriz de pruebas.
 
-### Fase 5 — Cooperativo robusto
+### Fase 9 — Cooperativo robusto
 
 **Objetivo:** que el cooperativo sea tan fiable como el modo solitario.
 
@@ -613,9 +786,9 @@ Tareas:
 **Solitario:** el código de red no debe afectar al modo local.
 **Cooperativo:** misma simulación, mismas reglas y misma dificultad base.
 
-### Fase 6 — Meta, progresión y retención
+### Fase 10 — Meta, retención, pulido y lanzamiento
 
-**Objetivo:** dar motivos para volver a jugar después de la primera victoria.
+**Objetivo:** dar motivos para volver, pulir la experiencia y publicar.
 
 - [ ] Árbol de desbloqueos: armas, mejoras, variantes de perro y mapas.
 - [ ] Logros locales y recompensas cosméticas.
@@ -624,20 +797,10 @@ Tareas:
 - [ ] Estadísticas por mapa, dificultad y modo.
 - [ ] Progresión compartida en cooperativo.
 - [ ] Guardado local exportable e importable en JSON.
-- [ ] Replays o resumen de la última partida.
-- [ ] Opción de foto o captura del resultado.
-- [ ] Revisar privacidad si se añaden analíticas.
-
-**Definición de hecho:** el jugador entiende qué desbloquea, puede repetir un reto concreto y conserva su progreso entre sesiones.
-
-### Fase 7 — Pulido, accesibilidad y lanzamiento
-
-**Objetivo:** convertir el proyecto en un producto presentable.
-
+- [ ] Replays o resumen de la última partida y opción de foto.
 - [ ] Localización completa español/inglés y estructura para más idiomas.
 - [ ] Soporte de gamepad y controles táctiles con zonas de 48 px.
-- [ ] Modo de movimiento reducido y alternativas de color.
-- [ ] Escalado de UI y subtítulos.
+- [ ] Repaso de accesibilidad: movimiento, contraste, escala y subtítulos.
 - [ ] PWA y modo offline cuando sea posible.
 - [ ] Pruebas de regresión en los tres mapas y ambos modos.
 - [ ] Rendimiento final en escritorio y móvil.
@@ -645,31 +808,31 @@ Tareas:
 - [ ] Política de privacidad y términos si hay datos externos.
 - [ ] Checklist de release firmado.
 
-**Definición de hecho:** build reproducible, partidas sin errores críticos, accesibilidad mínima cubierta y material de presentación listo.
+**Definición de hecho:** el jugador entiende qué desbloquea, conserva su progreso, la build es reproducible, no hay errores críticos y el material de presentación está listo.
 
-### Fase 8 — Post-lanzamiento
+### Post-lanzamiento
 
 **Objetivo:** mantener el juego vivo sin romper la base.
 
 - [ ] Nuevos biomas y mapas.
 - [ ] Eventos estacionales con semillas especiales.
-- [ ] Más variantes de perro y zombis.
+- [ ] Nuevas facciones, jefes y variantes de perro o zombi.
 - [ ] Herramientas de modding o mapas personalizados, si el alcance lo permite.
 - [ ] Correcciones de balance basadas en datos y feedback.
-- [ ] Nuevos retos cooperativos.
+- [ ] Nuevos retos cooperativos y contenido narrativo adicional.
 
 ### Backlog priorizado
 
-1. **P0 — Fuente única de runtime** y build reproducible.
-2. **P0 — Tutorial, objetivo y condición de victoria** (audio y ajustes de volumen listos).
-3. **P0 — Pipeline de assets, guía de estilo y licencias.**
-4. **P1 — Vertical slice solitario completo.**
-5. **P1 — Perfilado de XL y generación en Worker.**
-6. **P1 — Pooling, batching y reducción de draw calls.**
-7. **P1 — Más assets: zombis, perro, entorno y huesos de ballena.**
-8. **P1 — Biomas, mapas y semillas compartibles.**
-9. **P2 — Reconexión y snapshots delta en cooperativo.**
-10. **P2 — Meta-progresión, logros y retos.**
+1. **P0 — Cerrar Fase 0:** separar preferencias y medir la línea base de rendimiento.
+2. **P1 — Fase 1 completa:** resultados, jefe de prueba y balance.
+3. **P1 — Fases 2–3:** assets base, esqueleto de ballena, biomas, POIs y semillas.
+4. **P1 — Fase 5:** prototipo de construcción por materiales, piezas e integridad (identidad del juego).
+5. **P1 — Fase 4:** moodles, heridas, profesiones y crafteo por estaciones.
+6. **P1 — Fase 4:** loot, clima, apagones y ruido.
+7. **P1 — Fase 6:** especiales, jefe de prueba, mundo destructible y animaciones.
+8. **P2 — Fase 7:** campaña de 3 actos, diálogos, facciones y finales.
+9. **P2 — Fases 8–9:** XL en Worker, pooling, reconexión y snapshots delta.
+10. **P2 — Fase 10:** meta, logros, accesibilidad final y lanzamiento.
 
 ### Presupuestos y métricas
 
@@ -691,7 +854,11 @@ Tareas:
 | XL consume CPU/GPU | Alto | Worker, pooling, batching y presupuestos |
 | Cooperativo depende del host | Alto | Reconexión, migración o relay |
 | Assets sin licencia | Alto | Registro y revisión antes de integrar |
-| Alcance demasiado grande | Medio | Fases, DoD y una sola fase activa |
+| Supervivencia tipo PZ multiplica el alcance | Alto | Moodles mínimos, sin vehículos ni NPCs complejos |
+| Construcción con integridad y permisos | Alto | Prototipo aislado con piezas simples; medir antes de ampliar |
+| Narrativa y diálogos disparan el contenido | Alto | Tres actos cortos, texto es/en y reutilizar POIs |
+| Jefes y animaciones cuestan rendimiento | Medio | Presupuesto por enemigo, clips cortos y LOD |
+| Alcance demasiado grande | Alto | Fases, DoD y una sola fase activa |
 | Balance frustrante | Medio | Playtests, telemetría local y ajustes por dificultad |
 | Costuras visuales de LOD | Medio | Faldones, stitching y pruebas de cámara |
 
@@ -700,19 +867,23 @@ Tareas:
 | Decisión | Opciones | Cuándo cerrarla |
 | --- | --- | --- |
 | Fuente de runtime | `muros-3d/index.html` o migración a Vite/TypeScript | **Cerrada en Fase 0:** `muros-3d/index.html` es la fuente única; `muros-3d/src/` queda como referencia modular |
-| Condición de victoria | Sobrevivir a 3 velas, reparar baliza, escapar o defensa final | Fase 0-1 |
-| Dirección de arte | Low-poly/voxel actual o GLB más detallado | Fase 2 |
-| Escala de cooperativo | P2P 4 jugadores o relay/servidor dedicado | Fase 5 |
-| Soporte móvil | Completo, limitado o solo escritorio | Fase 7 |
-| Persistencia | Solo local o cuenta/cloud opcional | Fase 6 |
+| Condición de victoria | Sobrevivir a 3 velas, reparar baliza, escapar o defensa final | **Cerrada:** sobrevivir 3 velas como primera versión; la Fase 7 añade finales alternativos |
+| Dirección de arte | Low-poly/voxel actual o GLB más detallado | **Cerrada:** low-poly estilizado con GLB simples y voxel; sin assets fotorrealistas |
+| Profundidad de supervivencia | Moodles mínimos o simulador tipo Project Zomboid | Fase 4 |
+| Construcción | Piezas simples o estructura voxel completa | Fase 5 |
+| Infección | Arcade con aviso o muerte a los dos días | Fase 4 |
+| Narrativa | Campaña lineal de tres actos o eventos sistémicos | Fase 7 |
+| Escala de cooperativo | P2P 4 jugadores o relay/servidor dedicado | Fase 9 |
+| Soporte móvil | Completo, limitado o solo escritorio | Fase 10 |
+| Persistencia | Solo local o cuenta/cloud opcional | Fase 10 |
 
 ### Próximos cinco pasos
 
-- [x] Decidir la fuente única de runtime y documentar el build.
-- [ ] Diseñar la condición de victoria y el flujo de una run.
-- [ ] Añadir tutorial, objetivo y ajustes de accesibilidad (audio y volumen ya listos).
-- [ ] Crear la guía de estilo y el pipeline de assets.
-- [ ] Perfilar XL y mover la generación de altura a un Worker.
+- [ ] Cerrar Fase 0: separar preferencias de progreso y medir la línea base de rendimiento.
+- [ ] Terminar Fase 1: pantalla de resultados completa, jefe de prueba y balance.
+- [ ] Completar Fases 2–3: assets base, esqueleto de ballena, biomas, POIs y semillas.
+- [ ] Prototipo de Fase 5: construcción por materiales, piezas e integridad (identidad del juego).
+- [ ] Prototipo de Fase 4: moodles, heridas, profesiones y crafteo por estaciones.
 
 ### Cómo mantener este roadmap
 

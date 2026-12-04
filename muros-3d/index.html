@@ -5,9 +5,14 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d242c'/%3E%3Cpath d='M32 12 8 34h8v18h32V34h8z' fill='%23f2a134'/%3E%3Crect x='27' y='38' width='10' height='14' rx='1' fill='%231d242c'/%3E%3C/svg%3E">
 <title>Muros y Ballenas · Protege al chico</title>
 <style>
-:root{--bg:#e8e4d9;--ink:#2b3440;--card:rgba(255,255,255,.78);--bar:#c7cfc2;--hp:#e5484d;--hu:#f2a134}
+:root{--bg:#e8e4d9;--ink:#2b3440;--card:rgba(255,255,255,.78);--bar:#c7cfc2;--hp:#e5484d;--hu:#f2a134;--ui-scale:1}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d242c;--ink:#e6e9ec;--card:rgba(24,31,38,.82);--bar:#36414d}}
 :root[data-theme="dark"]{--bg:#1d242c;--ink:#e6e9ec;--card:rgba(24,31,38,.82);--bar:#36414d}
+html[data-contrast="high"]{--ink:#000;--card:rgba(255,255,255,.97);--bar:#9aa79a}
+@media (prefers-color-scheme:dark){html[data-contrast="high"]:not([data-theme="light"]){--ink:#fff;--card:rgba(10,14,18,.97);--bar:#4d5a66}}
+html[data-theme="dark"][data-contrast="high"]{--ink:#fff;--card:rgba(10,14,18,.97);--bar:#4d5a66}
+html[data-contrast="high"] #hud,html[data-contrast="high"] #help,html[data-contrast="high"] #helpBtn,html[data-contrast="high"] #mode,html[data-contrast="high"] #weapon,html[data-contrast="high"] #pause,html[data-contrast="high"] #view,html[data-contrast="high"] #feed{border:1px solid rgba(128,128,128,.75)}
+html[data-motion="reduced"] *{animation:none!important;transition:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:600 14px/1.3 system-ui,-apple-system,sans-serif;-webkit-user-select:none;user-select:none}
 #app{position:fixed;inset:0}canvas{display:block;touch-action:none}
 #hud,#help{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);background:var(--card);border-radius:14px;padding:10px 12px;backdrop-filter:blur(6px)}
@@ -168,6 +173,15 @@ body.house-place canvas{cursor:crosshair}
 #repairBtn em{font-style:normal;color:var(--hu);font-weight:800}
 #repairBtn:disabled{opacity:.55;cursor:default}
 @keyframes hb{to{transform:scale(1.07)}}
+#hud{transform-origin:top left}
+#help,#helpBtn{transform-origin:top right}
+#mode,#weapon,#houseBtn,#repairBtn,#perf{transform-origin:bottom left}
+#pause,#view{transform-origin:bottom right}
+#toast,#netbar,#shareTip{transform-origin:top center}
+#feed{transform-origin:top center}
+#hud,#help,#helpBtn,#mode,#weapon,#houseBtn,#repairBtn,#pause,#view,#perf{transform:scale(var(--ui-scale,1))}
+#netbar,#toast,#shareTip{transform:translateX(-50%) scale(var(--ui-scale,1))}
+#feed{transform:translateX(-50%) scale(var(--ui-scale,1))}
 </style></head><body>
 <div id="app"></div>
 <div id="hud">
@@ -187,7 +201,7 @@ Cambia de arma abajo a la izquierda · 1/2 cambio rápido · recarga con tu tecl
 Las montañas frenan a los zombis.<br>
 Bitcoin 5m: cada vela termina con 1 regalo del cielo. Si durante la vela sube $100, el extra queda asegurado y caerán 2; si baja $100, aparece una bola roja peligrosa. El reloj 🕯️ marca cuándo cambia la vela.<br>
 La horda crece poco a poco y se adapta a tu rendimiento: si vas bien aprieta, si vas justo se relaja, pero siempre tiende a subir.<br>
-Cambia el esquema, las teclas y el audio en ⚙️ Controles (portada o pausa).<br>
+Cambia el esquema, las teclas, el audio y la accesibilidad en ⚙️ Controles (portada o pausa).<br>
 Pasa el ratón por un zombi para ver la línea de tiro.<br>
 Ataca un árbol para talarlo: +1 🪵 por golpe y cae al vaciarlo. Por el mapa también aparecen ramas 🥢: recógelas para sumar palos.<br>
 El perro 🐕 te acompaña, persigue y muerde a los zombis cercanos y vuelve a tu lado si se aleja. Aliméntalo con 🦴 (1 🍎) para mantener su salud y saciedad; si recibe demasiados mordiscos, puede caer.<br>
@@ -265,6 +279,10 @@ Online: crea una sala, comparte su nombre y contraseña y juega con hasta 3 comp
 <div class="row"><span>Silenciar todo</span><button type="button" id="auMute" class="bind">No</button></div>
 <div class="group-title">Tutorial</div>
 <div class="row"><span>Consejos de inicio</span><button type="button" id="tutReset" class="bind">Reiniciar</button></div>
+<div class="group-title">Accesibilidad</div>
+<div class="row"><span>Escala de interfaz</span><div class="seg" id="uiScale"><button type="button" data-ui="1" class="on">100%</button><button type="button" data-ui="1.15">115%</button><button type="button" data-ui="1.3">130%</button></div></div>
+<div class="row"><span>Reducir movimiento</span><button type="button" id="prefMotion" class="bind">No</button></div>
+<div class="row"><span>Alto contraste</span><button type="button" id="prefContrast" class="bind">No</button></div>
 <p class="note">Nuevo: WASD para mover, clic izquierdo para atacar/interactuar, clic derecho para la cámara y la rueda (clic o scroll) para muros. Clásico: los controles originales. Personalizado: tus cambios.</p>
 <div class="nrow"><button type="button" id="ctrlReset">Restablecer nuevo</button><button type="button" id="ctrlClose" class="primary">Cerrar</button></div>
 </div></div>
@@ -4452,7 +4470,7 @@ function auArp(freqs,step,vol,type,bus){
  const t0=AU.ctx.currentTime;
  freqs.forEach((f,i)=>auTone(f,.22,type||'triangle',vol,i?0:f, bus||AU.sfx,t0+i*step));
 }
-const AU_GAP={click:.05,chop:.07,build:.05,break:.09,hurt:.55,zdie:.06,bite:.3,doghurt:.4,bark:.5,feed:.2,pick:.08,heal:.3,shot:.05,throw:.06,reload:.2,level:.6,supply:.6,supply2:.6,ball:1,house:.5,collapse:.5,lose:1,step:.32,fire:.3};
+const AU_GAP={click:.05,chop:.07,build:.05,break:.09,hurt:.55,zdie:.06,bite:.3,doghurt:.4,bark:.5,feed:.2,pick:.08,heal:.3,shot:.05,throw:.06,reload:.2,level:.6,supply:.6,supply2:.6,ball:1,house:.5,collapse:.5,lose:1,step:.32,fire:.3,win:1.5};
 const AU_SFX={
  click:()=>auTone(620,.06,'square',.05,440),
  chop:()=>{auNoise(.07,.24,900);auTone(210,.08,'square',.08,120)},
@@ -4476,6 +4494,7 @@ const AU_SFX={
  collapse:()=>{auNoise(.8,.38,350);auTone(90,.7,'sine',.2,40)},
  supply:()=>auArp([880,1174.66,1567.98],.09,.055),
  supply2:()=>auArp([880,1174.66,1567.98,2093],.08,.055),
+ win:()=>{const t=AU.ctx.currentTime;[[523.25,0],[659.25,.12],[783.99,.24],[1046.5,.38]].forEach(a=>auTone(a[0],.5,'triangle',.12,0,AU.sfx,t+a[1]));auTone(523.25,1.1,'sine',.05,0,AU.sfx,t+.38)},
  ball:()=>{auTone(220,.9,'sawtooth',.12,60);auNoise(.5,.1,300)},
  lose:()=>{const t=AU.ctx.currentTime;[[392,0],[311.13,.2],[261.63,.4],[196,.62]].forEach(a=>auTone(a[0],.4,'triangle',.16,0,AU.sfx,t+a[1]))},
  pause:()=>auTone(420,.09,'sine',.07,300),
@@ -4551,6 +4570,28 @@ auBind();
 window.addEventListener('pointerdown',auUnlock,{passive:true});
 window.addEventListener('keydown',auUnlock,{passive:true});
 document.addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest?e.target.closest('button'):null;if(b)sfx('click')},true);
+// --- preferencias de accesibilidad (escala de interfaz, movimiento y contraste) ---
+const PREFS={ui:1,motion:-1,contrast:0};
+try{const s=JSON.parse(localStorage.getItem('muros-prefs')||'null');if(s&&typeof s==='object'){if(+s.ui>0)PREFS.ui=Math.min(1.5,Math.max(1,+s.ui));if(s.motion!=null)PREFS.motion=+s.motion?1:0;if(s.contrast!=null)PREFS.contrast=+s.contrast?1:0}}catch(e){}
+if(PREFS.motion<0)PREFS.motion=(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)?1:0;
+function prefsSave(){try{localStorage.setItem('muros-prefs',JSON.stringify({ui:PREFS.ui,motion:PREFS.motion,contrast:PREFS.contrast}))}catch(e){}}
+function applyPrefs(){
+ const r=document.documentElement;
+ r.style.setProperty('--ui-scale',String(PREFS.ui));
+ r.setAttribute('data-motion',PREFS.motion?'reduced':'full');
+ r.setAttribute('data-contrast',PREFS.contrast?'high':'off');
+ document.querySelectorAll('#uiScale [data-ui]').forEach(b=>b.classList.toggle('on',Math.abs((+b.dataset.ui)-PREFS.ui)<.01));
+ const mb=$('prefMotion'),cb=$('prefContrast');
+ if(mb){mb.textContent=PREFS.motion?'Sí':'No';mb.classList.toggle('on',!!PREFS.motion)}
+ if(cb){cb.textContent=PREFS.contrast?'Sí':'No';cb.classList.toggle('on',!!PREFS.contrast)}
+}
+function prefsBind(){
+ document.querySelectorAll('#uiScale [data-ui]').forEach(b=>b.onclick=()=>{PREFS.ui=+b.dataset.ui||1;prefsSave();applyPrefs()});
+ const mb=$('prefMotion');if(mb)mb.onclick=()=>{PREFS.motion=PREFS.motion?0:1;prefsSave();applyPrefs()};
+ const cb=$('prefContrast');if(cb)cb.onclick=()=>{PREFS.contrast=PREFS.contrast?0:1;prefsSave();applyPrefs()};
+ applyPrefs();
+}
+prefsBind();
 const LV=[{s0:5,rp:.010,mi:1.8,v:.7,mz:16,hg:.6,dm:8,hp:2,w:110,hs:.8,maxz:32,capGrow:.04,minz:12,adapt:.22,mode:'Marea lenta'},{s0:3.6,rp:.016,mi:1.1,v:.85,mz:28,hg:.85,dm:12,hp:2,w:90,hs:.55,maxz:48,capGrow:.06,minz:18,adapt:.32,mode:'Presión adaptativa'},{s0:2.6,rp:.024,mi:.6,v:1,mz:45,hg:1,dm:14,hp:3,w:70,hs:.35,maxz:65,capGrow:.09,minz:28,adapt:.42,mode:'Asedio creciente'}];
 const th=document.documentElement.dataset.theme,dark=th?th==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
 const P=dark?{bg:0x1d242c,gr:0x2a3540,hill:0x5d6874,rock:0x46515f,snow:0xdde7ee,grid:0x3a4756,wall:0xcdd6e0,boy:0xffb347,zom:0x86c46f,t:[0x2f8a5e,0x3fa070,0x5bc287],food:0xff5a5f,ammo:0x6fb7ff,blood:0x4e8a3d,dust:0x8a97a5,flash:0xffd166}
@@ -5449,6 +5490,7 @@ function onCandleChange(up){
  deliverSupply(!!up);
  runCandles++;hud();
  if(runCandles>=GOAL_CANDLES)winRun();
+ else{const n=runCandles;setTimeout(()=>{if(!over&&runCandles===n)netToast('🕯️ Vela '+n+'/'+GOAL_CANDLES+' completada · quedan '+(GOAL_CANDLES-n),4200)},2300)}
 }
 function updateCandleClock(){
  const el=$('candle');if(!el)return;
@@ -5660,7 +5702,7 @@ function reset(l){
  ensureChunks(true);
  g=new Uint8Array(N*N);whp=new Float32Array(N*N);objs=[];zs=[];fs=[];sk=[];pops=[];clearBushes();
  spawnCampfires();
- wood=cfg.w+(parseFloat(new URLSearchParams(location.search).get('wood'))||0);food=1;sticks=6;kills=0;T=0;over=false;paused=false;spT=4;trT=0;nt=0;drag=null;hT=0;ft=0;fl=1;cdT=0;weapon=0;ammo=24;uid=1;dynCap=Math.min(cfg.mz,mapSize===2?XL_ZCAP:cfg.mz);perf=0;dynT=0;lastDmgT=0;btcPending=0;btcPendingExtra=0;houseReadyDone=0;runCandles=0;runWon=0;resetHouseVisuals();resetEffects();resetSky();
+ wood=cfg.w+(parseFloat(new URLSearchParams(location.search).get('wood'))||0);food=1;sticks=6;kills=0;T=0;over=false;paused=false;spT=4;trT=0;nt=0;drag=null;hT=0;ft=0;fl=1;cdT=0;weapon=0;ammo=24;uid=1;dynCap=Math.min(cfg.mz,mapSize===2?XL_ZCAP:cfg.mz);perf=0;dynT=0;lastDmgT=0;btcPending=0;btcPendingExtra=0;houseReadyDone=0;runCandles=0;runWon=0;tutArmed=true;resetHouseVisuals();resetEffects();resetSky();
  flow=new Float32Array(N*N).fill(1e9);flow2=new Float32Array(N*N).fill(1e9);flow3=new Float32Array(N*N).fill(1e9);flow4=new Float32Array(N*N).fill(1e9);
  for(const p of boys)Object.assign(p,{x:K/2,z:K/2,hp:100,maxhp:100,hu:100,spdT:0,mst:0,path:null,goal:-1,goal2:-1,work:0,rep:0,fl:0,hurt:0,bob:0,manual:0,falling:0,fallT:0,dead:0,active:false,shotCd:0,reloadT:0,tx:null,tz:null,dir:{x:0,z:0}});
  b.active=true;
@@ -5723,7 +5765,7 @@ function chopTree(i){
  wood+=1;o.hp--;sfx('chop');
  const c=ctr(i),x=c[0],z=c[1],y=hAt(x,z);
  burst(x,y+.9,z,P.t[2],6,1.5,.45,.06,8);
- shakes.push({o,t:.22});
+ if(!PREFS.motion)shakes.push({o,t:.22});
  if(o.hp<=0)fallTree(i);
  else o.m.scale.setScalar(.7+.05*o.hp);
 }
@@ -6433,6 +6475,11 @@ function updateHurtFx(dt){
 function step(dt){
  T+=dt;cdT=Math.max(0,cdT-dt);checkMilestones();
  if(!houseReadyDone&&T>=HOUSE_TIME&&!house){houseReadyDone=1;netToast('🏠 ¡Casa refugio desbloqueada! Arrastra el símbolo 🏠 al mapa · cuesta '+HOUSE_COST+' 🪵',5000)}
+ if(!tutDone()&&!isGuest()&&tutArmed&&T<120){
+  if(!tutSeen.wood&&T>7){tutSeen.wood=1;tutSave();netToast(tr('tutWood'),5200)}
+  else if(!tutSeen.wall&&tutSeen.wood&&wood>0&&T>16){tutSeen.wall=1;tutSave();netToast(tr('tutWall'),5200)}
+  else if(!tutSeen.goal&&tutSeen.wall&&T>30){tutSeen.goal=1;tutSave();netToast(tr('tutGoal'),6500)}
+ }
  for(const p of partners()){
   if(!p.active||p.dead)continue;
   p.shotCd=Math.max(0,p.shotCd-dt);
@@ -6503,6 +6550,7 @@ const I18N={
 let lang='es';
 try{const s=localStorage.getItem('muros-lang');if(s==='en'||s==='es')lang=s}catch(e){}
 let tutSeen={wood:0,wall:0,goal:0};
+let tutArmed=true;
 try{const s=JSON.parse(localStorage.getItem('muros-tut')||'null');if(s&&typeof s==='object')tutSeen={wood:+s.wood||0,wall:+s.wall||0,goal:+s.goal||0}}catch(e){}
 function tutDone(){return !!(tutSeen.wood&&tutSeen.wall&&tutSeen.goal)}
 function tutSave(){try{localStorage.setItem('muros-tut',JSON.stringify(tutSeen))}catch(e){}}
@@ -6555,6 +6603,7 @@ function winMenu(){
 }
 function winRun(){
  if(over||runWon)return;
+ if(!partners().some(p=>p.active&&!p.dead))return;
  runWon=1;runCandles=GOAL_CANDLES;over=true;paused=false;net.ended=true;
  $('pz').style.display='none';$('pause').textContent='⏸ Pausa';
  hideAim();setHelp(false);resetMovement();
@@ -6854,10 +6903,10 @@ function gridPairs(){
 function buildInit(){
  return {t:'init',lv,time:+T.toFixed(2),paused,seed:terrainSeed,
   grid:b64grid(),craters:net.craters.slice(),players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),tr:treeList(),
-   wood,food,sticks,ammo,kills,uid,cap:dynCap,host:net.name,room:net.room,house:houseState(),hu:houseUsed?1:0,ms:mapSize,dog:dogState()};
+   wood,food,sticks,ammo,kills,uid,cap:dynCap,host:net.name,room:net.room,house:houseState(),hu:houseUsed?1:0,ms:mapSize,dog:dogState(),candles:runCandles};
 }
 function buildState(){
- const tr=treeList(),sig=tr.length+':'+tr.map(a=>a.join('.')).join(','),st={t:'state',players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),grid:gridPairs(),wood,food,sticks,ammo,kills,cap:dynCap,paused,fx:net.fx.splice(0,net.fx.length),house:houseState(),hu:houseUsed?1:0,dog:dogState()};
+ const tr=treeList(),sig=tr.length+':'+tr.map(a=>a.join('.')).join(','),st={t:'state',players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),grid:gridPairs(),wood,food,sticks,ammo,kills,cap:dynCap,paused,candles:runCandles,fx:net.fx.splice(0,net.fx.length),house:houseState(),hu:houseUsed?1:0,dog:dogState()};
  if(sig!==net.treeSig){st.tr=tr;net.treeSig=sig}
  if(net.holeFx.length)st.holes=net.holeFx.splice(0,net.holeFx.length);
  return st;
@@ -6965,6 +7014,7 @@ function applyState(d){
  if(d.ammo!=null)ammo=+d.ammo;
  if(d.kills!=null)kills=+d.kills;
  if(d.cap!=null)dynCap=+d.cap;
+ if(d.candles!=null)runCandles=+d.candles;
  if('house' in d)applyHouse(d.house);
  if(d.hu!=null)houseUsed=d.hu?1:0;
  if(d.paused!=null)paused=!!d.paused;
@@ -7493,6 +7543,7 @@ function applyInit(d){
  syncTrees(d.tr||[]);
  for(const h of d.craters||[])holeFx(+h[0],+h[1]);
  net.joined=true;
+ runWon=0;runCandles=+d.candles||0;
  applyState(d);
  $('online').style.display='none';$('over').style.display='none';$('pz').style.display='none';$('lobby').style.display='none';
  document.body.classList.remove('menu-open');
@@ -7502,6 +7553,7 @@ function applyInit(d){
  $('netbar').style.display='flex';
  setNameTags();
  prev();hud();hideAim();lastPointer.x=-1;lastPointer.y=-1;netStatus('');netButtons(false);
+ if(!tutDone()&&!tutSeen.goal)setTimeout(()=>{if(!over&&net.joined){tutSeen.goal=1;tutSave();netToast(tr('tutGoal'),6500)}},3500);
  resetMovement();
  netSend({t:'scheme',classic:isClassic()?1:0});
  last=performance.now();
@@ -7510,7 +7562,7 @@ function applyInit(d){
 function followCam(dt){
  if(mapSize===0){if(camT.x||camT.z){camT.set(0,0,0);updateCam()}return}
  const fb=focusBoy();if(!fb||!isFinite(fb.x))return;
- const k=1-Math.exp(-4.5*dt);
+ const k=PREFS.motion?1:1-Math.exp(-4.5*dt);
  camT.x+=(fb.x-camT.x)*k;camT.z+=(fb.z-camT.z)*k;
  updateCam();
 }
@@ -7772,6 +7824,7 @@ $('ctrlBtn').onclick=openControls;
 $('ctrlPause').onclick=openControls;
 $('ctrlClose').onclick=closeControls;
 $('ctrlReset').onclick=()=>applyScheme('new');
+$('tutReset').onclick=e=>{tutSeen={wood:0,wall:0,goal:0};tutSave();tutArmed=false;const b=e.currentTarget;b.textContent='✓';setTimeout(()=>{b.textContent='Reiniciar'},1200);netToast(tr('tutReset'),2600)};
 $('onlineBtn').onclick=netOpen;
 $('onHost').onclick=startHost;
 $('onJoin').onclick=joinHost;
