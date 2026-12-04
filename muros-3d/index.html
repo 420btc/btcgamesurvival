@@ -178,6 +178,11 @@ html[data-motion="reduced"] #console #boatBtn{animation:none}
 #over .lv.wx button{width:40px;height:40px;min-height:40px;padding:0;border-radius:12px;display:grid;place-items:center;font-size:19px;line-height:1}
 #over .lv.wx button.on{background:var(--hu);border-color:var(--hu);color:#241700;box-shadow:0 0 0 3px rgba(242,161,52,.22)}
 .menu-hint{margin-top:22px!important;font-size:11.5px!important;letter-spacing:.12em;color:rgba(247,243,233,.4)!important}
+#madeBy{display:flex;align-items:center;justify-content:center;gap:7px;margin:18px 0 2px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(247,243,233,.45);font-weight:700}
+#madeBy .badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid rgba(247,243,233,.28);background:rgba(247,243,233,.07);color:#f7f3e9;font-size:10.5px;letter-spacing:.06em;text-decoration:none;transition:background .18s,color .18s,border-color .18s,transform .18s}
+#madeBy .badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--hu);box-shadow:0 0 8px rgba(242,161,52,.8)}
+#madeBy .badge:hover{background:var(--hu);border-color:var(--hu);color:#241700;transform:translateY(-1px)}
+#madeBy .badge:hover::before{background:#241700;box-shadow:none}
 body.menu-open #hud,body.menu-open #help,body.menu-open #helpBtn,body.menu-open #clock,body.menu-open #console,body.menu-open #pause,body.menu-open #view{display:none}
 .lv{display:flex;gap:10px;justify-content:center;margin-top:18px}
 .lv button{border-radius:999px;padding:12px 22px;font-size:16px;background:var(--hu)}
@@ -317,10 +322,26 @@ body.house-place canvas{cursor:crosshair}
 #portalLabel{position:relative;font-size:clamp(26px,5.2vw,52px);font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#eafcff;text-shadow:0 0 24px rgba(95,200,255,.95),0 0 70px rgba(95,200,255,.5);text-align:center;padding:0 18px}
 body.menu-open #portalFx{display:none!important}
 @media (prefers-reduced-motion:reduce){#portalFx .pf-swirl,#portalFx .pf-swirl::after{animation:none}}
+#cine{position:fixed;inset:0;z-index:10;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .45s}
+#cine.on{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s 0s}
+#cine .cine-bar{position:absolute;left:0;right:0;height:0;background:#04070b;transition:height .42s cubic-bezier(.2,.7,.2,1)}
+#cine .cine-bar.top{top:0}
+#cine .cine-bar.bot{bottom:0}
+#cine.on .cine-bar{height:11vh}
+#cineCard{position:absolute;left:50%;bottom:15vh;transform:translate(-50%,14px);width:min(760px,92vw);text-align:center;opacity:0;transition:opacity .35s ease .08s,transform .35s ease .08s}
+#cine.on #cineCard{opacity:1;transform:translate(-50%,0)}
+#cineTag{display:block;font-style:normal;font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--hu);font-weight:800;margin-bottom:6px}
+#cineTitle{display:block;font-size:clamp(24px,4.4vw,46px);line-height:1.05;letter-spacing:.04em;color:#f7f3e9;text-transform:uppercase;text-shadow:0 10px 34px rgba(0,0,0,.65)}
+#cineSub{display:block;margin-top:8px;font-size:clamp(12px,1.7vw,15px);font-weight:600;color:rgba(247,243,233,.72)}
+#cineSkip{position:absolute;right:20px;bottom:3.4vh;font-style:normal;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(247,243,233,.5)}
+body.cinematic #console,body.cinematic #hud,body.cinematic #clock,body.cinematic #pause,body.cinematic #view,body.cinematic #help,body.cinematic #helpBtn,body.cinematic #toast{opacity:0!important;pointer-events:none!important;transition:opacity .35s ease}
+body.menu-open #cine{display:none!important}
+html[data-motion="reduced"] #cine{display:none!important}
 </style></head><body>
 <div id="app"></div>
 <noscript><div style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:24px;background:#0f161d;color:#f7f3e9;font:600 16px/1.5 system-ui,-apple-system,sans-serif;text-align:center"><div style="max-width:580px"><h1 style="font-size:30px;margin:0 0 10px;letter-spacing:.04em">Muros y Ballenas</h1><p>Juego de supervivencia y defensa 3D en el navegador: dibuja muros, coloca trampas y sobrevive a oleadas de zombis en solitario o en cooperativo de hasta 4 jugadores. Explora tres mundos, cambia el clima y escapa por el mar en barco.</p><p>Activa JavaScript para jugar.</p></div></div></noscript>
 <div id="portalFx" aria-hidden="true"><div class="pf-swirl"></div><b id="portalLabel">Entrando en el mundo…</b></div>
+<div id="cine" aria-hidden="true"><div class="cine-bar top"></div><div class="cine-bar bot"></div><div id="cineCard"><em id="cineTag">ESCENA</em><b id="cineTitle"></b><span id="cineSub"></span></div><em id="cineSkip">Pulsa para saltar</em></div>
 <div id="hud">
  <div class="hud-head"><span id="powchip" title="Cada 5, 10 y 15 min ganas +25 de vida máxima">💪 Nv. <em id="pow">1</em></span><button id="helpBtn" type="button" aria-label="Cómo jugar" aria-controls="help" aria-expanded="false">?</button></div>
  <div class="row"><span>❤️</span><i class="bar"><b id="hp"></b></i></div>
@@ -413,6 +434,7 @@ Online: crea una sala, comparte su nombre y contraseña y juega con hasta 3 comp
 <div class="lv wx" id="weather" role="group" aria-label="Clima"><button type="button" data-wx="0" title="Niebla">🌫️</button><button type="button" data-wx="1" title="Lluvia">🌧️</button><button type="button" data-wx="2" title="Noche">🌙</button></div>
 <div class="lv" style="margin-top:10px"><button id="onlineBtn" data-i18n="online">🌐 Cooperativo online</button></div>
 <p class="menu-hint" data-i18n="hint">DIBUJA MUROS · ATACA · SOBREVIVE</p>
+<p id="madeBy"><span data-i18n="madeBy">Hecho x</span> <a class="badge" href="https://carlosfr.es" target="_blank" rel="noopener noreferrer">Carlos Freire</a></p>
 </div></div>
 <div id="netbar"><span>🌐 <b id="netRoom">—</b></span><span id="netWho">Esperando jugador…</span><span id="netPing" data-q="idle" title="Latencia y estabilidad de la conexión"><span class="dot"></span><em id="netPingMs">--</em><span class="unit">ms</span><span class="state" id="netPingState">…</span></span><button id="netLeave">Salir</button></div>
 <div id="chat" role="region" aria-label="Chat del equipo">
@@ -4873,7 +4895,7 @@ const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devic
 const cv=R.domElement;$('app').appendChild(cv);
 const S=new THREE.Scene(),C=new THREE.OrthographicCamera(-1,1,1,-1,-150,300);
 const camT=new THREE.Vector3();
-let camAz=Math.PI/4,camEl=Math.atan(1/Math.SQRT2),camDist=52;
+let camAz=Math.PI/4,camEl=Math.atan(1/Math.SQRT2),camDist=52,camZoom=1;
 let camShakeT=0,camShakeAmp=0;
 function camShake(a,d){if(PREFS.motion)return;camShakeAmp=Math.max(camShakeAmp,a);camShakeT=Math.max(camShakeT,d)}
 function updateCam(){
@@ -4889,8 +4911,9 @@ function updateCam(){
 updateCam();
 const AL=new THREE.AmbientLight(0xffffff,.68);AL.layers.enable(1);S.add(AL);
 const L=new THREE.DirectionalLight(0xffffff,.8);L.position.set(8,20,5);L.layers.enable(1);S.add(L);
-function rs(){const w=innerWidth,h=innerHeight,a=w/h;let hw=29.5,hh=hw/a;if(hh<19){hh=19;hw=hh*a}
-C.left=-hw;C.right=hw;C.top=hh;C.bottom=-hh;C.updateProjectionMatrix();R.setSize(w,h)}
+function applyCamFrustum(){const w=innerWidth,h=innerHeight,a=w/h;let hw=29.5/camZoom,hh=hw/a;if(hh<19/camZoom){hh=19/camZoom;hw=hh*a}
+C.left=-hw;C.right=hw;C.top=hh;C.bottom=-hh;C.updateProjectionMatrix()}
+function rs(){applyCamFrustum();R.setSize(innerWidth,innerHeight)}
 addEventListener('resize',rs);rs();
 // --- Terreno procedural: cordilleras repartidas, picos y LOD -------------------
 // Generación documentada:
@@ -5314,8 +5337,8 @@ function updateSea(dt){
 function updateBoatUi(){
  const el=$('boatBtn');if(!el)return;
  const lb=localBoy();
- if(!over&&!escaping&&!seaBoat.built&&!infinite&&!boatRichTold&&T>=BOAT_TIME&&wood>=BOAT_COST){boatRichTold=1;netToast(tr('boatRich',{n:BOAT_COST}),7000)}
- const near=!over&&!paused&&!upgrading()&&!escaping&&lb&&!lb.dead&&Math.hypot(lb.x-seaBoat.spotX,lb.z-seaBoat.spotZ)<4.8;
+ if(!over&&!escaping&&!cine&&!seaBoat.built&&!infinite&&!boatRichTold&&T>=BOAT_TIME&&wood>=BOAT_COST){boatRichTold=1;netToast(tr('boatRich',{n:BOAT_COST}),7000)}
+ const near=!over&&!paused&&!upgrading()&&!escaping&&!cine&&lb&&!lb.dead&&Math.hypot(lb.x-seaBoat.spotX,lb.z-seaBoat.spotZ)<4.8;
  if(!near){if(el.classList.contains('show')){el.classList.remove('show');el.disabled=true}return}
  if(!el.classList.contains('show')){el.classList.add('show');if(!boatTipShown){boatTipShown=1;netToast(tr('boatTip',{n:BOAT_COST}),6200)}}
  let txt,dis=false;
@@ -5329,7 +5352,7 @@ function updateBoatUi(){
 }
 function upgrading(){return !!upgradeOpen}
 function tryBoat(){
- if(over||paused||upgrading()||escaping||traveling||runWon)return;
+ if(over||paused||upgrading()||escaping||cine||traveling||runWon)return;
  if(isGuest()){
   const p=localBoy();
   if(!p||p.dead||Math.hypot(p.x-seaBoat.spotX,p.z-seaBoat.spotZ)>4.8)return;
@@ -5407,7 +5430,82 @@ function updateWeather(dt){
   rainPos[j+3]=cx+d.x+.12;rainPos[j+4]=d.y+.75;rainPos[j+5]=cz+d.z;
  }
  rainGeo.attributes.position.needsUpdate=true;
+ }
+// ================= CINEMÁTICAS CORTAS (solo en solitario) =================
+let cine=null,introDone=0,bossScanT=0;
+const cineDone={zombie:0,boss:0};
+function startCine(kind,spec){
+ if(cine||over||paused||upgradeOpen||escaping||traveling||online()||PREFS.motion||viewMode)return false;
+ if(!spec||!isFinite(spec.x)||!isFinite(spec.z))return false;
+ camZoom=1;applyCamFrustum();
+ cine={kind,t:0,x:+spec.x,z:+spec.z,fx:camT.x,fz:camT.z,zoom:Math.max(1.05,Math.min(1.5,+spec.zoom||1.2)),dur:Math.max(1,Math.min(4,+spec.dur||2)),title:spec.title||'',sub:spec.sub||''};
+ $('cineTag').textContent=tr('cineTag');
+ $('cineTitle').textContent=cine.title;
+ $('cineSub').textContent=cine.sub;
+ $('cineSkip').textContent=tr('cineSkip');
+ $('cine').classList.add('on');
+ document.body.classList.add('cinematic');
+ hideAim();clearSel();setHelp(false);resetMovement();
+ if(spec.shake)camShake(spec.shake,.3);
+ return true;
 }
+function updateCine(dt){
+ if(!cine)return;
+ cine.t+=dt;
+ const t=Math.min(1,cine.t/cine.dur);
+ const inK=1-Math.pow(1-Math.min(1,t/.24),3);
+ const outK=Math.pow(Math.max(0,Math.min(1,(t-.76)/.24)),2);
+ camT.x=cine.fx+(cine.x-cine.fx)*inK;
+ camT.z=cine.fz+(cine.z-cine.fz)*inK;
+ camZoom=1+(cine.zoom-1)*inK*(1-outK);
+ applyCamFrustum();updateCam();
+ if(t>=1)endCine();
+}
+function endCine(){
+ if(!cine)return;
+ cine=null;
+ document.body.classList.remove('cinematic');
+ const el=$('cine');if(el)el.classList.remove('on');
+ camZoom=1;applyCamFrustum();
+ const fb=focusBoy();
+ if(mapSize===0)camT.set(0,0,0);
+ else if(fb&&isFinite(fb.x))camT.set(fb.x,0,fb.z);
+ updateCam();
+}
+function skipCine(){if(cine)endCine()}
+function maybeIntroCine(){
+ if(introDone||online()||over||paused||upgradeOpen||cine||escaping||traveling||PREFS.motion||viewMode)return;
+ const fb=focusBoy()||localBoy();if(!fb||!isFinite(fb.x))return;
+ camT.set(fb.x-4.5,0,fb.z-4.5);camZoom=1;applyCamFrustum();updateCam();
+ const ok=startCine('intro',{x:fb.x,z:fb.z,zoom:1.14,dur:2.35,title:tr('cineIntroT'),sub:tr('cineIntroS')});
+ if(ok)introDone=1;
+}
+function firstZombieCine(z){
+ if(cineDone.zombie||cine||online())return;
+ const ok=startCine('zombie',{x:z.x,z:z.z,zoom:mapSize===0?1.2:1.3,dur:1.95,title:tr('cineZombieT'),sub:tr('cineZombieS'),shake:.1});
+ if(ok)cineDone.zombie=1;
+}
+function checkBossCine(dt){
+ if(cineDone.boss||cine||online()||upgradeOpen)return;
+ bossScanT-=dt;if(bossScanT>0)return;bossScanT=.6;
+ for(const z of zs){
+  if(!z.boss||z.dead)continue;
+  let near=1e9;
+  for(const p of partners())if(p.active&&!p.dead)near=Math.min(near,Math.hypot(p.x-z.x,p.z-z.z));
+  if(near<14){
+   const whale=z.kind===8;
+   const ok=startCine('boss',{x:z.x,z:z.z,zoom:1.22,dur:2.25,title:tr(whale?'cineBossBT':'cineBossWT'),sub:tr(whale?'cineBossBS':'cineBossWS'),shake:.18});
+   if(ok)cineDone.boss=1;
+   return;
+  }
+ }
+}
+addEventListener('pointerdown',e=>{if(cine){e.preventDefault();e.stopPropagation();skipCine()}},true);
+addEventListener('keydown',e=>{
+ if(!cine||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(!/^(Escape|Space|Enter|KeyX)$/.test(e.code))return;
+ e.preventDefault();e.stopPropagation();skipCine();
+},true);
 const wMats=[FM(P.wall),FM(0x8d98a0),FM(0x6f8794)];
 const WMAT=[{n:'Madera',cost:1,hp:40,col:P.wall},{n:'Piedra',cost:2,hp:110,col:0x8d98a0},{n:'Metal',cost:4,hp:240,col:0x6f8794}];
 let wmatSel=0;const tg={tr:new THREE.CylinderGeometry(.06,.1,.5,7).translate(0,.25,0),c1:new THREE.ConeGeometry(.5,.7,7).translate(0,.7,0),c2:new THREE.ConeGeometry(.4,.65,7).translate(0,1.1,0),c3:new THREE.ConeGeometry(.28,.6,7).translate(0,1.5,0),ball:new THREE.IcosahedronGeometry(.42,0),sh:new THREE.CircleGeometry(.55,14).rotateX(-Math.PI/2).translate(0,.04,0)};
@@ -6400,7 +6498,7 @@ const ctr=i=>[(i%N-H+.5)*K,(((i/N)|0)-H+.5)*K];
 function nbr(x,y,d){const X=x+d[0],Y=y+d[1];if(X<0||Y<0||X>=N||Y>=N)return -1;const n=X+Y*N;if(g[n]===2)return -1;
  if(d[2]>1&&(g[n]||g[X+y*N]||g[x+Y*N]))return -1;return n}
 function reset(l){
- clearSel();falls.length=0;shakes.length=0;
+ clearSel();falls.length=0;shakes.length=0;if(cine)endCine();cineDone.zombie=0;cineDone.boss=0;bossScanT=0;introDone=0;
  applyMapSize(mapSize);
  world=0;clearPortal();escaping=0;boatTipShown=0;document.body.classList.remove('escaping');
  runMods={};for(const d of MOD_DEFS)if(mods[d.id])runMods[d.id]=1;
@@ -6896,7 +6994,9 @@ function spawn(kind=0,ax=null,az=null,force=false){
  let near=null,nd=1e9;
  for(const p of boys){if(!p.active||p.dead)continue;const dd=Math.hypot(p.x-c[0],p.z-c[1]);if(dd<nd){nd=dd;near=p}}
  if(near){z.alert=1;z.lastX=near.x;z.lastZ=near.z;z.lostT=6}
- zs.push(z);dressZ(z);return z}
+ zs.push(z);dressZ(z);
+ if(!cineDone.zombie&&!online()&&T>4&&kind!==4&&kind!==8)firstZombieCine(z);
+ return z}
 function dropFood(x,z){const m=new THREE.Mesh(apple,mFood);Fg.add(m);fs.push({id:uid++,m,x,z,life:30,ph:Math.random()*6,kind:0})}
 function spawnBoss(kind){
  if(bossSpawned||over)return;
@@ -8818,7 +8918,7 @@ function updateHurtFx(dt){
  }
 }
 function step(dt){
- T+=dt;cdT=Math.max(0,cdT-dt);checkMilestones();
+ T+=dt;cdT=Math.max(0,cdT-dt);checkMilestones();checkBossCine(dt);
  if(!houseReadyDone&&T>=HOUSE_TIME&&!house){houseReadyDone=1;netToast('🏠 ¡Casa refugio desbloqueada! Arrastra el símbolo 🏠 al mapa · cuesta '+HOUSE_COST+' 🪵',5000)}
  if(!tutDone()&&!isGuest()&&tutArmed&&T<120){
   if(!tutSeen.wood&&T>7){tutSeen.wood=1;tutSave();netToast(tr('tutWood'),5200)}
@@ -8893,8 +8993,8 @@ function captureShot(){
  try{renderFrame();$('shot').style.backgroundImage='url("'+R.domElement.toDataURL('image/jpeg',.82)+'")'}catch(e){}
 }
 const I18N={
- es:{tag:'SUPERVIVENCIA 3D',title:'Muros y Ballenas',subtitle:'Dibuja muros. Defiende al chico. Sobrevive.',easy:'Fácil',medium:'Medio',hard:'Difícil',online:'🌐 Cooperativo online',hint:'DIBUJA MUROS · ATACA · SOBREVIVE',choose:'Elige dificultad:',bothFell:'Habéis caído todos',boyFell:'Han podido con él',survived:'Sobrevivisteis {time} · {kills} zombis abatidos',bestLevel:'Mejor marca en este nivel: {time}',disconnected:'Desconectado',hostClosed:'El anfitrión ha cerrado la sala.',onlineTitle:'Cooperativo online',onlineDesc:'El anfitrión crea la sala automáticamente. Caben hasta 4 jugadores con el nombre de la sala y la contraseña.',nameLabel:'Tu nombre',namePh:'Ej. Choco',roomLabel:'Nombre de la sala',roomPh:'Ej. refugio',passLabel:'Contraseña de la sala',passPh:'Secreta',createRoom:'Crear sala',joinRoom:'Unirse',backMenu:'← Volver al menú',shareTitle:'Sala creada · comparte estos datos',shareRoomLabel:'Sala',sharePassLabel:'Contraseña',copy:'Copiar',copyAll:'Copiar todo',shareHide:'Se oculta en {s}s · copia ahora',shareAllText:'Sala: {room}\nContraseña: {pass}',lobbyTitle:'🕹️ Sala de espera',lobbyPlayer:'Jugador {n}',lobbyFree:'Libre',lobbyHost:'Anfitrión',lobbyStart:'▶ Comenzar partida',lobbyBack:'Salir',lobbyInfoHost:'Sala "{room}" · Contraseña "{pass}" · {n}/4 jugadores',lobbyInfoGuest:'Sala "{room}" · {n}/4 jugadores',lobbyWaitHost:'Esperando a que el anfitrión empiece…',lobbyHintHost:'Comparte el nombre y la contraseña. Puedes empezar con 1–4 jugadores.',mapLabel:'Tamaño del mapa',mapSmall:'Pequeño',mapLarge:'Grande',mapXL:'XL · chunks',wmWood:'Madera',wmStone:'Piedra',wmMetal:'Metal',wmErase:'Borrar',wmatTitle:'Material de muro (M)',repair:'🔨 Reparar',victory:'¡Victoria!',victorySub:'Sobreviviste 3 velas · {time} · {kills} zombis abatidos',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Nv.{level} · {dog}',dogAlive:'🐕 a tu lado',dogDead:'🐕 cayó',goal:'Sobrevive 3 velas · {n}/{max}',tutWood:'🌲 Consigue madera: ataca un árbol o recoge ramas 🥢 del suelo.',tutWall:'🧱 Dibuja muros con la rueda o el botón de muros para frenar a los zombis.',tutGoal:'🎯 Objetivo: sobrevive 3 velas. El reloj 🕯️ marca el cambio de vela y suelta un regalo.',tutReset:'♻️ Consejos reactivados',rsTime:'Tiempo',rsCandles:'Velas',rsWaves:'Oleadas',rsKills:'Zombis',rsLevel:'Nivel',rsWood:'Madera',rsFood:'Comida',rsDog:'Perro',rsInf:'Récord infinito',rsInfUnit:'velas',infOver:'♾️ Modo infinito terminado',rsDiff:'Dificultad',rsMap:'Mapa',rsRecord:'🏆 ¡Nuevo récord personal!',rsBest:'Mejor: {time} · {wins} victorias',modLabel:'Modificadores',modHorde:'👥 Horda doble',modNoSupply:'🚫 Sin suministros',modEarly:'💀 Jefe temprano',wxLabel:'Clima',wxFog:'Niebla',wxRain:'Lluvia',wxNight:'Noche',modMult:'Multiplicador de récord ×{m}',modNone:'Sin modificadores · récord ×1.00',rsScore:'Puntuación',rsScoreBest:'Récord de puntuación',boatLocked:'⛵ Barco · listo en {t}',boatNeed:'⛵ Barco · faltan {n} 🪵',boatBuild:'⛵ Construir barco · {n} 🪵',boatSail:'⛵ Zarpar · escapar al mar',boatTip:'🌊 Has llegado al mar. Reúne {n} 🪵 y construye un barco en el embarcadero para escapar sin zombis.',boatRich:'⛵ Ya tienes {n} 🪵. El embarcadero está en la costa este: construye el barco y escapa sin zombis.',boatBuiltToast:'⛵ ¡Barco listo! Vuelve a pulsar para zarpar.',boatNeedToast:'⛵ Necesitas {n} 🪵 para el barco (tienes {w}).',boatLockToast:'⛵ El barco estará listo en {t}.',seaStart:'⛵ ¡Rumbo al mar! Nadie puede seguirte…',seaWin:'⛵ ¡Escapaste por el mar!',seaWinSub:'Mar abierto · {time} · {kills} zombis abatidos',seaWinStats:'La horda se quedó en la orilla. Final alternativo alcanzado.',seaBusy:'♾️ En modo infinito no puedes escapar: sigue batiendo el récord.',seaGuest:'⛵ Pidiendo zarpar al anfitrión…',docTitle:'Muros y Ballenas · Protege al chico'},
- en:{tag:'3D SURVIVAL',title:'Walls & Whales',subtitle:'Draw walls. Defend the boy. Survive.',easy:'Easy',medium:'Medium',hard:'Hard',online:'🌐 Online co-op',hint:'DRAW WALLS · ATTACK · SURVIVE',choose:'Choose difficulty:',bothFell:'You all fell',boyFell:'They got him',survived:'You survived {time} · {kills} zombies defeated',bestLevel:'Best on this level: {time}',disconnected:'Disconnected',hostClosed:'The host closed the room.',onlineTitle:'Online co-op',onlineDesc:'The host creates the room automatically. Up to 4 players can join with the room name and password.',nameLabel:'Your name',namePh:'e.g. Choco',roomLabel:'Room name',roomPh:'e.g. shelter',passLabel:'Room password',passPh:'Secret',createRoom:'Create room',joinRoom:'Join',backMenu:'← Back to menu',shareTitle:'Room created · share these details',shareRoomLabel:'Room',sharePassLabel:'Pass',copy:'Copy',copyAll:'Copy all',shareHide:'Hides in {s}s · copy now',shareAllText:'Room: {room}\nPassword: {pass}',lobbyTitle:'🕹️ Waiting room',lobbyPlayer:'Player {n}',lobbyFree:'Free',lobbyHost:'Host',lobbyStart:'▶ Start game',lobbyBack:'Leave',lobbyInfoHost:'Room "{room}" · Password "{pass}" · {n}/4 players',lobbyInfoGuest:'Room "{room}" · {n}/4 players',lobbyWaitHost:'Waiting for the host to start…',lobbyHintHost:'Share the room name and password. You can start with 1–4 players.',mapLabel:'Map size',mapSmall:'Small',mapLarge:'Large',mapXL:'XL · chunks',wmWood:'Wood',wmStone:'Stone',wmMetal:'Metal',wmErase:'Erase',wmatTitle:'Wall material (M)',repair:'🔨 Repair',victory:'Victory!',victorySub:'You survived 3 candles · {time} · {kills} zombies defeated',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Lv.{level} · {dog}',dogAlive:'🐕 by your side',dogDead:'🐕 fell',goal:'Survive 3 candles · {n}/{max}',tutWood:'🌲 Get wood: hit a tree or pick up sticks 🥢 from the ground.',tutWall:'🧱 Draw walls with the wheel or the walls button to stop zombies.',tutGoal:'🎯 Goal: survive 3 candles. The 🕯️ clock marks each candle change and drops a gift.',tutReset:'♻️ Tips re-enabled',rsTime:'Time',rsCandles:'Candles',rsWaves:'Waves',rsKills:'Zombies',rsLevel:'Level',rsWood:'Wood',rsFood:'Food',rsDog:'Dog',rsInf:'Infinite record',rsInfUnit:'candles',infOver:'♾️ Infinite run over',rsDiff:'Difficulty',rsMap:'Map',rsRecord:'🏆 New personal best!',rsBest:'Best: {time} · {wins} wins',modLabel:'Modifiers',modHorde:'👥 Double horde',modNoSupply:'🚫 No supplies',modEarly:'💀 Early boss',wxLabel:'Weather',wxFog:'Fog',wxRain:'Rain',wxNight:'Night',modMult:'Record multiplier ×{m}',modNone:'No modifiers · record ×1.00',rsScore:'Score',rsScoreBest:'Best score',boatLocked:'⛵ Boat · unlocks in {t}',boatNeed:'⛵ Boat · {n} 🪵 missing',boatBuild:'⛵ Build boat · {n} 🪵',boatSail:'⛵ Set sail · escape to sea',boatTip:'🌊 You reached the sea. Gather {n} 🪵 and build a boat at the dock to escape without zombies.',boatRich:'⛵ You have {n} 🪵. The dock is on the east coast: build the boat and escape without zombies.',boatBuiltToast:'⛵ Boat ready! Press again to set sail.',boatNeedToast:'⛵ You need {n} 🪵 for the boat (you have {w}).',boatLockToast:'⛵ The boat will be ready in {t}.',seaStart:'⛵ Heading out to sea! Nothing can follow you…',seaWin:'⛵ You escaped by sea!',seaWinSub:'Open sea · {time} · {kills} zombies defeated',seaWinStats:'The horde stayed on the shore. Alternate ending reached.',seaBusy:'♾️ You cannot escape in infinite mode: keep beating the record.',seaGuest:'⛵ Asking the host to set sail…',docTitle:'Walls & Whales · Protect the boy'}
+ es:{tag:'SUPERVIVENCIA 3D',title:'Muros y Ballenas',subtitle:'Dibuja muros. Defiende al chico. Sobrevive.',easy:'Fácil',medium:'Medio',hard:'Difícil',online:'🌐 Cooperativo online',hint:'DIBUJA MUROS · ATACA · SOBREVIVE',madeBy:'Hecho x',cineTag:'ESCENA',cineSkip:'Pulsa para saltar',cineIntroT:'☀️ Otro amanecer',cineIntroS:'La horda también madruga.',cineZombieT:'☠️ Primer contacto',cineZombieS:'Venía a quejarse del ruido.',cineBossWT:'💀 El Muro',cineBossWS:'Le encanta el ruido de muros cayendo.',cineBossBT:'🐋 La Ballena',cineBossBS:'Bombardea desde arriba. Muy elegante.',choose:'Elige dificultad:',bothFell:'Habéis caído todos',boyFell:'Han podido con él',survived:'Sobrevivisteis {time} · {kills} zombis abatidos',bestLevel:'Mejor marca en este nivel: {time}',disconnected:'Desconectado',hostClosed:'El anfitrión ha cerrado la sala.',onlineTitle:'Cooperativo online',onlineDesc:'El anfitrión crea la sala automáticamente. Caben hasta 4 jugadores con el nombre de la sala y la contraseña.',nameLabel:'Tu nombre',namePh:'Ej. Choco',roomLabel:'Nombre de la sala',roomPh:'Ej. refugio',passLabel:'Contraseña de la sala',passPh:'Secreta',createRoom:'Crear sala',joinRoom:'Unirse',backMenu:'← Volver al menú',shareTitle:'Sala creada · comparte estos datos',shareRoomLabel:'Sala',sharePassLabel:'Contraseña',copy:'Copiar',copyAll:'Copiar todo',shareHide:'Se oculta en {s}s · copia ahora',shareAllText:'Sala: {room}\nContraseña: {pass}',lobbyTitle:'🕹️ Sala de espera',lobbyPlayer:'Jugador {n}',lobbyFree:'Libre',lobbyHost:'Anfitrión',lobbyStart:'▶ Comenzar partida',lobbyBack:'Salir',lobbyInfoHost:'Sala "{room}" · Contraseña "{pass}" · {n}/4 jugadores',lobbyInfoGuest:'Sala "{room}" · {n}/4 jugadores',lobbyWaitHost:'Esperando a que el anfitrión empiece…',lobbyHintHost:'Comparte el nombre y la contraseña. Puedes empezar con 1–4 jugadores.',mapLabel:'Tamaño del mapa',mapSmall:'Pequeño',mapLarge:'Grande',mapXL:'XL · chunks',wmWood:'Madera',wmStone:'Piedra',wmMetal:'Metal',wmErase:'Borrar',wmatTitle:'Material de muro (M)',repair:'🔨 Reparar',victory:'¡Victoria!',victorySub:'Sobreviviste 3 velas · {time} · {kills} zombis abatidos',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Nv.{level} · {dog}',dogAlive:'🐕 a tu lado',dogDead:'🐕 cayó',goal:'Sobrevive 3 velas · {n}/{max}',tutWood:'🌲 Consigue madera: ataca un árbol o recoge ramas 🥢 del suelo.',tutWall:'🧱 Dibuja muros con la rueda o el botón de muros para frenar a los zombis.',tutGoal:'🎯 Objetivo: sobrevive 3 velas. El reloj 🕯️ marca el cambio de vela y suelta un regalo.',tutReset:'♻️ Consejos reactivados',rsTime:'Tiempo',rsCandles:'Velas',rsWaves:'Oleadas',rsKills:'Zombis',rsLevel:'Nivel',rsWood:'Madera',rsFood:'Comida',rsDog:'Perro',rsInf:'Récord infinito',rsInfUnit:'velas',infOver:'♾️ Modo infinito terminado',rsDiff:'Dificultad',rsMap:'Mapa',rsRecord:'🏆 ¡Nuevo récord personal!',rsBest:'Mejor: {time} · {wins} victorias',modLabel:'Modificadores',modHorde:'👥 Horda doble',modNoSupply:'🚫 Sin suministros',modEarly:'💀 Jefe temprano',wxLabel:'Clima',wxFog:'Niebla',wxRain:'Lluvia',wxNight:'Noche',modMult:'Multiplicador de récord ×{m}',modNone:'Sin modificadores · récord ×1.00',rsScore:'Puntuación',rsScoreBest:'Récord de puntuación',boatLocked:'⛵ Barco · listo en {t}',boatNeed:'⛵ Barco · faltan {n} 🪵',boatBuild:'⛵ Construir barco · {n} 🪵',boatSail:'⛵ Zarpar · escapar al mar',boatTip:'🌊 Has llegado al mar. Reúne {n} 🪵 y construye un barco en el embarcadero para escapar sin zombis.',boatRich:'⛵ Ya tienes {n} 🪵. El embarcadero está en la costa este: construye el barco y escapa sin zombis.',boatBuiltToast:'⛵ ¡Barco listo! Vuelve a pulsar para zarpar.',boatNeedToast:'⛵ Necesitas {n} 🪵 para el barco (tienes {w}).',boatLockToast:'⛵ El barco estará listo en {t}.',seaStart:'⛵ ¡Rumbo al mar! Nadie puede seguirte…',seaWin:'⛵ ¡Escapaste por el mar!',seaWinSub:'Mar abierto · {time} · {kills} zombis abatidos',seaWinStats:'La horda se quedó en la orilla. Final alternativo alcanzado.',seaBusy:'♾️ En modo infinito no puedes escapar: sigue batiendo el récord.',seaGuest:'⛵ Pidiendo zarpar al anfitrión…',docTitle:'Muros y Ballenas · Juego de zombis 3D online gratis'},
+ en:{tag:'3D SURVIVAL',title:'Walls & Whales',subtitle:'Draw walls. Defend the boy. Survive.',easy:'Easy',medium:'Medium',hard:'Hard',online:'🌐 Online co-op',hint:'DRAW WALLS · ATTACK · SURVIVE',madeBy:'Made by',cineTag:'SCENE',cineSkip:'Click to skip',cineIntroT:'☀️ Another sunrise',cineIntroS:'The horde gets up early too.',cineZombieT:'☠️ First contact',cineZombieS:'He came to complain about the noise.',cineBossWT:'💀 The Wall',cineBossWS:'He loves the sound of falling walls.',cineBossBT:'🐋 The Whale',cineBossBS:'Bombs from above. Very classy.',choose:'Choose difficulty:',bothFell:'You all fell',boyFell:'They got him',survived:'You survived {time} · {kills} zombies defeated',bestLevel:'Best on this level: {time}',disconnected:'Disconnected',hostClosed:'The host closed the room.',onlineTitle:'Online co-op',onlineDesc:'The host creates the room automatically. Up to 4 players can join with the room name and password.',nameLabel:'Your name',namePh:'e.g. Choco',roomLabel:'Room name',roomPh:'e.g. shelter',passLabel:'Room password',passPh:'Secret',createRoom:'Create room',joinRoom:'Join',backMenu:'← Back to menu',shareTitle:'Room created · share these details',shareRoomLabel:'Room',sharePassLabel:'Pass',copy:'Copy',copyAll:'Copy all',shareHide:'Hides in {s}s · copy now',shareAllText:'Room: {room}\nPassword: {pass}',lobbyTitle:'🕹️ Waiting room',lobbyPlayer:'Player {n}',lobbyFree:'Free',lobbyHost:'Host',lobbyStart:'▶ Start game',lobbyBack:'Leave',lobbyInfoHost:'Room "{room}" · Password "{pass}" · {n}/4 players',lobbyInfoGuest:'Room "{room}" · {n}/4 players',lobbyWaitHost:'Waiting for the host to start…',lobbyHintHost:'Share the room name and password. You can start with 1–4 players.',mapLabel:'Map size',mapSmall:'Small',mapLarge:'Large',mapXL:'XL · chunks',wmWood:'Wood',wmStone:'Stone',wmMetal:'Metal',wmErase:'Erase',wmatTitle:'Wall material (M)',repair:'🔨 Repair',victory:'Victory!',victorySub:'You survived 3 candles · {time} · {kills} zombies defeated',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Lv.{level} · {dog}',dogAlive:'🐕 by your side',dogDead:'🐕 fell',goal:'Survive 3 candles · {n}/{max}',tutWood:'🌲 Get wood: hit a tree or pick up sticks 🥢 from the ground.',tutWall:'🧱 Draw walls with the wheel or the walls button to stop zombies.',tutGoal:'🎯 Goal: survive 3 candles. The 🕯️ clock marks each candle change and drops a gift.',tutReset:'♻️ Tips re-enabled',rsTime:'Time',rsCandles:'Candles',rsWaves:'Waves',rsKills:'Zombies',rsLevel:'Level',rsWood:'Wood',rsFood:'Food',rsDog:'Dog',rsInf:'Infinite record',rsInfUnit:'candles',infOver:'♾️ Infinite run over',rsDiff:'Difficulty',rsMap:'Map',rsRecord:'🏆 New personal best!',rsBest:'Best: {time} · {wins} wins',modLabel:'Modifiers',modHorde:'👥 Double horde',modNoSupply:'🚫 No supplies',modEarly:'💀 Early boss',wxLabel:'Weather',wxFog:'Fog',wxRain:'Rain',wxNight:'Night',modMult:'Record multiplier ×{m}',modNone:'No modifiers · record ×1.00',rsScore:'Score',rsScoreBest:'Best score',boatLocked:'⛵ Boat · unlocks in {t}',boatNeed:'⛵ Boat · {n} 🪵 missing',boatBuild:'⛵ Build boat · {n} 🪵',boatSail:'⛵ Set sail · escape to sea',boatTip:'🌊 You reached the sea. Gather {n} 🪵 and build a boat at the dock to escape without zombies.',boatRich:'⛵ You have {n} 🪵. The dock is on the east coast: build the boat and escape without zombies.',boatBuiltToast:'⛵ Boat ready! Press again to set sail.',boatNeedToast:'⛵ You need {n} 🪵 for the boat (you have {w}).',boatLockToast:'⛵ The boat will be ready in {t}.',seaStart:'⛵ Heading out to sea! Nothing can follow you…',seaWin:'⛵ You escaped by sea!',seaWinSub:'Open sea · {time} · {kills} zombies defeated',seaWinStats:'The horde stayed on the shore. Alternate ending reached.',seaBusy:'♾️ You cannot escape in infinite mode: keep beating the record.',seaGuest:'⛵ Asking the host to set sail…',docTitle:'Walls & Whales · Free 3D zombie survival game online'}
 };
 let lang=STORE.prefs.lang;
 let tutSeen={wood:0,wall:0,goal:0};
@@ -9054,6 +9154,7 @@ function renderRunSummary(s){
 }
 function menu(t,r,bs,main,win,summary){
  menuMain=!!main;
+ if(cine)endCine();
  closeUpgrade();
  if(!main&&!win)sfx('lose');
  hideShareTip();
@@ -9066,6 +9167,7 @@ function menu(t,r,bs,main,win,summary){
  $('ot').classList.toggle('title-main',!!main);
  $('menuBtc').style.display=main?'flex':'none';
  $('langBtn').style.display=main?'block':'none';
+ const mb=$('madeBy');if(mb)mb.style.display=main?'flex':'none';
  renderRunSummary(main?null:(summary||null));
  hideAim();
  captureShot();
@@ -10325,7 +10427,7 @@ function applyInit(d){
  for(const G of [Wg,Zg,Fg,Sg,Hg])while(G.children.length)G.remove(G.children[0]);
  applyMapSize(d.ms==null?0:+d.ms);
  resetEffects();resetSky();resetHouseVisuals();resetPois();clearNetMaps();clearBushes();
- zs=[];fs=[];sk=[];pops=[];objs=[];selTree=-1;drag=null;viewDrag=null;clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();closeUpgrade();trapMode=false;barMode=false;turretMode=false;upgradeOpen=false;upgPending=0;escaping=0;boatTipShown=0;document.body.classList.remove('escaping');
+ zs=[];fs=[];sk=[];pops=[];objs=[];selTree=-1;drag=null;viewDrag=null;clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();closeUpgrade();trapMode=false;barMode=false;turretMode=false;upgradeOpen=false;upgPending=0;escaping=0;boatTipShown=0;if(cine)endCine();cineDone.zombie=0;cineDone.boss=0;bossScanT=0;introDone=0;document.body.classList.remove('escaping');
  cfg=LV[d.lv]||LV[1];lv=d.lv==null?1:d.lv;
  runMods=(d.mods&&typeof d.mods==='object')?{...d.mods}:{};
  world=Math.max(0,Math.min(2,+d.w||0));weather=Math.max(0,Math.min(2,+d.wx||0));clearPortal();hidePortalOverlay();
@@ -10400,7 +10502,7 @@ function updatePerf(raw){
  perfEl.textContent=fps.toFixed(0)+' fps · '+(1000/Math.max(1,fps)).toFixed(1)+' ms · '+R.info.render.calls+' draw · '+(R.info.render.triangles/1000).toFixed(1)+'k tris · '+chunkList.length+' chunks';
  perfFrames=0;perfTime=0;
 }
-function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;updateBtcSign(dt);updateSea(dt);updateWeather(dt);updateBoatUi();updateCandleClock();updateHouseHud();netPingTick(dt);auTick();if(isGuest()&&net.joined)syncGuestDirection();if(!over&&!paused&&!upgradeOpen&&!escaping){if(isGuest())guestTick(dt);else step(dt)}updateChunks(dt);if(camShakeT>0){camShakeT=Math.max(0,camShakeT-dt);if(camShakeT<=0)camShakeAmp=0}followCam(dt);if(!paused)updateChars(dt);updateTags();R.info.reset();renderFrame();updatePerf(raw)}
+function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;updateBtcSign(dt);updateSea(dt);updateWeather(dt);updateBoatUi();updateCandleClock();updateHouseHud();netPingTick(dt);auTick();if(isGuest()&&net.joined)syncGuestDirection();if(!over&&!paused&&!upgradeOpen&&!escaping&&!cine){if(isGuest())guestTick(dt);else step(dt)}updateChunks(dt);if(camShakeT>0){camShakeT=Math.max(0,camShakeT-dt);if(camShakeT<=0)camShakeAmp=0}if(cine)updateCine(dt);else followCam(dt);if(!paused)updateChars(dt);updateTags();R.info.reset();renderFrame();updatePerf(raw)}
 // input
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),v3=new THREE.Vector3();
 function ndc(e){v2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1)}
@@ -10716,7 +10818,7 @@ $('infBtn').onclick=requestInfinite;
 $('pause').onclick=()=>setPause(!paused);$('resume').onclick=()=>setPause(false);
 $('view').onclick=()=>setViewMode(!viewMode);
 $('restart').onclick=()=>{leaveNet(false);paused=false;$('pz').style.display='none';$('pause').textContent='⏸ Pausa';over=true;menu(tr('title'),tr('choose'),'',true)};
-document.querySelectorAll('.lv button[data-l]').forEach(x=>x.onclick=()=>{leaveNet(false);reset(+x.dataset.l);$('pause').textContent='⏸ Pausa'});
+document.querySelectorAll('.lv button[data-l]').forEach(x=>x.onclick=()=>{leaveNet(false);reset(+x.dataset.l);$('pause').textContent='⏸ Pausa';maybeIntroCine()});
 function applyMapChoice(){document.querySelectorAll('#mapSize button').forEach(b=>b.classList.toggle('on',(+b.dataset.ms)===mapSize))}
 function renderMods(){
  const row=$('mods');if(!row)return;

@@ -452,7 +452,10 @@ intento/
 │  │  └─ main.ts                Entrada de la versión modular
 │  ├─ package.json              Scripts y dependencias
 │  ├─ tsconfig.json             Configuración TypeScript estricta
-│  └─ vercel.json               Build estático para Vercel
+│  ├─ robots.txt                Rastreo y sitemap
+│  ├─ sitemap.xml               Sitemap para buscadores
+│  ├─ og.png                    Imagen social 1200×630
+│  └─ vercel.json               Build estático y cabeceras para Vercel
 └─ muros-zombis-offline.html    Variante offline del juego
 ```
 
@@ -475,7 +478,13 @@ cd muros-3d
 npm run build
 ```
 
-La build crea `muros-3d/dist/index.html`. En Vercel, `muros-3d/vercel.json` ya apunta a `dist`.
+La build copia `index.html`, `robots.txt`, `sitemap.xml` y `og.png` a `muros-3d/dist/`. En Vercel, `muros-3d/vercel.json` ya apunta a `dist`, añade cabeceras de seguridad y cachea la imagen social.
+
+### Analítica y SEO
+
+- **Vercel Web Analytics:** el HTML carga `/_vercel/insights/script.js` fuera de localhost. Hay que activar **Web Analytics** en el panel del proyecto de Vercel para que empiece a recoger visitas.
+- **SEO:** título y descripción orientados a búsqueda, canonical a `https://wallsbtc.vercel.app/`, Open Graph y Twitter Card con `og.png` (1200×630), datos estructurados `VideoGame`/`WebApplication`, `robots.txt` y `sitemap.xml`.
+- Al cambiar el idioma, el `<html lang>` y el `<title>` se actualizan en cliente.
 
 ### Parámetros de desarrollo
 
