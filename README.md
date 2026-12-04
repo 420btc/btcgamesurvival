@@ -43,6 +43,7 @@ La versión publicada es un **runtime autocontenido** en `muros-3d/index.html`: 
 - [Puesta en marcha](#puesta-en-marcha)
 - [Validación técnica](#validación-técnica)
 - [Roadmap](#roadmap)
+- [Créditos](#créditos)
 
 ## Capturas y esquemas
 
@@ -68,7 +69,7 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Recursos | Madera de árboles, comida, munición y ramas de palo repartidas por el mundo. |
 | Perro compañero | Sigue, ataca, vuelve, recibe daño, se alimenta y puede morir. Tiene HUD y estado propio. |
 | Hogueras | Tres hogueras voxel por mapa con llama animada, luz cálida parpadeante, chispas y humo. |
-| Cielo de Bitcoin | Velas de 5 minutos: un suministro de 1 objeto al cambiar la vela, 2 si la vela es positiva. |
+| Cielo de Bitcoin | Velas de 5 minutos: 1 regalo al cambiar la vela; 2 si durante la vela el precio sube $100. |
 | Refugio | Casa desbloqueable a los 10 minutos por 500 de madera, con reparación y protección real. |
 | Cooperativo | Salas privadas por nombre y contraseña, lobby y hasta 4 jugadores con anfitrión autoritativo. |
 | Mapas | Pequeño, Grande y XL con generación por chunks y seguimiento de cámara. |
@@ -247,9 +248,10 @@ stateDiagram-v2
 ### Suministro por vela
 
 - Cada cambio de vela de 5 minutos lanza un suministro del cielo.
-- **1 objeto** si la vela es neutra o negativa: una cruz de curación.
-- **2 objetos** si la vela es positiva: una cruz y una comida.
+- **1 objeto** al cambiar la vela: una cruz de curación.
+- **2 objetos** si durante la vela el precio llegó a subir $100: una cruz y una comida.
 - Una caída de −100 durante la vela genera la bola roja y su cráter.
+- El panel superior explica la dirección actual, la cuenta atrás, los regalos asegurados y el riesgo de bola.
 - El modo `?btcdemo=1` acelera las velas para probar el sistema.
 
 ### Casa refugio
