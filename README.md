@@ -42,7 +42,7 @@ La versión publicada es un **runtime autocontenido** en `index.html`: incluye e
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Puesta en marcha](#puesta-en-marcha)
 - [Validación técnica](#validación-técnica)
-- [Ideas siguientes](#ideas-siguientes)
+- [Roadmap](#roadmap)
 
 ## Capturas y esquemas
 
@@ -383,13 +383,329 @@ Comprobaciones realizadas durante el desarrollo:
 
 La validación de frame rate final debe hacerse en el navegador con `?perf=1`, porque depende de la GPU y del tamaño de ventana.
 
-## Ideas siguientes
+## Roadmap
 
-- Biomas y transiciones de terreno entre cordilleras.
-- Más variantes de perro y animaciones de reacción.
-- Ajuste táctil específico para móviles y tablets.
-- Semillas compartibles por URL.
-- Replays locales de partidas.
+<img src="docs/roadmap.svg" alt="Roadmap por fases: cimientos, vertical slice, mundo y XL, cooperativo y lanzamiento" width="100%">
+
+Este roadmap es la guía viva del proyecto. La regla principal es **cerrar una fase antes de abrir la siguiente**, salvo dependencias técnicas que se puedan preparar en paralelo. Cada fase incluye objetivos, tareas, criterios de aceptación y notas para solitario y cooperativo.
+
+Estados: **Hecho**, **Parcial**, **Pendiente**, **Futuro**. Prioridades: **P0** bloquea la base, **P1** define el juego, **P2** amplía y pule.
+
+### Resumen de fases
+
+| Fase | Objetivo | Solitario | Cooperativo | Prioridad | Estado |
+| --- | --- | --- | --- | --- | --- |
+| 0. Cimientos | Fuente única, audio, tutorial, objetivo, accesibilidad y QA base | Base compartida | Base compartida | P0 | Parcial |
+| 1. Vertical slice | Una run completa, divertida y rejugable | Foco principal | Compatible | P1 | Pendiente |
+| 2. Assets y contenido | Estilo, personajes, zombis, perro, entorno, UI y audio | Foco principal | Contenido compartido | P1 | Parcial |
+| 3. Mundo y mapas | Biomas, más mapas, semillas, POIs y mejor terreno | Foco principal | Mismo mundo para todos | P1-P2 | Parcial |
+| 4. XL y rendimiento | Worker, streaming, pooling, batching y presupuestos | Base compartida | Snapshots optimizados | P1 | Parcial |
+| 5. Cooperativo robusto | Reconexión, predicción, delta y validación | Paridad | Foco principal | P2 | Parcial |
+| 6. Meta y retención | Desbloqueos, logros, retos y semillas diarias | Foco principal | Progresión compartida | P2 | Pendiente |
+| 7. Pulido y lanzamiento | Accesibilidad, localización, táctil, PWA y release | Ambos | Ambos | P2 | Pendiente |
+| 8. Post-lanzamiento | Nuevos biomas, eventos y herramientas | Ambos | Ambos | P3 | Futuro |
+
+### Estado actual
+
+Lo que ya existe y sirve como base:
+
+- [x] Terreno procedural con cordilleras repartidas, esquinas aleatorias, colores geológicos y LOD por chunks.
+- [x] Superviviente, hambre, niveles, árboles, madera, comida, munición y palos recogibles.
+- [x] Horda adaptativa con flow field, colisiones y muros destructibles.
+- [x] Armas de palos y pistola con recarga.
+- [x] Perro compañero con seguimiento, ataque, alimentación, daño, muerte y HUD.
+- [x] Hogueras voxel con luz y partículas.
+- [x] Suministro por vela limitado a 1 o 2 objetos.
+- [x] Casa refugio, reparación y protección.
+- [x] Cooperativo P2P base para 4 jugadores con anfitrión autoritativo.
+- [x] Tres tamaños de mapa: Pequeño, Grande y XL con chunks.
+- [x] Overlay de rendimiento `?perf=1` y parámetros de desarrollo.
+- [x] Documentación visual y esquemas técnicos.
+
+Lo que falta para considerarlo un juego completo:
+
+- [ ] Fuente única de runtime y pipeline de assets reproducible.
+- [ ] Audio, tutorial, objetivo de partida y condición de victoria.
+- [ ] Curva de dificultad validada con partidas reales.
+- [ ] Más variedad de enemigos, personajes, perro y entorno.
+- [ ] Biomas, mapas seleccionables y puntos de interés.
+- [ ] XL optimizado en generación, memoria, draw calls y red.
+- [ ] Cooperativo con reconexión y mayor tolerancia a latencia.
+- [ ] Meta-progresión, logros y motivos para volver a jugar.
+- [ ] Accesibilidad, localización y soporte táctil/gamepad.
+- [ ] Proceso de release y checklist de calidad.
+
+### Fase 0 — Cimientos y consolidación
+
+**Objetivo:** que el proyecto sea fácil de mantener, medir y ampliar antes de añadir más contenido.
+
+- [ ] Elegir una **fuente única de runtime**: `index.html` autocontenido o migración completa a `src/` con Vite. Documentar la decisión y el flujo de build.
+- [ ] Crear un **pipeline de assets**: Blender o editor → glTF/GLB → optimización → carpeta `assets/` o embebido → registro de licencias.
+- [ ] Definir una **guía de estilo**: paleta, escala, presupuesto de polígonos, animaciones permitidas y nombres de archivos.
+- [ ] Añadir **audio**: música de fondo, efectos de muros, golpes, mordidas, hoguera, pasos y UI; mezclador con volumen general, música y efectos.
+- [ ] Añadir **onboarding**: tutorial contextual, primer objetivo, explicación de controles y primer cambio de vela.
+- [ ] Definir la **condición de victoria** y la estructura de una run (ver decisiones abiertas).
+- [ ] Añadir **ajustes y accesibilidad**: escala de UI, reducir movimiento, remapeo, subtítulos y alternativas de color.
+- [ ] Separar **preferencias** de **progreso**: ajustes, idioma, controles, desbloqueos y estadísticas.
+- [ ] Crear una **matriz de pruebas** para solitario, cooperativo, mapas y navegadores.
+- [ ] Medir una **línea base de rendimiento** con `?perf=1` en escritorio y móvil.
+
+**Definición de hecho:** una persona nueva puede abrir el juego, entender el objetivo, completar el tutorial, cambiar ajustes y cerrar la partida sin errores de consola ni bloqueos.
+
+**Solitario:** el tutorial y los ajustes son la primera experiencia.
+**Cooperativo:** el anfitrión comparte la configuración; los invitados reciben tutorial resumido y ajustes propios.
+
+### Fase 1 — Vertical slice solitario
+
+**Objetivo:** convertir el prototipo en una partida completa y repetible en solitario.
+
+- [ ] Estructurar la run en **tres actos** ligados a velas o hitos, con dificultad creciente.
+- [ ] Añadir un **objetivo final**: defender un punto, reparar una baliza, sobrevivir a una oleada o escapar.
+- [ ] Añadir **pantalla de resultados** con tiempo, kills, recursos, perro y desbloqueos.
+- [ ] Implementar **victoria y derrota** con reinicio rápido y resumen de progreso.
+- [ ] Añadir un **élite o jefe** de final de run con patrón propio.
+- [ ] Equilibrar hambre, madera, palos, munición, curación y presión de la horda.
+- [ ] Validar la **curva de dificultad** en Fácil, Medio y Difícil con varias partidas.
+- [ ] Integrar el **tutorial** dentro del primer acto, sin menús separados innecesarios.
+- [ ] Añadir **guardado de progreso meta** separado de la run.
+- [ ] Añadir **estadísticas locales** y mejores marcas por dificultad y mapa.
+
+**Definición de hecho:** se puede jugar una run de principio a fin, ganar o perder con claridad, entender por qué y volver a intentarlo con una estrategia distinta.
+
+**Solitario:** prioridad absoluta.
+**Cooperativo:** la estructura de actos debe funcionar con 2–4 jugadores, pero el balance de co-op se ajusta en la Fase 5.
+
+### Fase 2 — Assets y contenido
+
+**Objetivo:** dar variedad visual y sonora sin romper el estilo ni el rendimiento.
+
+| Categoría | Assets necesarios | Prioridad |
+| --- | --- | --- |
+| Personajes | Variantes del chico, colores y animaciones de idle, carrera, daño y muerte | P1 |
+| Zombis | Caminante, corredor, bruto y una variante especial | P1 |
+| Perro | Dos o tres razas o skins, animaciones de ataque, alerta y muerte | P1 |
+| Entorno | Árboles, rocas, hogueras, ruinas, campamentos y huesos de ballena | P1 |
+| Biomas | Pradera, bosque, roca/nieve y costa | P2 |
+| UI | Set de iconos, paneles, tipografía y estados de habilidad | P1 |
+| Audio | Música, ambiente, golpes, mordidas, pasos, fuego y UI | P0-P1 |
+| Optimización | Mallas LOD, atlas de texturas, compresión Draco/meshopt | P1 |
+| Legal | Registro de autoría, licencia y fuente de cada asset | P0 |
+
+Tareas:
+
+- [ ] Crear la guía visual y el registro de licencias.
+- [ ] Modelar y animar las variantes de personajes y zombis.
+- [ ] Añadir al menos dos variantes de perro y sus animaciones.
+- [ ] Crear un set de props de entorno reutilizables.
+- [ ] Añadir un hito visual: **esqueleto de ballena** como punto de interés.
+- [ ] Crear iconos y estados visuales que falten en el HUD.
+- [ ] Incorporar música y efectos con mezclador y opción de silencio.
+- [ ] Optimizar cada asset con LOD y compresión antes de integrarlo.
+- [ ] Añadir pantallas de carga o fundidos para assets externos.
+
+**Definición de hecho:** todos los assets cargan, respetan la guía de estilo, están licenciados y no superan el presupuesto de rendimiento.
+
+### Fase 3 — Mundo, biomas y más mapas
+
+**Objetivo:** que cada partida se sienta distinta y que el mundo tenga lugares memorables.
+
+- [ ] Añadir **biomas** por humedad, altura y pendiente: pradera, bosque, roca/nieve y costa.
+- [ ] Mezclar biomas con transiciones suaves y props coherentes.
+- [ ] Añadir **mapas seleccionables** con semilla visible y botón de copiar semilla.
+- [ ] Crear presets de mapa: Valle, Bosque denso, Costa y Altiplano.
+- [ ] Añadir **puntos de interés**: ruinas, campamento abandonado, torre de vigilancia y esqueleto de ballena.
+- [ ] Añadir un **mapa de vista previa** generado a partir de la semilla.
+- [ ] Mejorar el terreno: erosión, estratos, bandas de roca, acantilados y pendientes más creíbles.
+- [ ] Resolver **costuras de LOD** con faldones o unión de bordes.
+- [ ] Hacer que la colocación de muros, árboles y hogueras tenga en cuenta la pendiente.
+- [ ] Revisar la navegación en pendientes y la seguridad de los puntos de aparición.
+- [ ] Añadir variantes de clima o iluminación por bioma.
+
+**Definición de hecho:** varias semillas por bioma son jugables, los POIs se alcanzan, no hay apariciones bloqueadas y el mapa de vista previa coincide con el mundo.
+
+**Solitario:** los biomas condicionan la estrategia de recursos.
+**Cooperativo:** todos reciben la misma semilla y el mismo mapa.
+
+### Fase 4 — XL y rendimiento
+
+**Objetivo:** sostener mapas XL y cooperativo sin tirones, con presupuestos medibles.
+
+#### Problemas actuales de XL
+
+| Área | Situación actual | Objetivo |
+| --- | --- | --- |
+| Generación del campo de altura | Se ejecuta en el hilo principal | Mover a Web Worker con buffers transferibles |
+| Creación de chunks | Hasta 6 por frame | Presupuesto por tiempo, no solo por cantidad |
+| Reconstrucción de LOD | Hasta 2 por frame | Pooling y reutilización de buffers |
+| Draw calls | Un chunk por malla | Fusionar chunks lejanos y reducir materiales |
+| Props | Árboles y rocas individuales | Instancing y culling por distancia |
+| Memoria | Chunks y geometrías se crean y destruyen | Pool y límite de memoria por zona |
+| Red XL | Snapshots completos a 15 Hz | Delta, cuantización y área de interés |
+| Postproceso | Desenfoque radial a pantalla completa | Calidad adaptativa en equipos lentos |
+
+Tareas:
+
+- [ ] Perfilar XL con `?perf=1`, DevTools y un inspector WebGL.
+- [ ] Mover la generación del campo de altura a un Worker.
+- [ ] Construir geometría de chunks en Worker o por tiempo presupuestado.
+- [ ] Implementar pooling de geometrías y materiales.
+- [ ] Fusionar chunks lejanos en mallas mayores.
+- [ ] Aplicar `InstancedMesh` a árboles, rocas y arbustos.
+- [ ] Añadir faldones o stitching para eliminar costuras de LOD.
+- [ ] Añadir culling por distancia y área de interés.
+- [ ] Añadir resolución dinámica o presets de calidad.
+- [ ] Reducir el coste del postproceso en calidad baja.
+- [ ] Medir memoria gráfica y liberar chunks no visibles.
+- [ ] Optimizar snapshots de red para XL y 4 jugadores.
+- [ ] Crear una matriz de pruebas con 3 equipos de escritorio, 2 portátiles y 2 móviles.
+
+**Presupuestos objetivo:**
+
+| Métrica | Objetivo |
+| --- | --- |
+| Frame rate | 60 fps en escritorio; 30 fps en móvil |
+| Tiempo de frame | 16.6 ms / 33 ms |
+| Triángulos de terreno | ≤ 120k |
+| Draw calls en XL | ≤ 150 |
+| Chunks nuevos | ≤ 6 por frame, ajustados por tiempo |
+| Reconstrucción LOD | ≤ 2 por frame |
+| Generación XL | Sin bloquear el hilo principal más de un frame |
+| Memoria gráfica | ≤ 250 MB |
+| Snapshot de red | 15 Hz con delta y cuantización |
+
+**Definición de hecho:** una partida XL de 4 jugadores se mantiene dentro del presupuesto, sin tirones visibles ni fugas de memoria, en la matriz de pruebas.
+
+### Fase 5 — Cooperativo robusto
+
+**Objetivo:** que el cooperativo sea tan fiable como el modo solitario.
+
+- [ ] Añadir reconexión al anfitrión tras una caída breve.
+- [ ] Diseñar migración de host o, como mínimo, recuperación de partida.
+- [ ] Añadir predicción e interpolación para el jugador local.
+- [ ] Implementar snapshots delta y cuantización de posiciones.
+- [ ] Añadir área de interés para no enviar todo el mapa XL.
+- [ ] Validar todas las órdenes de invitados en el anfitrión.
+- [ ] Añadir límites de frecuencia y protección básica contra spam.
+- [ ] Sincronizar tutorial, pausa, victoria y derrota.
+- [ ] Definir propiedad y comportamiento del perro con varios jugadores.
+- [ ] Añadir ping, chat rápido o marcadores de comunicación.
+- [ ] Añadir lobby con estado listo y cambio de mapa/dificultad.
+- [ ] Probar 2 y 4 jugadores con latencia, pérdida de paquetes y cierre de host.
+- [ ] Decidir si se necesita relay o servidor dedicado opcional.
+
+**Definición de hecho:** una partida cooperativa sobrevive a una desconexión breve, no duplica recursos, no acepta órdenes inválidas y mantiene una experiencia fluida con latencia moderada.
+
+**Solitario:** el código de red no debe afectar al modo local.
+**Cooperativo:** misma simulación, mismas reglas y misma dificultad base.
+
+### Fase 6 — Meta, progresión y retención
+
+**Objetivo:** dar motivos para volver a jugar después de la primera victoria.
+
+- [ ] Árbol de desbloqueos: armas, mejoras, variantes de perro y mapas.
+- [ ] Logros locales y recompensas cosméticas.
+- [ ] Reto diario o semanal con semilla fija.
+- [ ] Semillas compartibles por URL.
+- [ ] Estadísticas por mapa, dificultad y modo.
+- [ ] Progresión compartida en cooperativo.
+- [ ] Guardado local exportable e importable en JSON.
+- [ ] Replays o resumen de la última partida.
+- [ ] Opción de foto o captura del resultado.
+- [ ] Revisar privacidad si se añaden analíticas.
+
+**Definición de hecho:** el jugador entiende qué desbloquea, puede repetir un reto concreto y conserva su progreso entre sesiones.
+
+### Fase 7 — Pulido, accesibilidad y lanzamiento
+
+**Objetivo:** convertir el proyecto en un producto presentable.
+
+- [ ] Localización completa español/inglés y estructura para más idiomas.
+- [ ] Soporte de gamepad y controles táctiles con zonas de 48 px.
+- [ ] Modo de movimiento reducido y alternativas de color.
+- [ ] Escalado de UI y subtítulos.
+- [ ] PWA y modo offline cuando sea posible.
+- [ ] Pruebas de regresión en los tres mapas y ambos modos.
+- [ ] Rendimiento final en escritorio y móvil.
+- [ ] Página de presentación, capturas reales y tráiler.
+- [ ] Política de privacidad y términos si hay datos externos.
+- [ ] Checklist de release firmado.
+
+**Definición de hecho:** build reproducible, partidas sin errores críticos, accesibilidad mínima cubierta y material de presentación listo.
+
+### Fase 8 — Post-lanzamiento
+
+**Objetivo:** mantener el juego vivo sin romper la base.
+
+- [ ] Nuevos biomas y mapas.
+- [ ] Eventos estacionales con semillas especiales.
+- [ ] Más variantes de perro y zombis.
+- [ ] Herramientas de modding o mapas personalizados, si el alcance lo permite.
+- [ ] Correcciones de balance basadas en datos y feedback.
+- [ ] Nuevos retos cooperativos.
+
+### Backlog priorizado
+
+1. **P0 — Fuente única de runtime** y build reproducible.
+2. **P0 — Audio, tutorial, objetivo y condición de victoria.**
+3. **P0 — Pipeline de assets, guía de estilo y licencias.**
+4. **P1 — Vertical slice solitario completo.**
+5. **P1 — Perfilado de XL y generación en Worker.**
+6. **P1 — Pooling, batching y reducción de draw calls.**
+7. **P1 — Más assets: zombis, perro, entorno y huesos de ballena.**
+8. **P1 — Biomas, mapas y semillas compartibles.**
+9. **P2 — Reconexión y snapshots delta en cooperativo.**
+10. **P2 — Meta-progresión, logros y retos.**
+
+### Presupuestos y métricas
+
+| Métrica | Cómo se mide | Objetivo |
+| --- | --- | --- |
+| FPS y frame time | `?perf=1` + DevTools | 60 escritorio / 30 móvil |
+| Triángulos de terreno | Overlay y benchmark | ≤ 120k |
+| Draw calls | Overlay | ≤ 150 en XL |
+| Generación de terreno | Benchmark Node y perfil | Sin bloquear el frame |
+| Memoria | DevTools Memory | ≤ 250 MB gráficos |
+| Red | Tamaño de snapshots | Delta y cuantización |
+| Jugabilidad | Playtest guiado | Terminar una run sin bloqueos |
+
+### Riesgos y mitigaciones
+
+| Riesgo | Impacto | Mitigación |
+| --- | --- | --- |
+| Runtime monolítico difícil de mantener | Alto | Elegir fuente única y migrar por módulos |
+| XL consume CPU/GPU | Alto | Worker, pooling, batching y presupuestos |
+| Cooperativo depende del host | Alto | Reconexión, migración o relay |
+| Assets sin licencia | Alto | Registro y revisión antes de integrar |
+| Alcance demasiado grande | Medio | Fases, DoD y una sola fase activa |
+| Balance frustrante | Medio | Playtests, telemetría local y ajustes por dificultad |
+| Costuras visuales de LOD | Medio | Faldones, stitching y pruebas de cámara |
+
+### Decisiones abiertas
+
+| Decisión | Opciones | Cuándo cerrarla |
+| --- | --- | --- |
+| Fuente de runtime | `index.html` o migración a Vite/TypeScript | Fase 0 |
+| Condición de victoria | Sobrevivir a 3 velas, reparar baliza, escapar o defensa final | Fase 0-1 |
+| Dirección de arte | Low-poly/voxel actual o GLB más detallado | Fase 2 |
+| Escala de cooperativo | P2P 4 jugadores o relay/servidor dedicado | Fase 5 |
+| Soporte móvil | Completo, limitado o solo escritorio | Fase 7 |
+| Persistencia | Solo local o cuenta/cloud opcional | Fase 6 |
+
+### Próximos cinco pasos
+
+- [ ] Decidir la fuente única de runtime y documentar el build.
+- [ ] Diseñar la condición de victoria y el flujo de una run.
+- [ ] Añadir audio, tutorial y ajustes mínimos.
+- [ ] Crear la guía de estilo y el pipeline de assets.
+- [ ] Perfilar XL y mover la generación de altura a un Worker.
+
+### Cómo mantener este roadmap
+
+- Actualizar el estado al terminar cada tarea, no al empezar.
+- Mantener una sola fase **En curso**.
+- Cada tarea nueva debe tener criterio de aceptación y presupuesto técnico.
+- Si una idea no pertenece a la fase activa, moverla al backlog, no al código.
+- Revisar este documento al cerrar cada fase y ajustar prioridades con lo aprendido.
 
 ## Créditos
 
