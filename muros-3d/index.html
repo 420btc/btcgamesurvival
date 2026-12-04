@@ -82,6 +82,12 @@ body.view-mode canvas{cursor:grab}
 #console #feed{width:100%;min-height:52px;font-size:18px;background:var(--hu);color:#2b1a00;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 #console #feed.go{background:var(--hu);animation:p .7s infinite alternate}
 #console #feed:disabled{opacity:.45}
+#console #boatBtn{display:none;width:100%;min-height:58px;font-size:14.5px;line-height:1.2;background:linear-gradient(135deg,rgba(95,200,255,.26),rgba(242,161,52,.22));border:1px solid rgba(95,200,255,.55);color:var(--ink);box-shadow:0 0 0 3px rgba(95,200,255,.12),0 6px 18px rgba(0,0,0,.2);animation:boatGlow 1.6s ease-in-out infinite alternate}
+#console #boatBtn.show{display:block}
+#console #boatBtn:disabled{animation:none;opacity:.6}
+@keyframes boatGlow{to{box-shadow:0 0 0 5px rgba(95,200,255,.2),0 6px 22px rgba(0,0,0,.28)}}
+body.escaping #console,body.escaping #hud,body.escaping #clock,body.escaping #pause,body.escaping #view,body.escaping #help,body.escaping #helpBtn{opacity:0!important;pointer-events:none!important;transition:opacity .7s ease}
+html[data-motion="reduced"] #console #boatBtn{animation:none}
 @keyframes p{to{transform:scale(1.06)}}
 #over,#pz{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px}
 #pz{background:var(--card);backdrop-filter:blur(4px);z-index:6}
@@ -301,6 +307,7 @@ body.menu-open #portalFx{display:none!important}
 <div id="help"><b class="help-title">Cómo jugar</b><span id="helpControls"></span><br>
 Objetivo: sobrevive 3 velas. Cada 5 min cambia la vela y cae un regalo del cielo; al completar la tercera, ganas la partida.<br>
 Muros: usa el botón de muros o la rueda. Cambia con el botón 🪵/🪨/⚙️/🧹 o la tecla M: madera cuesta 1 🪵 y aguanta 40, piedra 2 🪵 y 110, metal 4 🪵 y 240 golpes. Con el mismo material reparas un muro dañado (1 🪵 = +40); con uno mejor lo mejoras pagando la diferencia; con 🧹 lo borras y recuperas su coste.<br>
+Mar ⛵: el este del mapa es una costa con agua animada. Acércate al embarcadero: tras el primer cambio de vela (5 min) puedes construir un barco con 120 🪵 y zarpar (tecla V) para escapar sin zombis. Es un final alternativo: termina la partida con tu puntuación actual.<br>
 Ataca a un zombi con el arma activa: 🥢 palo perforante, 🔫 pistola, 💥 escopeta (cono brutal de cerca, gasta cartuchos 💥) o 🎯 rifle (precisión a larga distancia, perfora hasta 3 zombis).<br>
 Cambia de arma abajo a la izquierda · 1/2/3/4 cambio rápido · recarga con tu tecla configurada.<br>
 La consola de abajo a la izquierda reúne la casa, las armas, los muros, las granadas, el molotov, las defensas y la comida.<br>
@@ -329,6 +336,7 @@ Online: crea una sala, comparte su nombre y contraseña y juega con hasta 3 comp
  Mapas: Pequeño (el de siempre), Grande y XL, que genera el terreno por chunks con animación mientras avanzas.</div>
 <div id="console" role="group" aria-label="Consola de mandos">
  <div class="con-head"><span class="con-title">🕹️ Consola</span><span class="con-led" aria-hidden="true"></span></div>
+ <button id="boatBtn" type="button" title="Barco de escape · se desbloquea al primer cambio de vela">⛵ Barco</button>
  <button id="houseBtn" type="button" title="Casa refugio · se desbloquea a los 10 min"><span id="houseFill"></span><span id="houseIco">🏠</span><em id="houseCd">Faltan 500 🪵</em><em id="houseTime">10:00</em></button>
  <button id="repairBtn" type="button" title="Reparar la casa"><span data-i18n="repair">🔨 Reparar</span> <em id="repairCost">5 🪵 = +60 ❤️</em></button>
  <div class="con-grid">
@@ -4857,6 +4865,11 @@ addEventListener('resize',rs);rs();
 const CH_LOD_SMALL=[48,32,16],CH_LOD_BIG=[32,24,16];
 let terrainSeed=1,hf=null,hfN=0,hfRes=4,terrainMounts=[];
 let elev=new Float32Array(N*N);
+// --- mar y costa: el borde este del mapa desciende hasta el agua ---
+const SEA_LEVEL=-.42,BOAT_COST=120,BOAT_TIME=300,SEA_SEATS=[[-.6,.16],[.3,.32],[-.15,-.3],[.68,-.18]];
+function seaShoreX(z){const p=terrainSeed*.000137;return N*K/2-9.4+Math.sin(z*.33+p*2.3)*1.25+Math.sin(z*.11-p*1.7)*2.1}
+function seaAt(x,z){return hAt(x,z)<SEA_LEVEL-.02}
+function seaAtCell(i){const x=((i%N)-H+.5)*K,z=(((i/N)|0)-H+.5)*K;return hAt(x,z)<SEA_LEVEL-.02}
 function smooth01(a,b,v){const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)}
 function hash2(x,y,s){
  let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)+Math.imul(s|0,1442695041);
@@ -4925,7 +4938,14 @@ function rawHeight(x,z){
  const n1=fbm(x*.055,z*.055,terrainSeed+11,3);
  const rg=ridged(x*.032,z*.032,terrainSeed+29,3);
  h+=(rg*.95+n1*.5)*(.55+h*.1);
- return Math.max(-.2,Math.min(HM*.98,h*open));
+ let out=Math.max(-.2,Math.min(HM*.98,h*open));
+ // Costa: mezcla suave hacia una playa que se hunde bajo el nivel del mar.
+ const dxSea=x-seaShoreX(z);
+ if(dxSea>-2.5){
+  const t=Math.min(1,(dxSea+2.5)/7);
+  out=out*(1-t)+(SEA_LEVEL+.42-2.05*t)*t;
+ }
+ return out;
 }
 function generateHeightField(seed){
  terrainSeed=(seed>>>0)||1;
@@ -4995,6 +5015,11 @@ function chunkGeometry(cx,cz,lod){
   c.copy(cG).lerp(cH,Math.min(1,h/HM*1.3));
   c.lerp(cR,smooth01(.4,1.1,slope));
   c.lerp(cS,smooth01(HM*.66,HM*.86,h)*(1-.4*smooth01(.65,1.2,slope)));
+  // Arena de playa y fondo mojado junto a la costa.
+  if(wx>seaShoreX(wz)-6&&h<1.7){
+   c.lerp(SAND_C,(1-smooth01(.55,1.6,h))*.9);
+   if(h<SEA_LEVEL+.15)c.lerp(WET_C,.55);
+  }
   const v=.94+.12*vnoise(wx*1.4,wz*1.4,99);
   col[i*3]=Math.min(1,c.r*v);col[i*3+1]=Math.min(1,c.g*v);col[i*3+2]=Math.min(1,c.b*v);
  }
@@ -5067,7 +5092,10 @@ function applyMapSize(ms){
  mapSize=ms;N=MAPS[ms].n;H=N/2;
  elev=new Float32Array(N*N);
  if(gh){S.remove(gh);gh.geometry.dispose();if(gh.material)gh.material.dispose()}
- gh=new THREE.GridHelper(N*K,N/2,P.grid,P.grid);gh.position.y=.02;gh.material.transparent=true;gh.material.opacity=.4;S.add(gh);
+ gh=new THREE.GridHelper(N*K,N/2,P.grid,P.grid);gh.position.y=.02;gh.material.transparent=true;gh.material.opacity=.4;
+ gh.material.clippingPlanes=[new THREE.Plane(new THREE.Vector3(-1,0,0),N*K/2-12.8)];
+ R.localClippingEnabled=true;
+ S.add(gh);
  clearChunks();
  // Relleno bajo las grietas entre LOD; en XL se oculta para no revelar chunks lejanos.
  if(crackFill){S.remove(crackFill);crackFill.geometry.dispose();crackFill.material.dispose();crackFill=null}
@@ -5081,6 +5109,230 @@ const Wg=new THREE.Group(),Zg=new THREE.Group(),Fg=new THREE.Group(),Pg=new THRE
 const M=c=>new THREE.MeshLambertMaterial({color:c}),FM=c=>new THREE.MeshPhongMaterial({color:c,flatShading:true,shininess:0,specular:0x000000});
 const bx=new THREE.BoxGeometry(1,1,1),wG=new THREE.BoxGeometry(K*.98,1.4,K*.98).translate(0,.3,0);
 const mWall=FM(P.wall),red=new THREE.Color(0xe5484d),mOk=new THREE.MeshBasicMaterial({color:0x4cc38a,transparent:true,opacity:.55}),mBad=new THREE.MeshBasicMaterial({color:0xe5484d,transparent:true,opacity:.55});
+// ================= MAR: agua animada (1 draw call) y barco de escape =================
+const SAND_C=new THREE.Color(0xcbb98d),WET_C=new THREE.Color(0x8f8161);
+const SEA_THEMES=[
+ {deep:0x1f6f8b,shallow:0x63beb0,sky:0xd6ecf6,foam:0xf2feff},
+ {deep:0x24383c,shallow:0x538476,sky:0xb08e7d,foam:0xf3e2cd},
+ {deep:0x24506b,shallow:0x83c9d8,sky:0xdceffa,foam:0xffffff}
+];
+const seaGeo=new THREE.PlaneGeometry(1,1,96,96);seaGeo.rotateX(-Math.PI/2);
+const seaMat=new THREE.ShaderMaterial({
+ uniforms:{
+  uTime:{value:0},uShoreBase:{value:11},uPh1:{value:0},uPh2:{value:0},
+  uDeep:{value:new THREE.Color(0x1f6f8b)},uShallow:{value:new THREE.Color(0x63beb0)},
+  uSky:{value:new THREE.Color(0xd6ecf6)},uFoam:{value:new THREE.Color(0xf2feff)},
+  uFogCol:{value:new THREE.Color(P.bg)},uFogNear:{value:90},uFogFar:{value:260},
+  uSun:{value:new THREE.Vector3(.45,.82,.32).normalize()}
+ },
+ vertexShader:`
+  uniform float uTime;
+  varying vec3 vW;varying float vWave;
+  void main(){
+   vec4 wp=modelMatrix*vec4(position,1.0);
+   float w=sin(wp.x*.55+uTime*1.1)*.10+sin(wp.z*.75+uTime*.8)*.08+sin((wp.x+wp.z)*.28-uTime*.55)*.16;
+   wp.y+=w;
+   vWave=(w+.34)/.68;vW=wp.xyz;
+   gl_Position=projectionMatrix*viewMatrix*wp;
+  }`,
+ fragmentShader:`
+  uniform float uTime,uShoreBase,uPh1,uPh2,uFogNear,uFogFar;
+  uniform vec3 uDeep,uShallow,uSky,uFoam,uFogCol,uSun;
+  varying vec3 vW;varying float vWave;
+  void main(){
+   float t=uTime;
+   float nx=cos(vW.x*.55+t*1.1)*.055+cos((vW.x+vW.z)*.28-t*.55)*.045;
+   float nz=cos(vW.z*.75+t*.8)*.06+cos((vW.x+vW.z)*.28-t*.55)*.045;
+   vec3 N=normalize(vec3(-nx,1.0,-nz));
+   vec3 V=normalize(cameraPosition-vW);
+   vec3 L=normalize(uSun);
+   float shore=uShoreBase+sin(vW.z*.33+uPh1)*1.25+sin(vW.z*.11+uPh2)*2.1;
+   float off=vW.x-shore;
+   float shallow=clamp(1.0-max(0.0,off)/7.0,0.0,1.0);
+   vec3 col=mix(uDeep,uShallow,shallow*shallow);
+   float diff=max(dot(N,L),0.0);
+   col*=.72+.55*diff;
+   float spec=pow(max(dot(normalize(L+V),N),0.0),90.0);
+   col+=vec3(1.0,.97,.9)*spec*.85;
+   float sparkle=step(.994,fract(sin(dot(floor(vW.xz*3.0)+floor(t*1.7),vec2(12.9898,78.233)))*43758.5453));
+   col+=uFoam*sparkle*.05;
+   float fres=pow(1.0-max(dot(N,V),0.0),3.0);
+   col=mix(col,uSky,fres*.45);
+   float band=1.0-smoothstep(.15,.95,abs(off-.4));
+   float pulse=.55+.45*sin(vW.z*2.1-t*2.2);
+   col=mix(col,uFoam,band*(.22+.5*pulse));
+   col+=uFoam*smoothstep(.16,.26,vWave)*.10;
+   float fog=smoothstep(uFogNear,uFogFar,distance(cameraPosition,vW));
+   col=mix(col,uFogCol,fog);
+   gl_FragColor=vec4(col,1.0);
+  }`
+});
+const seaMesh=new THREE.Mesh(seaGeo,seaMat);seaMesh.frustumCulled=false;S.add(seaMesh);
+let seaT=0,wakeT=0;
+function waveY(x,z,t){return Math.sin(x*.55+t*1.1)*.1+Math.sin(z*.75+t*.8)*.08+Math.sin((x+z)*.28-t*.55)*.16}
+function layoutSea(){
+ const W=N*K,shoreBase=W/2-9.4;
+ seaMesh.scale.set(194.4,1,W+180);
+ seaMesh.position.set(shoreBase+92.2,SEA_LEVEL,0);
+ seaMat.uniforms.uShoreBase.value=shoreBase;
+ const p=terrainSeed*.000137;
+ seaMat.uniforms.uPh1.value=p*2.3;
+ seaMat.uniforms.uPh2.value=-p*1.7;
+}
+function seaTheme(){
+ const th=SEA_THEMES[world]||SEA_THEMES[0];
+ seaMat.uniforms.uDeep.value.setHex(th.deep);
+ seaMat.uniforms.uShallow.value.setHex(th.shallow);
+ seaMat.uniforms.uSky.value.setHex(th.sky);
+ seaMat.uniforms.uFoam.value.setHex(th.foam);
+ if(S.fog){seaMat.uniforms.uFogCol.value.copy(S.fog.color);seaMat.uniforms.uFogNear.value=S.fog.near;seaMat.uniforms.uFogFar.value=S.fog.far}
+ else{seaMat.uniforms.uFogCol.value.setHex(P.bg);seaMat.uniforms.uFogNear.value=90;seaMat.uniforms.uFogFar.value=260}
+}
+function mkBoatView(){
+ const gr=new THREE.Group();
+ const wood=M(0x8a5a32),wood2=M(0x6d4525),cloth=new THREE.MeshLambertMaterial({color:0xf2ead6,side:THREE.DoubleSide});
+ const hull=new THREE.Mesh(new THREE.CylinderGeometry(1.12,.58,.62,10,1,false),wood);
+ hull.scale.set(1.5,1,.78);hull.position.y=.06;gr.add(hull);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(1.09,.06,6,16),wood2);
+ rim.rotation.x=-Math.PI/2;rim.scale.set(1.5,1,.78);rim.position.y=.37;gr.add(rim);
+ const mast=new THREE.Mesh(new THREE.CylinderGeometry(.05,.07,2.1,6),wood2);
+ mast.position.set(.12,1.3,0);gr.add(mast);
+ const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(0,1.5);sh.lineTo(1.0,.2);sh.lineTo(0,0);
+ const sail=new THREE.Mesh(new THREE.ShapeGeometry(sh),cloth);
+ sail.rotation.y=Math.PI/2;sail.position.set(.12,1.05,0);gr.add(sail);
+ const flag=new THREE.Mesh(new THREE.PlaneGeometry(.34,.2),M(0xf2a134));
+ flag.position.set(.12,2.36,0);flag.rotation.y=Math.PI/2;gr.add(flag);
+ return gr;
+}
+function mkJettyView(){
+ const gr=new THREE.Group(),wood=M(0x7a5230),dark=M(0x5c3d22);
+ const plank=new THREE.Mesh(bx,wood);plank.scale.set(2.7,.12,.95);plank.position.set(-1.95,.7,0);gr.add(plank);
+ for(const px of [-3.1,-2.3,-1.15])for(const pz of [-.4,.4]){
+  const post=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,1.5,6),dark);
+  post.position.set(px,.3,pz);gr.add(post);
+ }
+ return gr;
+}
+const seaBoat={group:mkBoatView(),jetty:mkJettyView(),spotX:0,spotZ:0,x:0,z:0,built:0,phase:Math.random()*6,sailed:0};
+seaBoat.group.visible=false;S.add(seaBoat.group);S.add(seaBoat.jetty);
+let escaping=0,escT=0,boatTipShown=0,boatUiTxt='';
+function resetBoat(){
+ const z=((terrainSeed%13)-6)*.75,x=seaShoreX(z)+3.1;
+ seaBoat.spotX=x;seaBoat.spotZ=z;seaBoat.x=x;seaBoat.z=z;
+ seaBoat.built=0;seaBoat.sailed=0;seaBoat.group.visible=false;
+ seaBoat.group.rotation.set(0,0,0);
+ seaBoat.jetty.position.set(x,SEA_LEVEL,z);
+ escaping=0;escT=0;wakeT=0;boatTipShown=0;boatUiTxt='';
+ document.body.classList.remove('escaping');
+}
+function applyBoatState(v){
+ const b=!!v;
+ seaBoat.built=b?1:0;
+ seaBoat.group.visible=b;
+ if(!b){seaBoat.sailed=0;seaBoat.x=seaBoat.spotX;seaBoat.z=seaBoat.spotZ}
+}
+function syncBoatView(){
+ const b=seaBoat;
+ if(!b.built)return;
+ const y=waveY(b.x,b.z,seaT);
+ b.group.position.set(b.x,SEA_LEVEL+y+.02,b.z);
+ b.group.rotation.z=Math.sin(seaT*.9+b.phase)*.05;
+ b.group.rotation.x=Math.sin(seaT*.7+b.phase)*.035;
+}
+function updateSea(dt){
+ seaT+=dt;
+ if(seaMat)seaMat.uniforms.uTime.value=seaT;
+ const b=seaBoat;
+ if(!b.built)return;
+ if(escaping){
+  b.x+=(1.3+Math.min(3.4,escT*.6))*dt;
+  b.z+=Math.sin(escT*.55)*.14*dt;
+  escT+=dt;
+  syncBoatView();
+  const deck=SEA_LEVEL+waveY(b.x,b.z,seaT)+.5;
+  for(const p of partners()){
+   if(!p.active||p.dead)continue;
+   const s=SEA_SEATS[boys.indexOf(p)]||SEA_SEATS[0];
+   p.x=b.x+s[0];p.z=b.z+s[1];p.bob=0;
+   const m=meshOf(p);
+   m.position.set(p.x,deck+.02,p.z);
+   m.rotation.set(0,Math.PI/2,0);
+  }
+  if(dog&&!dog.dead&&dog.mesh){dog.x=b.x-.9;dog.z=b.z+.2;dog.mesh.position.set(dog.x,deck+.02,dog.z);dog.mesh.rotation.y=Math.PI/2}
+  camT.x=b.x;camT.z=b.z;updateCam();
+  wakeT-=dt;
+  if(wakeT<=0){wakeT=.14;burst(b.x-1.35,SEA_LEVEL+.05,b.z+(Math.random()-.5)*.7,0xeafcff,2,1.1,.45,.06,4)}
+  if(!isGuest()&&escT>6.2)finishSeaEscape();
+ }else{
+  if(!b.sailed){b.x=b.spotX;b.z=b.spotZ}
+  syncBoatView();
+ }
+}
+function updateBoatUi(){
+ const el=$('boatBtn');if(!el)return;
+ const lb=localBoy();
+ const near=!over&&!paused&&!upgrading()&&!escaping&&lb&&!lb.dead&&Math.hypot(lb.x-seaBoat.spotX,lb.z-seaBoat.spotZ)<4.8;
+ if(!near){if(el.classList.contains('show')){el.classList.remove('show');el.disabled=true}return}
+ if(!el.classList.contains('show')){el.classList.add('show');if(!boatTipShown){boatTipShown=1;netToast(tr('boatTip',{n:BOAT_COST}),6200)}}
+ let txt,dis=false;
+ if(seaBoat.built)txt=tr('boatSail');
+ else if(infinite){txt=tr('seaBusy');dis=true}
+ else if(T<BOAT_TIME){txt=tr('boatLocked',{t:tf(BOAT_TIME-T)});dis=true}
+ else if(wood<BOAT_COST){txt=tr('boatNeed',{n:BOAT_COST-wood});dis=true}
+ else txt=tr('boatBuild',{n:BOAT_COST});
+ if(txt!==boatUiTxt){boatUiTxt=txt;el.textContent=txt}
+ el.disabled=dis;
+}
+function upgrading(){return typeof upgradeOpen!=='undefined'&&upgradeOpen}
+function tryBoat(){
+ if(over||paused||upgrading()||escaping||traveling||runWon)return;
+ if(isGuest()){netSend({t:'boat'});netToast(tr('seaGuest'),2200);return}
+ tryBoatFor(localBoy());
+}
+function tryBoatFor(p){
+ if(over||paused||escaping||!p||p.dead||!p.active)return;
+ if(Math.hypot(p.x-seaBoat.spotX,p.z-seaBoat.spotZ)>4.8)return;
+ if(infinite){if(p===localBoy())netToast(tr('seaBusy'),3600);return}
+ if(!seaBoat.built){
+  if(T<BOAT_TIME){if(p===localBoy())netToast(tr('boatLockToast',{t:tf(BOAT_TIME-T)}),3000);return}
+  if(wood<BOAT_COST){if(p===localBoy())netToast(tr('boatNeedToast',{n:BOAT_COST,w:wood}),3200);return}
+  wood-=BOAT_COST;applyBoatState(1);
+  burst(seaBoat.spotX,SEA_LEVEL+.5,seaBoat.spotZ,P.dust,20,2.8,.8,.11,10);
+  sfx('level');netToast(tr('boatBuiltToast'),4200);hud();
+  return;
+ }
+ startSeaEscape();
+}
+function startSeaEscape(){
+ if(over||escaping||traveling)return;
+ if(!seaBoat.built)return;
+ escaping=1;escT=0;wakeT=0;
+ hideAim();clearSel();setHelp(false);closeUpgrade();resetMovement();
+ document.body.classList.add('escaping');
+ for(const p of partners())if(p.active&&!p.dead)p.invT=99;
+ netToast(tr('seaStart'),4200);sfx('level');
+ if(online()&&net.isHost&&net.joined)netSend({t:'sea'});
+}
+function seaEscapeGuest(){
+ if(over||escaping)return;
+ escaping=1;escT=0;wakeT=0;
+ hideAim();clearSel();setHelp(false);closeUpgrade();resetMovement();
+ document.body.classList.add('escaping');
+ netToast(tr('seaStart'),4200);sfx('level');
+}
+function finishSeaEscape(){
+ if(over)return;
+ escaping=0;seaBoat.sailed=1;
+ over=true;runWon=1;paused=false;net.ended=true;
+ hideAim();setHelp(false);resetMovement();closeUpgrade();
+ STORE.setBest(lv,T,mapSize);STORE.setScore(lv,runScore(),mapSize);STORE.addWin(lv,mapSize);
+ sfx('win');seaMenu();
+ if(online()&&net.isHost)netSend({t:'over',win:1,sea:1,time:+T.toFixed(1),kills,both:partners().length>1?1:0});
+}
+function seaMenu(){
+ menu(tr('seaWin'),tr('seaWinSub',{time:tf(T),kills}),tr('seaWinStats'),false,true,buildRunSummary(true));
+ const wa=$('winActions');if(wa)wa.style.display='none';
+}
 const wMats=[FM(P.wall),FM(0x8d98a0),FM(0x6f8794)];
 const WMAT=[{n:'Madera',cost:1,hp:40,col:P.wall},{n:'Piedra',cost:2,hp:110,col:0x8d98a0},{n:'Metal',cost:4,hp:240,col:0x6f8794}];
 let wmatSel=0;const tg={tr:new THREE.CylinderGeometry(.06,.1,.5,7).translate(0,.25,0),c1:new THREE.ConeGeometry(.5,.7,7).translate(0,.7,0),c2:new THREE.ConeGeometry(.4,.65,7).translate(0,1.1,0),c3:new THREE.ConeGeometry(.28,.6,7).translate(0,1.5,0),ball:new THREE.IcosahedronGeometry(.42,0),sh:new THREE.CircleGeometry(.55,14).rotateX(-Math.PI/2).translate(0,.04,0)};
@@ -5213,6 +5465,7 @@ function spawnCampfires(){
   const a=rnd()*6.2832,rad=4.5+rnd()*11;
   const x=Math.cos(a)*rad,z=Math.sin(a)*rad;
   if(Math.abs(x)>N*K/2-1.2||Math.abs(z)>N*K/2-1.2)continue;
+  if(seaAt(x,z))continue;
   if(hAt(x,z)>.9)continue;
   const sx=hAt(x+.35,z)-hAt(x-.35,z),sz=hAt(x,z+.35)-hAt(x,z-.35);
   if(Math.hypot(sx,sz)/.7>.45)continue;
@@ -5733,6 +5986,7 @@ function makeHole(x,z){
 function flatAt(x,z){
  const lim=N*K/2-1.2;
  if(Math.abs(x)>lim||Math.abs(z)>lim)return false;
+ if(seaAt(x,z))return false;
  if(hAt(x,z)>.45)return false;
  for(const a of [[.9,0],[-.9,0],[0,.9],[0,-.9]])if(hAt(x+a[0],z+a[1])>.65)return false;
  return true;
@@ -6073,7 +6327,7 @@ function nbr(x,y,d){const X=x+d[0],Y=y+d[1];if(X<0||Y<0||X>=N||Y>=N)return -1;co
 function reset(l){
  clearSel();falls.length=0;shakes.length=0;
  applyMapSize(mapSize);
- world=0;clearPortal();
+ world=0;clearPortal();escaping=0;boatTipShown=0;document.body.classList.remove('escaping');
  runMods={};for(const d of MOD_DEFS)if(mods[d.id])runMods[d.id]=1;
  cfg=LV[l];lv=l;runBest0=STORE.best(lv,mapSize);for(const G of[Wg,Zg,Fg,Sg,Hg])while(G.children.length)G.remove(G.children[0]);
  // Nueva semilla por partida; el anfitrión la comparte en cooperativo.
@@ -6081,6 +6335,7 @@ function reset(l){
  generateHeightField(terrainSeed);
  computeElev();
  ensureChunks(true);
+ layoutSea();resetBoat();
  g=new Uint8Array(N*N);whp=new Float32Array(N*N);wmat=new Uint8Array(N*N);objs=[];zs=[];fs=[];sk=[];pops=[];clearBushes();
  spawnCampfires();
  wood=cfg.w+(parseFloat(new URLSearchParams(location.search).get('wood'))||0);food=1;sticks=6;kills=0;T=0;over=false;paused=false;trT=0;nt=0;drag=null;hT=0;ft=0;fl=1;cdT=0;weapon=0;ammo=24;shells=6;nades=2;rifleAmmo=8;molos=1;uid=1;dynCap=Math.min(cfg.mz,mapSize===2?XL_ZCAP:cfg.mz);perf=0;dynT=0;lastDmgT=0;btcPending=0;btcPendingExtra=0;houseReadyDone=0;runCandles=0;runWon=0;bossSpawned=0;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;tutArmed=true;waveN=0;waveT=8;waveLabel='Marea';zNoises.length=0;clearBubbles();resetHouseVisuals();resetEffects();resetSky();trapMode=false;barMode=false;turretMode=false;sneak=false;upgradeOpen=false;upgPending=0;infinite=0;dmgMul=1;closeUpgrade();clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();removeMerchant();applyFog();AL.intensity=.68;L.intensity=.8;evtT=55;blackoutT=0;evtLast='';
@@ -6106,6 +6361,7 @@ function addTree(){
   if(x<0||y<0||x>=N||y>=N)continue;
   if(g[i]||Math.abs(x-H)<5&&Math.abs(y-H)<5)continue;
   if(nearCampfire(ctr(i)[0],ctr(i)[1],1.4))continue;
+  if(seaAtCell(i))continue;
   const seed=1+((Math.random()*2147483646)|0),m=mkTree(seed),c=ctr(i);m.position.set(c[0],hAt(c[0],c[1]),c[1]);m.scale.setScalar(.01);m.userData.cell=i;Wg.add(m);
   g[i]=2;nt++;const o={m,a:0,hp:6,tree:1,seed};objs[i]=o;pops.push(o);fl=1;addBushes(c[0],c[1],3,seed);return}
 }
@@ -6230,7 +6486,7 @@ function build(cells,p=b,mat=wmatSel){
    }
    continue;
   }
-  if(g[i]||i===bc||wood<WMAT[sel].cost)continue;
+  if(g[i]||i===bc||seaAtCell(i)||wood<WMAT[sel].cost)continue;
   if(inHouseZone(c[0],c[1])||nearCampfire(c[0],c[1],.6))continue;
   wood-=WMAT[sel].cost;p.hu=Math.max(0,p.hu-.2);addWall(i,sel);n++;
  }
@@ -6238,7 +6494,7 @@ function build(cells,p=b,mat=wmatSel){
 }
 function calcFlowOne(p,arr){arr.fill(1e9);const s=ci(p.x,p.z),q=[s],inq=new Uint8Array(N*N);arr[s]=0;inq[s]=1;
  for(let h=0;h<q.length;h++){const c=q[h];inq[c]=0;const x=c%N,y=(c/N)|0;
-  for(const d of D){const n=nbr(x,y,d);if(n<0)continue;const w=arr[c]+d[2]*(g[n]===1?6:(g[n]===3?3.5:1))*(1+2.2*elev[n]);if(w<arr[n]){arr[n]=w;if(!inq[n]){inq[n]=1;q.push(n)}}}}}
+  for(const d of D){const n=nbr(x,y,d);if(n<0||seaAtCell(n))continue;const w=arr[c]+d[2]*(g[n]===1?6:(g[n]===3?3.5:1))*(1+2.2*elev[n]);if(w<arr[n]){arr[n]=w;if(!inq[n]){inq[n]=1;q.push(n)}}}}}
 function calcFlow(){for(const p of boys){const f=flowOf(p);if(p.active&&!p.dead)calcFlowOne(p,f);else f.fill(1e9)}}
 const ZTYPE=[
  {n:'walker',hp:1,dmg:1,speed:1,scale:1,tint:0x86c46f,aggro:13,cd:1.15,gun:0},
@@ -6555,6 +6811,8 @@ function spawn(kind=0,ax=null,az=null,force=false){
   }
   if(x==null){x=(Math.random()*N)|0;y=0}
  }
+ // Si el punto cae en el mar (p. ej. borde este en mapas pequeños), retrocede hacia tierra.
+ if(x!=null){let cc=ctr(x+y*N),guard=0;while(seaAt(cc[0],cc[1])&&x>0&&guard++<24){x--;cc=ctr(x+y*N)}}
  const ty=ZTYPE[kind]||ZTYPE[0],m=mkZ(kind),c=ctr(x+y*N);Zg.add(m);
  const z={id:uid++,m,mat:m.userData.mat,x:c[0],z:c[1],vx:0,vz:0,kind,hp:(cfg.hp+((T/90)|0))*ty.hp,v:Math.min(1.9,1+T*.004)*cfg.v*ty.speed*(.85+Math.random()*.3),dmg:ty.dmg,gun:ty.gun,armor:ty.armor||0,fl:0,cd:0,atkCd:0,gunCd:1.2+Math.random()*1.8,aiming:0,aimT:0,alert:0,seen:0,lostT:0,aiT:Math.random()*.25,yaw:0,wanderT:0,wx:c[0],wz:c[1],lastHit:-9,ph:Math.random()*6,spitCd:1.4+Math.random()*1.6,spitT:0,screamCd:2+Math.random()*2,screamT:0};
  z.maxhp=z.hp;
@@ -6974,8 +7232,8 @@ function zUp(z,dt){
  }
  if(speed>0&&(mvx||mvz)&&!wallHit){
   const step=Math.min(speed*dt,.25),nx=z.x+mvx*step,nz=z.z+mvz*step,Lm=N*K/2-.1;
-  const gx=g[ci(nx,z.z)];if(gx&&gx!==3)z.vx*=-.3;else z.x=nx;
-  const gz=g[ci(z.x,nz)];if(gz&&gz!==3)z.vz*=-.3;else z.z=nz;
+  const gx=g[ci(nx,z.z)];if((gx&&gx!==3)||seaAt(nx,z.z))z.vx*=-.3;else z.x=nx;
+  const gz=g[ci(z.x,nz)];if((gz&&gz!==3)||seaAt(z.x,nz))z.vz*=-.3;else z.z=nz;
   z.x=Math.max(-Lm,Math.min(Lm,z.x));z.z=Math.max(-Lm,Math.min(Lm,z.z));
   zTurn(z,z.x+mvx,z.z+mvz,dt);
   zLoco(z,ty.speed>1.2?'run':'walk');
@@ -6984,8 +7242,8 @@ function zUp(z,dt){
   zLoco(z,wallHit?'attack':'idle');
  }
  const f=Math.exp(-5*dt),nx=z.x+z.vx*dt,nz=z.z+z.vz*dt,Lm=N*K/2-.1;
- const gx=g[ci(nx,z.z)];if(gx&&gx!==3)z.vx*=-.3;else z.x=nx;
- const gz=g[ci(z.x,nz)];if(gz&&gz!==3)z.vz*=-.3;else z.z=nz;
+ const gx=g[ci(nx,z.z)];if((gx&&gx!==3)||seaAt(nx,z.z))z.vx*=-.3;else z.x=nx;
+ const gz=g[ci(z.x,nz)];if((gz&&gz!==3)||seaAt(z.x,nz))z.vz*=-.3;else z.z=nz;
  z.vx*=f;z.vz*=f;
  z.x=Math.max(-Lm,Math.min(Lm,z.x));z.z=Math.max(-Lm,Math.min(Lm,z.z));
  z.fl=Math.max(0,z.fl-dt);z.mat.emissive.setHex(z.fl>0?0x999999:0);
@@ -7091,8 +7349,8 @@ function planFor(p){p.rep=.4;const s=ci(p.x,p.z),pv=new Int16Array(N*N).fill(-1)
  for(let h=0;h<q.length;h++){const c=q[h],x=c%N,y=(c/N)|0;
   for(let k=0;k<4;k++){const d=D[k],X=x+d[0],Y=y+d[1];if(X<0||Y<0||X>=N||Y>=N)continue;const n=X+Y*N;
    if(g[n]===2){const path=[];let j=c;while(j!==s){path.push(j);j=pv[j]}path.reverse();p.path=path;p.goal=n;return}}
-  for(const d of D){const n=nbr(x,y,d);if(n>=0&&!g[n]&&pv[n]<0){pv[n]=c;q.push(n)}}}}
-function walkable(x,z){const t=g[ci(x,z)];return t!==1&&t!==2}
+  for(const d of D){const n=nbr(x,y,d);if(n>=0&&!g[n]&&!seaAtCell(n)&&pv[n]<0){pv[n]=c;q.push(n)}}}}
+function walkable(x,z){const t=g[ci(x,z)];return t!==1&&t!==2&&!seaAt(x,z)}
 function boyLogicFor(p,mesh,dt){
  if(!p.active||p.dead)return;
  if(p.falling){
@@ -7276,7 +7534,7 @@ function doFeedDog(){
  netToast('🦴 +40 saciedad · +15 vida del perro',2500);
  hud();
 }
-function dogWalkable(x,z){const t=g[ci(x,z)];return t!==1&&t!==2&&t!==3}
+function dogWalkable(x,z){const t=g[ci(x,z)];return t!==1&&t!==2&&t!==3&&!seaAt(x,z)}
 function moveDog(d,tx,tz,dt,speed){
  const dx=tx-d.x,dz=tz-d.z,dist=Math.hypot(dx,dz);
  if(dist<.04){d.moving=false;return}
@@ -7478,8 +7736,9 @@ function houseSpotValid(x,z){
  if(!isFinite(x)||!isFinite(z))return false;
  const lim=N*K/2-2.2;
  if(Math.abs(x)>lim||Math.abs(z)>lim)return false;
+ if(seaAt(x,z))return false;
  const pts=[[0,0],[HOUSE_HALF,HOUSE_HALF],[-HOUSE_HALF,HOUSE_HALF],[HOUSE_HALF,-HOUSE_HALF],[-HOUSE_HALF,-HOUSE_HALF],[HOUSE_HALF,0],[-HOUSE_HALF,0],[0,HOUSE_HALF],[0,-HOUSE_HALF]];
- for(const p of pts)if(hAt(x+p[0],z+p[1])>.6)return false;
+ for(const p of pts)if(hAt(x+p[0],z+p[1])>.6||seaAt(x+p[0],z+p[1]))return false;
  const x0=cl(x-HOUSE_HALF-.5),x1=cl(x+HOUSE_HALF+.5),z0=cl(z-HOUSE_HALF-.5),z1=cl(z+HOUSE_HALF+.5);
  for(let cz=z0;cz<=z1;cz++)for(let cx=x0;cx<=x1;cx++)if(g[cx+cz*N]!==0)return false;
  for(const p of partners())if(Math.abs(p.x-x)<HOUSE_HALF+.35&&Math.abs(p.z-z)<HOUSE_HALF+.35)return false;
@@ -8161,6 +8420,7 @@ function applyFog(){
  AL.intensity=w.ambI!=null?w.ambI:.68;
  L.intensity=w.sunI!=null?w.sunI:.8;
  btcSign.traverse(o=>{if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms)m.fog=false}});
+ if(typeof seaTheme==='function')seaTheme();
 }
 function evtToast(text,snd){
  netToast(text,4800);
@@ -8280,7 +8540,7 @@ function showPortalOverlay(text){
 }
 function hidePortalOverlay(){const fx=$('portalFx');if(fx)fx.classList.remove('on')}
 function beginWorldTravel(up){
- if(traveling)return;
+ if(traveling||escaping)return;
  const next=Math.min(2,world+1),wn=(WORLDS[next]||WORLDS[0]).name;
  traveling=1;
  showPortalOverlay('🌍 Mundo '+(next+1)+' · '+wn);
@@ -8557,8 +8817,8 @@ function captureShot(){
  try{renderFrame();$('shot').style.backgroundImage='url("'+R.domElement.toDataURL('image/jpeg',.82)+'")'}catch(e){}
 }
 const I18N={
- es:{tag:'SUPERVIVENCIA 3D',title:'Muros y Ballenas',subtitle:'Dibuja muros. Defiende al chico. Sobrevive.',easy:'Fácil',medium:'Medio',hard:'Difícil',online:'🌐 Cooperativo online',hint:'DIBUJA MUROS · ATACA · SOBREVIVE',choose:'Elige dificultad:',bothFell:'Habéis caído todos',boyFell:'Han podido con él',survived:'Sobrevivisteis {time} · {kills} zombis abatidos',bestLevel:'Mejor marca en este nivel: {time}',disconnected:'Desconectado',hostClosed:'El anfitrión ha cerrado la sala.',onlineTitle:'Cooperativo online',onlineDesc:'El anfitrión crea la sala automáticamente. Caben hasta 4 jugadores con el nombre de la sala y la contraseña.',nameLabel:'Tu nombre',namePh:'Ej. Choco',roomLabel:'Nombre de la sala',roomPh:'Ej. refugio',passLabel:'Contraseña de la sala',passPh:'Secreta',createRoom:'Crear sala',joinRoom:'Unirse',backMenu:'← Volver al menú',shareTitle:'Sala creada · comparte estos datos',shareRoomLabel:'Sala',sharePassLabel:'Contraseña',copy:'Copiar',copyAll:'Copiar todo',shareHide:'Se oculta en {s}s · copia ahora',shareAllText:'Sala: {room}\nContraseña: {pass}',lobbyTitle:'🕹️ Sala de espera',lobbyPlayer:'Jugador {n}',lobbyFree:'Libre',lobbyHost:'Anfitrión',lobbyStart:'▶ Comenzar partida',lobbyBack:'Salir',lobbyInfoHost:'Sala "{room}" · Contraseña "{pass}" · {n}/4 jugadores',lobbyInfoGuest:'Sala "{room}" · {n}/4 jugadores',lobbyWaitHost:'Esperando a que el anfitrión empiece…',lobbyHintHost:'Comparte el nombre y la contraseña. Puedes empezar con 1–4 jugadores.',mapLabel:'Tamaño del mapa',mapSmall:'Pequeño',mapLarge:'Grande',mapXL:'XL · chunks',wmWood:'Madera',wmStone:'Piedra',wmMetal:'Metal',wmErase:'Borrar',wmatTitle:'Material de muro (M)',repair:'🔨 Reparar',victory:'¡Victoria!',victorySub:'Sobreviviste 3 velas · {time} · {kills} zombis abatidos',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Nv.{level} · {dog}',dogAlive:'🐕 a tu lado',dogDead:'🐕 cayó',goal:'Sobrevive 3 velas · {n}/{max}',tutWood:'🌲 Consigue madera: ataca un árbol o recoge ramas 🥢 del suelo.',tutWall:'🧱 Dibuja muros con la rueda o el botón de muros para frenar a los zombis.',tutGoal:'🎯 Objetivo: sobrevive 3 velas. El reloj 🕯️ marca el cambio de vela y suelta un regalo.',tutReset:'♻️ Consejos reactivados',rsTime:'Tiempo',rsCandles:'Velas',rsWaves:'Oleadas',rsKills:'Zombis',rsLevel:'Nivel',rsWood:'Madera',rsFood:'Comida',rsDog:'Perro',rsInf:'Récord infinito',rsInfUnit:'velas',infOver:'♾️ Modo infinito terminado',rsDiff:'Dificultad',rsMap:'Mapa',rsRecord:'🏆 ¡Nuevo récord personal!',rsBest:'Mejor: {time} · {wins} victorias',modLabel:'Modificadores',modHorde:'👥 Horda doble',modNoSupply:'🚫 Sin suministros',modEarly:'💀 Jefe temprano',modFog:'🌫️ Niebla',modMult:'Multiplicador de récord ×{m}',modNone:'Sin modificadores · récord ×1.00',rsScore:'Puntuación',rsScoreBest:'Récord de puntuación',docTitle:'Muros y Ballenas · Protege al chico'},
- en:{tag:'3D SURVIVAL',title:'Walls & Whales',subtitle:'Draw walls. Defend the boy. Survive.',easy:'Easy',medium:'Medium',hard:'Hard',online:'🌐 Online co-op',hint:'DRAW WALLS · ATTACK · SURVIVE',choose:'Choose difficulty:',bothFell:'You all fell',boyFell:'They got him',survived:'You survived {time} · {kills} zombies defeated',bestLevel:'Best on this level: {time}',disconnected:'Disconnected',hostClosed:'The host closed the room.',onlineTitle:'Online co-op',onlineDesc:'The host creates the room automatically. Up to 4 players can join with the room name and password.',nameLabel:'Your name',namePh:'e.g. Choco',roomLabel:'Room name',roomPh:'e.g. shelter',passLabel:'Room password',passPh:'Secret',createRoom:'Create room',joinRoom:'Join',backMenu:'← Back to menu',shareTitle:'Room created · share these details',shareRoomLabel:'Room',sharePassLabel:'Pass',copy:'Copy',copyAll:'Copy all',shareHide:'Hides in {s}s · copy now',shareAllText:'Room: {room}\nPassword: {pass}',lobbyTitle:'🕹️ Waiting room',lobbyPlayer:'Player {n}',lobbyFree:'Free',lobbyHost:'Host',lobbyStart:'▶ Start game',lobbyBack:'Leave',lobbyInfoHost:'Room "{room}" · Password "{pass}" · {n}/4 players',lobbyInfoGuest:'Room "{room}" · {n}/4 players',lobbyWaitHost:'Waiting for the host to start…',lobbyHintHost:'Share the room name and password. You can start with 1–4 players.',mapLabel:'Map size',mapSmall:'Small',mapLarge:'Large',mapXL:'XL · chunks',wmWood:'Wood',wmStone:'Stone',wmMetal:'Metal',wmErase:'Erase',wmatTitle:'Wall material (M)',repair:'🔨 Repair',victory:'Victory!',victorySub:'You survived 3 candles · {time} · {kills} zombies defeated',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Lv.{level} · {dog}',dogAlive:'🐕 by your side',dogDead:'🐕 fell',goal:'Survive 3 candles · {n}/{max}',tutWood:'🌲 Get wood: hit a tree or pick up sticks 🥢 from the ground.',tutWall:'🧱 Draw walls with the wheel or the walls button to stop zombies.',tutGoal:'🎯 Goal: survive 3 candles. The 🕯️ clock marks each candle change and drops a gift.',tutReset:'♻️ Tips re-enabled',rsTime:'Time',rsCandles:'Candles',rsWaves:'Waves',rsKills:'Zombies',rsLevel:'Level',rsWood:'Wood',rsFood:'Food',rsDog:'Dog',rsInf:'Infinite record',rsInfUnit:'candles',infOver:'♾️ Infinite run over',rsDiff:'Difficulty',rsMap:'Map',rsRecord:'🏆 New personal best!',rsBest:'Best: {time} · {wins} wins',modLabel:'Modifiers',modHorde:'👥 Double horde',modNoSupply:'🚫 No supplies',modEarly:'💀 Early boss',modFog:'🌫️ Fog',modMult:'Record multiplier ×{m}',modNone:'No modifiers · record ×1.00',rsScore:'Score',rsScoreBest:'Best score',docTitle:'Walls & Whales · Protect the boy'}
+ es:{tag:'SUPERVIVENCIA 3D',title:'Muros y Ballenas',subtitle:'Dibuja muros. Defiende al chico. Sobrevive.',easy:'Fácil',medium:'Medio',hard:'Difícil',online:'🌐 Cooperativo online',hint:'DIBUJA MUROS · ATACA · SOBREVIVE',choose:'Elige dificultad:',bothFell:'Habéis caído todos',boyFell:'Han podido con él',survived:'Sobrevivisteis {time} · {kills} zombis abatidos',bestLevel:'Mejor marca en este nivel: {time}',disconnected:'Desconectado',hostClosed:'El anfitrión ha cerrado la sala.',onlineTitle:'Cooperativo online',onlineDesc:'El anfitrión crea la sala automáticamente. Caben hasta 4 jugadores con el nombre de la sala y la contraseña.',nameLabel:'Tu nombre',namePh:'Ej. Choco',roomLabel:'Nombre de la sala',roomPh:'Ej. refugio',passLabel:'Contraseña de la sala',passPh:'Secreta',createRoom:'Crear sala',joinRoom:'Unirse',backMenu:'← Volver al menú',shareTitle:'Sala creada · comparte estos datos',shareRoomLabel:'Sala',sharePassLabel:'Contraseña',copy:'Copiar',copyAll:'Copiar todo',shareHide:'Se oculta en {s}s · copia ahora',shareAllText:'Sala: {room}\nContraseña: {pass}',lobbyTitle:'🕹️ Sala de espera',lobbyPlayer:'Jugador {n}',lobbyFree:'Libre',lobbyHost:'Anfitrión',lobbyStart:'▶ Comenzar partida',lobbyBack:'Salir',lobbyInfoHost:'Sala "{room}" · Contraseña "{pass}" · {n}/4 jugadores',lobbyInfoGuest:'Sala "{room}" · {n}/4 jugadores',lobbyWaitHost:'Esperando a que el anfitrión empiece…',lobbyHintHost:'Comparte el nombre y la contraseña. Puedes empezar con 1–4 jugadores.',mapLabel:'Tamaño del mapa',mapSmall:'Pequeño',mapLarge:'Grande',mapXL:'XL · chunks',wmWood:'Madera',wmStone:'Piedra',wmMetal:'Metal',wmErase:'Borrar',wmatTitle:'Material de muro (M)',repair:'🔨 Reparar',victory:'¡Victoria!',victorySub:'Sobreviviste 3 velas · {time} · {kills} zombis abatidos',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Nv.{level} · {dog}',dogAlive:'🐕 a tu lado',dogDead:'🐕 cayó',goal:'Sobrevive 3 velas · {n}/{max}',tutWood:'🌲 Consigue madera: ataca un árbol o recoge ramas 🥢 del suelo.',tutWall:'🧱 Dibuja muros con la rueda o el botón de muros para frenar a los zombis.',tutGoal:'🎯 Objetivo: sobrevive 3 velas. El reloj 🕯️ marca el cambio de vela y suelta un regalo.',tutReset:'♻️ Consejos reactivados',rsTime:'Tiempo',rsCandles:'Velas',rsWaves:'Oleadas',rsKills:'Zombis',rsLevel:'Nivel',rsWood:'Madera',rsFood:'Comida',rsDog:'Perro',rsInf:'Récord infinito',rsInfUnit:'velas',infOver:'♾️ Modo infinito terminado',rsDiff:'Dificultad',rsMap:'Mapa',rsRecord:'🏆 ¡Nuevo récord personal!',rsBest:'Mejor: {time} · {wins} victorias',modLabel:'Modificadores',modHorde:'👥 Horda doble',modNoSupply:'🚫 Sin suministros',modEarly:'💀 Jefe temprano',modFog:'🌫️ Niebla',modMult:'Multiplicador de récord ×{m}',modNone:'Sin modificadores · récord ×1.00',rsScore:'Puntuación',rsScoreBest:'Récord de puntuación',boatLocked:'⛵ Barco · listo en {t}',boatNeed:'⛵ Barco · faltan {n} 🪵',boatBuild:'⛵ Construir barco · {n} 🪵',boatSail:'⛵ Zarpar · escapar al mar',boatTip:'🌊 Has llegado al mar. Reúne {n} 🪵 y construye un barco en el embarcadero para escapar sin zombis.',boatBuiltToast:'⛵ ¡Barco listo! Vuelve a pulsar para zarpar.',boatNeedToast:'⛵ Necesitas {n} 🪵 para el barco (tienes {w}).',boatLockToast:'⛵ El barco estará listo en {t}.',seaStart:'⛵ ¡Rumbo al mar! Nadie puede seguirte…',seaWin:'⛵ ¡Escapaste por el mar!',seaWinSub:'Mar abierto · {time} · {kills} zombis abatidos',seaWinStats:'La horda se quedó en la orilla. Final alternativo alcanzado.',seaBusy:'♾️ En modo infinito no puedes escapar: sigue batiendo el récord.',seaGuest:'⛵ Pidiendo zarpar al anfitrión…',docTitle:'Muros y Ballenas · Protege al chico'},
+ en:{tag:'3D SURVIVAL',title:'Walls & Whales',subtitle:'Draw walls. Defend the boy. Survive.',easy:'Easy',medium:'Medium',hard:'Hard',online:'🌐 Online co-op',hint:'DRAW WALLS · ATTACK · SURVIVE',choose:'Choose difficulty:',bothFell:'You all fell',boyFell:'They got him',survived:'You survived {time} · {kills} zombies defeated',bestLevel:'Best on this level: {time}',disconnected:'Disconnected',hostClosed:'The host closed the room.',onlineTitle:'Online co-op',onlineDesc:'The host creates the room automatically. Up to 4 players can join with the room name and password.',nameLabel:'Your name',namePh:'e.g. Choco',roomLabel:'Room name',roomPh:'e.g. shelter',passLabel:'Room password',passPh:'Secret',createRoom:'Create room',joinRoom:'Join',backMenu:'← Back to menu',shareTitle:'Room created · share these details',shareRoomLabel:'Room',sharePassLabel:'Pass',copy:'Copy',copyAll:'Copy all',shareHide:'Hides in {s}s · copy now',shareAllText:'Room: {room}\nPassword: {pass}',lobbyTitle:'🕹️ Waiting room',lobbyPlayer:'Player {n}',lobbyFree:'Free',lobbyHost:'Host',lobbyStart:'▶ Start game',lobbyBack:'Leave',lobbyInfoHost:'Room "{room}" · Password "{pass}" · {n}/4 players',lobbyInfoGuest:'Room "{room}" · {n}/4 players',lobbyWaitHost:'Waiting for the host to start…',lobbyHintHost:'Share the room name and password. You can start with 1–4 players.',mapLabel:'Map size',mapSmall:'Small',mapLarge:'Large',mapXL:'XL · chunks',wmWood:'Wood',wmStone:'Stone',wmMetal:'Metal',wmErase:'Erase',wmatTitle:'Wall material (M)',repair:'🔨 Repair',victory:'Victory!',victorySub:'You survived 3 candles · {time} · {kills} zombies defeated',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Lv.{level} · {dog}',dogAlive:'🐕 by your side',dogDead:'🐕 fell',goal:'Survive 3 candles · {n}/{max}',tutWood:'🌲 Get wood: hit a tree or pick up sticks 🥢 from the ground.',tutWall:'🧱 Draw walls with the wheel or the walls button to stop zombies.',tutGoal:'🎯 Goal: survive 3 candles. The 🕯️ clock marks each candle change and drops a gift.',tutReset:'♻️ Tips re-enabled',rsTime:'Time',rsCandles:'Candles',rsWaves:'Waves',rsKills:'Zombies',rsLevel:'Level',rsWood:'Wood',rsFood:'Food',rsDog:'Dog',rsInf:'Infinite record',rsInfUnit:'candles',infOver:'♾️ Infinite run over',rsDiff:'Difficulty',rsMap:'Map',rsRecord:'🏆 New personal best!',rsBest:'Best: {time} · {wins} wins',modLabel:'Modifiers',modHorde:'👥 Double horde',modNoSupply:'🚫 No supplies',modEarly:'💀 Early boss',modFog:'🌫️ Fog',modMult:'Record multiplier ×{m}',modNone:'No modifiers · record ×1.00',rsScore:'Score',rsScoreBest:'Best score',boatLocked:'⛵ Boat · unlocks in {t}',boatNeed:'⛵ Boat · {n} 🪵 missing',boatBuild:'⛵ Build boat · {n} 🪵',boatSail:'⛵ Set sail · escape to sea',boatTip:'🌊 You reached the sea. Gather {n} 🪵 and build a boat at the dock to escape without zombies.',boatBuiltToast:'⛵ Boat ready! Press again to set sail.',boatNeedToast:'⛵ You need {n} 🪵 for the boat (you have {w}).',boatLockToast:'⛵ The boat will be ready in {t}.',seaStart:'⛵ Heading out to sea! Nothing can follow you…',seaWin:'⛵ You escaped by sea!',seaWinSub:'Open sea · {time} · {kills} zombies defeated',seaWinStats:'The horde stayed on the shore. Alternate ending reached.',seaBusy:'♾️ You cannot escape in infinite mode: keep beating the record.',seaGuest:'⛵ Asking the host to set sail…',docTitle:'Walls & Whales · Protect the boy'}
 };
 let lang=STORE.prefs.lang;
 let tutSeen={wood:0,wall:0,goal:0};
@@ -9085,10 +9345,10 @@ function gridPairs(){
 function buildInit(){
  return {t:'init',lv,time:+T.toFixed(2),paused,seed:terrainSeed,w:world,
   grid:b64grid(),craters:net.craters.slice(),players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),tr:treeList(),pois:poiState(),
-   wood,food,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,uid,cap:dynCap,host:net.name,room:net.room,house:houseState(),hu:houseUsed?1:0,ms:mapSize,dog:dogState(),candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),mods:runMods,bo:+blackoutT.toFixed(1),merchant:merchantState(),upgOpen:upgradeOpen};
+   wood,food,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,uid,cap:dynCap,host:net.name,room:net.room,house:houseState(),hu:houseUsed?1:0,ms:mapSize,dog:dogState(),candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),mods:runMods,bo:+blackoutT.toFixed(1),merchant:merchantState(),upgOpen:upgradeOpen,boat:seaBoat.built?1:0};
 }
 function buildState(){
- const tr=treeList(),sig=tr.length+':'+tr.map(a=>a.join('.')).join(','),st={t:'state',w:world,players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),grid:gridPairs(),wood,food,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,cap:dynCap,paused,upgOpen:upgradeOpen,candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,fx:net.fx.splice(0,net.fx.length),house:houseState(),hu:houseUsed?1:0,dog:dogState(),pois:poiState(),inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),bo:+blackoutT.toFixed(1),merchant:merchantState()};
+ const tr=treeList(),sig=tr.length+':'+tr.map(a=>a.join('.')).join(','),st={t:'state',w:world,players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),grid:gridPairs(),wood,food,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,cap:dynCap,paused,upgOpen:upgradeOpen,candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,fx:net.fx.splice(0,net.fx.length),house:houseState(),hu:houseUsed?1:0,dog:dogState(),pois:poiState(),inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),bo:+blackoutT.toFixed(1),merchant:merchantState(),boat:seaBoat.built?1:0};
  if(sig!==net.treeSig){st.tr=tr;net.treeSig=sig}
  if(net.holeFx.length)st.holes=net.holeFx.splice(0,net.holeFx.length);
  return st;
@@ -9327,6 +9587,7 @@ function applyState(d){
  if(d.waveT!=null)waveT=+d.waveT||0;
  if(d.waveLabel)waveLabel=String(d.waveLabel);
  if('house' in d)applyHouse(d.house);
+ if(d.boat!=null)applyBoatState(+d.boat?1:0);
  if(d.hu!=null)houseUsed=d.hu?1:0;
  if(d.paused!=null)paused=!!d.paused;
  if(d.dog)applyDogState(d.dog,0);
@@ -9867,6 +10128,7 @@ function onHostData(d,c){
  else if(d.t==='heal'){const h=heals.find(q=>q.id===d.id);if(h&&h.landed&&!h.holeFall&&Math.hypot(h.x-p.x,h.z-p.z)<5)pickHealFor(h,p)}
  else if(d.t==='reload')startReload(p,d.w==null?1:(+d.w|0));
  else if(d.t==='trade')tradeMerchant(p);
+ else if(d.t==='boat')tryBoatFor(p);
  else if(d.t==='infreq'){if(runWon||infinite)startInfinite()}
 }
 function joinHost(){
@@ -9961,6 +10223,7 @@ function onGuestData(d){
  if(d.t==='chat'){receiveChat(+d.s||0,d.m);return}
  if(d.t==='sys'){chatSys(d.m);return}
  if(d.t==='emote'){const s=+d.s||0;if(hasEmote(d.e)&&s>=1&&s<=4)applyEmote(s-1,d.e);return}
+ if(d.t==='sea'){seaEscapeGuest();return}
  if(d.t==='state')applyState(d);
  else if(d.t==='upg'){if(d.open)openUpgradeWait();else if(d.pick){applyUpgrade(String(d.pick));closeUpgrade()}return}
  else if(d.t==='inf'){startInfinite();return}
@@ -9969,7 +10232,7 @@ function onGuestData(d){
   $('pz').style.display='none';$('pause').textContent='⏸ Pausa';
   if(d.time!=null)T=+d.time||T;
   if(d.kills!=null)kills=+d.kills||kills;
-  if(d.win){runWon=1;runCandles=GOAL_CANDLES;winMenu();sfx('win')}
+  if(d.win){runWon=1;runCandles=GOAL_CANDLES;escaping=0;document.body.classList.remove('escaping');if(d.sea)seaMenu();else winMenu();sfx('win')}
   else{
    if(infinite)STORE.setInf(lv,runCandles,mapSize);
    const both=d.both?1:0;
@@ -9984,7 +10247,7 @@ function applyInit(d){
  for(const G of [Wg,Zg,Fg,Sg,Hg])while(G.children.length)G.remove(G.children[0]);
  applyMapSize(d.ms==null?0:+d.ms);
  resetEffects();resetSky();resetHouseVisuals();resetPois();clearNetMaps();clearBushes();
- zs=[];fs=[];sk=[];pops=[];objs=[];selTree=-1;drag=null;viewDrag=null;clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();closeUpgrade();trapMode=false;barMode=false;turretMode=false;upgradeOpen=false;upgPending=0;
+ zs=[];fs=[];sk=[];pops=[];objs=[];selTree=-1;drag=null;viewDrag=null;clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();closeUpgrade();trapMode=false;barMode=false;turretMode=false;upgradeOpen=false;upgPending=0;escaping=0;boatTipShown=0;document.body.classList.remove('escaping');
  cfg=LV[d.lv]||LV[1];lv=d.lv==null?1:d.lv;
  runMods=(d.mods&&typeof d.mods==='object')?{...d.mods}:{};
  world=Math.max(0,Math.min(2,+d.w||0));clearPortal();hidePortalOverlay();
@@ -9994,6 +10257,7 @@ function applyInit(d){
  generateHeightField(terrainSeed);
  computeElev();
  ensureChunks(true);
+ layoutSea();resetBoat();
  g=gridFromB64(d.grid);whp=new Float32Array(N*N);
  spawnCampfires();
  wood=+d.wood||0;food=+d.food||0;sticks=+d.sticks||0;ammo=+d.ammo||0;shells=+d.shells||0;nades=+d.nades||0;rifleAmmo=d.rifle==null?8:+d.rifle||0;molos=d.molos==null?1:+d.molos||0;kills=+d.kills||0;
@@ -10058,7 +10322,7 @@ function updatePerf(raw){
  perfEl.textContent=fps.toFixed(0)+' fps · '+(1000/Math.max(1,fps)).toFixed(1)+' ms · '+R.info.render.calls+' draw · '+(R.info.render.triangles/1000).toFixed(1)+'k tris · '+chunkList.length+' chunks';
  perfFrames=0;perfTime=0;
 }
-function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;updateBtcSign(dt);updateCandleClock();updateHouseHud();netPingTick(dt);auTick();if(isGuest()&&net.joined)syncGuestDirection();if(!over&&!paused&&!upgradeOpen){if(isGuest())guestTick(dt);else step(dt)}updateChunks(dt);if(camShakeT>0){camShakeT=Math.max(0,camShakeT-dt);if(camShakeT<=0)camShakeAmp=0}followCam(dt);if(!paused)updateChars(dt);updateTags();R.info.reset();renderFrame();updatePerf(raw)}
+function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;updateBtcSign(dt);updateSea(dt);updateBoatUi();updateCandleClock();updateHouseHud();netPingTick(dt);auTick();if(isGuest()&&net.joined)syncGuestDirection();if(!over&&!paused&&!upgradeOpen&&!escaping){if(isGuest())guestTick(dt);else step(dt)}updateChunks(dt);if(camShakeT>0){camShakeT=Math.max(0,camShakeT-dt);if(camShakeT<=0)camShakeAmp=0}followCam(dt);if(!paused)updateChars(dt);updateTags();R.info.reset();renderFrame();updatePerf(raw)}
 // input
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),v3=new THREE.Vector3();
 function ndc(e){v2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1)}
@@ -10072,7 +10336,7 @@ function pathToCell(target,p=b){
  const pv=new Int16Array(N*N).fill(-1),q=[start];pv[start]=start;
  for(let h=0;h<q.length;h++){
   const c=q[h],x=c%N,y=(c/N)|0;
-  for(const d of D){const n=nbr(x,y,d);if(n<0||(g[n]&&g[n]!==3)||pv[n]>=0)continue;pv[n]=c;q.push(n)}
+  for(const d of D){const n=nbr(x,y,d);if(n<0||(g[n]&&g[n]!==3)||seaAtCell(n)||pv[n]>=0)continue;pv[n]=c;q.push(n)}
  }
  if(pv[target]<0)return null;
  const path=[];let j=target;
@@ -10086,7 +10350,7 @@ function nearestFreeCell(cell){
   let best=-1,bd=1e9;
   for(let y=cy-r;y<=cy+r;y++)for(let x=cx-r;x<=cx+r;x++){
    if(x<0||y<0||x>=N||y>=N)continue;
-   const n=x+y*N;if(g[n])continue;
+   const n=x+y*N;if(g[n]||seaAtCell(n))continue;
    const d=Math.hypot(x-cx,y-cy);if(d<bd){bd=d;best=n}
   }
   if(best>=0)return best;
@@ -10096,7 +10360,7 @@ function nearestFreeCell(cell){
 function nearestFreeAdjacent(cell,p=b){
  const cx=cell%N,cy=(cell/N)|0;
  let best=-1,bd=1e9;
- for(const d of D){const X=cx+d[0],Y=cy+d[1];if(X<0||Y<0||X>=N||Y>=N)continue;const n=X+Y*N;if(g[n])continue;const c=ctr(n),dist=Math.hypot(c[0]-p.x,c[1]-p.z);if(dist<bd){bd=dist;best=n}}
+ for(const d of D){const X=cx+d[0],Y=cy+d[1];if(X<0||Y<0||X>=N||Y>=N)continue;const n=X+Y*N;if(g[n]||seaAtCell(n))continue;const c=ctr(n),dist=Math.hypot(c[0]-p.x,c[1]-p.z);if(dist<bd){bd=dist;best=n}}
  return best;
 }
 function moveBoyToCellFor(p,cell){
@@ -10335,6 +10599,7 @@ cv.addEventListener('wheel',e=>{
  else {build([i],b);hud()}
 },{passive:false});
 $('feed').onclick=feed;
+$('boatBtn').onclick=tryBoat;
 $('wallMat').onclick=cycleWallMat;
 $('dogFeed').onclick=feedDog;
 $('dogOrder').onclick=cycleDogOrder;
@@ -10487,6 +10752,7 @@ addEventListener('keydown',e=>{
  else if(e.code==='KeyG')sendEmote('charge');
  else if(e.code==='KeyH')sendChat('🆘 ¡Ayuda!');
  else if(e.code==='KeyM')cycleWallMat();
+ else if(e.code==='KeyV')tryBoat();
  else if(isClassic()&&e.code==='KeyP')setPause(!paused);
 });
 addEventListener('keyup',e=>{if(heldKeys.delete(e.code))syncGuestDirection()});
