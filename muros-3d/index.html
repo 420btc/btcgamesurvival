@@ -8391,7 +8391,7 @@ function seaTutReset(){seaTut={sail:0,loot:0,cannon:0,harpoon:0,dock:0};seaTutSa
 function seaAllowed(){return world<3||!!seaOpen}
 function refreshSeaScene(){
  const vis=seaAllowed();
- WhaleG.visible=vis;IsleG.visible=vis;FlotsamG.visible=vis;ThreatG.visible=vis;
+ WhaleG.visible=vis;IsleG.visible=vis;FlotsamG.visible=vis;ThreatG.visible=vis;FarG.visible=vis;
  seaBoat.jetty.visible=vis;
  seaBoat.group.visible=(!!seaBoat.built||!!seaOpen)&&vis;
  if(seaBoat.group.visible)syncBoatView();
@@ -8996,7 +8996,7 @@ function updateSea(dt){
  }
 }
 // --- Etapa 2: archipiélago, ballenas y escáner ballena.btc ---
-const WhaleG=new THREE.Group(),IsleG=new THREE.Group(),FlotsamG=new THREE.Group(),ThreatG=new THREE.Group();S.add(WhaleG,IsleG,FlotsamG,ThreatG);
+const WhaleG=new THREE.Group(),IsleG=new THREE.Group(),FlotsamG=new THREE.Group(),ThreatG=new THREE.Group(),FarG=new THREE.Group();S.add(WhaleG,IsleG,FlotsamG,ThreatG,FarG);
 const whalePods=[],islands=[],flotsams=[],sharks=[],rafts=[],cannonShots=[];
 const seaBoss={active:0,kind:'mega',x:0,z:0,homeX:0,homeZ:0,hp:0,maxhp:0,phase:0,cool:0,group:null};
 const cannonBallGeo=new THREE.SphereGeometry(.16,6,5),cannonBallMat=M(0x2a2d33);
@@ -9012,7 +9012,7 @@ function resetWhaleWorld(){
  whalePods.length=0;islands.length=0;flotsams.length=0;sharks.length=0;rafts.length=0;corruptWhale=null;
  shoreShark=null;shoreSharkT=30;shoreNearT=0;
  clearSeaBoss();cannonShots.length=0;seaBossNext=0;sharkRespawnT=0;netGroup=null;netT=0;netCd=0;harpoonCd=0;
- const vis=seaAllowed();WhaleG.visible=vis;IsleG.visible=vis;FlotsamG.visible=vis;ThreatG.visible=vis;
+ const vis=seaAllowed();WhaleG.visible=vis;IsleG.visible=vis;FlotsamG.visible=vis;ThreatG.visible=vis;FarG.visible=vis;
 }
 // --- Islas del archipiélago: base irregular, playa con grano y biomas ---
 const ISLE_STYLES=[
@@ -9401,8 +9401,81 @@ function mkWhalePod(dark){
  eye.position.set(1.85,.28,.58);gr.add(eye);
  gr.userData.tail=tail;(dark?ThreatG:WhaleG).add(gr);return gr;
 }
+// Islas lejanas: se ven al otro lado del agua por los cuatro lados del mapa.
+// La niebla de escena las borraría a esa distancia, así que usan su propia
+// bruma (mezcla hacia el color de niebla del mundo) y quedan como continentes
+// medidos en el horizonte, sin tapar el área jugable.
+const farIsleU={uHaze:{value:new THREE.Color()}};
+const farIsleMat=isleMat.clone();farIsleMat.fog=false;
+{
+ const farSand=makeSandShader(isleU.uSand);
+ farIsleMat.onBeforeCompile=sh=>{
+  farSand(sh);
+  sh.uniforms.uHaze=farIsleU.uHaze;
+  sh.fragmentShader=sh.fragmentShader
+   .replace('#include <common>','#include <common>\nuniform vec3 uHaze;')
+   .replace('#include <fog_fragment>','#include <fog_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,uHaze,.42);');
+ };
+}
+function farHazeGroup(gr,hz){
+ gr.traverse(o=>{
+  if(!o.isMesh||!o.material)return;
+  const src=Array.isArray(o.material)?o.material:[o.material];
+  const out=src.map(m=>{
+   if(m===farIsleMat)return m;
+   const c=m.clone();c.fog=false;
+   if(c.color)c.color.lerp(hz,.38);
+   return c;
+  });
+  o.material=Array.isArray(o.material)?out:out[0];
+ });
+}
+function clearFarLands(){while(FarG.children.length)FarG.remove(FarG.children[0])}
+function spawnFarLands(){
+ clearFarLands();
+ if(world>=3)return;
+ const half=N*K/2;
+ const rnd=mulberry32((((terrainSeed^0x7d3a91)>>>0)||1));
+ const hz=(S.fog&&S.fog.color)?S.fog.color:new THREE.Color(P.bg);
+ farIsleU.uHaze.value.copy(hz);
+ const n=10;
+ for(let i=0;i<n;i++){
+  const a=i*6.2832/n+(rnd()-.5)*.2;
+  const big=rnd()<.34;
+  const r=big?4.5+rnd()*2.5:2.2+rnd()*2;
+  // Fuera del cuadrado jugable, con margen medido en todas las direcciones.
+  const sup=half*(Math.abs(Math.cos(a))+Math.abs(Math.sin(a)));
+  const D=sup+r+4+rnd()*(big?10:14);
+  const x=Math.cos(a)*D,z=Math.sin(a)*D;
+  const t=big?0:(rnd()<.5?1:2);
+  const base=islandBaseGeo(r,t,rnd),prof=base.prof,shape=base.shape;
+  const gr=new THREE.Group();gr.position.set(x,SEA_LEVEL,z);
+  gr.add(new THREE.Mesh(base.geo,farIsleMat));
+  const foamGeo=new THREE.RingGeometry(r*.97,r*1.2,26).rotateX(-Math.PI/2);
+  const foam=new THREE.Mesh(foamGeo,new THREE.MeshBasicMaterial({color:0xeafcff,transparent:true,opacity:.1,depthWrite:false,side:THREE.DoubleSide}));
+  foam.position.y=.04;gr.add(foam);
+  const palms=big?3+((rnd()*3)|0):1+((rnd()*3)|0);
+  for(let k=0;k<palms;k++){
+   const pa=rnd()*6.2832,pf=.08+rnd()*.24,pr=r*pf*shape(pa);
+   isleAddPalm(gr,Math.cos(pa)*pr,prof(pf),Math.sin(pa)*pr,big?1.5:1,rnd);
+  }
+  if(big){
+   for(let k=0;k<3;k++){
+    const ha=rnd()*6.2832,hf=.06+rnd()*.18,hr=r*hf*shape(ha);
+    const hill=new THREE.Mesh(new THREE.ConeGeometry(r*(.1+rnd()*.08),r*(.18+rnd()*.16),5),M(k%2?0x2f6a40:0x6f7568));
+    hill.position.set(Math.cos(ha)*hr,prof(hf),Math.sin(ha)*hr);
+    hill.rotation.y=rnd()*6.2832;gr.add(hill);
+   }
+  }else{
+   isleAddRocks(gr,r,rnd,prof,shape,2+((rnd()*2)|0),.4,.85,.35,[]);
+  }
+  farHazeGroup(gr,hz);
+  FarG.add(gr);
+ }
+}
 function spawnWhales(){
  resetWhaleWorld();
+ spawnFarLands();
  islandsCandle=btcCandle;
  if(!seaAllowed())return;
  const rnd=mulberry32(((terrainSeed^0x51f15e)>>>0)||1);
@@ -15531,6 +15604,7 @@ function applyFog(){
  const fogCol=new THREE.Color(w.fogCol!=null?w.fogCol:P.bg).multiply(wc);
  // La niebla está siempre activa: el clima solo ajusta densidad, luz y color.
  S.fog=new THREE.Fog(fogCol,(w.near||20)*wx.fogNear,(w.far||60)*wx.fogFar);
+ farIsleU.uHaze.value.copy(fogCol);
  R.setClearColor((w.bg!=null?new THREE.Color(w.bg):new THREE.Color(P.bg)).multiply(wc));
  if(postMat&&postMat.uniforms.uTint)postMat.uniforms.uTint.value.setHex(w.tint||0xffffff).multiply(wc);
  AL.color.setHex(w.ambCol||0xffffff);
