@@ -78,6 +78,8 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Puntos de interés | 2–3 puestos por partida (tienda, clínica, comisaría y depósito) con una caja de botín que se saquea al acercarse: comida, curación, munición o madera. |
 | Perro compañero | Sigue, ataca, vuelve, recibe daño, se alimenta y puede morir. Tiene HUD y estado propio. |
 | Hogueras | Se construyen con 15 🪵 (máximo 3) **eligiendo el sitio** con un fantasma de colocación; aparecen con animación, luz cálida, chispas y humo; no curan. |
+| Luces fijas | Menú con tecla <kbd>U</kbd> o botón 💡: tres temperaturas (cálida, fría y ámbar), intensidad y alcance ajustables, hasta 6 luces de 8 🪵. Se colocan con fantasma, se guardan con la partida y se sincronizan en cooperativo. |
+| Iluminación y nitidez | Antialiasing MSAA real en el render target (hasta 4 muestras), menos desenfoque de bordes, luz hemisférica de relleno y un contraluz cálido para dar volumen al low-poly. |
 | Mercado del móvil | Velas de 5 min: en verde +20 🪵, +1 🍎 y +8 ❤️; en rojo +1 💣 y +1 🔥. Sin objetos cayendo del cielo. |
 | Objetivo de run | Explora cinco mundos (Valle, Ceniza, Escarcha, Cavernas y Abismo). Cada vela da una pequeña ventaja de mercado y el portal exige refugio y bajas. El mar de las ballenas es la Etapa 2 planificada. |
 | Refugio | Casa desbloqueable a los 10 minutos por 500 de madera, con reparación y protección real. |
@@ -99,7 +101,7 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Red P2P | PeerJS `1.5.4` | Salas WebRTC, lobby, envío de estado del anfitrión y órdenes de los invitados. |
 | Datos de mercado | WebSocket público de Binance | Velas de BTCUSDT de 5 minutos; incluye modo demo si no hay conexión. |
 | Persistencia local | `localStorage` | Mejor marca, nombre, ajustes de controles, idioma, mapa, dificultad, clima y modificadores. |
-| Cuentas y partidas | Vercel Functions + Upstash Redis | Registro y acceso con usuario/contraseña, sesiones de 7 días y guardado manual de partidas (máximo 6) con perfil y progreso. |
+| Cuentas y partidas | Vercel Functions + Upstash Redis | Registro y acceso con usuario/contraseña, sesiones de 7 días y guardado manual de partidas (máximo 10) con perfil y progreso. |
 | Despliegue | Vercel | Publicación estática de `dist/` más las funciones de `api/`. |
 | Gráficos | SVG + Mermaid | Arte del README y diagramas de arquitectura y estados. |
 
@@ -117,8 +119,10 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 - Funciones serverless en `muros-3d/api/`: `auth` (registro, acceso y sesión) y `saves` (listar, guardar, cargar y borrar).
 - Variables de entorno en Vercel: `KV_REST_API_URL` y `KV_REST_API_TOKEN` (integración de Upstash; también se aceptan `UPSTASH_REDIS_REST_*`). No se exponen al cliente.
 - Contraseñas con `scrypt` y sal aleatoria; sesiones de 7 días guardadas en Redis.
-- Guardado manual desde la pausa o desde la nube; máximo 6 partidas por cuenta y guardar con el mismo nombre sobrescribe.
-- El guardado incluye semilla del mundo, mapa, dificultad, clima, modificadores, recursos, jugadores, casa, perro, hogueras, defensas, zombis, árboles, puntos de interés y mercado.
+- Guardado manual desde la pausa o desde la nube; máximo 10 partidas por cuenta y guardar con el mismo nombre sobrescribe.
+- Cada guardado se comprime con gzip, lleva checksum SHA-256 y conserva una copia de seguridad de la versión anterior. Si el registro principal llega dañado, al cargar se restaura la copia y se avisa en pantalla.
+- El guardado incluye semilla del mundo, mapa, dificultad, clima y modificadores; jugadores y recursos; casa, perro, barco, hogueras, trampas, barricadas y torretas; zombis, árboles, puntos de interés, cristales, cráteres y restos de lluvia; oleada y estado completo de la horda; eventos (incluido el apagón y el mercader), mercado (vela, precio e histórico), material de muro activo, modo infinito o victoria y tiempo de recarga del mercado.
+- Al cargar se reconstruye el mismo mundo con la misma semilla y se validan los datos antes de tocar la partida: si algo no cuadra, se muestra el error y no se pierde la sesión actual.
 
 ## Arquitectura
 
@@ -332,6 +336,7 @@ stateDiagram-v2
 | Mover al chico | <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> | Clic derecho en el mapa |
 | Atacar / interactuar | Clic izquierdo | Clic izquierdo |
 | Mover cámara | Clic derecho y arrastrar | Clic derecho |
+| Zoom del mapa | Ctrl + rueda, <kbd>+</kbd>/<kbd>−</kbd>, botones +/− o pellizco táctil | Igual |
 | Colocar muros | Clic central o rueda | Clic izquierdo sobre el terreno |
 | Cambiar material o borrar muro | Botón de material o <kbd>M</kbd> | Igual |
 | Cambiar arma | <kbd>1</kbd> palos · <kbd>2</kbd> pistola | Igual |
@@ -665,7 +670,7 @@ Lo que ya existe y sirve como base:
 - [x] Mercado del móvil con velas de 5 min y bonus directos; sin objetos cayendo del cielo.
 - [x] Botón 📱 grande en la esquina inferior derecha, sin mercado ni reloj en el HUD, con badge, cambio de icono y pulso cuando hay avisos.
 - [x] Menú principal con portada, carruseles confirmables y tema auto/claro/oscuro.
-- [x] Cuenta con usuario/contraseña y guardado manual en la nube (Upstash Redis): perfil, lista de partidas con su misión siguiente, cargar y borrar; máximo 6 guardados y sin escrituras automáticas por acción.
+- [x] Cuenta con usuario/contraseña y guardado manual en la nube (Upstash Redis): perfil, lista de partidas con su misión siguiente, cargar y borrar; máximo 10 guardados, compresión gzip con checksum y copia de seguridad, y sin escrituras automáticas por acción.
 - [x] Casa refugio, reparación y protección.
 - [x] Base P2P para 4 jugadores con anfitrión autoritativo, hoy sin entrada en el menú principal (ver Fase 9).
 - [x] Indicador de ping y estabilidad de conexión durante el cooperativo.
@@ -763,7 +768,7 @@ Lo que falta para considerarlo un juego completo:
 - [x] Añadir **mejora al cambiar de vela**: elegir 1 de 3 (vida, munición, madera, granadas, perro, daño o velocidad).
 - [x] Añadir **eventos aleatorios**: caja de suministros aérea, mercader, apagón y manada errante.
 - [x] Añadir **modificadores de partida** (horda doble, sin suministros y jefe temprano) con multiplicador de récord.
-- [x] Añadir **clima siempre activo** (niebla por defecto, lluvia procedural y noche) con selector pequeño de iconos en el menú; no afecta al récord. La noche enciende una **linterna automática** que sigue al cursor, con haz visible en la niebla, y abre la niebla para explorar mejor.
+- [x] Añadir **clima siempre activo** (niebla por defecto, lluvia procedural y noche) con selector pequeño de iconos en el menú; no afecta al récord. La noche enciende una **linterna automática** que sigue el punto del cursor y el zombi apuntado —no la orientación de la cámara—, con haz visible en la niebla, y abre la niebla para explorar mejor.
 - [x] Añadir **modo infinito** tras la victoria, con oleadas crecientes, mejoras por vela y récord local por dificultad y mapa.
 - [ ] Añadir **revivir compañeros caídos** en cooperativo y rol de espectador.
 - [ ] Añadir **desbloqueos meta** por victorias: armas, mutadores y skins del perro.
