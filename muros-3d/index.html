@@ -172,7 +172,8 @@ h1,h2,h3,h4,b,strong{font-weight:400}
 #goalrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;background:rgba(242,161,52,.12);border:1px solid rgba(242,161,52,.3);color:var(--hu);font-size:13px;font-weight:800;line-height:1.2}
 #goalrow b{font-weight:800;letter-spacing:.01em}
 #goalrow.done{background:rgba(47,158,107,.14);border-color:rgba(47,158,107,.42);color:#2f9e6b}
-#perf{position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 152px);z-index:9;padding:6px 9px;border-radius:10px;background:rgba(8,12,18,.78);color:#9ef0b0;font:700 11px/1.35 ui-monospace,Consolas,monospace;pointer-events:none;white-space:nowrap}
+#fpsHud{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:6;padding:6px 9px;border-radius:10px;background:rgba(9,9,9,.74);border:1px solid rgba(170,170,170,.2);color:#c3c3c3;font:700 10.5px/1.35 ui-monospace,Consolas,monospace;letter-spacing:.05em;pointer-events:none;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.3);font-variant-numeric:tabular-nums}
+body.menu-open #fpsHud,body.sailing.menu-open #fpsHud{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px 13px;font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
 #specchip b{font-weight:700;opacity:.72;font-size:.88em}
 .chips em{font-style:normal}
@@ -788,10 +789,9 @@ html[data-contrast="high"] #console #reviveBtn{border:1px solid rgba(15,118,110,
 @keyframes hb{to{box-shadow:0 0 0 6px rgba(242,161,52,.16),0 10px 26px rgba(0,0,0,.35)}}
 #hud{transform-origin:top left}
 #help,#helpBtn{transform-origin:center}
-#perf{transform-origin:top right}
 #chat{transform-origin:bottom right}
 #netbar,#shareTip{transform-origin:top center}
-#hud,#perf,#chat{transform:scale(var(--ui-scale,1))}
+#hud,#chat{transform:scale(var(--ui-scale,1))}
 #netbar,#shareTip{transform:translateX(-50%) scale(var(--ui-scale,1))}
 #portalFx{position:fixed;inset:0;z-index:11;display:none;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at center,rgba(8,16,24,.55),rgba(3,6,10,.94))}
 #portalFx.on{display:grid;animation:pfIn .5s ease-out both}
@@ -1076,7 +1076,7 @@ body.menu-open #weaponPick,body.cinematic #weaponPick,body.escaping #weaponPick,
 #zoomCtl,#zoomCtl *{font-weight:700!important}
 #zoomPct{font-size:10px}
 #toast{font-weight:400!important;letter-spacing:.02em}
-#perf{font-family:ui-monospace,Consolas,monospace!important;font-weight:600!important}
+#fpsHud{font-family:ui-monospace,Consolas,monospace!important;font-weight:700!important}
 #eraTip .et-era small,#eraTip .et-legend{font-size:10px;font-weight:600!important}
 #pz button{font-weight:700!important}
 #phone{--font-game:ui-monospace,Consolas,monospace}
@@ -16441,16 +16441,19 @@ function followCam(dt){
  updateCam();
 }
 let last=performance.now();
-// Monitor de rendimiento opcional: añade `?perf=1` a la URL.
+// Contador de FPS de desarrollo (gris/negro). Con `?perf=1` añade ms, draw calls, triángulos y chunks.
 const PERF_MODE=/[?&]perf=1/.test(location.search);
-let perfEl=null,perfFrames=0,perfTime=0;
+let perfEl=null,perfFrames=0,perfTime=0,perfTxt='';
 function updatePerf(raw){
- if(!PERF_MODE)return;
  perfFrames++;perfTime+=raw;
  if(perfTime<.5)return;
- if(!perfEl){perfEl=document.createElement('div');perfEl.id='perf';document.body.appendChild(perfEl)}
+ if(!perfEl){
+  perfEl=document.createElement('div');perfEl.id='fpsHud';perfEl.setAttribute('aria-hidden','true');
+  document.body.appendChild(perfEl);
+ }
  const fps=perfFrames/Math.max(.001,perfTime);
- perfEl.textContent=fps.toFixed(0)+' fps · '+(1000/Math.max(1,fps)).toFixed(1)+' ms · '+R.info.render.calls+' draw · '+(R.info.render.triangles/1000).toFixed(1)+'k tris · '+chunkList.length+' chunks';
+ const txt=PERF_MODE?fps.toFixed(0)+' fps · '+(1000/Math.max(1,fps)).toFixed(1)+' ms · '+R.info.render.calls+' draw · '+(R.info.render.triangles/1000).toFixed(1)+'k tris · '+chunkList.length+' chunks':fps.toFixed(0)+' FPS';
+ if(txt!==perfTxt){perfTxt=txt;perfEl.textContent=txt}
  perfFrames=0;perfTime=0;
 }
 function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;lastBreathT=Math.max(0,lastBreathT-dt);updateMarket(dt);updateSea(dt);updateWeather(dt);updateBoatUi();updateCandleClock();updateHouseHud();netPingTick(dt);auTick();if(isGuest()&&net.joined)syncGuestDirection();if(!over&&!paused&&!upgradeOpen&&!escaping&&!cine&&!cineSeq&&!phoneOpen&&!dying){if(isGuest())guestTick(dt);else{if(bulletDodge)updateDodgeReflex(dt);step(dt*(bulletDodge?.16:1))}}if(dying)deathTick(dt);updateChunks(dt);if(camShakeT>0){camShakeT=Math.max(0,camShakeT-dt);if(camShakeT<=0)camShakeAmp=0}if(cine)updateCine(dt);else if(!cineSeq)followCam(dt);if(!paused&&!phoneOpen)updateChars(dt);updateSunShadow();updateBlobs();updateTorch(dt);updatePlacedLights(dt);updateTags();zoomTick(dt);R.info.reset();renderFrame();updatePerf(raw)}

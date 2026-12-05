@@ -493,7 +493,8 @@ Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje 
 - **Materiales y geometrías compartidas** en árboles, piedras, muros y hogueras.
 - **Cap de pixel ratio**: 2 en Pequeño/Grande y 1.75 en XL.
 - **Campo de altura cacheado**: la IA consulta alturas en O(1).
-- **Monitor `?perf=1`** con FPS, milisegundos, draw calls, triángulos y chunks.
+- **Contador de FPS** discreto en gris y negro en el borde derecho del HUD (solo durante la partida).
+- **Monitor `?perf=1`** que amplía ese contador con milisegundos, draw calls, triángulos y chunks.
 
 ### Benchmarks orientativos
 
@@ -635,7 +636,7 @@ La build copia `index.html`, `robots.txt`, `sitemap.xml` y `og.png` a `muros-3d/
 
 | Parámetro | Efecto |
 | --- | --- |
-| `?perf=1` | Muestra el overlay de rendimiento. |
+| `?perf=1` | Amplía el contador de FPS con milisegundos, draw calls, triángulos y chunks. |
 | `?shadows=0` | Desactiva las sombras del sol (las sombras de contacto siguen activas). |
 | `?shadows=1` | Fuerza las sombras del sol también en móviles pequeños. |
 | `?btcdemo=1` | Acelera las velas del mercado para probar los bonus. |
