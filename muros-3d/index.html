@@ -42,7 +42,7 @@
 html[data-contrast="high"]{--ink:#000;--card:rgba(255,255,255,.97);--bar:#9aa79a}
 @media (prefers-color-scheme:dark){html[data-contrast="high"]:not([data-theme="light"]){--ink:#fff;--card:rgba(10,14,18,.97);--bar:#4d5a66}}
 html[data-theme="dark"][data-contrast="high"]{--ink:#fff;--card:rgba(10,14,18,.97);--bar:#4d5a66}
-html[data-contrast="high"] #hud,html[data-contrast="high"] #help,html[data-contrast="high"] #helpBtn,html[data-contrast="high"] #clock,html[data-contrast="high"] #mode,html[data-contrast="high"] #weapon,html[data-contrast="high"] #wallMat,html[data-contrast="high"] #pause,html[data-contrast="high"] #view,html[data-contrast="high"] #feed{border:1px solid rgba(128,128,128,.75)}
+html[data-contrast="high"] #hud,html[data-contrast="high"] #playerHud,html[data-contrast="high"] #help,html[data-contrast="high"] #helpBtn,html[data-contrast="high"] #clock,html[data-contrast="high"] #mode,html[data-contrast="high"] #weapon,html[data-contrast="high"] #wallMat,html[data-contrast="high"] #pause,html[data-contrast="high"] #view,html[data-contrast="high"] #feed{border:1px solid rgba(128,128,128,.75)}
 html[data-motion="reduced"] *{animation:none!important;transition:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 14px/1.3 var(--font-game);font-synthesis:none;-webkit-user-select:none;user-select:none}
 body,body *{font-family:var(--font-game)!important;font-weight:400!important}
@@ -1140,17 +1140,17 @@ body.menu-open #weaponPick,body.cinematic #weaponPick,body.escaping #weaponPick,
 @media (max-width:700px){#weaponPick{bottom:calc(env(safe-area-inset-bottom,0px) + 170px);max-height:min(48vh,300px)}}
 @media (max-width:760px){#weaponPick .wp-row{padding:8px 9px;gap:8px}#weaponPick .wp-txt b{font-size:12.5px}#weaponPick .wp-txt small{font-size:10px}}
 /* --- Legibilidad de la interfaz en juego: sistema en vez de tipografía condensada --- */
-#hud,#console,#hotbar,#help,#weaponPick,#eraTip,#topActions,#worldActions,#zoomCtl,#toast,#netbar,#chat,#pz,#clock{--font-game:var(--font-ui)}
-#hud,#hud *{font-weight:600!important}
+#hud,#playerHud,#console,#hotbar,#help,#weaponPick,#eraTip,#topActions,#worldActions,#zoomCtl,#toast,#netbar,#chat,#pz,#clock{--font-game:var(--font-ui)}
+#hud,#hud *,#playerHud,#playerHud *{font-weight:600!important}
 #clock,#clock *{font-weight:700!important}
 #hotbar,#hotbar *{font-weight:700!important}
-#hud .chips,#hud .chips *{font-weight:700!important;font-variant-numeric:tabular-nums;font-size:13.5px}
-#hud .chips{gap:5px 11px}
-#hud #powchip,#hud #powchip *{font-weight:700!important}
-#hud #powchip em{font-weight:800!important}
+#playerHud .chips,#playerHud .chips *{font-weight:700!important;font-variant-numeric:tabular-nums;font-size:13.5px}
+#playerHud .chips{gap:5px 11px}
+#playerHud #powchip,#playerHud #powchip *{font-weight:700!important}
+#playerHud #powchip em{font-weight:800!important}
 #hud #dogchips,#hud #dogchips *{font-weight:600!important}
-#hud #dogOrder,#hud #dogFeed,#hud #helpBtn,#hud #goal{font-weight:700!important}
-#hud #moodles .mood,#hud #moodles .mood *{font-weight:600!important;letter-spacing:.01em}
+#hud #dogOrder,#hud #dogFeed,#playerHud #helpBtn,#playerHud #goal{font-weight:700!important}
+#playerHud #moodles .mood,#playerHud #moodles .mood *{font-weight:600!important;letter-spacing:.01em}
 #console,#console *{font-weight:600!important}
 #console button{font-weight:700!important}
 #console .con-title{font-weight:700!important;letter-spacing:.14em}
@@ -2047,6 +2047,101 @@ body.menu-open #miniMap,body.phone-open #miniMap,body.cinematic #miniMap,body.es
  #miniMap{right:calc(env(safe-area-inset-right,0px) + 40px);top:calc(env(safe-area-inset-top,0px) + 72px);width:96px;height:96px}
  #miniZoomTag{bottom:14px}
 }
+/* --- HUD repartido: perro arriba a la izquierda, jugador sobre la barra de objetos --- */
+#hud{width:min(300px,calc(100vw - 150px));padding:9px 10px;gap:0}
+#hud .dog-card{display:flex;align-items:center;gap:9px;min-width:0}
+#hud .dog-art{position:relative;width:92px;height:92px;flex:0 0 auto;border-radius:15px;overflow:hidden;background:#0e1a20;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 4px 14px rgba(0,0,0,.28)}
+#hud .dog-art svg{width:100%;height:100%;display:block;transform-origin:50% 62%;animation:dgBob 4.6s ease-in-out infinite}
+@keyframes dgBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-.7deg)}}
+#hud .dog-side{flex:1;min-width:0;display:grid;gap:5px;align-content:center}
+#hud .dog-title{font-size:9.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--hu);line-height:1}
+#hud .dog-side .row{font-size:12.5px;gap:6px;min-width:0}
+#hud .dog-side .row .ui-ico{width:14px;height:14px}
+#hud .dog-side .bar{height:10px}
+#hud #dogchips{gap:5px;font-size:11.5px}
+#hud #dogFeed{min-height:30px;padding:4px 7px}
+/* Cara del perro: parpadeo, orejas y lengua; reacciona a ataque, herido y caído */
+#hud .dg-xeyes{display:none}
+#hud .dg-eyes{transform-box:fill-box;transform-origin:center;animation:dgBlink 4.8s infinite}
+@keyframes dgBlink{0%,92%,100%{transform:scaleY(1)}94.5%,96.5%{transform:scaleY(.08)}}
+#hud .dg-ear-l{transform-box:fill-box;transform-origin:72% 18%;animation:dgEarL 5.8s ease-in-out infinite}
+#hud .dg-ear-r{transform-box:fill-box;transform-origin:28% 18%;animation:dgEarR 6.6s ease-in-out infinite}
+@keyframes dgEarL{0%,100%{transform:rotate(0)}48%{transform:rotate(-4.5deg)}}
+@keyframes dgEarR{0%,100%{transform:rotate(0)}52%{transform:rotate(4.5deg)}}
+#hud .dg-tongue{transform-box:fill-box;transform-origin:50% 0;animation:dgPant 1.7s ease-in-out infinite}
+@keyframes dgPant{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(1.3px) scaleY(1.07)}}
+#hud .dog-art.attack .dg-brows{transform:translateY(1px)}
+#hud .dog-art.low{box-shadow:inset 0 0 0 2px rgba(255,90,95,.55),0 4px 14px rgba(0,0,0,.28)}
+#hud .dog-art.low .dg-tongue{animation-duration:1.05s}
+#hud .dog-art.dead{filter:grayscale(.7) brightness(.75)}
+#hud .dog-art.dead .dg-eyes,#hud .dog-art.dead .dg-brows,#hud .dog-art.dead .dg-tongue{display:none}
+#hud .dog-art.dead .dg-xeyes{display:block}
+/* Panel del jugador justo encima de la barra de objetos */
+#playerHud{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 100px);transform:translateX(-50%);z-index:5;width:min(540px,calc(100vw - 24px));display:flex;flex-direction:column;gap:4px;padding:7px 10px;border-radius:15px;background:var(--card);backdrop-filter:blur(7px);box-shadow:0 10px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.05);color:var(--ink);box-sizing:border-box}
+#playerHud .ph-top{display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 12px),transparent)}
+#playerHud .ph-top::-webkit-scrollbar{display:none}
+#playerHud .ph-top>*{flex:0 0 auto}
+#playerHud #powchip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:rgba(255,176,104,.14);border:1px solid rgba(255,176,104,.3);color:var(--hu);font-size:11.5px;font-weight:800;line-height:1;white-space:nowrap}
+#playerHud #powchip em{font-style:normal;font-size:13px;font-weight:900;color:var(--ink)}
+#playerHud #powchip .ui-ico{width:12px;height:12px}
+#playerHud #moodles{display:flex;flex-wrap:nowrap;gap:4px}
+#playerHud #moodles:empty{display:none}
+#playerHud #moodles .mood{font-size:9.5px;padding:3px 6px}
+#playerHud #goalrow{padding:4px 8px;border-radius:8px;font-size:11px;gap:5px}
+#playerHud #goalrow .ui-ico{width:11px;height:11px}
+#playerHud .chips{display:flex;flex-wrap:nowrap;gap:4px 9px;font-size:11.5px}
+#playerHud .chips .ui-ico{width:11px;height:11px;margin-right:2px}
+#playerHud #pros{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+#playerHud #pros:empty{display:none}
+#playerHud #pros::-webkit-scrollbar{display:none}
+#playerHud #pros .row{flex:0 0 110px;margin:0!important;font-size:10.5px;gap:4px}
+#playerHud #pros .chips{font-size:9.5px;margin:0!important;gap:2px}
+#playerHud .ph-bars{display:flex;align-items:center;gap:9px;min-width:0}
+#playerHud .ph-bars .row{flex:1;min-width:0;gap:6px;font-size:12.5px}
+#playerHud .ph-bars .bar{height:11px}
+#playerHud .ph-bars .row .ui-ico{width:14px;height:14px}
+#playerHud #helpBtn{width:32px;height:32px;border-radius:10px;font-size:17px;flex:0 0 auto}
+body.menu-open #playerHud,body.sailing #playerHud{display:none!important}
+body.cinematic #playerHud,body.escaping #playerHud,body.dying #playerHud{opacity:0!important;pointer-events:none!important;transition:opacity .4s ease}
+@media(max-width:1324px){#playerHud{width:min(520px,calc(100vw - 568px))}}
+@media(max-width:1024px){
+ #hud{width:min(276px,calc(100vw - 84px));padding:8px}
+ #hud .dog-art{width:64px;height:64px;border-radius:12px}
+ #hud .dog-side{gap:4px}
+ #hud #dogchips{font-size:10.5px;gap:4px}
+ #hud #dogFeed{min-height:28px;padding:3px 6px}
+ #playerHud{left:6px;right:70px;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);transform:none;width:auto;padding:6px 8px;border-radius:13px}
+ #playerHud .ph-top{gap:5px}
+ #playerHud .ph-bars .row{font-size:11.5px}
+ #playerHud .ph-bars .bar{height:10px}
+ #playerHud #helpBtn{width:30px;height:30px;font-size:16px}
+ #console{bottom:calc(env(safe-area-inset-bottom,0px) + 170px)}
+ #chat{bottom:calc(env(safe-area-inset-bottom,0px) + 240px)}
+ #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 236px)}
+}
+@media(max-width:430px){
+ #hud{width:min(250px,calc(100vw - 80px))}
+ #playerHud #powchip{font-size:10.5px;padding:3px 7px}
+ #playerHud .chips{font-size:10.5px}
+ #playerHud #goalrow{font-size:10px;padding:3px 7px}
+}
+@media(max-width:1024px) and (max-height:520px){
+ #hud{top:calc(env(safe-area-inset-top,0px) + 72px);width:min(250px,calc(100vw - 70px));padding:6px 7px}
+ #hud .dog-art{width:52px;height:52px;border-radius:10px}
+ #hud .dog-title{font-size:8.5px}
+ #hud .dog-side{gap:3px}
+ #hud .dog-side .row{font-size:10.5px;gap:4px}
+ #hud .dog-side .bar{height:8px}
+ #hud #dogchips{font-size:9.5px;gap:3px}
+ #hud #dogFeed{min-height:24px;padding:2px 5px}
+ #playerHud{bottom:calc(env(safe-area-inset-bottom,0px) + 62px);right:52px;padding:4px 7px;gap:3px}
+ #playerHud .ph-top{display:none}
+ #playerHud #pros{display:none}
+ #playerHud .ph-bars .row{font-size:10px;gap:4px}
+ #playerHud .ph-bars .bar{height:8px}
+ #playerHud #helpBtn{width:26px;height:26px;font-size:14px;border-radius:8px}
+ #console{bottom:calc(env(safe-area-inset-bottom,0px) + 100px)}
+}
 </style></head><body>
 <div id="app"></div>
 <svg id="uiSprite" aria-hidden="true" focusable="false">
@@ -2204,15 +2299,55 @@ body.menu-open #miniMap,body.phone-open #miniMap,body.cinematic #miniMap,body.es
  <span id="miniZoomTag" aria-hidden="true">×1.0</span>
 </div>
 <div id="hud">
- <div class="hud-head"><span id="powchip" title="Cada 5, 10 y 15 min ganas +25 de vida máxima"><svg class="ui-ico" aria-hidden="true"><use href="#ic-star"></use></svg>Nv. <em id="pow">1</em></span><button id="helpBtn" type="button" aria-label="Cómo jugar" aria-controls="help" aria-expanded="false">?</button></div>
- <div class="row"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-heart"></use></svg></span><i class="bar"><b id="hp"></b></i></div>
- <div class="row"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-meat"></use></svg></span><i class="bar"><b id="hu"></b></i></div>
- <div class="row" id="dogrow"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-paw"></use></svg></span><i class="bar"><b id="doghp"></b></i></div>
- <div id="dogchips"><button id="dogOrder" type="button" data-order="attack" title="Orden del perro · Ataca · pulsa para cambiar"><span id="dogstate"><svg class="ui-ico" aria-hidden="true"><use href="#ic-sword"></use></svg>Ataca</span><span class="dogcyc" aria-hidden="true">›</span></button><span><svg class="ui-ico"><use href="#ic-meat"></use></svg><em id="doghu">100</em></span><button id="dogFeed" type="button" title="Dar de comer al perro"><svg class="ui-ico" aria-hidden="true"><use href="#ic-bone"></use></svg></button></div>
- <div id="moodles" aria-live="polite"></div>
+ <div class="dog-card">
+  <div class="dog-art" id="dogArt" aria-hidden="true">
+   <svg viewBox="0 0 120 120">
+    <defs>
+     <radialGradient id="dgBg" cx="50%" cy="32%" r="78%"><stop offset="0" stop-color="#345358"/><stop offset="1" stop-color="#132228"/></radialGradient>
+     <radialGradient id="dgFur" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#d29a64"/><stop offset=".55" stop-color="#a07048"/><stop offset="1" stop-color="#6a4227"/></radialGradient>
+     <linearGradient id="dgEar" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#7d5132"/><stop offset="1" stop-color="#3c2718"/></linearGradient>
+     <radialGradient id="dgMuzzle" cx="45%" cy="32%" r="78%"><stop offset="0" stop-color="#f7ead0"/><stop offset="1" stop-color="#d8bd93"/></radialGradient>
+    </defs>
+    <rect width="120" height="120" fill="url(#dgBg)"/>
+    <circle cx="60" cy="66" r="45" fill="rgba(0,0,0,.2)"/>
+    <g class="dg-ear dg-ear-l"><ellipse cx="31" cy="46" rx="13" ry="23" fill="url(#dgEar)" transform="rotate(-16 31 46)"/></g>
+    <g class="dg-ear dg-ear-r"><ellipse cx="89" cy="46" rx="13" ry="23" fill="url(#dgEar)" transform="rotate(16 89 46)"/></g>
+    <ellipse cx="60" cy="62" rx="36" ry="34" fill="url(#dgFur)" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/>
+    <ellipse cx="49" cy="44" rx="17" ry="10" fill="rgba(255,255,255,.12)"/>
+    <g class="dg-brows" stroke="#4a2f1d" stroke-width="2.6" stroke-linecap="round"><path d="M40 50 q6 -4 12 -1"/><path d="M80 50 q-6 -4 -12 -1"/></g>
+    <g class="dg-eyes" fill="#22170f"><ellipse cx="47" cy="60" rx="5" ry="6"/><ellipse cx="73" cy="60" rx="5" ry="6"/><circle cx="48.7" cy="58" r="1.7" fill="#fff" opacity=".85"/><circle cx="74.7" cy="58" r="1.7" fill="#fff" opacity=".85"/></g>
+    <g class="dg-xeyes" stroke="#22170f" stroke-width="2.6" stroke-linecap="round"><path d="M43 56 l8 8 M51 56 l-8 8"/><path d="M69 56 l8 8 M77 56 l-8 8"/></g>
+    <ellipse cx="60" cy="77" rx="22" ry="17" fill="url(#dgMuzzle)"/>
+    <path d="M51 71 q9 -4 18 0 q4 2 2 6 q-4 5 -11 5 q-7 0 -11 -5 q-2 -4 2 -6z" fill="#2a1c13"/>
+    <ellipse cx="57" cy="73" rx="3" ry="2" fill="rgba(255,255,255,.22)"/>
+    <path d="M60 80 v4" stroke="#5a3a26" stroke-width="2" stroke-linecap="round"/>
+    <path d="M60 84 q-6 6 -12 1 M60 84 q6 6 12 1" fill="none" stroke="#5a3a26" stroke-width="2" stroke-linecap="round"/>
+    <g class="dg-tongue"><path d="M55 87 q5 -2 10 0 q1 9 -5 11 q-6 -2 -5 -11z" fill="#e2727e"/></g>
+    <path d="M29 95 q31 15 62 0 l-1 8 q-30 14 -60 0z" fill="#1f9e6e"/>
+    <circle cx="60" cy="103" r="6" fill="#FFB068" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>
+    <circle cx="60" cy="103" r="2" fill="#8a4a10"/>
+   </svg>
+  </div>
+  <div class="dog-side">
+   <b class="dog-title">Perro</b>
+   <div class="row" id="dogrow"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-paw"></use></svg></span><i class="bar"><b id="doghp"></b></i></div>
+   <div id="dogchips"><button id="dogOrder" type="button" data-order="attack" title="Orden del perro · Ataca · pulsa para cambiar"><span id="dogstate"><svg class="ui-ico" aria-hidden="true"><use href="#ic-sword"></use></svg>Ataca</span><span class="dogcyc" aria-hidden="true">›</span></button><span><svg class="ui-ico"><use href="#ic-meat"></use></svg><em id="doghu">100</em></span><button id="dogFeed" type="button" title="Dar de comer al perro"><svg class="ui-ico" aria-hidden="true"><use href="#ic-bone"></use></svg></button></div>
+  </div>
+ </div>
+</div>
+<div id="playerHud">
+ <div class="ph-top">
+  <span id="powchip" title="Cada 5, 10 y 15 min ganas +25 de vida máxima"><svg class="ui-ico" aria-hidden="true"><use href="#ic-star"></use></svg>Nv. <em id="pow">1</em></span>
+  <div id="moodles" aria-live="polite"></div>
+  <div id="goalrow"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-target"></use></svg></span><b id="goal">Mundo 1/5</b></div>
+  <div class="chips"><span id="wavechip" title="Oleada actual y próxima"><svg class="ui-ico" aria-hidden="true"><use href="#ic-wave"></use></svg><em id="wave">0</em></span><span id="zchip" title="La horda crece según tu rendimiento"><svg class="ui-ico" aria-hidden="true"><use href="#ic-zombie"></use></svg><em id="zcount">0</em>/<em id="zcap">28</em></span><span id="spdchip" style="display:none" title="Velocidad extra por haber comido"><svg class="ui-ico" aria-hidden="true"><use href="#ic-bolt"></use></svg><em id="spd">0</em></span><span id="modchip" style="display:none" title="Modificadores activos · el récord se multiplica"><svg class="ui-ico" aria-hidden="true"><use href="#ic-flask"></use></svg><em id="modMultChip">×1.00</em></span><span id="vischip" style="display:none" title="Sigilo: te mueves más lento y haces mucho menos ruido"><svg class="ui-ico" aria-hidden="true"><use href="#ic-sneak"></use></svg>Sigilo</span><span id="hchip" style="display:none" title="Salud de la casa · los zombis la golpean"><svg class="ui-ico" aria-hidden="true"><use href="#ic-house"></use></svg><em id="hhp">0</em></span><span id="woundchip" style="display:none" title="Heridas abiertas: sangras y puedes infectarte. Pulsa K para vendar"><svg class="ui-ico" aria-hidden="true"><use href="#ic-blood"></use></svg><em id="woundN">0</em></span><span id="infectchip" style="display:none" title="Infección: fiebre, más hambre y daño lento"><svg class="ui-ico" aria-hidden="true"><use href="#ic-fever"></use></svg><em id="infectPct">0</em>%</span><span id="specchip" style="display:none" title="Espectando · Q/E cambia de compañero · arrastra para mirar"><svg class="ui-ico" aria-hidden="true"><use href="#ic-eye"></use></svg><em id="specName">—</em> <b id="specInfo"></b></span><span id="hordeChip" style="display:none" title="Fase de La Horda"><svg class="ui-ico" aria-hidden="true"><use href="#ic-fire"></use></svg><em id="hordePhaseN">1</em>/3</span></div>
+ </div>
  <div id="pros"></div>
- <div id="goalrow"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-target"></use></svg></span><b id="goal">Mundo 1/5</b></div>
- <div class="chips"><span id="wavechip" title="Oleada actual y próxima"><svg class="ui-ico" aria-hidden="true"><use href="#ic-wave"></use></svg><em id="wave">0</em></span><span id="zchip" title="La horda crece según tu rendimiento"><svg class="ui-ico" aria-hidden="true"><use href="#ic-zombie"></use></svg><em id="zcount">0</em>/<em id="zcap">28</em></span><span id="spdchip" style="display:none" title="Velocidad extra por haber comido"><svg class="ui-ico" aria-hidden="true"><use href="#ic-bolt"></use></svg><em id="spd">0</em></span><span id="modchip" style="display:none" title="Modificadores activos · el récord se multiplica"><svg class="ui-ico" aria-hidden="true"><use href="#ic-flask"></use></svg><em id="modMultChip">×1.00</em></span><span id="vischip" style="display:none" title="Sigilo: te mueves más lento y haces mucho menos ruido"><svg class="ui-ico" aria-hidden="true"><use href="#ic-sneak"></use></svg>Sigilo</span><span id="hchip" style="display:none" title="Salud de la casa · los zombis la golpean"><svg class="ui-ico" aria-hidden="true"><use href="#ic-house"></use></svg><em id="hhp">0</em></span><span id="woundchip" style="display:none" title="Heridas abiertas: sangras y puedes infectarte. Pulsa K para vendar"><svg class="ui-ico" aria-hidden="true"><use href="#ic-blood"></use></svg><em id="woundN">0</em></span><span id="infectchip" style="display:none" title="Infección: fiebre, más hambre y daño lento"><svg class="ui-ico" aria-hidden="true"><use href="#ic-fever"></use></svg><em id="infectPct">0</em>%</span><span id="specchip" style="display:none" title="Espectando · Q/E cambia de compañero · arrastra para mirar"><svg class="ui-ico" aria-hidden="true"><use href="#ic-eye"></use></svg><em id="specName">—</em> <b id="specInfo"></b></span><span id="hordeChip" style="display:none" title="Fase de La Horda"><svg class="ui-ico" aria-hidden="true"><use href="#ic-fire"></use></svg><em id="hordePhaseN">1</em>/3</span></div>
+ <div class="ph-bars">
+  <div class="row"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-heart"></use></svg></span><i class="bar"><b id="hp"></b></i></div>
+  <div class="row"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-meat"></use></svg></span><i class="bar"><b id="hu"></b></i></div>
+  <button id="helpBtn" type="button" aria-label="Cómo jugar" aria-controls="help" aria-expanded="false">?</button>
+ </div>
 </div>
 <div id="clock" role="status" aria-live="off" aria-hidden="true" title="Cada 5 min cierra la vela del mercado. Si sube: +20 de madera y +1 de comida. Si baja: +1 granada y +1 molotov. Abre el móvil (J) para ver el gráfico.">
  <div class="clock-top"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-chart"></use></svg>Mercado</span><span class="clock-led" aria-hidden="true"></span></div>
@@ -14773,6 +14908,12 @@ function updateDogHud(){
  const hp=$('doghp'),hu=$('doghu'),st=$('dogstate'),btn=$('dogFeed'),ob=$('dogOrder');
  if(hp)hp.style.width=Math.max(0,dog.hp)/Math.max(1,dog.maxhp)*100+'%';
  const drow=$('dogrow');if(drow)drow.classList.toggle('low',!dog.dead&&dog.hp<=dog.maxhp*.32);
+ const dart=$('dogArt');
+ if(dart){
+  dart.classList.toggle('low',!dog.dead&&dog.hp<=dog.maxhp*.32);
+  dart.classList.toggle('dead',!!dog.dead);
+  dart.classList.toggle('attack',!dog.dead&&dog.state==='attack');
+ }
  if(hu)hu.textContent=String(Math.round(dog.hunger));
  const o=DOG_ORDERS.find(q=>q.id===dogOrder)||DOG_ORDERS[0];
  if(st){
@@ -15007,6 +15148,7 @@ function updateDog(dt){
  // Si se queda atascado lejos del dueño, reaparece a su lado.
  if(ownerDist>9&&!target){d.stuck+=dt;if(d.stuck>2.5){const cell=nearestFreeCell(ci(owner.x,owner.z));if(cell>=0&&g[cell]!==3){const c=ctr(cell);d.x=c[0];d.z=c[1]}d.stuck=0}}else d.stuck=0;
  if(d.hp<=0){d.hp=0;d.dead=1;d.deadT=0;d.state='dead';d.moving=false;d.lunge=0;d.attackLock=0;if(d.carry){d.carry=0;if(d.mouth)d.mouth.visible=false;dropFood(d.x,d.z)};sfx('dogdie');burst(d.x,hAt(d.x,d.z)+.5,d.z,P.blood,16,2.4,.6,.08,10);netToast(d.hunger<=0?'🐕 El perro se ha debilitado por el hambre':'🐕 El perro ha caído defendiéndote',4500);hud()}
+ updateDogHud();
  updateDogVisual(dt);
 }
 function updateGuestDog(dt){
@@ -15018,6 +15160,7 @@ function updateGuestDog(dt){
   if(d.moving)d.mesh.rotation.y=Math.atan2(dx,dz);
   d.gait+=dt*(d.moving?10:0);
  }
+ updateDogHud();
  updateDogVisual(dt);
 }
 // --- casa refugio ---
@@ -18587,7 +18730,7 @@ function updatePerf(raw){
  if(perfTime<.5)return;
  if(!perfEl){
   perfEl=document.createElement('div');perfEl.id='fpsHud';perfEl.setAttribute('aria-hidden','true');
-  const head=document.querySelector('#hud .hud-head'),pw=document.getElementById('powchip');
+  const head=document.querySelector('#playerHud .ph-top'),pw=document.getElementById('powchip');
   if(PERF_MODE||!head||!pw){perfEl.classList.add('perf-wide');document.body.appendChild(perfEl)}
   else head.insertBefore(perfEl,pw.nextSibling);
  }
