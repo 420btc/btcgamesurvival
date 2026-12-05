@@ -221,6 +221,11 @@ body.view-mode canvas{cursor:grab}
 #hotbar .hb-slot.sel .key,#hotbar .hb-slot.on .key{color:rgba(36,23,0,.55)}
 #hotbar .hb-slot:disabled{opacity:.42;cursor:default}
 #hotbar .hb-slot.poor em{background:rgba(229,72,77,.2);color:#e5484d}
+#hotbar .hb-slot.cooling em{background:rgba(255,159,122,.22);color:#ff9f7a}
+#hotbar .hb-slot.full em{background:rgba(94,234,212,.18);color:#5eead4}
+#hotbar #trapBtn em,#hotbar #barrBtn em,#hotbar #turretBtn em{bottom:6px}
+#hotbar #trapBtn::after,#hotbar #barrBtn::after,#hotbar #turretBtn::after{content:'';position:absolute;left:5px;right:5px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#5eead4 var(--cd,100%),rgba(128,128,128,.18) 0);pointer-events:none}
+#hotbar #trapBtn.cooling::after,#hotbar #barrBtn.cooling::after,#hotbar #turretBtn.cooling::after{background:linear-gradient(90deg,#ff9f7a var(--cd,0%),rgba(128,128,128,.18) 0)}
 html[data-contrast="high"] #hotbar .hb-slot{border:1px solid rgba(128,128,128,.75)}
 @media (max-width:1100px){#hotbar .hb-slot{width:46px;height:56px}#hotbar .hb-slot .ico{font-size:18px}}
 @media (max-width:1000px){#hotbar{left:calc(50% + 60px);bottom:calc(env(safe-area-inset-bottom,0px) + 64px)}}
@@ -810,7 +815,7 @@ html[data-motion="reduced"] #cine{display:none!important}
    <div id="cloudMission" class="cloud-mission" hidden><span>🎯 Próxima meta</span><b id="cloudMissionText">—</b></div>
    <p id="cloudPErr" class="cloud-err" role="alert"></p>
    <div id="cloudSaves" class="cloud-saves"></div>
-   <p class="cloud-hint">Máximo 6 partidas. Guardar con un nombre existente lo sobrescribe.</p>
+   <p class="cloud-hint">Máximo 10 partidas. Se guardan comprimidas con copia de seguridad; reutilizar un nombre la sobrescribe.</p>
   </div>
  </div>
 </div>
@@ -968,7 +973,7 @@ html[data-motion="reduced"] #cine{display:none!important}
 <div id="ctrlBinds"></div>
 <div class="group-title">Audio</div>
 <div class="row"><span>Volumen general</span><input id="auMaster" class="vol" type="range" min="0" max="100" step="1" value="80" aria-label="Volumen general"></div>
-<div class="row"><span>Música y ambiente</span><input id="auMusic" class="vol" type="range" min="0" max="100" step="1" value="45" aria-label="Música y ambiente"></div>
+<div class="row"><span>Música</span><input id="auMusic" class="vol" type="range" min="0" max="100" step="1" value="45" aria-label="Música"></div>
 <div class="row"><span>Efectos</span><input id="auSfx" class="vol" type="range" min="0" max="100" step="1" value="70" aria-label="Efectos de sonido"></div>
 <div class="row"><span>Silenciar todo</span><button type="button" id="auMute" class="bind">No</button></div>
 <div class="group-title">Tutorial</div>
@@ -5197,7 +5202,7 @@ let mods=(STORE.prefs.mods&&typeof STORE.prefs.mods==='object')?STORE.prefs.mods
 const $=id=>document.getElementById(id);
 const D=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
 // --- audio procedural: ambiente, música y efectos con WebAudio (sin assets externos) ---
-const AU={ctx:null,ready:false,muted:false,masterV:.8,musicV:.45,sfxV:.7,master:null,music:null,sfx:null,wind:null,pad:null,lfo:null,nextT:0,last:{}};
+const AU={ctx:null,ready:false,muted:false,masterV:.8,musicV:.45,sfxV:.7,master:null,music:null,sfx:null,pad:null,nextT:0,last:{}};
 {const s=STORE.prefs.audio;if(s&&typeof s==='object'){AU.muted=!!s.m;if(isFinite(+s.v))AU.masterV=Math.min(1,Math.max(0,+s.v));if(isFinite(+s.mu))AU.musicV=Math.min(1,Math.max(0,+s.mu));if(isFinite(+s.fx))AU.sfxV=Math.min(1,Math.max(0,+s.fx))}}
 function auSave(){STORE.savePrefs({audio:{m:AU.muted,v:AU.masterV,mu:AU.musicV,fx:AU.sfxV}})}
 function auApply(){
@@ -5278,16 +5283,8 @@ function sfx(name){
  try{f()}catch(e){}
 }
 function auStart(){
- const c=AU.ctx;if(AU.wind)return;
- const n=Math.floor(c.sampleRate*2.5),b=c.createBuffer(1,n,c.sampleRate),ch=b.getChannelData(0);
- let v=0;for(let i=0;i<n;i++){v=(v+.02*(Math.random()*2-1))/1.02;ch[i]=v*2.6}
- const src=c.createBufferSource();src.buffer=b;src.loop=true;
- const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=380;bp.Q.value=.5;
- const g=c.createGain();g.gain.value=.07;
- src.connect(bp);bp.connect(g);g.connect(AU.music);src.start();
- const lfo=c.createOscillator(),lg=c.createGain();
- lfo.frequency.value=.05;lg.gain.value=90;lfo.connect(lg);lg.connect(bp.frequency);lfo.start();
- AU.wind={src,g,bp};AU.lfo=lfo;
+ if(AU.pad)return;
+ const c=AU.ctx;
  const padG=c.createGain();padG.gain.value=.05;padG.connect(AU.music);
  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;lp.connect(padG);
  AU.pad=[110,164.81,220].map(f=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;const og=c.createGain();og.gain.value=.34;o.connect(og);og.connect(lp);o.start();return o});
@@ -6176,7 +6173,7 @@ const cfWood=new THREE.MeshLambertMaterial({color:0x6b4528});
 const cfEmber=new THREE.MeshBasicMaterial({color:0xff7a2f});
 const cfFlameA=new THREE.MeshBasicMaterial({color:0xff9a3c,transparent:true,opacity:.9,depthWrite:false});
 const cfFlameB=new THREE.MeshBasicMaterial({color:0xffd166,transparent:true,opacity:.85,depthWrite:false});
-function makeCampfire(x,z){
+function makeCampfire(x,z,quiet){
  const gr=new THREE.Group();gr.position.set(x,hAt(x,z),z);
  for(let i=0;i<9;i++){
   const a=i/9*Math.PI*2,st=new THREE.Mesh(bx,cfStone);
@@ -6194,8 +6191,108 @@ function makeCampfire(x,z){
   gr.add(f);flames.push(f);
  }
  const light=new THREE.PointLight(0xff9a3c,1.25,6,1.7);light.position.y=.9;gr.add(light);
+ const spawnT=quiet?1:0;
+ if(!quiet)gr.scale.setScalar(.01);
  campfireGroup.add(gr);
- campfires.push({x,z,group:gr,flames,light,phase:Math.random()*6,emberT:Math.random()*.2,smokeT:.6+Math.random()});
+ campfires.push({x,z,group:gr,flames,light,phase:Math.random()*6,emberT:Math.random()*.2,smokeT:.6+Math.random(),spawnT});
+}
+function campfireState(){return campfires.map(c=>[+c.x.toFixed(2),+c.z.toFixed(2)])}
+function applyCampfireState(list){
+ if(!Array.isArray(list))return;
+ const keep=[];
+ for(const c of list){
+  if(!c||!isFinite(c[0])||!isFinite(c[1]))continue;
+  keep.push(c);
+  if(!nearCampfire(+c[0],+c[1],.9))makeCampfire(+c[0],+c[1],1);
+ }
+ for(const cf of campfires.slice()){
+  if(!keep.some(c=>Math.hypot(cf.x-c[0],cf.z-c[1])<1.1)){
+   campfireGroup.remove(cf.group);
+   campfires.splice(campfires.indexOf(cf),1);
+  }
+ }
+}
+// Colocación manual de la hoguera: fantasma sobre el terreno y confirmación con clic.
+let campfireMode=false,campfireGhost=null;
+const cfGhostOK=new THREE.MeshBasicMaterial({color:0x5eead4,transparent:true,opacity:.55,depthWrite:false,side:THREE.DoubleSide});
+const cfGhostBad=new THREE.MeshBasicMaterial({color:0xe5484d,transparent:true,opacity:.55,depthWrite:false,side:THREE.DoubleSide});
+function campfireSpotValid(x,z){
+ if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+ const lim=N*K/2-1.2;
+ if(Math.abs(x)>lim||Math.abs(z)>lim||seaAt(x,z))return false;
+ const sx=hAt(x+.45,z)-hAt(x-.45,z),sz=hAt(x,z+.45)-hAt(x,z-.45);
+ if(Math.hypot(sx,sz)/.9>.5)return false;
+ if(g[ci(x,z)]!==0||inHouseZone(x,z))return false;
+ if(nearCampfire(x,z,1.8)||trapAt(x,z,1.1)||barricadeAt(x,z,1.2)||turretAt(x,z,1.2))return false;
+ if(pois.some(p=>Math.hypot(p.x-x,p.z-z)<2))return false;
+ if(house&&Math.abs(house.x-x)<HOUSE_HALF+1.1&&Math.abs(house.z-z)<HOUSE_HALF+1.1)return false;
+ return true;
+}
+function mkCampfireGhost(){
+ const gr=new THREE.Group();
+ const ring=new THREE.Mesh(new THREE.RingGeometry(.55,.68,32),cfGhostOK);
+ ring.rotation.x=-Math.PI/2;ring.position.y=.05;gr.add(ring);
+ const cone=new THREE.Mesh(new THREE.ConeGeometry(.24,.55,10),cfFlameA.clone());
+ cone.material=new THREE.MeshBasicMaterial({color:0xffb347,transparent:true,opacity:.5,depthWrite:false});
+ cone.position.y=.34;gr.add(cone);
+ gr.userData.ring=ring;gr.visible=false;Sg.add(gr);
+ return gr;
+}
+function showCampfireGhost(x,z){
+ if(!campfireMode)return;
+ if(!campfireGhost)campfireGhost=mkCampfireGhost();
+ const ok=campfireSpotValid(x,z);
+ campfireGhost.visible=true;
+ campfireGhost.position.set(x,hAt(x,z)+.02,z);
+ campfireGhost.userData.ring.material=ok?cfGhostOK:cfGhostBad;
+}
+function hideCampfireGhost(){
+ if(campfireGhost)campfireGhost.visible=false;
+}
+function cancelCampfirePlace(){
+ campfireMode=false;hideCampfireGhost();
+ const b=$('campfireBtn');if(b)b.classList.remove('on');
+}
+function toggleCampfireMode(){
+ if(over||paused||upgrading()||escaping||traveling||cine)return;
+ if(campfireMode){cancelCampfirePlace();netToast('🔥 Colocación de hoguera cancelada',1600);return}
+ if(campfires.length>=CAMPFIRE_MAX){netToast('🔥 Máximo de hogueras · '+CAMPFIRE_MAX,3000);return}
+ if(wood<CAMPFIRE_COST){netToast('🔥 Necesitas '+CAMPFIRE_COST+' 🪵 para la hoguera (tienes '+wood+')',3400);return}
+ campfireMode=true;
+ const b=$('campfireBtn');if(b)b.classList.add('on');
+ const lb=localBoy();
+ if(lb&&isFinite(lb.x))showCampfireGhost(lb.x+1.2,lb.z);
+ netToast('🔥 Elige el sitio: mueve el cursor y haz clic · Esc para cancelar',4200);
+}
+function placeCampfireAt(x,z,p=b){
+ if(over||paused||!p||p.dead)return false;
+ if(campfires.length>=CAMPFIRE_MAX){if(p===localBoy())netToast('🔥 Máximo de hogueras · '+CAMPFIRE_MAX,3000);return false}
+ if(wood<CAMPFIRE_COST){if(p===localBoy())netToast('🔥 Necesitas '+CAMPFIRE_COST+' 🪵 para la hoguera (tienes '+wood+')',3400);return false}
+ if(!campfireSpotValid(x,z)){if(p===localBoy())netToast('🔥 Busca un sitio llano y libre para la hoguera',3000);return false}
+ wood-=CAMPFIRE_COST;
+ makeCampfire(x,z);
+ burst(x,hAt(x,z)+.5,z,0xffb347,14,2.4,.7,.09,8);
+ sfx('build');makeNoise(p.x,p.z,4);hud();
+ if(p===localBoy()){
+  netToast('🔥 Hoguera construida · -'+CAMPFIRE_COST+' 🪵',2800);
+  firstPlaceCine('campfire',x,z,'🔥 Hoguera','Ilumina la noche y calma al perro. Máximo '+CAMPFIRE_MAX+'.');
+  cancelCampfirePlace();
+ }
+ return true;
+}
+// Cinemática corta la primera vez que colocas cada tipo de objeto.
+let placeSeen=(STORE.prefs.seen&&typeof STORE.prefs.seen==='object')?STORE.prefs.seen:{};
+let placeCinePending='';
+function firstPlaceCine(key,x,z,title,sub){
+ if(placeSeen[key]||PREFS.motion)return;
+ placeSeen[key]=1;STORE.savePrefs({seen:placeSeen});
+ placeCinePending=key;
+ setTimeout(()=>{
+  if(placeCinePending!==key)return;
+  placeCinePending='';
+  if(cine||over||paused||upgradeOpen||escaping||traveling||online())return;
+  startCine('first',{x,z,fromZoom:1.04,zoom:1.5,dur:2.6,orbit:.22,title,sub});
+ },520);
 }
 function clearCampfires(){for(const cf of campfires)campfireGroup.remove(cf.group);campfires.length=0}
 // --- Puntos de interés con botín (Fase 3) ---
@@ -6285,32 +6382,7 @@ function applyPois(list){
  }
  for(const p of pois.slice())if(!seen.has(p.id))removePoi(p);
 }
-function buildCampfire(){
- if(over||paused||upgrading()||escaping||traveling||cine||isGuest())return;
- if(campfires.length>=CAMPFIRE_MAX){netToast('🔥 Máximo de hogueras · '+CAMPFIRE_MAX,3000);return}
- if(wood<CAMPFIRE_COST){netToast('🔥 Necesitas '+CAMPFIRE_COST+' 🪵 para la hoguera (tienes '+wood+')',3400);return}
- const b=localBoy();if(!b||b.dead||!b.active)return;
- const tries=[[1.1,0],[0,1.1],[-1.1,0],[0,-1.1],[1,1],[-1,1],[1,-1],[-1,-1],[0,0]];
- const lim=N*K/2-1.2;
- let spot=null;
- for(const off of tries){
-  const x=b.x+off[0],z=b.z+off[1];
-  if(Math.abs(x)>lim||Math.abs(z)>lim||seaAt(x,z))continue;
-  // Cualquier zona llana sirve, también en cuevas y mesetas.
-  const sx=hAt(x+.45,z)-hAt(x-.45,z),sz=hAt(x,z+.45)-hAt(x,z-.45);
-  if(Math.hypot(sx,sz)/.9>.5)continue;
-  if(g[ci(x,z)]!==0||inHouseZone(x,z))continue;
-  if(nearCampfire(x,z,1.8)||trapAt(x,z,1.1)||barricadeAt(x,z,1.2)||turretAt(x,z,1.2))continue;
-  if(pois.some(p=>Math.hypot(p.x-x,p.z-z)<2))continue;
-  spot=[x,z];break;
- }
- if(!spot){netToast('🔥 Busca un sitio llano y libre para la hoguera',3400);return}
- wood-=CAMPFIRE_COST;
- makeCampfire(spot[0],spot[1]);
- burst(spot[0],hAt(spot[0],spot[1])+.5,spot[1],0xffb347,14,2.4,.7,.09,8);
- sfx('build');hud();
- netToast('🔥 Hoguera construida · -'+CAMPFIRE_COST+' 🪵',2800);
-}
+function buildCampfire(){toggleCampfireMode()}
 function nearCampfire(x,z,r){for(const c of campfires)if(Math.hypot(c.x-x,c.z-z)<r)return true;return false}
 function updateCampfires(dt){
  const lb=localBoy();
@@ -6321,6 +6393,7 @@ function updateCampfires(dt){
   if(near){fireSndT=.4+Math.random()*.9;sfx('fire')}else fireSndT=.8;
  }
  for(const cf of campfires){
+  if(cf.spawnT<1){cf.spawnT=Math.min(1,(cf.spawnT||0)+dt*3);const e=1-Math.pow(1-cf.spawnT,3);cf.group.scale.setScalar(.01+e*.99)}
   const f=.72+.18*Math.sin(T*13+cf.phase)+.1*Math.sin(T*29+cf.phase*2);
   cf.light.intensity=1.25*Math.max(.45,f);
   for(let i=0;i<cf.flames.length;i++){
@@ -6418,6 +6491,7 @@ function mkCrystalCluster(seed){
  }
  return g2;
 }
+function clearCrystals(){while(Cg.children.length)Cg.remove(Cg.children[0])}
 function spawnCrystals(){
  if(world<3)return;
  let placed=0;
@@ -6425,7 +6499,9 @@ function spawnCrystals(){
   const x=(Math.random()*2-1)*(N*K/2-3),z=(Math.random()*2-1)*(N*K/2-3);
   if(!flatAt(x,z)||seaAt(x,z))continue;
   const c=ci(x,z);if(g[c])continue;
-  const grp=mkCrystalCluster((Math.random()*2147483646)|0);
+  const seed=(Math.random()*2147483646)|0;
+  const grp=mkCrystalCluster(seed);
+  grp.userData.seed=seed;
   grp.position.set(x,hAt(x,z),z);Cg.add(grp);placed++;
  }
 }
@@ -7333,8 +7409,29 @@ let house=null,houseG=null,houseUpper=null,houseMats=[],houseStage2=null,houseUs
 let g,whp,wmat,objs,zs,fs,sk,wood,food,sticks,kills,T,over=true,paused=false,trT,nt,flow,flow2,flow3,flow4,ft,pops,drag,hT,fl,cfg,lv=1,mode=0,cdT=0,weapon=0,ammo=24,uid=1,dynCap=28,perf=0,dynT=0,lastDmgT=0,runBest0=0;
 let shells=6,nades=2,traps=[],nadesFlying=[],trapMode=false,upgradeOpen=false,upgPending=0,infinite=0,dmgMul=1;
 let rifleAmmo=8,molos=1,molosFlying=[],fires=[],barricades=[],turrets=[],barMode=false,turretMode=false,sneak=false;
-const SHOT_RANGE=9.5,SHOT_CONE=Math.PI/7,SHOT_PELLETS=7,NADE_MAX=20,TRAP_COST=6,TRAP_MAX=12,TRAP_CAP=24;
-const RIFLE_MAG=8,RIFLE_RANGE=24,RIFLE_PIERCE=3,MOLO_FIRE_R=2.4,MOLO_FIRE_T=9,BARR_COST=8,BARR_HP=90,BARR_CAP=12,TURRET_COST=10,TURRET_HP=60,TURRET_RANGE=9.5,TURRET_CAP=4;
+const SHOT_RANGE=9.5,SHOT_CONE=Math.PI/7,SHOT_PELLETS=7,NADE_MAX=20,TRAP_COST=6,TRAP_MAX=12,TRAP_CAP=6,TRAP_CD=7;
+const RIFLE_MAG=8,RIFLE_RANGE=24,RIFLE_PIERCE=3,MOLO_FIRE_R=2.4,MOLO_FIRE_T=9,BARR_COST=8,BARR_HP=90,BARR_CAP=4,BARR_CD=12,TURRET_COST=10,TURRET_HP=60,TURRET_RANGE=9.5,TURRET_CAP=2,TURRET_CD=20;
+const DEF_CD={trap:TRAP_CD,barricade:BARR_CD,turret:TURRET_CD};
+let defReady={trap:0,barricade:0,turret:0};
+function defenseCdLeft(kind){return Math.max(0,Math.ceil((defReady[kind]||0)-T))}
+function defenseCount(kind){return kind==='trap'?traps.length:kind==='barricade'?barricades.length:turrets.length}
+function defenseCapOf(kind){return kind==='trap'?TRAP_CAP:kind==='barricade'?BARR_CAP:TURRET_CAP}
+function defenseBlocked(kind,icon,name){
+ const left=defenseCdLeft(kind);
+ if(left>0){netToast(icon+' '+name+' en recarga · '+left+' s',1900);return true}
+ if(defenseCount(kind)>=defenseCapOf(kind)){netToast(icon+' Máximo de '+defenseCapOf(kind)+' '+name.toLowerCase()+'s',2200);return true}
+ return false;
+}
+function defenseSlotUI(id,kind,icon,name,cost){
+ const el=$(id);if(!el)return;
+ const cap=defenseCapOf(kind),n=defenseCount(kind),left=defenseCdLeft(kind);
+ el.classList.toggle('cooling',left>0);
+ el.classList.toggle('full',n>=cap);
+ const em=el.querySelector('em');
+ if(em)em.textContent=left>0?('⏳'+left):(n+'/'+cap);
+ el.style.setProperty('--cd',(left>0?Math.max(0,1-left/DEF_CD[kind]):1)*100+'%');
+ el.title=icon+' '+name+' · '+cost+' 🪵 · '+n+'/'+cap+(left>0?' · recarga '+left+' s':(wood<cost?' · faltan '+(cost-wood)+' 🪵':''));
+}
 let waveN=0,waveT=8,waveLabel='Marea';
 let runMods={},evtT=55,blackoutT=0,merchant=null,evtLast='';
 let world=0,forceWorld=-1,traveling=0,portal=null;
@@ -7369,7 +7466,7 @@ function reset(l){
  layoutSea();resetBoat();markSeaCells();
  g=new Uint8Array(N*N);whp=new Float32Array(N*N);wmat=new Uint8Array(N*N);objs=[];zs=[];fs=[];sk=[];pops=[];clearBushes();
  clearCampfires();
- wood=cfg.w+(parseFloat(new URLSearchParams(location.search).get('wood'))||0);food=1;sticks=6;kills=0;T=0;over=false;paused=false;trT=0;nt=0;drag=null;hT=0;ft=0;fl=1;cdT=0;weapon=0;ammo=24;shells=6;nades=2;rifleAmmo=8;molos=1;uid=1;dynCap=Math.min(cfg.mz,mapSize===2?XL_ZCAP:cfg.mz);perf=0;dynT=0;lastDmgT=0;btcPending=0;btcPendingExtra=0;houseReadyDone=0;runCandles=0;runWon=0;bossSpawned=0;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;tutArmed=true;waveN=0;waveT=8;waveLabel='Marea';zNoises.length=0;clearBubbles();resetHouseVisuals();resetEffects();resetSky();trapMode=false;barMode=false;turretMode=false;sneak=false;upgradeOpen=false;upgPending=0;infinite=0;dmgMul=1;closeUpgrade();clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();removeMerchant();applyFog();evtT=55;blackoutT=0;evtLast='';
+ wood=cfg.w+(parseFloat(new URLSearchParams(location.search).get('wood'))||0);food=1;sticks=6;kills=0;T=0;over=false;paused=false;trT=0;nt=0;drag=null;hT=0;ft=0;fl=1;cdT=0;weapon=0;ammo=24;shells=6;nades=2;rifleAmmo=8;molos=1;uid=1;dynCap=Math.min(cfg.mz,mapSize===2?XL_ZCAP:cfg.mz);perf=0;dynT=0;lastDmgT=0;btcPending=0;btcPendingExtra=0;houseReadyDone=0;runCandles=0;runWon=0;bossSpawned=0;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;tutArmed=true;waveN=0;waveT=8;waveLabel='Marea';zNoises.length=0;clearBubbles();resetHouseVisuals();resetEffects();resetSky();defReady={trap:0,barricade:0,turret:0};trapMode=false;barMode=false;turretMode=false;sneak=false;upgradeOpen=false;upgPending=0;infinite=0;dmgMul=1;closeUpgrade();clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();removeMerchant();applyFog();evtT=55;blackoutT=0;evtLast='';
  flow=new Float32Array(N*N).fill(1e9);flow2=new Float32Array(N*N).fill(1e9);flow3=new Float32Array(N*N).fill(1e9);flow4=new Float32Array(N*N).fill(1e9);
  for(const p of boys)Object.assign(p,{x:K/2,z:K/2,hp:100,maxhp:100,hu:100,spdT:0,mst:0,path:null,goal:-1,goal2:-1,work:0,rep:0,fl:0,hurt:0,bob:0,manual:0,falling:0,fallT:0,dead:0,active:false,shotCd:0,reloadT:0,reloadW:0,nadeCd:0,moloCd:0,rollT:0,rollCd:0,invT:0,rollDir:null,sneak:0,spdUp:0,tx:null,tz:null,dir:{x:0,z:0}});
  b.active=true;
@@ -8888,7 +8985,7 @@ function applyHouse(d){
   mkHouseView();houseUsed=1;
  }else{
   if(hp2<house.hp)house.flash=.16;
-  if(built&&!house.wasBuilt)netToast('🏠 ¡Casa terminada! Aguanta '+mhp+' golpes de zombi',4500);
+  if(built&&!house.wasBuilt){netToast('🏠 ¡Casa terminada! Aguanta '+mhp+' golpes de zombi',4500);firstPlaceCine('house',x,z,'🏠 Refugio','Dentro no te alcanzan. Repara con 🔨 '+REPAIR_WOOD+' 🪵 = +'+REPAIR_HP+' ❤️.')}
   Object.assign(house,{x,z,hp:hp2,maxhp:mhp,built,building:!built&&!dead,buildT,wasBuilt:built||house.wasBuilt});
   if(dead&&!house.dead){house.dead=1;house.deadt=0;camShake(.45,.5);netToast('💥 ¡La casa se ha derrumbado!',4500)}
  }
@@ -8897,7 +8994,7 @@ function updateHouse(dt){
  if(!house)return;
  if(!isGuest()&&house.building){
   house.buildT+=dt;
-  if(house.buildT>=3.2){house.building=0;house.built=1;sfx('house');netToast('🏠 ¡Casa terminada! Aguanta '+house.maxhp+' golpes de zombi',5000);hud()}
+  if(house.buildT>=3.2){house.building=0;house.built=1;sfx('house');netToast('🏠 ¡Casa terminada! Aguanta '+house.maxhp+' golpes de zombi',5000);hud();firstPlaceCine('house',house.x,house.z,'🏠 Refugio','Dentro no te alcanzan. Repara con 🔨 '+REPAIR_WOOD+' 🪵 = +'+REPAIR_HP+' ❤️.')}
  }
  if(houseUpper)houseUpper.scale.y=house.dead?Math.max(0,1-(house.deadt||0)/.9):Math.max(.001,Math.min(1,(house.buildT||0)/3.2));
  if(houseStage2){
@@ -9127,19 +9224,23 @@ function placeTrap(x,z,p=b){
  if(!Number.isFinite(x)||!Number.isFinite(z))return false;
  if(wood<TRAP_COST){if(p===localBoy())netToast('🪤 Faltan '+(TRAP_COST-wood)+' 🪵 para la trampa',2200);return false}
  if(traps.length>=TRAP_CAP){if(p===localBoy())netToast('🪤 Máximo de '+TRAP_CAP+' trampas en el mapa',2200);return false}
+ if(defenseCdLeft('trap')>0){if(p===localBoy())netToast('🪤 Trampa en recarga · '+defenseCdLeft('trap')+' s',1900);return false}
  if(!flatAt(x,z)||g[ci(x,z)]!==0||inHouseZone(x,z)||nearCampfire(x,z,.6)||trapAt(x,z,1.1)){
   if(p===localBoy())netToast('🪤 Necesita suelo llano y libre',2200);return false;
  }
- wood-=TRAP_COST;
- const m=mkTrap();m.position.set(x,hAt(x,z)+.02,z);Sg.add(m);
- traps.push({id:uid++,m,x,z,hp:TRAP_MAX,cd:0});
+ wood-=TRAP_COST;defReady.trap=T+TRAP_CD;
+ const m=mkTrap();m.position.set(x,hAt(x,z)+.02,z);m.scale.setScalar(.01);Sg.add(m);
+ traps.push({id:uid++,m,x,z,hp:TRAP_MAX,cd:0,spawnT:0});
  sfx('build');makeNoise(p.x,p.z,4);
- if(p===localBoy())netToast('🪤 Trampa colocada · '+TRAP_COST+' 🪵',1600);
- hud();return true;
+ if(p===localBoy())netToast('🪤 Trampa colocada · '+TRAP_COST+' 🪵 · recarga '+TRAP_CD+' s',1900);
+ hud();
+ if(p===localBoy())firstPlaceCine('trap',x,z,'🪤 Trampa','Frena y daña a quien la pisa. Recarga '+TRAP_CD+' s · máx. '+TRAP_CAP+'.');
+ return true;
 }
 function updateTraps(dt){
  for(let k=traps.length-1;k>=0;k--){
   const t=traps[k];t.cd-=dt;
+  if(t.spawnT<1){t.spawnT=Math.min(1,(t.spawnT||0)+dt*3.4);const e=1-Math.pow(1-t.spawnT,3);t.m.scale.setScalar(.01+e*.99)}
   if(t.cd>0)continue;
   for(const z of zs){
    if(z.dead||z.hole||z.kind===8)continue;
@@ -9164,23 +9265,26 @@ function clearPlaceModes(){
 }
 function toggleTrapMode(){
  if(over||paused)return;
+ if(!trapMode&&defenseBlocked('trap','🪤','Trampa'))return;
  const turn=!trapMode;clearPlaceModes();trapMode=turn;
  const b=$('trapBtn');if(b)b.classList.toggle('on',trapMode);
- if(trapMode)netToast('🪤 Toca el suelo para colocar una trampa · '+TRAP_COST+' 🪵 · T para salir',4200);
+ if(trapMode)netToast('🪤 Toca el suelo para colocar una trampa · '+TRAP_COST+' 🪵 · '+traps.length+'/'+TRAP_CAP+' · T para salir',4200);
  else netToast('🪤 Modo trampa desactivado',1400);
 }
 function toggleBarMode(){
  if(over||paused)return;
+ if(!barMode&&defenseBlocked('barricade','🛡️','Barricada'))return;
  const turn=!barMode;clearPlaceModes();barMode=turn;
  const b=$('barrBtn');if(b)b.classList.toggle('on',barMode);
- if(barMode)netToast('🛡️ Toca el suelo para colocar una barricada · '+BARR_COST+' 🪵 · B para salir',4200);
+ if(barMode)netToast('🛡️ Toca el suelo para colocar una barricada · '+BARR_COST+' 🪵 · '+barricades.length+'/'+BARR_CAP+' · B para salir',4200);
  else netToast('🛡️ Modo barricada desactivado',1400);
 }
 function toggleTurretMode(){
  if(over||paused)return;
+ if(!turretMode&&defenseBlocked('turret','🔫','Torreta'))return;
  const turn=!turretMode;clearPlaceModes();turretMode=turn;
  const b=$('turretBtn');if(b)b.classList.toggle('on',turretMode);
- if(turretMode)netToast('🔫 Toca el suelo para colocar una torreta · '+TURRET_COST+' 🪵 · L para salir',4200);
+ if(turretMode)netToast('🔫 Toca el suelo para colocar una torreta · '+TURRET_COST+' 🪵 · '+turrets.length+'/'+TURRET_CAP+' · L para salir',4200);
  else netToast('🔫 Modo torreta desactivado',1400);
 }
 function trapState(){return traps.map(t=>[t.id,+t.x.toFixed(2),+t.z.toFixed(2),t.hp])}
@@ -9335,20 +9439,25 @@ function placeBarricade(x,z,p=b){
  if(!Number.isFinite(x)||!Number.isFinite(z))return false;
  if(wood<BARR_COST){if(p===localBoy())netToast('🛡️ Faltan '+(BARR_COST-wood)+' 🪵 para la barricada',2200);return false}
  if(barricades.length>=BARR_CAP){if(p===localBoy())netToast('🛡️ Máximo de '+BARR_CAP+' barricadas',2200);return false}
+ if(defenseCdLeft('barricade')>0){if(p===localBoy())netToast('🛡️ Barricada en recarga · '+defenseCdLeft('barricade')+' s',1900);return false}
  if(!flatAt(x,z)||g[ci(x,z)]!==0||inHouseZone(x,z)||nearCampfire(x,z,.6)||barricadeAt(x,z,1.2)||trapAt(x,z,.8)||turretAt(x,z,1.1)){
   if(p===localBoy())netToast('🛡️ Necesita suelo llano y libre',2200);return false;
  }
- wood-=BARR_COST;
- const m=mkBarricade();m.position.set(x,hAt(x,z),z);Sg.add(m);
- barricades.push({id:uid++,m,x,z,hp:BARR_HP,cd:0});
+ wood-=BARR_COST;defReady.barricade=T+BARR_CD;
+ const m=mkBarricade();m.position.set(x,hAt(x,z),z);m.scale.setScalar(.01);Sg.add(m);
+ barricades.push({id:uid++,m,x,z,hp:BARR_HP,cd:0,spawnT:0});
  sfx('build');makeNoise(p.x,p.z,5);
- if(p===localBoy())netToast('🛡️ Barricada colocada · '+BARR_COST+' 🪵',1600);
- hud();return true;
+ if(p===localBoy())netToast('🛡️ Barricada colocada · '+BARR_COST+' 🪵 · recarga '+BARR_CD+' s',1900);
+ hud();
+ if(p===localBoy())firstPlaceCine('barricade',x,z,'🛡️ Barricada','Frena a los infectados. Recarga '+BARR_CD+' s · máx. '+BARR_CAP+'.');
+ return true;
 }
 function updateBarricades(dt){
  if(isGuest())return;
  for(let k=barricades.length-1;k>=0;k--){
-  const b=barricades[k];let hit=0;
+  const b=barricades[k];
+  if(b.spawnT<1){b.spawnT=Math.min(1,(b.spawnT||0)+dt*3.4);const e=1-Math.pow(1-b.spawnT,3);b.m.scale.setScalar(.01+e*.99)}
+  let hit=0;
   for(const z of zs){
    if(z.dead||z.kind===8)continue;
    if(Math.hypot(z.x-b.x,z.z-b.z)<1.45){hit=1;break}
@@ -9404,20 +9513,24 @@ function placeTurret(x,z,p=b){
  if(!Number.isFinite(x)||!Number.isFinite(z))return false;
  if(wood<TURRET_COST){if(p===localBoy())netToast('🔫 Faltan '+(TURRET_COST-wood)+' 🪵 para la torreta',2200);return false}
  if(turrets.length>=TURRET_CAP){if(p===localBoy())netToast('🔫 Máximo de '+TURRET_CAP+' torretas',2200);return false}
+ if(defenseCdLeft('turret')>0){if(p===localBoy())netToast('🔫 Torreta en recarga · '+defenseCdLeft('turret')+' s',1900);return false}
  if(!flatAt(x,z)||g[ci(x,z)]!==0||inHouseZone(x,z)||nearCampfire(x,z,.6)||turretAt(x,z,1.4)||barricadeAt(x,z,1.1)||trapAt(x,z,.8)){
   if(p===localBoy())netToast('🔫 Necesita suelo llano y libre',2200);return false;
  }
- wood-=TURRET_COST;
- const m=mkTurret();m.position.set(x,hAt(x,z),z);Sg.add(m);
- turrets.push({id:uid++,m,x,z,hp:TURRET_HP,cd:0});
+ wood-=TURRET_COST;defReady.turret=T+TURRET_CD;
+ const m=mkTurret();m.position.set(x,hAt(x,z),z);m.scale.setScalar(.01);Sg.add(m);
+ turrets.push({id:uid++,m,x,z,hp:TURRET_HP,cd:0,spawnT:0});
  sfx('build');makeNoise(p.x,p.z,6);
- if(p===localBoy())netToast('🔫 Torreta colocada · '+TURRET_COST+' 🪵 · usa tu munición',2200);
- hud();return true;
+ if(p===localBoy())netToast('🔫 Torreta colocada · '+TURRET_COST+' 🪵 · recarga '+TURRET_CD+' s',1900);
+ hud();
+ if(p===localBoy())firstPlaceCine('turret',x,z,'🔫 Torreta','Dispara sola usando tu munición. Recarga '+TURRET_CD+' s · máx. '+TURRET_CAP+'.');
+ return true;
 }
 function updateTurrets(dt){
  if(isGuest())return;
  for(let k=turrets.length-1;k>=0;k--){
   const t=turrets[k];t.cd-=dt;
+  if(t.spawnT<1){t.spawnT=Math.min(1,(t.spawnT||0)+dt*3.4);const e=1-Math.pow(1-t.spawnT,3);t.m.scale.setScalar(.01+e*.99)}
   let target=null,td=TURRET_RANGE;
   for(const z of zs){
    if(z.dead)continue;
@@ -10210,13 +10323,13 @@ function hud(){
  const nb=$('nadeBtn');
  if(nb){nb.disabled=nades<1||p.dead;nb.classList.toggle('poor',nades<1);$('nadeN').textContent=nades;nb.title='Granada (Q) · daño en área'+(nades<1?' · sin granadas':'')}
  const tb2=$('trapBtn');
- if(tb2){tb2.disabled=!!p.dead;tb2.classList.toggle('on',trapMode);tb2.classList.toggle('poor',wood<TRAP_COST);$('trapCost').textContent=TRAP_COST+'🪵';tb2.title='Trampa de pinchos (T) · '+TRAP_COST+' 🪵'+(wood<TRAP_COST?' · faltan '+(TRAP_COST-wood)+' 🪵':'')}
+ if(tb2){tb2.disabled=!!p.dead;tb2.classList.toggle('on',trapMode);tb2.classList.toggle('poor',wood<TRAP_COST);defenseSlotUI('trapBtn','trap','🪤','Trampa',TRAP_COST)}
  const mb=$('moloBtn');
  if(mb){mb.disabled=molos<1||p.dead;mb.classList.toggle('poor',molos<1);$('moloN').textContent=molos;mb.title='Cóctel molotov (Y) · fuego persistente'+(molos<1?' · sin molotov':'')}
  const bb2=$('barrBtn');
- if(bb2){bb2.disabled=!!p.dead;bb2.classList.toggle('on',barMode);bb2.classList.toggle('poor',wood<BARR_COST);$('barrCost').textContent=BARR_COST+'🪵';bb2.title='Barricada (B) · '+BARR_COST+' 🪵 · frena a los infectados'+(wood<BARR_COST?' · faltan '+(BARR_COST-wood)+' 🪵':'')}
+ if(bb2){bb2.disabled=!!p.dead;bb2.classList.toggle('on',barMode);bb2.classList.toggle('poor',wood<BARR_COST);defenseSlotUI('barrBtn','barricade','🛡️','Barricada',BARR_COST)}
  const ub=$('turretBtn');
- if(ub){ub.disabled=!!p.dead;ub.classList.toggle('on',turretMode);ub.classList.toggle('poor',wood<TURRET_COST);$('turretCost').textContent=TURRET_COST+'🪵';ub.title='Torreta (L) · '+TURRET_COST+' 🪵 · gasta munición'+(wood<TURRET_COST?' · faltan '+(TURRET_COST-wood)+' 🪵':'')}
+ if(ub){ub.disabled=!!p.dead;ub.classList.toggle('on',turretMode);ub.classList.toggle('poor',wood<TURRET_COST);defenseSlotUI('turretBtn','turret','🔫','Torreta',TURRET_COST)}
  const f=$('feed');f.textContent='🍎 Dar de comer ×'+food;f.disabled=food<1||p.dead;f.className=food>0&&p.hu<45&&!p.dead?'go':'';
  updateDogHud();
  const prosEl=$('pros');
@@ -10505,10 +10618,10 @@ function gridPairs(){
 function buildInit(){
  return {t:'init',lv,time:+T.toFixed(2),paused,seed:terrainSeed,w:world,wx:weather,
   grid:b64grid(),craters:net.craters.slice(),players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),tr:treeList(),pois:poiState(),
-   wood,food,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,uid,cap:dynCap,host:net.name,room:net.room,house:houseState(),hu:houseUsed?1:0,ms:mapSize,dog:dogState(),candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),mods:runMods,bo:+blackoutT.toFixed(1),merchant:merchantState(),upgOpen:upgradeOpen,boat:seaBoat.built?1:0};
+   wood,food,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,uid,cap:dynCap,host:net.name,room:net.room,house:houseState(),hu:houseUsed?1:0,ms:mapSize,dog:dogState(),candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),campfires:campfireState(),mods:runMods,bo:+blackoutT.toFixed(1),merchant:merchantState(),upgOpen:upgradeOpen,boat:seaBoat.built?1:0};
 }
 function buildState(){
- const tr=treeList(),sig=tr.length+':'+tr.map(a=>a.join('.')).join(','),st={t:'state',w:world,players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),grid:gridPairs(),wood,food,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,cap:dynCap,paused,upgOpen:upgradeOpen,candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,fx:net.fx.splice(0,net.fx.length),house:houseState(),hu:houseUsed?1:0,dog:dogState(),pois:poiState(),inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),bo:+blackoutT.toFixed(1),merchant:merchantState(),boat:seaBoat.built?1:0};
+ const tr=treeList(),sig=tr.length+':'+tr.map(a=>a.join('.')).join(','),st={t:'state',w:world,players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),grid:gridPairs(),wood,food,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,cap:dynCap,paused,upgOpen:upgradeOpen,candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,fx:net.fx.splice(0,net.fx.length),house:houseState(),hu:houseUsed?1:0,dog:dogState(),pois:poiState(),inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),campfires:campfireState(),bo:+blackoutT.toFixed(1),merchant:merchantState(),boat:seaBoat.built?1:0};
  if(sig!==net.treeSig){st.tr=tr;net.treeSig=sig}
  if(net.holeFx.length)st.holes=net.holeFx.splice(0,net.holeFx.length);
  return st;
@@ -10740,6 +10853,7 @@ function applyState(d){
  if(d.fires)applyFireState(d.fires);
  if(d.barricades)applyBarricadeState(d.barricades);
  if(d.turrets)applyTurretState(d.turrets);
+ if(d.campfires)applyCampfireState(d.campfires);
  if(d.kills!=null)kills=+d.kills;
  if(d.cap!=null)dynCap=+d.cap;
  if(d.candles!=null)runCandles=+d.candles;
@@ -11277,6 +11391,7 @@ function onHostData(d,c){
  else if(d.t==='throw'){const x=+d.x,z=+d.z;if(Number.isFinite(x)&&Number.isFinite(z))throwAt(x,z,p)}
  else if(d.t==='nade'){const x=+d.x,z=+d.z;if(Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x-p.x,z-p.z)<NADE_MAX+4)throwNade(x,z,p)}
  else if(d.t==='trap'){const x=+d.x,z=+d.z;if(Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x-p.x,z-p.z)<14)placeTrap(x,z,p)}
+ else if(d.t==='campfire'){const x=+d.x,z=+d.z;if(Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x-p.x,z-p.z)<14)placeCampfireAt(x,z,p)}
  else if(d.t==='barricade'){const x=+d.x,z=+d.z;if(Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x-p.x,z-p.z)<14)placeBarricade(x,z,p)}
  else if(d.t==='turret'){const x=+d.x,z=+d.z;if(Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x-p.x,z-p.z)<14)placeTurret(x,z,p)}
  else if(d.t==='molo'){const x=+d.x,z=+d.z;if(Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x-p.x,z-p.z)<NADE_MAX+4)throwMolotov(x,z,p)}
@@ -11407,7 +11522,7 @@ function applyInit(d,local){
  for(const G of [Wg,Zg,Fg,Sg,Hg,Cg])while(G.children.length)G.remove(G.children[0]);
  applyMapSize(d.ms==null?0:+d.ms);
  resetEffects();resetSky();resetHouseVisuals();resetPois();clearNetMaps();clearBushes();
- zs=[];fs=[];sk=[];pops=[];objs=[];selTree=-1;drag=null;viewDrag=null;clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();closeUpgrade();trapMode=false;barMode=false;turretMode=false;upgradeOpen=false;upgPending=0;escaping=0;boatTipShown=0;if(cine)endCine();closePhone(1);cineDone.zombie=0;cineDone.boss=0;bossScanT=0;introDone=0;document.body.classList.remove('escaping');
+ zs=[];fs=[];sk=[];pops=[];objs=[];selTree=-1;drag=null;viewDrag=null;clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();closeUpgrade();defReady={trap:0,barricade:0,turret:0};trapMode=false;barMode=false;turretMode=false;upgradeOpen=false;upgPending=0;escaping=0;boatTipShown=0;if(cine)endCine();closePhone(1);cineDone.zombie=0;cineDone.boss=0;bossScanT=0;introDone=0;document.body.classList.remove('escaping');
  cfg=LV[d.lv]||LV[1];lv=d.lv==null?1:d.lv;
  runMods=(d.mods&&typeof d.mods==='object')?{...d.mods}:{};
  world=Math.max(0,Math.min(WORLDS.length-1,+d.w||0));themeTerrainFill();weather=Math.max(0,Math.min(2,+d.wx||0));clearPortal();hidePortalOverlay();
@@ -11693,9 +11808,16 @@ cv.addEventListener('pointerdown',e=>{
  const lp=localBoy();if(lp.dead)return;
  cv.setPointerCapture(e.pointerId);
  if(viewMode){viewDrag={x:e.clientX,y:e.clientY};return}
- if((trapMode||barMode||turretMode)&&(e.button===(isClassic()?0:controls.mouse.attack))){
+ if((trapMode||barMode||turretMode||campfireMode)&&(e.button===(isClassic()?0:controls.mouse.attack))){
   const q=terr(e);
   if(q){
+   if(campfireMode){
+    if(isGuest()){
+     if(wood<CAMPFIRE_COST)netToast('🔥 Faltan '+(CAMPFIRE_COST-wood)+' 🪵 para la hoguera',2200);
+     else netSend({t:'campfire',x:+q.x.toFixed(2),z:+q.z.toFixed(2)});
+    }else placeCampfireAt(q.x,q.z,lp);
+    return;
+   }
    const kind=trapMode?1:barMode?2:3;
    if(kind===1){
     if(isGuest()){
@@ -11728,7 +11850,7 @@ cv.addEventListener('pointerdown',e=>{
  if(e.button===controls.mouse.walls){e.preventDefault();startWallDrag(e);return}
  if(e.button===controls.mouse.attack)handleAttackClick(e,false);
 });
-cv.addEventListener('pointermove',e=>{lastPointer.x=e.clientX;lastPointer.y=e.clientY;if(viewDrag){const dx=e.clientX-viewDrag.x,dy=e.clientY-viewDrag.y;viewDrag.x=e.clientX;viewDrag.y=e.clientY;camAz-=dx*.006;camEl=Math.max(.35,Math.min(1.2,camEl+dy*.005));updateCam();hideAim();return}if(!drag){updateAim(e.clientX,e.clientY);return}hideAim();const p=terr(e);if(!p)return;const c={x:cl(p.x),y:cl(p.z)};
+cv.addEventListener('pointermove',e=>{lastPointer.x=e.clientX;lastPointer.y=e.clientY;if(campfireMode){const q=terr(e);if(q)showCampfireGhost(q.x,q.z);hideAim();return}if(viewDrag){const dx=e.clientX-viewDrag.x,dy=e.clientY-viewDrag.y;viewDrag.x=e.clientX;viewDrag.y=e.clientY;camAz-=dx*.006;camEl=Math.max(.35,Math.min(1.2,camEl+dy*.005));updateCam();hideAim();return}if(!drag){updateAim(e.clientX,e.clientY);return}hideAim();const p=terr(e);if(!p)return;const c={x:cl(p.x),y:cl(p.z)};
  if(drag.st)drag.cells=line(drag.a,c);
  else if(c.x!==drag.l.x||c.y!==drag.l.y){for(const i of line(drag.l,c))if(!drag.set.has(i)){drag.set.add(i);drag.cells.push(i)}drag.l=c}
  prev()});
@@ -11939,6 +12061,7 @@ addEventListener('keydown',e=>{
   return;
  }
  if(upgradeOpen)return;
+ if(e.code==='Escape'&&campfireMode){e.preventDefault();cancelCampfirePlace();return}
  if(e.code==='Escape'&&!over&&!escaping){e.preventDefault();setPause(!paused);return}
  if(over)return;
  if(paused){
@@ -12122,8 +12245,8 @@ function bootChars(){
  if(!zomGltf&&src.zombie)ld.parse(b64ToBuf(src.zombie),'',g=>{zomGltf=g;for(const z of zs)dressZ(z)},e=>console.warn('zombie glb',e));
 }
 // --- cuenta y partidas en la nube (Upstash vía /api) ---
-const CLOUD={token:'',user:'',saves:[],tab:'login',pending:'',busy:false};
-const CLOUD_TOKEN_KEY='muros-cloud-token',CLOUD_USER_KEY='muros-cloud-user';
+const CLOUD={token:'',user:'',saves:[],tab:'login',pending:'',busy:false,limit:10};
+const CLOUD_SAVE_V=2,CLOUD_TOKEN_KEY='muros-cloud-token',CLOUD_USER_KEY='muros-cloud-user';
 function cloudEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function cloudInit(){
  try{CLOUD.token=localStorage.getItem(CLOUD_TOKEN_KEY)||'';CLOUD.user=localStorage.getItem(CLOUD_USER_KEY)||''}catch(e){}
@@ -12186,7 +12309,7 @@ function cloudRender(){
   if(n){
    const bestT=CLOUD.saves.reduce((m,s)=>Math.max(m,+s.time||0),0);
    const totalKills=CLOUD.saves.reduce((m,s)=>m+(+s.kills||0),0);
-   $('cloudStats').textContent=n+' partida'+(n===1?'':'s')+' · mejor '+tf(bestT)+' · '+totalKills+' bajas';
+   $('cloudStats').textContent=n+'/'+CLOUD.limit+' partidas · mejor '+tf(bestT)+' · '+totalKills+' bajas';
   }else{
    const best=STORE.best(mfDiffSel,mapSize),wins=STORE.wins(mfDiffSel,mapSize);
    $('cloudStats').textContent='Sin partidas en la nube · '+(best?'récord local '+tf(best):'sin récord')+' · '+wins+' victorias';
@@ -12236,6 +12359,7 @@ async function cloudLoadSaves(manual){
   if(manual)$('cloudRefresh').disabled=true;
   const data=await cloudApi('/api/saves?action=list');
   CLOUD.saves=Array.isArray(data.saves)?data.saves:[];
+  if(isFinite(+data.limit))CLOUD.limit=Math.max(1,Math.min(50,+data.limit));
   cloudRender();
   cloudShowErr('cloudPErr','');
   if(manual)netToast('☁️ Partidas actualizadas',1800);
@@ -12266,6 +12390,9 @@ function cloudRenderSaves(){
    if(s.house)bits.push('🏠');
    if(s.dog)bits.push('🐕');
    if(s.boat)bits.push('⛵');
+   if(+s.horde>0)bits.push('🧟 Horda');
+   if(s.inf)bits.push('♾️');
+   if(s.size)bits.push('💾 '+Math.max(1,Math.round(+s.size/1024))+' KB');
    return '<div class="cloud-save"><div class="cloud-save-top"><b>'+cloudEsc(s.name||'Partida')+'</b><time>'+cloudEsc(date)+'</time></div><p>'+cloudEsc(bits.join(' · '))+'</p><div class="cs-actions"><button class="cs-load" type="button" data-act="load" data-save="'+cloudEsc(s.id)+'">▶ Cargar</button><button class="cs-del" type="button" data-act="del" data-save="'+cloudEsc(s.id)+'">Borrar</button></div></div>';
   }).join('');
  }
@@ -12289,10 +12416,14 @@ async function cloudLoad(id){
  try{
   netToast('☁️ Cargando partida…',1800);
   const data=await cloudApi('/api/saves?action=load&id='+encodeURIComponent(id));
-  if(!data.save||data.save.v!==1)throw new Error('Ese guardado no es compatible.');
+  if(!data.save)throw new Error('El guardado llegó vacío.');
+  const bad=cloudValidateSave(data.save);
+  if(bad)throw new Error(bad);
   cloudClose();cloudCloseSave();
   loadCloudSnapshot(data.save);
+  if(data.recovered)netToast('🛟 El guardado principal estaba dañado: se restauró la copia de seguridad.',6500);
  }catch(e){
+  if(!$('cloud').classList.contains('on'))cloudOpen();
   cloudShowErr('cloudPErr',e.message||'No se pudo cargar la partida.');
   if(e.status===401){cloudClear();cloudRender();cloudShowErr('cloudErr','La sesión caducó. Entra de nuevo.')}
  }
@@ -12312,30 +12443,44 @@ function cloudOpenSave(){
   '<div class="ss-row"><span>Dificultad / mapa</span><b>'+['Fácil','Medio','Difícil'][lv]+' · '+['Pequeño','Grande','XL'][mapSize]+'</b></div>'+
   '<div class="ss-row"><span>Progreso</span><b>Vela '+(runCandles+1)+' · '+tf(T)+' · ☠️ '+kills+'</b></div>'+
   '<div class="ss-row"><span>Recursos</span><b>🪵 '+wood+' · 🍎 '+food+'</b></div>'+
-  '<div class="ss-row"><span>Refugio / perro / barco</span><b>'+(house?'🏠':'—')+' · '+(dog&&!dog.dead?'🐕':'—')+' · '+(seaBoat.built?'⛵':'—')+'</b></div>';
+  '<div class="ss-row"><span>Refugio / perro / barco</span><b>'+(house?'🏠':'—')+' · '+(dog&&!dog.dead?'🐕':'—')+' · '+(seaBoat.built?'⛵':'—')+'</b></div>'+
+  '<div class="ss-row"><span>Horda</span><b>'+(hordePhase?('Fase '+hordePhase+' · '+hordeLeft+' zombis'):'Sin horda activa')+' · evento en '+Math.max(0,Math.ceil(evtT))+'s</b></div>'+
+  '<div class="ss-row"><span>Defensas / hogueras</span><b>🪤 '+traps.length+' · 🛡️ '+barricades.length+' · 🔫 '+turrets.length+' · 🔥 '+campfires.length+'</b></div>';
  $('saveName').value=cloudDefaultName();
  setTimeout(()=>{$('saveName').focus();$('saveName').select()},60);
 }
 function cloudCloseSave(){$('saveDlg').classList.remove('on');$('saveErr').textContent=''}
 function buildCloudSnapshot(name){
+ const candleLeft=btcCandleEnd?Math.max(0,Math.round((btcCandleEnd-Date.now())/1000)):0;
  return {
-  v:1,
+  v:CLOUD_SAVE_V,
+  schema:'muros-cloud',
+  game:'muros-ballenas',
   name,
+  savedAt:Date.now(),
   meta:{
    world,worldName:(WORLDS[world]||WORLDS[0]).name,lv,map:mapSize,time:+T.toFixed(1),
    candles:runCandles,kills,wood,food,
-   house:house?1:0,dog:(dog&&!dog.dead)?1:0,boat:seaBoat.built?1:0
+   house:house?1:0,dog:(dog&&!dog.dead)?1:0,boat:seaBoat.built?1:0,
+   inf:infinite?1:0,won:runWon?1:0,boss:bossSpawned?1:0,horde:hordePhase||0,
+   campfires:campfires.length,
+   defenses:traps.length+barricades.length+turrets.length,
+   seed:terrainSeed,weather,mods:Object.keys(mods).filter(k=>mods[k])
   },
   cfg:{
    lv,map:mapSize,wx:weather,world,mods:{...mods},seed:terrainSeed,
-   time:+T.toFixed(1),worldKills,bossSpawned,inf:infinite?1:0,dmg:+dmgMul.toFixed(2),
-   weapon,sneak:sneak?1:0,btcHist:btcHist.slice(-90)
+   time:+T.toFixed(1),worldKills,bossSpawned,inf:infinite?1:0,runWon:runWon?1:0,
+   weapon,sneak:sneak?1:0,wmatSel:Math.max(0,Math.min(3,wmatSel|0)),mode,
+   hordePhase,hordeT:+hordeT.toFixed(1),hordeLeft,hordeAnchors:hordeAnchors.map(a=>[+a[0].toFixed(1),+a[1].toFixed(1)]),
+   evtT:+evtT.toFixed(1),evtLast,btcHist:btcHist.slice(-90),
+   market:{price:btcPrice,open:btcOpen,candle:btcCandle,demoDir:btcDemoDir,pending:btcPending,pendingExtra:btcPendingExtra,downDone:btcDownDone?1:0,upDone:btcUpDone?1:0,offline:btcOffline,candleLeft}
   },
   d:{
    ms:mapSize,lv,mods:{...runMods},w:world,wx:weather,seed:terrainSeed,
    time:+T.toFixed(1),uid:uid|0,inf:infinite?1:0,dmg:+dmgMul.toFixed(2),
    grid:b64grid(),craters:(net.craters||[]).slice(),
-   campfires:campfires.map(c=>[+c.x.toFixed(2),+c.z.toFixed(2)]),
+   campfires:campfireState(),
+   crystals:Cg.children.map(o=>[o.userData.seed|0,+o.position.x.toFixed(2),+o.position.z.toFixed(2)]),
    players:boys.map(p=>p.active?survivorState(p):null),
    z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),
    tr:treeList(),pois:poiState(),wood,food,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,cap:dynCap,
@@ -12344,6 +12489,23 @@ function buildCloudSnapshot(name){
    merchant:merchantState(),boat:seaBoat.built?1:0,paused:0,upgOpen:0
   }
  };
+}
+function cloudValidateSave(sv){
+ if(!sv||typeof sv!=='object')return 'El guardado está vacío o dañado.';
+ if(sv.v!==1&&sv.v!==CLOUD_SAVE_V)return 'Ese guardado es de una versión no compatible.';
+ const d=sv.d;
+ if(!d||typeof d!=='object')return 'El guardado no contiene datos de partida.';
+ const lvv=+d.lv;
+ if(!(lvv>=0&&lvv<LV.length))return 'La dificultad del guardado no es válida.';
+ if(typeof d.grid!=='string'||!d.grid)return 'Falta el mapa de muros del guardado.';
+ try{if(!atob(d.grid).length)return 'El mapa de muros del guardado está dañado.'}catch(e){return 'El mapa de muros del guardado está dañado.'}
+ if(d.seed!=null&&!isFinite(+d.seed))return 'La semilla del mundo no es válida.';
+ if(d.time!=null&&!isFinite(+d.time))return 'El tiempo del guardado no es válido.';
+ if(!Array.isArray(d.z))return 'Faltan los zombis del guardado.';
+ if(!Array.isArray(d.tr))return 'Faltan los árboles del guardado.';
+ const arr=Array.isArray(d.players)?d.players:null;
+ if(!arr||!arr.some(a=>a&&isFinite(a[0])&&isFinite(a[1])))return 'El guardado no contiene ningún jugador válido.';
+ return '';
 }
 async function cloudSave(){
  if(CLOUD.busy)return;
@@ -12363,31 +12525,66 @@ async function cloudSave(){
  }finally{CLOUD.busy=false;$('saveGo').disabled=false}
 }
 function loadCloudSnapshot(sv){
- if(!sv||sv.v!==1||!sv.d||typeof sv.d!=='object')throw new Error('Guardado no compatible.');
+ const bad=cloudValidateSave(sv);
+ if(bad)throw new Error(bad);
+ const d=sv.d,cfg=sv.cfg||{},meta=sv.meta||{};
  leaveNet(false);
- const cfg=sv.cfg||{};
- mapSize=Math.max(0,Math.min(2,+cfg.map||0));
+ mapSize=Math.max(0,Math.min(2,+(cfg.map!=null?cfg.map:d.ms)||0));
  mfDiffSel=Math.max(0,Math.min(2,+cfg.lv||0));
  lv=mfDiffSel;
- weather=Math.max(0,Math.min(2,+cfg.wx||0));
+ weather=Math.max(0,Math.min(2,+(cfg.wx!=null?cfg.wx:d.wx)||0));
  mods=(cfg.mods&&typeof cfg.mods==='object')?{...cfg.mods}:{};
  STORE.savePrefs({map:mapSize,diff:lv,weather,mods});
  applyMapChoice();renderWeather();renderMods();mfLayout();
- applyInit(sv.d,true);
+ try{
+  applyInit(d,true);
+ }catch(e){
+  over=true;paused=true;
+  $('over').style.display='none';$('pz').style.display='none';
+  document.body.classList.remove('menu-open');
+  menu(tr('title'),tr('subtitle'),'',true);
+  throw new Error('No se pudo reconstruir la partida: '+(e&&e.message?e.message:'datos dañados')+'.');
+ }
  worldKills=Math.max(0,+cfg.worldKills||0);
  bossSpawned=Math.max(0,+cfg.bossSpawned||0);
- runWon=infinite?1:0;
+ runWon=cfg.runWon!=null?(cfg.runWon?1:0):(infinite?1:0);
  weapon=Math.max(0,Math.min(3,+cfg.weapon||0));
+ wmatSel=Math.max(0,Math.min(3,+cfg.wmatSel||0));
  sneak=!!cfg.sneak;
  const lbp=localBoy();if(lbp)lbp.sneak=sneak?1:0;
  if(Array.isArray(cfg.btcHist))btcHist=cfg.btcHist.slice(-90);
+ hordePhase=Math.max(0,Math.min(3,+cfg.hordePhase||0));
+ hordeT=Math.max(0,+cfg.hordeT||0);
+ hordeLeft=Math.max(0,+cfg.hordeLeft||0);
+ hordeAnchors=Array.isArray(cfg.hordeAnchors)?cfg.hordeAnchors.filter(a=>Array.isArray(a)&&isFinite(a[0])&&isFinite(a[1])).slice(0,8).map(a=>[+a[0],+a[1]]):[];
+ evtT=Math.max(0,cfg.evtT!=null?+cfg.evtT:55);
+ evtLast=typeof cfg.evtLast==='string'?cfg.evtLast.slice(0,24):'';
+ const mk=cfg.market||{};
+ if(isFinite(+mk.price))btcPrice=Math.max(0,+mk.price);
+ if(isFinite(+mk.open))btcOpen=Math.max(0,+mk.open);
+ if(isFinite(+mk.candle))btcCandle=Math.max(0,+mk.candle);
+ if(mk.demoDir===-1||mk.demoDir===1)btcDemoDir=mk.demoDir;
+ if(isFinite(+mk.pending))btcPending=Math.max(0,+mk.pending);
+ if(isFinite(+mk.pendingExtra))btcPendingExtra=Math.max(0,+mk.pendingExtra);
+ btcDownDone=!!mk.downDone;btcUpDone=!!mk.upDone;
+ if(isFinite(+mk.offline))btcOffline=Math.max(0,+mk.offline);
+ btcCandleEnd=+mk.candleLeft>0?Date.now()+Math.round(+mk.candleLeft)*1000:0;
+ if(Array.isArray(d.crystals)){
+  clearCrystals();
+  for(const c of d.crystals){
+   const x=+c[1],z=+c[2];
+   if(!Number.isFinite(x)||!Number.isFinite(z))continue;
+   const seed=+c[0]|0||1;
+   const grp=mkCrystalCluster(seed);
+   grp.userData.seed=seed;
+   grp.position.set(x,hAt(x,z),z);Cg.add(grp);
+  }
+ }
+ if(meta.house===1&&!house)houseUsed=Math.max(houseUsed,1);
  setViewMode(false);
- evtT=55;evtLast='';
- clearCampfires();
- for(const c of sv.d.campfires||[])if(c&&isFinite(c[0])&&isFinite(c[1]))makeCampfire(+c[0],+c[1]);
  const pb=$('pause');if(pb)pb.textContent='⏸ Pausa';
- hud();prev();
- netToast('☁️ Partida cargada · '+sv.name,4800);
+ hud();prev();updateHouseHud();
+ netToast('☁️ Partida cargada · '+(sv.name||'Partida'),4800);
 }
 cloudInit();
 bootChars();

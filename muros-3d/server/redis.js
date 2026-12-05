@@ -49,3 +49,25 @@ export function kvHSet(key, field, value) {
 export function kvHDel(key, field) {
   return kv('HDEL', key, field);
 }
+
+export async function kvPipe(cmds) {
+  if (!redisReady()) throw new Error('KV_NOT_CONFIGURED');
+  if (!Array.isArray(cmds) || !cmds.length) return [];
+  const res = await fetch(BASE, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${TOKEN}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(cmds)
+  });
+  const text = await res.text();
+  let data = null;
+  try { data = JSON.parse(text); } catch (e) { /* respuesta no JSON */ }
+  if (!res.ok) throw new Error('REDIS_' + res.status);
+  const list = Array.isArray(data) ? data : [data];
+  for (const item of list) {
+    if (item && item.error) throw new Error(item.error);
+  }
+  return list.map((item) => (item ? item.result : null));
+}

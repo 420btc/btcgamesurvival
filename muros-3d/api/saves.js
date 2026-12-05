@@ -1,11 +1,12 @@
 import crypto from 'node:crypto';
-import { kvGet, kvSet, kvDel, kvHGetAll, kvHSet, kvHDel } from '../server/redis.js';
+import zlib from 'node:zlib';
+import { kvGet, kvHGetAll, kvPipe } from '../server/redis.js';
 import { sessionUser } from '../server/auth.js';
 
 const META_PREFIX = 'muros:saves:';
 const SAVE_PREFIX = 'muros:save:';
-const MAX_SAVES = 6;
-const MAX_BYTES = 300000;
+const MAX_SAVES = 10;
+const MAX_BYTES = 1500000;
 
 function send(res, status, obj) {
   res.statusCode = status;
@@ -30,6 +31,7 @@ function tokenOf(req) {
 
 function metaKey(user) { return META_PREFIX + user; }
 function dataKey(user, id) { return SAVE_PREFIX + user + ':' + id; }
+function backupKey(user, id) { return SAVE_PREFIX + user + ':' + id + ':prev'; }
 function validId(id) { return /^[a-z0-9]{6,24}$/.test(String(id || '')); }
 
 function pairsToObject(raw) {
@@ -45,6 +47,60 @@ function pairsToObject(raw) {
 function int(value, min, max) {
   const n = Math.max(min, Math.min(max, Math.round(+value || 0)));
   return Number.isFinite(n) ? n : min;
+}
+
+function cleanName(value) {
+  return String(value == null ? '' : value)
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 40);
+}
+
+function hashOf(text) {
+  return crypto.createHash('sha256').update(text).digest('hex');
+}
+
+function packSave(raw) {
+  return {
+    packed: zlib.gzipSync(Buffer.from(raw, 'utf8')).toString('base64'),
+    hash: hashOf(raw),
+    size: raw.length
+  };
+}
+
+function unpackSave(raw, verifyHash) {
+  if (!raw) return null;
+  let json = null;
+  const trimmed = String(raw).trimStart();
+  if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    json = raw;
+  } else {
+    json = zlib.gunzipSync(Buffer.from(raw, 'base64')).toString('utf8');
+  }
+  if (verifyHash && hashOf(json) !== verifyHash) throw new Error('CHECKSUM');
+  return json;
+}
+
+function decodeSave(raw, verifyHash) {
+  const json = unpackSave(raw, verifyHash);
+  return { json, save: JSON.parse(json) };
+}
+
+async function readSave(user, id, meta) {
+  const main = await kvGet(dataKey(user, id));
+  if (main) {
+    try {
+      return Object.assign(decodeSave(main, meta && meta.hash), { recovered: 0 });
+    } catch (e) { /* prueba la copia */ }
+  }
+  const backup = await kvGet(backupKey(user, id));
+  if (backup) {
+    try {
+      return Object.assign(decodeSave(backup, meta && meta.prevHash), { recovered: 1 });
+    } catch (e) { /* copia también dañada */ }
+  }
+  return null;
 }
 
 export default async function handler(req, res) {
@@ -68,14 +124,11 @@ export default async function handler(req, res) {
     if (req.method === 'GET' && action === 'load') {
       const id = String(req.query.id || '');
       if (!validId(id) || !metas[id]) return send(res, 404, { error: 'Esa partida ya no existe.' });
-      const raw = await kvGet(dataKey(user, id));
-      if (!raw) return send(res, 404, { error: 'No se encontró el contenido de la partida.' });
-      let save = null;
-      try { save = JSON.parse(raw); } catch (e) { save = null; }
-      if (!save) return send(res, 500, { error: 'La partida guardada está dañada.' });
       let meta = null;
       try { meta = JSON.parse(metas[id]); } catch (e) { meta = null; }
-      return send(res, 200, { id, meta, save });
+      const found = await readSave(user, id, meta || {});
+      if (!found) return send(res, 500, { error: 'El guardado está dañado y no hay copia válida.' });
+      return send(res, 200, { id, meta, save: found.save, recovered: found.recovered });
     }
 
     if (req.method !== 'POST') return send(res, 405, { error: 'Método no permitido.' });
@@ -86,8 +139,7 @@ export default async function handler(req, res) {
       if (!save || typeof save !== 'object' || !save.d || typeof save.d !== 'object') {
         return send(res, 400, { error: 'El guardado no tiene un formato válido.' });
       }
-      const name = String(body.name || save.name || 'Partida')
-        .replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40) || 'Partida';
+      const name = cleanName(body.name || save.name || 'Partida') || 'Partida';
       const raw = JSON.stringify(save);
       if (raw.length > MAX_BYTES) return send(res, 413, { error: 'La partida es demasiado grande para guardarla.' });
 
@@ -108,9 +160,20 @@ export default async function handler(req, res) {
         id = Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
       }
 
+      let oldMeta = null;
+      if (metas[id]) {
+        try { oldMeta = JSON.parse(metas[id]); } catch (e) { oldMeta = null; }
+      }
+      const oldRaw = oldMeta ? await kvGet(dataKey(user, id)) : null;
+      const packed = packSave(raw);
+      const ts = Date.now();
       const meta = {
         name,
-        ts: Date.now(),
+        ts,
+        created: (oldMeta && oldMeta.created) || ts,
+        version: int(save.v, 1, 99),
+        game: String(save.game || 'muros-3d').slice(0, 24),
+        schema: String(save.schema || '').slice(0, 24),
         world: int(save.meta && save.meta.world, 0, 4),
         worldName: String((save.meta && save.meta.worldName) || '').slice(0, 24),
         lv: int(save.meta && save.meta.lv, 0, 2),
@@ -122,19 +185,34 @@ export default async function handler(req, res) {
         food: int(save.meta && save.meta.food, 0, 9999999),
         house: save.meta && save.meta.house ? 1 : 0,
         dog: save.meta && save.meta.dog ? 1 : 0,
-        boat: save.meta && save.meta.boat ? 1 : 0
+        boat: save.meta && save.meta.boat ? 1 : 0,
+        inf: save.meta && save.meta.inf ? 1 : 0,
+        boss: save.meta && save.meta.boss ? 1 : 0,
+        horde: int(save.meta && save.meta.horde, 0, 3),
+        campfires: int(save.meta && save.meta.campfires, 0, 99),
+        defenses: int(save.meta && save.meta.defenses, 0, 99),
+        size: packed.size,
+        hash: packed.hash,
+        enc: 'gz',
+        prevHash: (oldMeta && oldMeta.hash) || ''
       };
 
-      await kvSet(dataKey(user, id), raw);
-      await kvHSet(metaKey(user), id, JSON.stringify(meta));
+      const cmds = [];
+      if (oldRaw) cmds.push(['SET', backupKey(user, id), oldRaw]);
+      cmds.push(['SET', dataKey(user, id), packed.packed]);
+      cmds.push(['HSET', metaKey(user), id, JSON.stringify(meta)]);
+      await kvPipe(cmds);
       return send(res, 200, { id, meta });
     }
 
     if (action === 'delete') {
       const id = String(body.id || '');
       if (!validId(id) || !metas[id]) return send(res, 404, { error: 'Esa partida ya no existe.' });
-      await kvHDel(metaKey(user), id);
-      await kvDel(dataKey(user, id));
+      await kvPipe([
+        ['HDEL', metaKey(user), id],
+        ['DEL', dataKey(user, id)],
+        ['DEL', backupKey(user, id)]
+      ]);
       return send(res, 200, { ok: 1 });
     }
 

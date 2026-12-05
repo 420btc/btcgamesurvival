@@ -77,11 +77,11 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Recursos | Madera de árboles, comida, munición y ramas de palo repartidas por el mundo. |
 | Puntos de interés | 2–3 puestos por partida (tienda, clínica, comisaría y depósito) con una caja de botín que se saquea al acercarse: comida, curación, munición o madera. |
 | Perro compañero | Sigue, ataca, vuelve, recibe daño, se alimenta y puede morir. Tiene HUD y estado propio. |
-| Hogueras | Se construyen con 15 🪵 (máximo 3) y dan llama animada, luz cálida parpadeante, chispas y humo; no curan. |
+| Hogueras | Se construyen con 15 🪵 (máximo 3) **eligiendo el sitio** con un fantasma de colocación; aparecen con animación, luz cálida, chispas y humo; no curan. |
 | Mercado del móvil | Velas de 5 min: en verde +20 🪵, +1 🍎 y +8 ❤️; en rojo +1 💣 y +1 🔥. Sin objetos cayendo del cielo. |
 | Objetivo de run | Explora cinco mundos (Valle, Ceniza, Escarcha, Cavernas y Abismo). Cada vela da una pequeña ventaja de mercado y el portal exige refugio y bajas. El mar de las ballenas es la Etapa 2 planificada. |
 | Refugio | Casa desbloqueable a los 10 minutos por 500 de madera, con reparación y protección real. |
-| Audio procedural | Ambiente, música y efectos generados con WebAudio; volumen general, música y efectos, y silencio persistente. |
+| Audio procedural | Música y efectos generados con WebAudio; volumen general, música y efectos, y silencio persistente. Se retiró el viento ambiental. |
 | Cooperativo | Base P2P de hasta 4 jugadores con lobby, ping, chat y emotes; queda fuera del menú principal actual hasta la Fase 9. |
 | Mapas | Pequeño, Grande y XL con generación por chunks y seguimiento de cámara. |
 | Monitor de rendimiento | Overlay opcional con FPS, milisegundos, draw calls, triángulos y chunks activos. |
@@ -279,7 +279,9 @@ stateDiagram-v2
 ### Hogueras
 
 - Se construyen con el botón 🔥 de la consola: **15 🪵** y un máximo de **3** por partida.
-- Se colocan junto al jugador en una zona llana y libre; ya no se generan solas en el mapa.
+- **Eliges el sitio**: aparece un fantasma con anillo verde/rojo; clic para colocar, clic derecho o `Esc` para cancelar.
+- Se colocan en zona llana y libre; ya no se generan solas en el mapa.
+- Aparecen con una animación de crecimiento y polvo. La primera hoguera de cada perfil muestra una cinemática corta explicando que ilumina y no cura.
 - Modelo de piedras, troncos, brasas y tres llamas animadas.
 - `PointLight` cálida con parpadeo suave y partículas de chispas y humo.
 - No curan por sí solas: son refugio visual y ambiental. La hoguera será estación de crafteo en la Fase 4.
@@ -335,7 +337,7 @@ stateDiagram-v2
 | Cambiar arma | <kbd>1</kbd> palos · <kbd>2</kbd> pistola | Igual |
 | Recargar | <kbd>R</kbd> | <kbd>R</kbd> |
 | Dar de comer al chico | <kbd>F</kbd> | <kbd>F</kbd> |
-| Construir hoguera | Botón 🔥 de la consola (15 🪵) | Igual |
+| Construir hoguera | Botón 🔥 de la consola (15 🪵) y clic en el suelo | Igual |
 | Dar de comer al perro | Botón del perro o clic sobre él | Igual |
 | Modo vista | <kbd>V</kbd> | <kbd>V</kbd> |
 | Pausa | <kbd>Esc</kbd> o <kbd>P</kbd> | <kbd>Esc</kbd> o <kbd>P</kbd> |
@@ -519,7 +521,7 @@ Comprobaciones realizadas durante el desarrollo:
 
 - **Sintaxis**: el bloque principal de `muros-3d/index.html` compila sin errores de parseo.
 - **Terreno**: probado en los tres tamaños de mapa y varias semillas; las esquinas alternan entre libres y con montaña.
-- **Hogueras**: construcción junto al jugador con coste y límite de 3; falta validarla visualmente en los tres mapas.
+- **Hogueras**: colocación elegida con fantasma, animación de aparición y cinemática de primera vez; coste y límite de 3.
 - **Perro**: simulación de ataque, muerte por impactos, alimentación y seguimiento; se mantiene dentro del radio objetivo.
 - **Rendimiento**: presupuesto de triángulos y benchmark de generación incluidos arriba.
 
@@ -654,11 +656,12 @@ Lo que ya existe y sirve como base:
 - [x] Cuatro armas con recarga y munición propia: palos, pistola, escopeta de cono y rifle de precisión con perforación.
 - [x] Granadas con daño en área y trampas de pinchos que dañan y ralentizan, con sincronización en cooperativo.
 - [x] Cóctel molotov con fuego persistente que quema muros de madera, barricadas que frenan a los infectados y torreta automática que gasta munición y puede ser destruida.
+- [x] Defensas con límite y recarga tipo tower defense: 2 torretas (20 s), 4 barricadas (12 s) y 6 trampas (7 s), ordenadas de más a menos efectiva en la barra rápida con contador de límite y cuenta atrás.
 - [x] Mejora de 1 de 3 al cambiar de vela y modo infinito tras la victoria con récord local por dificultad y mapa.
 - [x] Eventos aleatorios (suministro aéreo, manada errante, apagón y mercader ambulante) y modificadores de partida (horda doble, sin suministros y jefe temprano) con multiplicador de puntuación. La niebla deja de ser modificador: pasa a **clima siempre activo** con selector de iconos (niebla, lluvia y noche).
 - [x] Perro compañero con seguimiento, ataque, alimentación, daño, muerte, HUD y órdenes (seguir, quedarse, atacar y buscar suministros).
 - [x] Sigilo que reduce ruido y velocidad con indicador, y esquiva con invulnerabilidad breve y coste de hambre.
-- [x] Hogueras construibles (15 🪵, máximo 3) con luz y partículas.
+- [x] Hogueras construibles (15 🪵, máximo 3) con elección de sitio, animación de aparición, luz, partículas y cinemática de primera colocación.
 - [x] Mercado del móvil con velas de 5 min y bonus directos; sin objetos cayendo del cielo.
 - [x] Botón 📱 grande en la esquina inferior derecha, sin mercado ni reloj en el HUD, con badge, cambio de icono y pulso cuando hay avisos.
 - [x] Menú principal con portada, carruseles confirmables y tema auto/claro/oscuro.
@@ -668,7 +671,7 @@ Lo que ya existe y sirve como base:
 - [x] Indicador de ping y estabilidad de conexión durante el cooperativo.
 - [x] Chat de equipo, emotes con animación y avisos rápidos con burbujas sobre el personaje.
 - [x] Lobby con estado listo, configuración de mapa/dificultad y avisos de sistema al conectar o salir.
-- [x] Audio procedural con mezclador de volumen, música, efectos y silencio persistente.
+- [x] Audio procedural con mezclador de volumen, música, efectos y silencio persistente; sin capa de viento ambiental.
 - [x] Objetivo de run con cadena de mundos, victoria, derrota y resumen de estadísticas.
 - [x] Resumen de resultados con tiempo, velas, oleadas, zombis, nivel, recursos, perro, dificultad, mapa, récord y victorias.
 - [x] Tutorial contextual de primera partida (madera, muros y objetivo) con opción de reinicio.
@@ -709,7 +712,7 @@ Lo que falta para considerarlo un juego completo:
 - [x] Elegir una **fuente única de runtime**: decidido `muros-3d/index.html` autocontenido como fuente de verdad y `muros-3d/src/` como referencia de la refactorización. El build copia ese HTML a `dist/index.html`.
 - [x] Crear un **pipeline de assets**: flujo Blender → glTF/GLB → optimización → `assets/` o embebido → registro de licencias documentado en el README; falta integrar nuevos assets externos.
 - [x] Definir una **guía de estilo**: paleta, escala, presupuesto de polígonos, animaciones permitidas y nombres de archivos.
-- [x] Añadir **audio**: música ambiente, efectos de muros, golpes, mordidas, hoguera, pasos y UI; mezclador con volumen general, música y efectos.
+- [x] Añadir **audio**: música y efectos de muros, golpes, mordidas, hoguera, pasos y UI; mezclador con volumen general, música y efectos. El viento ambiental se retiró por cansino.
 - [x] Añadir **onboarding**: tutorial contextual, primer objetivo, explicación de controles y primer cambio de vela.
 - [x] Definir la **condición de victoria** y la estructura de una run (ver decisiones abiertas).
 - [x] Añadir **ajustes y accesibilidad**: escala de UI, reducir movimiento, remapeo, subtítulos de eventos y alternativas de color.
