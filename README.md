@@ -75,7 +75,7 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Defensas y mantenimiento | Torretas de 14 🪵 (máx. 2) con cargador de 12 balas, recarga de 2,8 s y calentamiento que obliga a ventilar; consumen tu munición común. Los soldados disparan a las torretas y los zombis golpean barricadas. Cerca de una defensa dañada, 🔨 la repara (4 🪵 = +35). |
 | Flow field | Los zombis calculan rutas hacia el superviviente más cercano evitando árboles y muros, y penalizando los desniveles. |
 | Armas | Palos balísticos, pistola, escopeta de cono y rifle de precisión, con recarga y munición propia. |
-| Terreno procedural | Cordilleras repartidas por el mapa, picos con nieve, laderas de roca y zona central despejada. |
+| Terreno procedural | Cordilleras repartidas por el terreno, picos con nieve, laderas de roca, biomas de bosque y pradera y zona de aparición despejada. El mar rodea el terreno por el este y el sur. |
 | LOD por chunks | El terreno se divide en chunks de 16 celdas con tres niveles de detalle para sostener el rendimiento. |
 | Recursos | Madera de árboles, comida, munición y ramas de palo repartidas por el mundo. |
 | Puntos de interés | 2–3 puestos por partida (tienda, clínica, comisaría y depósito) más un **esqueleto de ballena** como hito visual, con una caja de botín que se saquea al acercarse: comida, curación, munición, madera o vendas. |
@@ -180,8 +180,8 @@ sequenceDiagram
 
 1. En el menú se elige dificultad, tamaño de mapa, modificadores, clima, profesión y semilla.
 2. El anfitrión usa la semilla indicada o sortea una y genera el terreno.
-3. El chico aparece en la zona central despejada.
-4. Los zombis aparecen en el borde en el mapa Pequeño, o alrededor del jugador en Grande/XL, y el flow field calcula su ruta.
+3. El chico aparece en el centro del terreno, con la costa al sureste y una zona despejada a su alrededor.
+4. Los zombis aparecen en los bordes norte/oeste del terreno en el mapa Pequeño, o alrededor del jugador en Grande/XL, y el flow field calcula su ruta evitando el agua.
 5. El jugador tala árboles, recoge ramas, construye muros, hogueras y defensas, y administra comida.
 6. Cada 5 minutos cierra una vela del mercado del móvil y da una ventaja pequeña y directa: no caen objetos del cielo.
 7. A los 10 minutos se desbloquea la casa refugio.
@@ -197,9 +197,17 @@ sequenceDiagram
 2. **Cordilleras repartidas**. Se sortean varias elipses inclinadas por sectores del mapa, con radios, alturas y dientes distintos. Ya no hay montañas fijas en las esquinas.
 3. **Esquinas procedurales**. Cada esquina tiene aproximadamente un 30 % de probabilidad de recibir un macizo; puede quedar libre o con montaña.
 4. **Perfil geológico**. La altura combina la elipse de la cordillera, una cresta angular y ruido ridged multiescala para producir pendientes variables y picos definidos.
-5. **Zona central despejada**. Una máscara radial protege el punto de aparición y deja espacio para construir.
+5. **Zona de aparición despejada**. Una máscara radial protege el centro del terreno y deja espacio para construir; el mar ocupa los 3 chunks del este y del sur.
 6. **Campo de altura**. Se muestrea a 4 muestras por celda en el mapa pequeño y a 2 en Grande/XL.
 7. **Consulta rápida**. `hAt(x, z)` interpola bilinealmente el campo; la IA y las colisiones no recorren montañas una por una.
+
+### Biomas y vegetación
+
+1. **Campo de vegetación**. Dos ruidos de baja frecuencia (`forestAt`) definen parcelas de bosque, linderos y claros; la densidad de árboles y matorral sale de ese campo y no de un reparto uniforme.
+2. **Límites naturales**. La vegetación evita la playa y el agua, no supera el límite arbóreo (mitad de la altura máxima) y descarta pendientes fuertes: los árboles forman bosques y dejan praderas abiertas.
+3. **Suelo por bioma**. El terreno se tiñe de verde profundo en el bosque y de tono seco en los claros, además de roca y nieve según altura y pendiente.
+4. **Laderas**. Las zonas altas y empinadas se pueblan con rocas instanciadas (una sola draw call) en lugar de árboles.
+5. **Relieve limpio**. El ruido de detalle se atenúa en los llanos para que las praderas sean transitables y las montañas conserven sus crestas.
 
 ### LOD y densidad
 
@@ -433,7 +441,7 @@ Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje 
 - **InstancedMesh** para partículas.
 - **Object pooling** para muros fantasma y partículas.
 - **Materiales y geometrías compartidas** en árboles, piedras, muros y hogueras.
-- **Cap de pixel ratio**: 2 en Pequeño/Grande y 1.5 en XL.
+- **Cap de pixel ratio**: 2 en Pequeño/Grande y 1.75 en XL.
 - **Campo de altura cacheado**: la IA consulta alturas en O(1).
 - **Monitor `?perf=1`** con FPS, milisegundos, draw calls, triángulos y chunks.
 
@@ -443,11 +451,11 @@ Medidos en Node con el bloque real de generación del terreno, sin GPU:
 
 | Mapa | Generación del campo de altura | Triángulos de terreno |
 | --- | ---: | ---: |
-| Pequeño | ~35–65 ms | ~74k |
-| Grande | ~35–60 ms | ~75k |
-| XL | ~95–130 ms | ~86k |
+| Pequeño | por medir con `?perf=1` | ~42k |
+| Grande | por medir con `?perf=1` | ~42k |
+| XL | por medir con `?perf=1` | ~42k |
 
-Los valores varían según la máquina y la semilla. El overlay `?perf=1` es la referencia para medir el frame rate real en el navegador.
+Los tiempos deben re-medirse tras el rediseño de mapas; los triángulos son la estimación de la malla de terreno completa. El overlay `?perf=1` es la referencia para medir el frame rate real en el navegador.
 
 ### Protocolo de baseline
 
