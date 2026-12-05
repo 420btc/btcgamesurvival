@@ -67,12 +67,13 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | --- | --- |
 | Supervivencia | Vida, hambre, niveles cada 5 minutos y muerte permanente de la partida. Las mordeduras abren heridas que sangran; se venda con 🩹 (<kbd>K</kbd>) y la infección sin tratar provoca fiebre. Los **moodles** del HUD muestran hambre, dolor, sangrado, infección y subidón de velocidad con tooltips. |
 | Profesiones | Superviviente, Carpintero, Veterinario, Exmilitar y Cocinero con bonus iniciales y pasivos: reparación de muros +50 %, infección -30 %, comida que sacia y cura más, y equipo militar de salida. Se eligen en el menú y se recuerdan entre partidas. |
+| Personaje | Modelo aventurero low-poly multicolor (Poly Pizza / Quaternius, CC0) con su diseño original para el jugador local y camiseta tintada en los compañeros de cooperativo. El maniquí clásico sigue disponible en **Modo desarrollador → Aspecto**. |
 | Semilla y logros | Semilla del mundo introducible o aleatoria (🎲) con aviso al empezar; sirve para repetir o compartir un mapa. Diez logros persistentes (primer muro, hoguera, 25 bajas, 5 minutos, tres velas, quinto mundo, perro atacando, victoria, escape por mar e infinito) con aviso y panel 🏆. |
-| Muros dibujables | Traza líneas con el ratón o coloca bloques con la rueda: madera (1 🪵 · 40 de aguante), piedra (2 🪵 · 110) o metal (4 🪵 · 240). Puedes reparar muros dañados con el mismo material (1 🪵 = +40), mejorarlos pagando la diferencia o borrarlos con 🧹 recuperando su coste. |
+| Muros dibujables | Traza líneas con el ratón o coloca bloques con la rueda: madera (3 🪵 · 160 de aguante), piedra (6 🪵 · 360) o metal (10 🪵 · 720). Los bloques son postes de madera estrechos con vigas que se conectan automáticamente con los muros vecinos, formando estructuras procedurales. Puedes reparar muros dañados con el mismo material (1 🪵 = +40), mejorarlos pagando la diferencia o borrarlos con 🧹 recuperando su coste. |
 | Horda adaptativa | La capacidad de zombis crece con el tiempo y se ajusta al rendimiento del jugador: presión cuando va bien, respiro cuando va justo. |
 | Zombis variados | Caminante, corredor, bruto, soldado armado, escupidor, chillón y blindado, cada uno con color, tamaño, vida, daño y equipo propios. En el último mundo aparece un jefe final: **El Muro** o **La Ballena**. |
 | Oleadas dirigidas | Marea, cacería, asedio, patrulla armada y la **Noche de horda** en tres fases: la oscuridad cubre el mapa, suena el aviso y cada fase trae su composición. Al amanecer, la horda deja madera, munición y vendas. Los jefes anuncian su fase 2 al 50 % de vida. |
-| Defensas y mantenimiento | Torretas de 20 🪵 (una en el Nivel 1 y dos desde el Nivel 2) con cargador de 12 balas, recarga de 2,8 s y calentamiento que obliga a ventilar; consumen tu munición común. Los soldados disparan a las torretas y los zombis golpean barricadas. Cerca de una defensa dañada, 🔨 la repara (4 🪵 = +35). |
+| Defensas y mantenimiento | Torretas de 20 🪵 (una en el primer mundo, dos desde el segundo mundo o el Nivel 2) con cargador de 12 balas, recarga de 2,8 s y calentamiento que obliga a ventilar; consumen tu munición común. Los soldados disparan a las torretas y los zombis golpean barricadas. Cerca de una defensa dañada, 🔨 la repara (4 🪵 = +35). |
 | Flow field | Los zombis calculan rutas hacia el superviviente más cercano evitando árboles y muros, y penalizando los desniveles. |
 | Armas | Palos balísticos, pistola, escopeta de cono y rifle de precisión, con recarga y munición propia. Granada, molotov y rifle se desbloquean por nivel de run. |
 | Terreno procedural | Cordilleras repartidas por el terreno, picos con nieve, laderas de roca, biomas de bosque y pradera y zona de aparición despejada. El mar rodea el terreno por el este y el sur. |
@@ -83,10 +84,10 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Puntos de interés | 2–3 puestos por partida (tienda, clínica, comisaría y depósito) más un **esqueleto de ballena** como hito visual, con una caja de botín que se saquea al acercarse: comida, curación, munición, madera o vendas. |
 | Perro compañero | Sigue, ataca, vuelve, recibe daño, se alimenta y puede morir. Tiene HUD y estado propio. |
 | Hogueras | Se construyen con 15 🪵 (máximo 3) **eligiendo el sitio** con un fantasma de colocación; aparecen con animación, luz cálida, chispas y humo; no curan. |
-| Luces fijas | Menú con tecla <kbd>U</kbd> o botón 💡: tres temperaturas (cálida, fría y ámbar), intensidad y alcance ajustables, hasta 6 luces de 8 🪵. Se colocan con fantasma, se guardan con la partida y se sincronizan en cooperativo. |
+| Luces fijas | Menú con tecla <kbd>U</kbd> o botón 💡: tres temperaturas (cálida, fría y ámbar), intensidad y alcance ajustables, hasta 6 luces de 8 🪵. Se colocan con fantasma, se guardan con la partida y se sincronizan en cooperativo. Las hogueras y las luces ahuyentan a los infectados unos metros: retroceden, pierden el objetivo y no atacan mientras estén dentro del radio de miedo. |
 | Iluminación y nitidez | Antialiasing MSAA real en el render target (hasta 4 muestras), menos desenfoque de bordes, luz hemisférica de relleno y un contraluz cálido para dar volumen al low-poly. Un sol direccional con sombras suaves PCF, cámara de sombra ajustada a la vista y refresco limitado; sombras de contacto instanciadas para jugadores, perro y zombis. En móviles pequeños las sombras de sol se desactivan y quedan las de contacto. |
 | Móvil pixel art | Apps de mercado, mensajes, cámara y notas, más **mapa de recursos** con la semilla y botón de copiar, **bandeja de avisos** con historial y contador, **galería** de capturas del visor y **mochila** con los objetos que llevas, huecos libres y nivel de desbloqueo. El fondo y los mensajes cambian según el mundo. |
-| Barco y mar | Tres niveles de barco —bote de remos, velero y goleta— con costes, velocidad, radar y mejoras visuales (segundo mástil, cabina y farol). Casco con vida (60/90/130), averías por choque, tormentas marinas, bancos de niebla, mareas de restos, hundimiento con pérdida de bodega y reparación en el muelle. En solitario, una vez abierta la Etapa 2, puedes navegar libremente por el archipiélago; en cooperativo, zarpar cierra la run. Tres tiburones patrullan los arrecifes, dos balsas de zombis derivan en mar abierto y una ballena alterada embiste: persiguen al barco y dañan el casco. Un puerto seguro permite descargar y reparar una vez por vela; a bordo puedes reparar con madera de la bodega o lanzar una baliza de rescate. |
+| Barco y mar | Tres niveles de barco —bote de remos, velero y goleta— con costes, velocidad, radar y mejoras visuales (segundo mástil, cabina, farol y cañones de cubierta). Casco con vida (60/90/130), averías por choque, tormentas marinas, bancos de niebla, mareas de restos, hundimiento con pérdida de bodega y reparación en el muelle. Al embarcar, el HUD de supervivencia se sustituye por una interfaz náutica: casco, bodega, rumbo, velocidad, radar circular, lista de amenazas, objetivo y barra de jefe. En solitario, una vez abierta la Etapa 2, puedes navegar libremente por el archipiélago; en cooperativo, zarpar cierra la run. Cinco tiburones —de arrecife y cazadores— patrullan los arrecifes y se refuerzan con el tiempo, dos balsas de zombis derivan en mar abierto y una ballena alterada embiste. Un tiburón colosal o un kraken aparecen como jefes marinos y se combaten con el cañón (<kbd>F</kbd>). Un puerto seguro permite descargar y reparar una vez por vela; a bordo puedes reparar con madera de la bodega o lanzar una baliza de rescate. |
 | Ballenas y archipiélago | Seis islas de cuatro tipos —arena, roca, ruina y puerto— con botín distinto, una vez por vela, y bodega que se descarga al atracar. Tres manadas de ballenas animadas con surtidores que migran al cambiar la vela, y la app **ballena.btc** del móvil: sonar, dos escaneos por vela, datos para la goleta e índice que da madera al cerrar la vela. |
 | Mercado del móvil | Velas de 5 min: en verde +20 🪵, +1 🍎 y +8 ❤️; en rojo +1 💣 y +1 🔥. Sin objetos cayendo del cielo. |
 | Objetivo de run | Explora cinco mundos (Valle, Ceniza, Escarcha, Cavernas y Abismo). Cada vela da una pequeña ventaja de mercado y el portal exige refugio y bajas. Al cerrar la cadena terrenal se abre la Etapa 2: el barco y el mar de las ballenas. |
@@ -187,7 +188,7 @@ sequenceDiagram
 5. El jugador tala árboles, recoge leña, construye muros, hogueras y defensas, y administra comida.
 6. Cada 5 minutos cierra una vela del mercado del móvil y da una ventaja pequeña y directa: no caen objetos del cielo.
 7. A los 10 minutos se desbloquea la casa refugio.
-8. La cadena de cinco mundos se recorre con portales. Al completar el mundo 5 con el refugio y 15 bajas, la siguiente vela abre la **Etapa 2**: llegada a la costa, desbloqueo del barco y mar de las ballenas. La run termina al caer o al zarpar al horizonte.
+8. La cadena de cinco mundos se recorre con portales. El inventario, las armas, la munición, los datos de ballena, la casa, el perro y el barco se conservan al cambiar de mundo; la fabricación de palos en curso termina al cruzar. Desde el segundo mundo se pueden desplegar dos torretas. Al completar el mundo 5 con el refugio y 15 bajas, la siguiente vela abre la **Etapa 2**: llegada a la costa, desbloqueo del barco y mar de las ballenas. La run termina al caer o al zarpar al horizonte.
 
 ## Generación del mundo
 
@@ -246,7 +247,7 @@ sequenceDiagram
 - El equipo inicial es limitado: palos, pistola con **10 balas** y escopeta con **2 cartuchos**, además de 1 comida, 1 venda y 6 palos. Ya no se empieza con granadas, molotov ni rifle.
 - Los objetos ofensivos se desbloquean por nivel de run: **granada** en el Nivel 2 (5 min) y **molotov + rifle** en el Nivel 3 (10 min). Mientras están bloqueados se ven atenuados y con 🔒 en la barra rápida, el selector de armas y la mochila.
 - La **mochila** del móvil (tecla <kbd>I</kbd>) muestra los objetos que llevas, sus cantidades y tres huecos libres; los objetos bloqueados aparecen con su nivel de desbloqueo.
-- Al subir de nivel, el aviso de nivel indica qué se acaba de desbloquear (granada, molotov, rifle o la segunda torreta).
+- Al subir de nivel, el aviso de nivel indica qué se acaba de desbloquear (granada, molotov o rifle); la segunda torreta llega con el Nivel 2 o al entrar en el segundo mundo.
 
 ### Noche de horda y defensas
 
@@ -267,7 +268,7 @@ sequenceDiagram
 
 ### Muros y zombis
 
-- Cada muro cuesta 1 de madera y tiene 40 puntos de vida.
+- Cada muro cuesta 3 de madera y tiene 160 puntos de vida; piedra y metal suben a 360 y 720. Los bloques son más finos que el personaje y se conectan solos con vigas cuando hay muros vecinos, con pequeñas variaciones de altura que forman estructuras procedurales.
 - Se pueden dibujar trazos libres, líneas rectas o colocar bloques con la rueda.
 - Los zombis atacan muros cuando su ruta queda bloqueada.
 - La horda se adapta: si el jugador rinde bien, sube la capacidad; si va justo, se relaja.
@@ -373,20 +374,27 @@ stateDiagram-v2
 | 10 min | Nivel 3: rifle y molotov. Se desbloquea la casa refugio (300 🪵). El primer portal ya es posible con la casa construida y 15 bajas. |
 | 15 min | Nivel 4: +25 de vida máxima. Cada vela con el portal listo avanza un mundo. |
 | 15–30 min | Recorrido de los cinco mundos; el último exige refugio y 15 bajas para abrir la costa. |
-| ~30 min | Etapa 2: llegada a la costa, desbloqueo del barco (500 🪵) y navegación por el archipiélago. |
-| Etapa 2 | Puerto, islas, ballenas, tiburones, balsas y ballena alterada. El final es «Zarpar al horizonte» o caer. |
+| ~30 min | Etapa 2: cinemáticas encadenadas de llegada a la costa, desbloqueo del barco (500 🪵) y navegación por el archipiélago. |
+| Etapa 2 | Puerto, islas, ballenas, tiburones de arrecife y cazadores, balsas, ballena alterada y jefes marinos (tiburón colosal y kraken). El final es «Zarpar al horizonte» o caer. |
 
 > El barco **no tiene temporizador propio**: no se desbloquea a los 5 minutos. Los 5 minutos son la primera vela y el Nivel 2. El barco pertenece a la Etapa 2 y solo aparece tras completar la Etapa 1 (los cinco mundos). La casa pertenece a la Etapa 1 y se desbloquea a los 10 minutos por 300 🪵.
 
 ### Barco, navegación y ballenas
 
 - **Tres niveles**: 🛶 Bote de remos (500 🪵, 2 plazas, radar 52 m, casco 60), ⛵ Velero (750 🪵 + 40 🥢, 4 plazas, radar 64 m, casco 90) y 🚢 Goleta (1100 🪵 + 80 🥢 + 3 datos de ballena, 4 plazas, radar 78 m, casco 130 y farol). El barco se desbloquea al abrir la Etapa 2, tras completar los cinco mundos; la casa (300 🪵) es siempre más barata.
-- El menú se abre con <kbd>O</kbd> o la tarjeta ⛵ de la consola, situada encima de la casa y con el mismo formato (icono, estado, coste y barra de progreso). En solitario, <kbd>V</kbd> cerca del muelle sube al barco y <kbd>WASD</kbd> navega; <kbd>E</kbd> o el botón «Saquear» recoge el botín de islas y restos flotantes. El botón de atraque solo funciona cerca del muelle; lejos, usa la baliza si el casco está crítico. En cooperativo, zarpar mantiene el final de run existente.
-- La tripulación, el perro y la cámara suben al barco; las islas tienen colisión, hay estela, balanceo con las olas y un farol en la goleta.
-- **Casco y averías**: chocar contra una isla resta vida al casco (las rocas hacen más daño). A 0 el barco se hunde, se pierde toda la bodega y vuelve al muelle; se repara en el menú del barco con madera. Cada cierto tiempo de navegación puede entrar una **tormenta marina**: lluvia, 28 % menos de velocidad y 4 puntos de casco cada 6 s.
+- El menú se abre con <kbd>O</kbd> o la tarjeta ⛵ de la consola, situada encima de la casa y con el mismo formato (icono, estado, coste y barra de progreso). En solitario, <kbd>V</kbd> cerca del muelle sube al barco y <kbd>WASD</kbd> navega; <kbd>E</kbd> o el botón «Saquear» recoge el botín de islas y restos flotantes. El botón de atraque solo funciona cerca del muelle; lejos, usa la baliza si el casco está crítico. En cooperativo, zarpar mantiene el final de run existente. La llegada a la costa avisa de que se conservan inventario, perro y jugadores.
+- **Tutorial de navegación**: cuatro pasos en el panel de objetivo del HUD (navegar, saquear, usar el cañón y volver al muelle) con pistas de teclas y avance automático. Se guarda por navegador y se reinicia desde «Consejos de inicio» en Ajustes.
+- **Astillero del muelle**: al abrir la Etapa 2 el cartel de hito cambia a «Astillero · Construye el barco · 500 de madera · Menú O». El casco aparece en el agua con andamio, sin velas, bandera ni cañones, bobeando en el muelle pero sin poder embarcarse hasta pagar su construcción; al terminarlo el cartel pasa a «Barco listo · Zarpa con V».
+- **Cambio de modo al embarcar**: el HUD de supervivencia se oculta y entra una interfaz náutica propia con casco, bodega, rumbo en grados, velocidad, radar circular con islas, ballenas, tiburones, balsas, jefes y barrido, lista de amenazas cercanas, objetivo dinámico y barra de jefe. Con el casco por debajo del 40 % el objetivo indica rumbo cardinal y distancia al puerto seguro. La primera zarpada de la partida tiene una cinemática corta de mar abierto.
+- **Cañón de cubierta**: <kbd>F</kbd> o el botón «Cañón» dispara al peligro más cercano en 34 m. Los tiburones y las balsas pueden hundirse y sueltan botín a la bodega; la ballena alterada y los jefes aguantan varios impactos.
+- La tripulación, el perro y la cámara suben al barco; las islas tienen colisión, hay estela, balanceo con las olas, dos pequeños cañones en la cubierta y un farol en la goleta.
+- **Casco y averías**: chocar contra una isla resta vida al casco (las rocas hacen más daño). A 0 el barco se hunde y se pierde toda la bodega: si ya visitaste el puerto seguro reapareces a su lado con el casco al 45 % para volver a puerto; si no, vuelves al muelle. Se repara en el menú del barco con madera. Cada cierto tiempo de navegación puede entrar una **tormenta marina**: lluvia, 28 % menos de velocidad y 4 puntos de casco cada 6 s.
 - **Eventos marinos**: además de la tormenta, un **banco de niebla** reduce el alcance del radar un 38 % y cubre la vista; una **marea de restos** deja cuatro cajas flotantes por vela que se saquean con <kbd>E</kbd> y entran en la bodega.
-- **Amenazas marinas**: tres tiburones patrullan alrededor de los arrecifes y dos balsas de zombis derivan en mar abierto. Si navegas cerca, persiguen al barco; al alcanzarlo muerden el casco (−6 el tiburón, −4 la balsa), se alejan y vuelven a la carga tras un enfriamiento. Una **ballena alterada** de color oscuro y ojo rojo patrulla mar abierto y embiste cada 12 s (−12 de casco) si te acercas a menos de 32 m. Todas aparecen en el sonar en rojo, naranja y morado, y el HUD de navegación muestra la amenaza más cercana cuando no hay tormenta ni niebla.
-- **Puerto seguro**: una sexta isla con muelle, caseta y farol. Al atracar descarga la bodega, entrega botín directo y repara el casco una vez por vela. Se marca en cian en el sonar y en el mapa del móvil.
+- **Amenazas marinas**: cinco tiburones —de arrecife y cazadores con cicatrices y ojo rojo— patrullan alrededor de los arrecifes, y dos balsas de zombis derivan en mar abierto. Si navegas cerca, persiguen al barco; al alcanzarlo muerden el casco (−7 el de arrecife, −9 el cazador). Las **balsas abordan la cubierta**: se amarran al casco 5,5 s, roban una unidad de bodega por segundo y golpean el casco (−2 por segundo) hasta que las destruyes de un cañonazo con <kbd>F</kbd>; si las dejas, se retiran tras llevarse parte del botín. Los cazadores detectan a más distancia y nadan más rápido; cada cierto tiempo se suma un tiburón nuevo hasta un máximo de seis. Una **ballena alterada** de color oscuro y ojo rojo patrulla mar abierto y embiste cada 12 s (−12 de casco) si te acercas a menos de 32 m. Todas aparecen en el radar y en el sonar, y el HUD de navegación muestra la amenaza más cercana cuando no hay tormenta ni niebla.
+- **Tiburones de orilla**: en solitario, si el superviviente se queda junto al agua lejos del muelle, una aleta aparece en la orilla, avisa y muerde (−9 de vida) si no se aleja a tiempo. Se retira 26 s y no acecha durante navegación ni en cooperativo.
+- **Jefes marinos**: tras un tiempo de navegación emerge un **tiburón colosal** o un **kraken del abismo**, con aviso, rugido y barra de vida propia. Persiguen y embisten (hasta −22 de casco según su vida restante), se curan la distancia tras cada ataque y sueltan +2 datos de ballena, madera, comida y datos de bodega al ser derrotados con el cañón. El modo desarrollador permite invocarlos con el botón «Jefe marino».
+- **Puerto seguro**: una sexta isla con muelle, caseta y farol. Al atracar descarga la bodega, entrega botín directo y repara el casco una vez por vela. Queda registrado como último puerto visitado: al hundirte reapareces a su lado con el casco al 45 % para volver sin perder la run, y su posición se marca con un anillo cian en el radar aunque quede fuera de alcance. Se marca en cian en el sonar y en el mapa del móvil.
+- **Taller de puerto**: con el barco navegando junto al puerto seguro, <kbd>O</kbd> abre el menú del barco con el taller activo: reparación completa del casco en 8 s por su coste en madera y mejoras de nivel en 14 s por el coste normal. Si el barco se hunde o atracas durante el trabajo, el taller se cancela y devuelve los recursos; el muelle sigue reparando y mejorando al instante.
 - **Reparación de emergencia**: <kbd>R</kbd> o el botón 🛠️ consume 4 🪵 de la bodega y recupera 20 de casco, con 12 s de enfriamiento. **Baliza de rescate**: <kbd>B</kbd> o 🆘 solo con el casco por debajo del 32 %; vuelve al muelle conservando la bodega a cambio de la mitad de la madera y deja el casco al 20 %.
 - **Bodega**: 30/45/60 unidades según nivel. El botín de islas y restos flotantes se guarda a bordo y se descarga automáticamente al atracar. Cada isla y cada resto se saquea una vez por vela y se regenera al cambiar la vela.
 - **Seis islas de cuatro tipos** con recompensas distintas: arena (madera, comida y palos), roca (madera, palos y munición), ruina (madera, vendas, munición y datos de ballena) y puerto (botín variado, descarga y reparación). Se marcan en el sonar y en el mapa del móvil.
@@ -401,6 +409,8 @@ stateDiagram-v2
 - Los zombis no pueden atacar al chico dentro, pero la casa recibe daño y puede derrumbarse.
 - Reparación: 5 de madera por +60 de vida.
 - La casa se vuelve translúcida cuando el jugador está dentro.
+- **Modo refugio automático**: con la casa construida, un clic sobre ella (clic izquierdo en esquema nuevo o derecho en clásico) activa una ruta automática si el jugador está a menos de 8,5 m. El chico rodea la pared, atraviesa la puerta y termina dentro sin apuntar al hueco; cualquier movimiento manual, esquiva, tala u orden de movimiento cancela la ruta.
+- **Miedo a la luz**: las hogueras (radio 4,8 m) y las luces colocadas (radio proporcional a su alcance, entre 3,2 y 6,6 m) hacen retroceder a los infectados normales. Los jefes son inmunes.
 
 ### Cooperativo
 
@@ -439,7 +449,7 @@ stateDiagram-v2
 | Revivir a un compañero | Mantener <kbd>E</kbd> junto al caído o botón 🫀 | Igual |
 | Abrir el móvil | <kbd>J</kbd> o botón 📱 | Igual |
 | Abrir la mochila | <kbd>I</kbd> o app Mochila del móvil | Igual |
-| Barco y navegación | <kbd>O</kbd> o tarjeta ⛵ de la consola (encima de la casa) menú del barco · <kbd>V</kbd> cerca del muelle sube/baja · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> navega · <kbd>E</kbd> saquear isla o restos flotantes · <kbd>R</kbd> reparar a bordo · <kbd>B</kbd> baliza de rescate | Igual (sin navegación libre) |
+| Barco y navegación | <kbd>O</kbd> o tarjeta ⛵ de la consola (encima de la casa) menú del barco · junto al puerto seguro <kbd>O</kbd> abre el taller (reparar 8 s o mejorar 14 s) · <kbd>V</kbd> cerca del muelle sube/baja · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> navega · <kbd>E</kbd> saquear isla o restos flotantes · <kbd>R</kbd> reparar a bordo · <kbd>B</kbd> baliza de rescate | Igual (sin navegación libre) |
 | Construir hoguera | Botón 🔥 de la consola (15 🪵) y clic en el suelo | Igual |
 | Dar de comer al perro | Botón del perro o clic sobre él | Igual |
 | Modo vista | <kbd>V</kbd> | <kbd>V</kbd> |
@@ -457,6 +467,7 @@ Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje 
 - **Reducir movimiento**: cámara sin suavizado, sin sacudidas de cámara ni de árboles y sin animaciones de interfaz.
 - **Alto contraste**: paneles casi opacos, texto reforzado y bordes visibles en tema claro y oscuro.
 - **Controles remapeables** y esquemas nuevo, clásico o personalizado.
+- **Modo desarrollador local**: se abre desde la pantalla de pausa con el botón «Modo desarrollador» y la contraseña; el panel permite modo dios, recursos, niveles, mundos, barco, navegación, hordas, jefes, pausa y cambiar el aspecto del personaje entre aventurero y clásico. La sesión queda guardada solo en este navegador.
 - **Subtítulos de eventos**: los avisos de suministro, nivel, casa, perro y victoria/derrota se muestran como texto legible.
 - **Audio**: mezclador general/música/efectos y silencio persistente.
 - Las preferencias se guardan en `muros-prefs` v2 (audio, controles, idioma, mapa, dificultad, clima, modificadores, tema, nombre, tutorial y accesibilidad) y el progreso en `muros-progress` (récords y victorias por dificultad y mapa).
@@ -532,6 +543,7 @@ Pendiente de ejecución manual: requiere navegador y GPU reales; no se puede med
 | GLB de personajes y zombis | Embebidos en el runtime | Propios/CC0 | Embebido en base64 |
 | Kenney Survival Kit, Food Kit y Tower Defense Kit | kenney.nl | CC0 1.0 | Integrado: leña, hoguera, valla, cofre, manzana y torreta |
 | Quaternius Bullets Pickup y First Aid Kit | poly.pizza | CC0 | Integrado: munición y botiquín |
+| Quaternius Character Animated (Poly Pizza) | poly.pizza | CC0 1.0 | Integrado: personaje aventurero alternativo, seleccionable en Modo desarrollador → Aspecto |
 | Kenney Pirate Kit 2.1 | kenney.nl | CC0 1.0 | Evaluado; referencia visual y fuente opcional |
 | Quaternius LowPoly Ship Pack | opengameart.org / quaternius.com | CC0 | Evaluado; alternativa no integrada |
 | Poly Pizza (barcos) | poly.pizza | CC0/mixta por modelo | Evaluado; solo props verificados |
@@ -656,11 +668,7 @@ La validación de frame rate final debe hacerse en el navegador con `?perf=1`, p
 
 ### Etapa 2 pendiente (mar)
 
-- [ ] Tutorial de navegación paso a paso y conservación explícita de recursos, perro y jugadores al abrir la costa.
-- [ ] Reaparición en el último puerto visitado y rutas de regreso seguro desde mar abierto; el mapa y el sonar ya muestran el archipiélago completo.
 - [ ] POIs y peligros adicionales en islas; sectores de mar abierto con vuelta a puerto sin perder la run.
-- [ ] Balsas que abordan la cubierta y tiburones que acechan la orilla.
-- [ ] Taller de puerto: mejoras y reparación completa lejos del muelle, con coste y tiempo.
 - [ ] Defensas de cubierta: arpón, redes y puntos de vigilancia para repeler amenazas sin huir.
 - [ ] Economía marina cerrada: precios, escáner compartido en cooperativo y rendimiento decreciente por manada.
 - [ ] **Cooperativo marítimo**: tripulación compartida, timón alterno y saqueo coordinado de islas.
