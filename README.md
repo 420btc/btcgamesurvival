@@ -72,9 +72,9 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Horda adaptativa | La capacidad de zombis crece con el tiempo y se ajusta al rendimiento del jugador: presión cuando va bien, respiro cuando va justo. |
 | Zombis variados | Caminante, corredor, bruto, soldado armado, escupidor, chillón y blindado, cada uno con color, tamaño, vida, daño y equipo propios. En el último mundo aparece un jefe final: **El Muro** o **La Ballena**. |
 | Oleadas dirigidas | Marea, cacería, asedio, patrulla armada y la **Noche de horda** en tres fases: la oscuridad cubre el mapa, suena el aviso y cada fase trae su composición. Al amanecer, la horda deja madera, munición y vendas. Los jefes anuncian su fase 2 al 50 % de vida. |
-| Defensas y mantenimiento | Torretas de 14 🪵 (máx. 2) con cargador de 12 balas, recarga de 2,8 s y calentamiento que obliga a ventilar; consumen tu munición común. Los soldados disparan a las torretas y los zombis golpean barricadas. Cerca de una defensa dañada, 🔨 la repara (4 🪵 = +35). |
+| Defensas y mantenimiento | Torretas de 20 🪵 (una en el Nivel 1 y dos desde el Nivel 2) con cargador de 12 balas, recarga de 2,8 s y calentamiento que obliga a ventilar; consumen tu munición común. Los soldados disparan a las torretas y los zombis golpean barricadas. Cerca de una defensa dañada, 🔨 la repara (4 🪵 = +35). |
 | Flow field | Los zombis calculan rutas hacia el superviviente más cercano evitando árboles y muros, y penalizando los desniveles. |
-| Armas | Palos balísticos, pistola, escopeta de cono y rifle de precisión, con recarga y munición propia. |
+| Armas | Palos balísticos, pistola, escopeta de cono y rifle de precisión, con recarga y munición propia. Granada, molotov y rifle se desbloquean por nivel de run. |
 | Terreno procedural | Cordilleras repartidas por el terreno, picos con nieve, laderas de roca, biomas de bosque y pradera y zona de aparición despejada. El mar rodea el terreno por el este y el sur. |
 | LOD por chunks | El terreno se divide en chunks de 16 celdas con tres niveles de detalle para sostener el rendimiento. |
 | Recursos | Madera de árboles, comida, munición y ramas de palo repartidas por el mundo. |
@@ -83,14 +83,14 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Hogueras | Se construyen con 15 🪵 (máximo 3) **eligiendo el sitio** con un fantasma de colocación; aparecen con animación, luz cálida, chispas y humo; no curan. |
 | Luces fijas | Menú con tecla <kbd>U</kbd> o botón 💡: tres temperaturas (cálida, fría y ámbar), intensidad y alcance ajustables, hasta 6 luces de 8 🪵. Se colocan con fantasma, se guardan con la partida y se sincronizan en cooperativo. |
 | Iluminación y nitidez | Antialiasing MSAA real en el render target (hasta 4 muestras), menos desenfoque de bordes, luz hemisférica de relleno y un contraluz cálido para dar volumen al low-poly. Un sol direccional con sombras suaves PCF, cámara de sombra ajustada a la vista y refresco limitado; sombras de contacto instanciadas para jugadores, perro y zombis. En móviles pequeños las sombras de sol se desactivan y quedan las de contacto. |
-| Móvil pixel art | Apps de mercado, mensajes, cámara y notas, más **mapa de recursos** con la semilla y botón de copiar, **bandeja de avisos** con historial y contador, y **galería** de capturas del visor. El fondo y los mensajes cambian según el mundo. |
-| Barco y mar | Tres niveles de barco —bote de remos, velero y goleta— con costes, velocidad, radar y mejoras visuales (segundo mástil, cabina y farol). Casco con vida (60/90/130), averías por choque, tormentas marinas, bancos de niebla, mareas de restos, hundimiento con pérdida de bodega y reparación en el muelle. En solitario puedes navegar libremente por el archipiélago; en cooperativo, zarpar cierra la run. |
-| Ballenas y archipiélago | Cinco islas de tres tipos —arena, roca y ruina— con botín distinto, una vez por vela, y bodega que se descarga al atracar. Tres manadas de ballenas animadas con surtidores que migran al cambiar la vela, y la app **ballena.btc** del móvil: sonar, dos escaneos por vela, datos para la goleta e índice que da madera al cerrar la vela. |
+| Móvil pixel art | Apps de mercado, mensajes, cámara y notas, más **mapa de recursos** con la semilla y botón de copiar, **bandeja de avisos** con historial y contador, **galería** de capturas del visor y **mochila** con los objetos que llevas, huecos libres y nivel de desbloqueo. El fondo y los mensajes cambian según el mundo. |
+| Barco y mar | Tres niveles de barco —bote de remos, velero y goleta— con costes, velocidad, radar y mejoras visuales (segundo mástil, cabina y farol). Casco con vida (60/90/130), averías por choque, tormentas marinas, bancos de niebla, mareas de restos, hundimiento con pérdida de bodega y reparación en el muelle. En solitario puedes navegar libremente por el archipiélago; en cooperativo, zarpar cierra la run. Tres tiburones patrullan los arrecifes, dos balsas de zombis derivan en mar abierto y una ballena alterada embiste: persiguen al barco y dañan el casco. Un puerto seguro permite descargar y reparar una vez por vela; a bordo puedes reparar con madera de la bodega o lanzar una baliza de rescate. |
+| Ballenas y archipiélago | Seis islas de cuatro tipos —arena, roca, ruina y puerto— con botín distinto, una vez por vela, y bodega que se descarga al atracar. Tres manadas de ballenas animadas con surtidores que migran al cambiar la vela, y la app **ballena.btc** del móvil: sonar, dos escaneos por vela, datos para la goleta e índice que da madera al cerrar la vela. |
 | Mercado del móvil | Velas de 5 min: en verde +20 🪵, +1 🍎 y +8 ❤️; en rojo +1 💣 y +1 🔥. Sin objetos cayendo del cielo. |
 | Objetivo de run | Explora cinco mundos (Valle, Ceniza, Escarcha, Cavernas y Abismo). Cada vela da una pequeña ventaja de mercado y el portal exige refugio y bajas. Al cerrar la cadena terrenal se abre la Etapa 2: el barco y el mar de las ballenas. |
 | Refugio | Casa desbloqueable a los 10 minutos por 500 de madera, con reparación y protección real. |
-| Audio procedural | Música y efectos generados con WebAudio; volumen general, música y efectos, y silencio persistente. Se retiró el viento ambiental. |
-| Cooperativo | Base P2P de hasta 4 jugadores con lobby, ping, chat y emotes; queda fuera del menú principal actual hasta cerrar el bloque cooperativo del roadmap. |
+| Audio procedural | Música y efectos generados con WebAudio; la música cambia de tono y ritmo en calma, Noche de horda y jefes. Rugidos al aparecer o enfurecerse, pasos pesados de El Muro y canto de La Ballena cuando rondan cerca. Volumen general, música y efectos, y silencio persistente. |
+| Cooperativo | Base P2P de hasta 4 jugadores con lobby, ping, chat, emotes, reanimación de compañeros caídos y reconexión de invitados con el puesto reservado 60 s y su estado restaurado. Queda fuera del menú principal actual hasta cerrar el bloque cooperativo del roadmap. |
 | Mapas | Pequeño (6×6 chunks), Grande (9×9) y XL (12×12): terreno 3×3, 6×6 o 9×9 y mar en los 3 chunks del este y del sur. Todos los chunks de tierra se cargan de golpe, sin streaming. |
 | Monitor de rendimiento | Overlay opcional con FPS, milisegundos, draw calls, triángulos y chunks activos. |
 | Bitácora visual | Chip arriba a la derecha con la hora del día, la era actual, el progreso de los cinco mundos y el barco de la Etapa 2; se abre al pasar el cursor o tocar. |
@@ -237,13 +237,20 @@ sequenceDiagram
 - **Último aliento**: cada golpe letal tiene un **10 %** de salvarte con un 15 % de vida, 3,2 s de invulnerabilidad y un banner dorado. El HUD muestra el estado 🫀 y el resumen de la partida cuenta los últimos alientos.
 - **Secuencia de muerte**: si el último aliento no llega, la partida no corta en seco. Entra una fase final de 3,6 s con barras cinematográficas, viñeta, cuenta atrás y el estado de la run antes de abrir el resumen.
 - **Fases anunciadas**: La Horda muestra un banner por cada una de sus tres fases, los jefes anuncian su aparición y su furia al 50 % de vida, y cada mundo nuevo presenta su fase con un banner tras el portal. El HUD añade un chip 🔥 con la fase de La Horda activa.
-- En cooperativo, la secuencia de muerte y los banners se replican desde el anfitrión; revivir compañeros caídos sigue pendiente en el roadmap.
+- En cooperativo, la secuencia de muerte y los banners se replican desde el anfitrión; un compañero puede reanimar a un jugador caído manteniendo **E** a su lado, y mientras espera la cámara sigue a un compañero vivo con **Q/E** para cambiar de objetivo.
+
+### Arsenal y progresión
+
+- El equipo inicial es limitado: palos, pistola con **10 balas** y escopeta con **2 cartuchos**, además de 1 comida, 1 venda y 6 palos. Ya no se empieza con granadas, molotov ni rifle.
+- Los objetos ofensivos se desbloquean por nivel de run: **granada** en el Nivel 2 (5 min) y **molotov + rifle** en el Nivel 3 (10 min). Mientras están bloqueados se ven atenuados y con 🔒 en la barra rápida, el selector de armas y la mochila.
+- La **mochila** del móvil (tecla <kbd>I</kbd>) muestra los objetos que llevas, sus cantidades y tres huecos libres; los objetos bloqueados aparecen con su nivel de desbloqueo.
+- Al subir de nivel, el aviso de nivel indica qué se acaba de desbloquear (granada, molotov, rifle o la segunda torreta).
 
 ### Noche de horda y defensas
 
 - Cada **cinco oleadas** llega la Noche de horda: la luz baja, el mapa se oscurece con una viñeta azul y un banner anuncia la fase 1 de 3. Las fases 2 y 3 mantienen la oscuridad y suman brutos, escupidores y blindados.
 - Al terminar la tercera fase **amanece**: la horda se retira y deja +12 🪵, +6 🔫 y +1 🩹. El aviso se replica en cooperativo.
-- **Torreta**: 14 🪵, máximo 2, recarga de colocación 22 s. Cargador de 12 balas, cadencia de 0,7 s, 2 de daño por disparo y munición común del equipo.
+- **Torreta**: 20 🪵, recarga de colocación 22 s. En el Nivel 1 solo se permite una; desde el Nivel 2 se desbloquea la segunda. Cargador de 12 balas, cadencia de 0,7 s, 2 de daño por disparo y munición común del equipo.
 - La torreta **se calienta** al disparar seguido: al llegar al 100 % se ventila 2,2 s y echa vapor. Al vaciar el cargador recarga 2,8 s.
 - Contrapesos: los **soldados** eligen la torreta como objetivo y le disparan (7 de daño por impacto); cualquier zombi pegado a menos de 1,3 m la golpea. Las barricadas siguen frenando y recibiendo daño.
 - **Mantenimiento**: cerca de una torreta o barricada dañada aparece 🔨 Reparar en la consola (4 🪵 = +35 ❤️). La casa mantiene su reparación de 5 🪵 = +60 ❤️. En cooperativo, el anfitrión valida la reparación usando la posición del jugador que pulsa.
@@ -344,23 +351,28 @@ stateDiagram-v2
 - El botón 📱 de la esquina inferior derecha muestra precio, gráfico, cuenta atrás y previsión del bonus, con badge e icono de aviso.
 - El modo `?btcdemo=1` acelera las velas para probar el sistema.
 
-### Móvil: mapa, avisos y galería
+### Móvil: mercado, mochila, mapa y avisos
 
+- **Mochila**: rejilla de 12 huecos con los objetos que llevas, cantidades y huecos vacíos; granada, molotov y rifle aparecen bloqueados con su nivel hasta desbloquearse.
 - **Mapa de recursos**: vista cenital generada con la semilla del mundo, con mar/lava, altura, muros, POIs, refugio, hogueras, portal, jugadores y perro.
 - **Semilla visible** con botón de copiar al portapapeles, también en Notas; sirve para compartir el mismo mundo.
 - **Avisos**: historial de eventos, oleadas, portales, heridas y mercader, con contador de no leídos en el icono y botón de limpiar.
 - **Galería**: cada foto del visor se guarda como miniatura (hasta 8).
+- **Interfaz ampliada**: pantalla de móvil más grande y textos de apps, mercado, notas y avisos con mayor tamaño para leerlos de un vistazo.
 - El fondo del móvil y los mensajes de Ballena/Sistema cambian según el mundo (Valle, Ceniza, Escarcha, Cavernas o Abismo).
 
 ### Barco, navegación y ballenas
 
 - **Tres niveles**: 🛶 Bote de remos (120 🪵, 2 plazas, radar 52 m, casco 60), ⛵ Velero (150 🪵 + 20 🥢, 4 plazas, radar 64 m, casco 90) y 🚢 Goleta (320 🪵 + 45 🥢 + 3 datos de ballena, 4 plazas, radar 78 m, casco 130 y farol).
-- El menú se abre con <kbd>O</kbd> o el botón ⛵. En solitario, <kbd>V</kbd> cerca del muelle sube al barco y <kbd>WASD</kbd> navega; <kbd>E</kbd> o el botón «Saquear» recoge el botín de islas y restos flotantes. Los botones flotantes permiten atracar o zarpar al horizonte. En cooperativo, zarpar mantiene el final de run existente.
+- El menú se abre con <kbd>O</kbd> o el botón ⛵. En solitario, <kbd>V</kbd> cerca del muelle sube al barco y <kbd>WASD</kbd> navega; <kbd>E</kbd> o el botón «Saquear» recoge el botín de islas y restos flotantes. El botón de atraque solo funciona cerca del muelle; lejos, usa la baliza si el casco está crítico. En cooperativo, zarpar mantiene el final de run existente.
 - La tripulación, el perro y la cámara suben al barco; las islas tienen colisión, hay estela, balanceo con las olas y un farol en la goleta.
 - **Casco y averías**: chocar contra una isla resta vida al casco (las rocas hacen más daño). A 0 el barco se hunde, se pierde toda la bodega y vuelve al muelle; se repara en el menú del barco con madera. Cada cierto tiempo de navegación puede entrar una **tormenta marina**: lluvia, 28 % menos de velocidad y 4 puntos de casco cada 6 s.
 - **Eventos marinos**: además de la tormenta, un **banco de niebla** reduce el alcance del radar un 38 % y cubre la vista; una **marea de restos** deja cuatro cajas flotantes por vela que se saquean con <kbd>E</kbd> y entran en la bodega.
+- **Amenazas marinas**: tres tiburones patrullan alrededor de los arrecifes y dos balsas de zombis derivan en mar abierto. Si navegas cerca, persiguen al barco; al alcanzarlo muerden el casco (−6 el tiburón, −4 la balsa), se alejan y vuelven a la carga tras un enfriamiento. Una **ballena alterada** de color oscuro y ojo rojo patrulla mar abierto y embiste cada 12 s (−12 de casco) si te acercas a menos de 32 m. Todas aparecen en el sonar en rojo, naranja y morado, y el HUD de navegación muestra la amenaza más cercana cuando no hay tormenta ni niebla.
+- **Puerto seguro**: una sexta isla con muelle, caseta y farol. Al atracar descarga la bodega, entrega botín directo y repara el casco una vez por vela. Se marca en cian en el sonar y en el mapa del móvil.
+- **Reparación de emergencia**: <kbd>R</kbd> o el botón 🛠️ consume 4 🪵 de la bodega y recupera 20 de casco, con 12 s de enfriamiento. **Baliza de rescate**: <kbd>B</kbd> o 🆘 solo con el casco por debajo del 32 %; vuelve al muelle conservando la bodega a cambio de la mitad de la madera y deja el casco al 20 %.
 - **Bodega**: 30/45/60 unidades según nivel. El botín de islas y restos flotantes se guarda a bordo y se descarga automáticamente al atracar. Cada isla y cada resto se saquea una vez por vela y se regenera al cambiar la vela.
-- **Cinco islas de tres tipos** con recompensas distintas: arena (madera, comida y palos), roca (madera, palos y munición) y ruina (madera, vendas, munición y datos de ballena). Se marcan en el sonar y en el mapa del móvil.
+- **Seis islas de cuatro tipos** con recompensas distintas: arena (madera, comida y palos), roca (madera, palos y munición), ruina (madera, vendas, munición y datos de ballena) y puerto (botín variado, descarga y reparación). Se marcan en el sonar y en el mapa del móvil.
 - **Tres manadas de ballenas** animadas con cola, aleta y surtidores. Si el barco las acosa, se sumergen y el índice baja; al cambiar la vela migran a nuevas aguas.
 - **App ballena.btc**: sonar con distancia y rumbo, dos escaneos por vela, +1 dato y +8 de índice por manada. El índice añade madera al cerrar la vela en verde; los datos son requisito de la goleta.
 - El barco, su nivel, el casco, los datos y el índice se guardan en la partida y se sincronizan en cooperativo; las islas y manadas se regeneran con la semilla del mundo.
@@ -382,6 +394,9 @@ stateDiagram-v2
 - **Estado listo** por jugador en la sala de espera; el anfitrión ve cuántos están preparados antes de comenzar.
 - El anfitrión elige **mapa y dificultad en el lobby**; la configuración se comparte con los invitados y se aplica al iniciar.
 - El estado del perro, terreno, horda, muros, casa y suministros viaja por snapshots.
+- **Reanimar compañeros**: al acercarte a un jugador caído aparece el botón 🫀; mantén <kbd>E</kbd> (o el botón) 2,2 s para revivirlo con el 40 % de vida. El anfitrión valida distancia y estado para evitar reanimaciones a distancia.
+- **Espectador**: si caes y queda algún compañero vivo, la cámara le sigue; <kbd>Q</kbd>/<kbd>E</kbd> o el chip 👁️ cambian de compañero espectado, arrastrando se gira la cámara y el chip muestra el tiempo y las bajas de la run.
+- **Reconexión**: si se pierde la conexión, el invitado reintenta automáticamente dos veces; el anfitrión reserva su puesto 60 s y restaura posición, vida, hambre y nivel. Si la ventana caduca, el puesto se libera.
 - Los palos lanzados pueden herir a otros jugadores: fuego amigo activado.
 - Indicador minimalista arriba en pantalla con latencia en ms y estabilidad de la conexión (estable, irregular o inestable).
 - **Chat de equipo** con Enter, mensajes limitados a 80 caracteres y burbuja sobre el personaje.
@@ -403,8 +418,10 @@ stateDiagram-v2
 | Recargar | <kbd>R</kbd> | <kbd>R</kbd> |
 | Dar de comer al chico | <kbd>F</kbd> | <kbd>F</kbd> |
 | Vendar una herida | <kbd>K</kbd> o botón 🩹 de la consola | Igual |
+| Revivir a un compañero | Mantener <kbd>E</kbd> junto al caído o botón 🫀 | Igual |
 | Abrir el móvil | <kbd>J</kbd> o botón 📱 | Igual |
-| Barco y navegación | <kbd>O</kbd> menú del barco · <kbd>V</kbd> cerca del muelle sube/baja · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> navega · <kbd>E</kbd> saquear isla o restos flotantes | Igual (sin navegación libre) |
+| Abrir la mochila | <kbd>I</kbd> o app Mochila del móvil | Igual |
+| Barco y navegación | <kbd>O</kbd> menú del barco · <kbd>V</kbd> cerca del muelle sube/baja · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> navega · <kbd>E</kbd> saquear isla o restos flotantes · <kbd>R</kbd> reparar a bordo · <kbd>B</kbd> baliza de rescate | Igual (sin navegación libre) |
 | Construir hoguera | Botón 🔥 de la consola (15 🪵) y clic en el suelo | Igual |
 | Dar de comer al perro | Botón del perro o clic sobre él | Igual |
 | Modo vista | <kbd>V</kbd> | <kbd>V</kbd> |
@@ -506,6 +523,8 @@ Pendiente de ejecución manual: requiere navegador y GPU reales; no se puede med
 | Cooperativo 2 jugadores con latencia moderada | Pendiente | Pendiente | Pendiente |
 | Cooperativo 4 jugadores y cierre del anfitrión | Pendiente | Pendiente | Pendiente |
 | Cooperativo: lobby listo, chat, emotes, avisos y límites | Pendiente | Pendiente | Pendiente |
+| Cooperativo: revivir, espectador y reconexión de invitados | Pendiente | Pendiente | Pendiente |
+| Barco: navegación, puerto, reparación, baliza, tiburones, balsas y ballena alterada | Pendiente | Pendiente | Pendiente |
 | Ajustes: escala, contraste, movimiento y audio | Pendiente | — | — |
 | Táctil y ventanas estrechas | Pendiente | — | — |
 | Navegadores: Chrome, Edge, Firefox y Safari | Pendiente | Pendiente | Pendiente |
@@ -605,29 +624,32 @@ La validación de frame rate final debe hacerse en el navegador con `?perf=1`, p
 
 ### Prioridad actual
 
-1. **Cerrar la Etapa 2 (mar)**: transición costera, puertos secundarios, amenazas marinas, sectores de mar abierto, economía marina y cooperativo marítimo.
-2. **Cooperativo completo**: revivir compañeros, espectador, reconexión y tolerancia a latencia.
+1. **Cerrar la Etapa 2 (mar)**: transición costera, reaparición en puerto, amenazas marinas mayores, sectores de mar abierto, economía marina y cooperativo marítimo.
+2. **Cooperativo completo**: migración o recuperación de host, espectador avanzado y tolerancia a latencia.
 3. **Rendimiento**: medir mar y XL con `?perf=1`; generación y chunks en Worker; instancing, pooling, LOD sin costuras y postproceso adaptable.
 4. **Supervivencia y construcción profundas**: moodles completos, rasgos y habilidades por uso, crafteo por estaciones y fortalezas con integridad, permisos y asedios.
 
 ### Etapa 2 pendiente (mar)
 
 - [ ] Transición narrativa desde el último portal: llegada costera, cinemática breve, tutorial de navegación y conservación de recursos, perro y jugadores.
-- [ ] Puertos secundarios seguros para descargar, reparar y reaparecer; mapa del archipiélago completo en el móvil.
+- [ ] Reaparición en el último puerto visitado y rutas de regreso seguro desde mar abierto; el mapa y el sonar ya muestran el archipiélago completo.
 - [ ] POIs y peligros adicionales en islas; sectores de mar abierto con vuelta a puerto sin perder la run.
-- [ ] Amenazas: tiburones, ballenas alteradas y zombis en balsas.
+- [ ] Balsas que abordan la cubierta y tiburones que acechan la orilla.
+- [ ] Taller de puerto: mejoras y reparación completa lejos del muelle, con coste y tiempo.
+- [ ] Defensas de cubierta: arpón, redes y puntos de vigilancia para repeler amenazas sin huir.
 - [ ] Economía marina cerrada: precios, escáner compartido en cooperativo y rendimiento decreciente por manada.
+- [ ] **Cooperativo marítimo**: tripulación compartida, timón alterno y saqueo coordinado de islas.
 - [ ] Medir el mar contra la línea base terrenal con `?perf=1`.
 
 ### Supervivencia y mundo
 
 - [ ] **Moodles completos**: sed, fatiga, pánico, temperatura y suciedad, con tooltips y penalizaciones claras (hambre, dolor, sangrado e infección ya están en el HUD).
-- [ ] **Salud**: desinfectante, estados del perro y revivir en cooperativo.
+- [ ] **Salud**: desinfectante y estados avanzados del perro.
 - [ ] **Rasgos y habilidades por uso**: rasgos positivos y negativos al crear el personaje, y habilidades que suben al usar armas y herramientas.
 - [ ] **Objetos**: durabilidad, kits de reparación, cantimplora, botiquín y comida que caduca.
 - [ ] **Crafteo por estaciones**: hoguera, banco de carpintería y mesa de trabajo, con ingredientes, tiempo y ruido.
 - [ ] **Clima en declive**: frío, apagón, agua, generador ruidoso, recolector de lluvia y velas.
-- [ ] **Biomas**: pradera, bosque, roca/nieve y costa con transiciones suaves, clima por bioma y presets de mapa.
+- [ ] **Clima y presets por bioma**: clima propio de cada zona y presets de mapa; los biomas de pradera, bosque, roca/nieve y costa ya se generan y tiñen el terreno.
 - [ ] **Transición entre mundos**: cinemática breve, variantes de enemigos y recursos por mundo, y props de entorno reutilizables.
 - [ ] **Subsuelo**: túneles físicos, techo de cueva, más capas y biomas, minerales, crafteo subterráneo y mapa del subsuelo.
 - [ ] **Móvil**: teléfono en cooperativo con mercado autoritativo, mensajes compartidos, cartera/compras y mercado profundo con alertas; navegación accesible.
@@ -640,15 +662,16 @@ La validación de frame rate final debe hacerse en el navegador con `?perf=1`, p
 - [ ] **Puertas y cerraduras**, props destructibles, trampas y defensas, y asedios que eligen el punto débil.
 - [ ] **Física**: empuje real, balística con rebote y fricción, objetos arrastrables, escombros y túneles con inercia.
 - [ ] **Personajes**: 4–6 supervivientes nuevos, dos variantes de perro, skins y habilidades pasivas.
-- [ ] **Audio**: rugidos, pasos pesados de jefes y música por fase.
+- [ ] **Ambiente sonoro reactivo**: capas de viento, lluvia y cueva que respondan al bioma y al clima.
 
 ### Cooperativo, rendimiento y release
 
-- [ ] Revivir compañeros, rol de espectador, reconexión, migración o recuperación de host, y predicción/interpolación local.
+- [ ] **Migración o recuperación de host** si el anfitrión se cae, y **predicción/interpolación local** para reducir el retraso percibido.
+- [ ] **Espectador avanzado**: zoom, seguimiento manual con clic en el mundo y resumen detallado al terminar la reanimación (cámara libre y resumen básico ya están).
 - [ ] **XL**: campo de altura y chunks en Worker, pooling, fusión de chunks lejanos, InstancedMesh para vegetación, culling y resolución dinámica.
 - [ ] **Red**: snapshots optimizados para XL y 4 jugadores.
-- [ ] **Meta**: desbloqueos, mutadores, skins y motivos para rejugar (los logros ya están en el panel 🏆).
-- [ ] **Accesibilidad y plataformas**: teclado completo, lector de pantalla, alto contraste, gamepad y localización ES/EN.
+- [ ] **Meta**: skins, cosméticos y motivos para rejugar (logros y desbloqueos de arsenal ya están).
+- [ ] **Accesibilidad y plataformas**: teclado completo, lector de pantalla, gamepad y subtítulos de eventos sonoros.
 - [ ] **Release**: pipeline de assets y licencias con LOD, compresión y pantallas de carga; equilibrio de recursos, precios y curva de dificultad; matriz de pruebas en 3 escritorios, 2 portátiles y 2 móviles, y checklist de calidad.
 - [ ] **Post-lanzamiento**: temporadas, nuevos mundos y editor de mapas.
 
