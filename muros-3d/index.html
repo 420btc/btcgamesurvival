@@ -50,9 +50,76 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #helpBtn{width:42px;height:42px;border-radius:13px;background:rgba(0,0,0,.055);color:var(--ink);font-size:21px;font-weight:900;display:grid;place-items:center;padding:0;line-height:1;flex:0 0 auto;transition:background .15s,color .15s}
 #helpBtn:hover{background:var(--hu);color:#2b1a00}
 #helpBtn.on{background:var(--hu);color:#2b1a00}
-#help{left:50%;top:50%;right:auto;width:min(430px,calc(100vw - 28px));max-height:min(72vh,540px);overflow:auto;font-size:13.5px;line-height:1.45;display:none;pointer-events:auto;z-index:8;box-shadow:0 24px 60px rgba(0,0,0,.28);transform:translate(-50%,-50%) scale(var(--ui-scale,1))}
-#help.open{display:block}
-#help .help-title{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--hu);margin:0 0 7px;font-weight:800}
+#help{left:50%;top:50%;right:auto;width:min(760px,calc(100vw - 24px));max-height:min(84vh,660px);display:none;flex-direction:column;overflow:hidden;padding:0;font-size:13px;line-height:1.45;pointer-events:auto;z-index:8;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.38);transform:translate(-50%,-50%) scale(var(--ui-scale,1))}
+#help.open{display:flex}
+.help-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 12px;border-bottom:1px solid rgba(128,128,128,.16)}
+.help-head b{display:block;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.help-head small{display:block;margin-top:2px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--hu);font-weight:800}
+.help-close{width:36px;height:36px;flex:0 0 auto;border-radius:50%;border:1px solid rgba(128,128,128,.28);background:rgba(128,128,128,.12);color:var(--ink);font:800 20px/1 system-ui,sans-serif;display:grid;place-items:center;padding:0;cursor:pointer}
+.help-close:hover{background:#5eead4;border-color:#5eead4;color:#08201d}
+.help-body{overflow:auto;padding:14px 18px 18px}
+.help-controls{display:block;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.26);color:var(--ink);font-size:12px;line-height:1.5}
+.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.help-card{display:flex;gap:10px;padding:11px 12px;border-radius:14px;background:rgba(128,128,128,.07);border:1px solid rgba(128,128,128,.15)}
+.help-card .hc-ico{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.18)}
+.help-card h4{margin:0 0 3px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.help-card p{margin:0;font-size:11.5px;line-height:1.45;color:var(--ink);opacity:.72}
+.help-foot{margin:12px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink);opacity:.55;text-align:center}
+@media(max-width:640px){.help-grid{grid-template-columns:1fr}}
+/* --- Cuenta y partidas en la nube --- */
+#cloudBtn{position:relative}
+#cloudBtn.on::after{content:'';position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#6ee7a8;box-shadow:0 0 9px rgba(110,231,168,.95);border:1px solid rgba(8,20,18,.8)}
+#pz .lv{flex-wrap:wrap}
+#cloud,#saveDlg{position:fixed;inset:0;z-index:14;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,8,12,.76);backdrop-filter:blur(8px)}
+#cloud.on,#saveDlg.on{display:flex}
+.cloud-card{width:min(560px,96vw);max-height:min(88vh,720px);display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(22,34,40,.99),rgba(8,13,18,.99));border:1px solid rgba(94,234,212,.24);border-radius:22px;box-shadow:0 30px 90px rgba(0,0,0,.62);color:#f7f3e9;overflow:hidden}
+.cloud-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(247,243,233,.1);flex:0 0 auto}
+.cloud-head b{display:block;font-size:16px;letter-spacing:.12em;text-transform:uppercase}
+.cloud-head small{display:block;margin-top:2px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(247,243,233,.48);font-weight:700}
+.cloud-close{width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:1px solid rgba(247,243,233,.2);background:rgba(247,243,233,.07);color:#f7f3e9;font:800 20px/1 system-ui,sans-serif;display:grid;place-items:center;padding:0;cursor:pointer}
+.cloud-close:hover{background:#5eead4;border-color:#5eead4;color:#08201d}
+.cloud-body{padding:16px 18px 18px;overflow:auto}
+.cloud-tabs{display:flex;gap:6px;margin:0 0 12px}
+.cloud-tabs button{flex:1;padding:10px;border-radius:10px;background:rgba(247,243,233,.06);border:1px solid rgba(247,243,233,.14);color:rgba(247,243,233,.66);font:800 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.cloud-tabs button.on{background:rgba(94,234,212,.16);border-color:rgba(94,234,212,.45);color:#d9fff8}
+.cloud-auth label,.save-name{display:grid;gap:6px;margin:0 0 10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(247,243,233,.52);font-weight:800}
+.cloud-auth input,.save-name input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(247,243,233,.18);background:rgba(0,0,0,.28);color:#f7f3e9;font:600 14px/1.2 system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+.cloud-auth input:focus,.save-name input:focus{outline:none;border-color:#5eead4;box-shadow:0 0 0 3px rgba(94,234,212,.15)}
+.cloud-primary{padding:11px 18px;border-radius:12px;background:#5eead4;border:1px solid #5eead4;color:#08201d;font:900 12.5px/1 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:transform .16s,background .16s,box-shadow .16s;box-shadow:0 10px 26px rgba(94,234,212,.2)}
+.cloud-primary:hover:not(:disabled){background:#7cf2df;transform:translateY(-1px);box-shadow:0 14px 32px rgba(94,234,212,.3)}
+.cloud-primary:disabled{opacity:.45;cursor:wait}
+.cloud-ghost{padding:9px 14px;border-radius:11px;background:rgba(247,243,233,.06);border:1px solid rgba(247,243,233,.18);color:rgba(247,243,233,.75);font:800 11.5px/1 system-ui,sans-serif;cursor:pointer}
+.cloud-ghost:hover{background:rgba(247,243,233,.12);color:#fff}
+.cloud-err{min-height:16px;margin:2px 0 8px;font-size:11.5px;line-height:1.4;color:#ff9b9b;font-weight:700}
+.cloud-hint{margin:10px 0 0;font-size:10.5px;line-height:1.5;color:rgba(247,243,233,.42);text-align:center}
+.cloud-profile{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:rgba(94,234,212,.07);border:1px solid rgba(94,234,212,.18);margin:0 0 12px}
+.cloud-avatar{width:40px;height:40px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;background:rgba(94,234,212,.14);border:1px solid rgba(94,234,212,.3);font-size:20px}
+.cloud-who{min-width:0}
+.cloud-who b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cloud-who small{display:block;margin-top:2px;font-size:10.5px;color:rgba(247,243,233,.5)}
+.cloud-profile .cloud-ghost{margin-left:auto;flex:0 0 auto}
+.cloud-actions{display:flex;gap:8px;margin:0 0 10px}
+.cloud-actions .cloud-primary{flex:1}
+.cloud-mission{display:flex;flex-direction:column;gap:3px;padding:10px 12px;margin:0 0 10px;border-radius:12px;background:rgba(255,178,122,.08);border:1px solid rgba(255,178,122,.22)}
+.cloud-mission span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#ffb27a;font-weight:800}
+.cloud-mission b{font-size:12px;line-height:1.4;color:rgba(255,255,255,.82);font-weight:700}
+.cloud-saves{display:grid;gap:8px;max-height:290px;overflow:auto;padding-right:2px}
+.cloud-save{padding:11px 12px;border-radius:13px;background:rgba(247,243,233,.05);border:1px solid rgba(247,243,233,.12)}
+.cloud-save-top{display:flex;align-items:baseline;gap:8px}
+.cloud-save-top b{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cloud-save-top time{flex:0 0 auto;font-size:9.5px;color:rgba(247,243,233,.38)}
+.cloud-save p{margin:4px 0 8px;font-size:11px;line-height:1.45;color:rgba(247,243,233,.58)}
+.cs-actions{display:flex;gap:6px;justify-content:flex-end}
+.cs-load,.cs-del{padding:7px 11px;border-radius:9px;font:800 10.5px/1 system-ui,sans-serif;cursor:pointer;letter-spacing:.04em}
+.cs-load{background:rgba(94,234,212,.15);border:1px solid rgba(94,234,212,.4);color:#bffef2}
+.cs-load:hover{background:rgba(94,234,212,.28)}
+.cs-del{background:rgba(229,72,77,.1);border:1px solid rgba(229,72,77,.3);color:#ffb0b0}
+.cs-del:hover{background:rgba(229,72,77,.22)}
+.cloud-empty{padding:26px 10px;text-align:center;font-size:12px;color:rgba(247,243,233,.45);line-height:1.5}
+.save-summary{display:grid;gap:6px;padding:12px;margin:0 0 12px;border-radius:13px;background:rgba(94,234,212,.07);border:1px solid rgba(94,234,212,.18)}
+.save-summary .ss-row{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:rgba(247,243,233,.6)}
+.save-summary .ss-row b{color:#f7f3e9;font-weight:800;text-align:right}
+.save-summary .ss-title{font-size:13px;font-weight:900;color:#d9fff8;letter-spacing:.04em}
 #clock{display:none}
 #clock .clock-top{display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--hu)}
 #clock .clock-led{width:8px;height:8px;border-radius:50%;background:var(--hu);box-shadow:0 0 0 3px rgba(242,161,52,.16),0 0 10px rgba(242,161,52,.55);animation:led 1.5s infinite alternate}
@@ -275,7 +342,7 @@ html[data-motion="reduced"] #console #boatBtn{animation:none}
 #menuBtc #menuBtcVal{font-weight:700}
 #menuTools{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:8;display:none;gap:8px;align-items:center}
 body.menu-open #menuTools{display:flex}
-#themeBtn,#ctrlBtn,#langBtn{position:static;width:40px;height:40px;padding:0;border-radius:999px;background:rgba(247,243,233,.1);color:#f7f3e9;border:1px solid rgba(247,243,233,.3);display:grid;place-items:center;font:800 16px/1 system-ui,-apple-system,sans-serif;backdrop-filter:blur(6px);letter-spacing:0}
+#themeBtn,#ctrlBtn,#langBtn,#cloudBtn{position:static;width:40px;height:40px;padding:0;border-radius:999px;background:rgba(247,243,233,.1);color:#f7f3e9;border:1px solid rgba(247,243,233,.3);display:grid;place-items:center;font:800 16px/1 system-ui,-apple-system,sans-serif;backdrop-filter:blur(6px);letter-spacing:0}
 #langBtn{width:auto;min-width:44px;padding:0 12px;font-size:12px;letter-spacing:.08em}
 #menuTools button:hover{background:#5eead4;border-color:#5eead4;color:#08201d}
 #controls{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,10,14,.78);backdrop-filter:blur(10px)}
@@ -586,36 +653,27 @@ html[data-motion="reduced"] #cine{display:none!important}
  <span class="ph-ico" aria-hidden="true">📱</span>
  <span id="phoneBadge" class="ph-badge" aria-hidden="true"></span>
 </button>
-<div id="help"><b class="help-title">Cómo jugar</b><span id="helpControls"></span><br>
-Objetivo: explora los 5 mundos, incluidos Cavernas y Abismo en el subsuelo. Cada 5 min cierra la vela del mercado y te da una ventaja pequeña: en verde +20 🪵, +1 🍎 y +8 ❤️; en rojo +1 💣 y +1 🔥. Abre el móvil con J para ver el gráfico y el tiempo restante.<br>
-Muros: usa el botón de muros o la rueda. Cambia con el botón 🪵/🪨/⚙️/🧹 o la tecla M: madera cuesta 1 🪵 y aguanta 40, piedra 2 🪵 y 110, metal 4 🪵 y 240 golpes. Con el mismo material reparas un muro dañado (1 🪵 = +40); con uno mejor lo mejoras pagando la diferencia; con 🧹 lo borras y recuperas su coste.<br>
-Mar ⛵: el este del mapa es una costa con agua animada. Acércate al embarcadero: tras el primer cambio de vela (5 min) puedes construir un barco con 120 🪵 y zarpar (tecla V) para escapar sin zombis. Es un final alternativo: termina la partida con tu puntuación actual. En Cavernas y Abismo el mar es lava: no hay embarcadero ni barco.<br>
-Ataca a un zombi con el arma activa: 🥢 palo perforante, 🔫 pistola, 💥 escopeta (cono brutal de cerca, gasta cartuchos 💥) o 🎯 rifle (precisión a larga distancia, perfora hasta 3 zombis).<br>
-Cambia de arma en la barra inferior · 1/2/3/4 cambio rápido · recarga con tu tecla configurada.<br>
-La barra central reúne armas y objetos; la consola de abajo a la izquierda guarda casa, hoguera, reparar, sigilo, rodar, material de muro y comida.<br>
-Granadas 💣 con Q: daño en área, ruido alto y golpe a los muros cercanos. Trampas 🪤 con T: cuestan 6 🪵, pinchan y frenan a los infectados.<br>
-Molotov 🔥 con Y: fuego persistente que daña a los infectados y quema muros de madera. Barricadas 🛡️ con B (8 🪵): frenan a los que pasan cerca y aguantan hasta romperse. Torretas 🔫 con L (10 🪵): disparan solas gastando tu munición y los zombis pueden destruirlas.<br>
-Sigilo 🤫 con N: te mueves más lento pero haces mucho menos ruido. Esquivar 🌀 con Espacio: cuesta 8 🍖 y te da un instante sin recibir daño.<br>
-Al cambiar de vela eliges 1 de 3 mejoras. Si ganas, puedes seguir en ♾️ modo infinito para batir tu récord de velas.<br>
-Eventos aleatorios: caja de suministros aérea, manada errante, apagón y mercader ambulante (15 🪵 por suministro; haz clic en él cuando esté cerca).<br>
-Modificadores en el menú: horda doble, sin suministros y jefe temprano. Cada uno aumenta el multiplicador del récord de puntuación. El clima (🌫️ niebla siempre activa, 🌧️ lluvia o 🌙 noche) se elige aparte con iconos y solo cambia el ambiente, no la puntuación.<br>
-Las montañas frenan a los zombis.<br>
-Mercado 5m: cada vela cierra con una ventaja pequeña y directa. En verde: +20 🪵, +1 🍎 y +8 ❤️; en rojo: +1 💣 y +1 🔥. El botón 📱 de la esquina inferior derecha abre el móvil (J) con el gráfico, el precio y el tiempo restante; avisará con un badge cuando haya novedades.<br>
-La horda crece poco a poco y se adapta a tu rendimiento: si vas bien aprieta, si vas justo se relaja, pero siempre tiende a subir.<br>
-Las oleadas cambian: caminantes, corredores, brutos y soldados armados con pistola a partir de media partida; con el tiempo se suman escupidores ácidos, chillones que alertan a la horda y blindados que resisten los palos. Cada cinco oleadas llega La Horda en tres fases: avanzadilla, asedio y estampida final. En la última vela despierta un jefe final: 💀 El Muro, que aplasta el suelo y carga rompiendo muros, o 🐋 La Ballena, que sobrevuela los muros y bombardea desde el aire. Disparos, talas y muros hacen ruido y atraen a los infectados.<br>
-Cambia el esquema, las teclas, el audio y la accesibilidad en ⚙️ Controles (portada o pausa).<br>
-Pasa el ratón por un zombi para ver la línea de tiro.<br>
-Ataca un árbol para talarlo: +1 🪵 por golpe y cae al vaciarlo. Por el mapa también aparecen ramas 🥢: recógelas para sumar palos.<br>
-El perro 🐕 te acompaña, persigue y muerde a los zombis cercanos y vuelve a tu lado si se aleja. Pulsa su orden 🐾 para alternar entre seguir, quedarse, atacar o buscar suministros. Aliméntalo con 🦴 (1 🍎) para mantener su salud y saciedad; si recibe demasiados mordiscos, puede caer.<br>
-Construye hogueras 🔥 con el botón de la consola (15 🪵, máximo 3): iluminan de noche y sueltan chispas y humo, pero no curan por sí solas.<br>
-Cada partida reparte 2–3 puestos de interés (tienda 🟠, clínica 🔴, comisaría 🔵 y depósito 🟤): acércate a su caja para saquear comida, curación, munición o madera.<br>
-Las bolas abren cráteres: si el chico o un zombi pisa dentro, cae.<br>
-Toca una 🍎 o 📦 para recogerla y al chico (o la tecla de comer) para darle de comer: además de saciar, come y corre más rápido unos segundos (⚡).<br>
-Cada 5, 10 y 15 minutos de supervivencia subes de nivel: +25 de vida máxima, te curas entero y el hambre baja más despacio (💪).<br>
-A los 10 min se desbloquea la casa refugio (🏠 abajo a la izquierda): arrastra el símbolo al mapa para elegir un trozo llano y libre, cuesta 500 🪵 (el icono te muestra cuánta madera te falta). Dentro no te atacan y la casa se vuelve translúcida para verte; solo se entra y sale por la puerta. Aguanta unos 600 golpes de zombi y puedes repararla cerca de ella con 🔨 (5 🪵 = +60 ❤️).<br>
-Online: crea una sala, comparte su nombre y contraseña y juega con hasta 3 compañeros (4 en total). Chat con Enter · Z saludar · X sí · C no · G ánimo · H pedir ayuda; los mensajes salen en burbuja sobre el personaje.<br>
- Fuego amigo: los palos lanzados también hacen daño a tus compañeros (12 ❤️).<br>
- Mapas: Pequeño (el de siempre), Grande y XL, que genera el terreno por chunks con animación mientras avanzas.</div>
+<div id="help" role="dialog" aria-label="Cómo jugar">
+ <div class="help-head">
+  <div><b>Cómo jugar</b><small>Guía rápida</small></div>
+  <button id="helpClose" class="help-close" type="button" aria-label="Cerrar la ayuda">×</button>
+ </div>
+ <div class="help-body">
+  <span id="helpControls" class="help-controls"></span>
+  <div class="help-grid">
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">🎯</span><div><h4>Objetivo</h4><p>Sobrevive en los 5 mundos y llega al mar de las ballenas. Cada vela de 5 min cambia el mercado y te da una ventaja.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">🧱</span><div><h4>Muros</h4><p>Botón de muros o rueda. M cambia material: 🪵 madera 1/40 · 🪨 piedra 2/110 · ⚙️ metal 4/240. Mismo material repara; uno mejor mejora; 🧹 borra y devuelve el coste.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">⚔️</span><div><h4>Armas y objetos</h4><p>Palo, pistola, escopeta y rifle con 1–4 y recarga. Q granada · T trampa 6🪵 · Y molotov · B barricada 8🪵 · L torreta 10🪵. N sigilo · Espacio esquiva (8🍖).</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">🏠</span><div><h4>Refugio y hoguera</h4><p>A los 10 min desbloqueas la casa (500🪵): arrástrala a suelo llano y libre. Dentro no te atacan y aguanta ~600 golpes; repara con 🔨 (5🪵 = +60). Hoguera: 15🪵, máximo 3.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">🐕</span><div><h4>Perro</h4><p>Te sigue y muerde a los zombis. Pulsa 🐾 para seguir, quedarse, atacar o buscar suministros. Aliméntalo con 🦴 (1🍎); si recibe demasiados golpes, cae.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">📈</span><div><h4>Mercado y niveles</h4><p>Cada 5 min cierra la vela: verde +20🪵 +1🍎 +8❤️; rojo +1💣 +1🔥. Abre el móvil con J. A los 5, 10 y 15 min subes de nivel: +25 de vida máxima y curación completa.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">💀</span><div><h4>Enemigos</h4><p>Caminantes, corredores, brutos, soldados y variantes ácidas o blindadas. Cada 5 oleadas llega La Horda; en la última vela, El Muro o La Ballena.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">🗺️</span><div><h4>Mundo y eventos</h4><p>Tala árboles y recoge ramas. Cada partida reparte 2–3 puestos para saquear. Eventos: suministros, manada, apagón y mercader. El clima noche activa tu linterna. Las montañas frenan a los zombis.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">⛵</span><div><h4>Etapa 2 · Mar</h4><p>El este es la costa con embarcadero. Tras la primera vela construye el barco (120🪵) y zarpa con V: final alternativo. En Cavernas y Abismo el mar es lava.</p></div></section>
+  </div>
+  <p class="help-foot">🌐 Online hasta 4 jugadores · Chat con Enter · Z/X/C/G saludos · 🔥 Fuego amigo · Teclas y audio en ⚙️ Controles.</p>
+ </div>
+</div>
 <div id="console" role="group" aria-label="Consola de mandos">
  <div class="con-head"><span class="con-title">🕹️ Consola</span><span class="con-led" aria-hidden="true"></span></div>
  <button id="boatBtn" type="button" title="Barco de escape · se desbloquea al primer cambio de vela">⛵ Barco</button>
@@ -723,9 +781,61 @@ Online: crea una sala, comparte su nombre y contraseña y juega con hasta 3 comp
   </div>
  </div>
 </div>
-<div id="pz"><div><h2>Pausa</h2><div class="lv"><button id="resume">Continuar</button><button id="ctrlPause">⚙️ Controles</button><button id="restart">Reiniciar</button></div></div></div>
+<div id="cloud" role="dialog" aria-modal="true" aria-labelledby="cloudTitle">
+ <div class="cloud-card">
+  <div class="cloud-head">
+   <div><b id="cloudTitle">☁️ Muros Cloud</b><small id="cloudSub">Tu perfil y partidas guardadas</small></div>
+   <button id="cloudClose" class="cloud-close" type="button" aria-label="Cerrar">×</button>
+  </div>
+  <div id="cloudAuth" class="cloud-body">
+   <div class="cloud-tabs"><button id="cloudTabLogin" type="button" class="on">Entrar</button><button id="cloudTabRegister" type="button">Crear cuenta</button></div>
+   <form id="cloudForm" autocomplete="off">
+    <label>Usuario<input id="cloudUser" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="tu_nombre"></label>
+    <label>Contraseña<input id="cloudPass" type="password" maxlength="64" autocomplete="current-password" placeholder="mínimo 6 caracteres"></label>
+    <p id="cloudErr" class="cloud-err" role="alert"></p>
+    <button id="cloudSubmit" class="cloud-primary" type="submit">Entrar</button>
+   </form>
+   <p class="cloud-hint">Tu cuenta y tus partidas viven en la nube. Solo se envía algo cuando pulsas Guardar.</p>
+  </div>
+  <div id="cloudPanel" class="cloud-body" hidden>
+   <div class="cloud-profile">
+    <div class="cloud-avatar">👤</div>
+    <div class="cloud-who"><b id="cloudName">—</b><small id="cloudStats">—</small></div>
+    <button id="cloudLogout" class="cloud-ghost" type="button">Salir</button>
+   </div>
+   <div class="cloud-actions">
+    <button id="cloudContinue" class="cloud-primary" type="button">▶ Continuar la última</button>
+    <button id="cloudRefresh" class="cloud-ghost" type="button" aria-label="Actualizar partidas" title="Actualizar">↻</button>
+   </div>
+   <div id="cloudMission" class="cloud-mission" hidden><span>🎯 Próxima meta</span><b id="cloudMissionText">—</b></div>
+   <p id="cloudPErr" class="cloud-err" role="alert"></p>
+   <div id="cloudSaves" class="cloud-saves"></div>
+   <p class="cloud-hint">Máximo 6 partidas. Guardar con un nombre existente lo sobrescribe.</p>
+  </div>
+ </div>
+</div>
+<div id="saveDlg" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+ <div class="cloud-card">
+  <div class="cloud-head">
+   <div><b id="saveTitle">💾 Guardar partida</b><small>Se guardará en tu cuenta</small></div>
+   <button id="saveClose" class="cloud-close" type="button" aria-label="Cerrar">×</button>
+  </div>
+  <div class="cloud-body">
+   <div id="saveSummary" class="save-summary"></div>
+   <label class="save-name">Nombre de la partida<input id="saveName" maxlength="40" autocomplete="off" placeholder="Ej. Refugio del valle"></label>
+   <p id="saveErr" class="cloud-err" role="alert"></p>
+   <div class="cloud-actions">
+    <button id="saveCancel" class="cloud-ghost" type="button">Cancelar</button>
+    <button id="saveGo" class="cloud-primary" type="button">Guardar en la nube</button>
+   </div>
+   <p class="cloud-hint">Se guarda el estado completo: mundo, recursos, casa, perro y defensas.</p>
+  </div>
+ </div>
+</div>
+<div id="pz"><div><h2>Pausa</h2><div class="lv"><button id="resume">Continuar</button><button id="saveGameBtn">💾 Guardar partida</button><button id="ctrlPause">⚙️ Controles</button><button id="restart">Reiniciar</button></div></div></div>
 <div id="over"><div id="shot"></div><div class="menu-inner main">
 <div id="menuTools" role="group" aria-label="Ajustes del menú">
+ <button id="cloudBtn" type="button" aria-label="Cuenta y partidas en la nube" title="Cuenta y partidas guardadas">☁️</button>
  <button id="themeBtn" type="button" aria-label="Cambiar tema" title="Tema">🌓</button>
  <button id="ctrlBtn" type="button" aria-label="Ajustes">⚙️</button>
  <button id="langBtn" type="button" aria-label="Cambiar idioma">EN</button>
@@ -780,7 +890,7 @@ Online: crea una sala, comparte su nombre y contraseña y juega con hasta 3 comp
     <div class="lv maps" id="mods"><button type="button" data-mod="horde" data-i18n="modHorde">👥 Horda doble</button><button type="button" data-mod="nosupply" data-i18n="modNoSupply">🚫 Sin suministros</button><button type="button" data-mod="earlyboss" data-i18n="modEarly">💀 Jefe temprano</button></div>
     <p id="modMult"></p>
     <p class="mf-label wx-label" data-i18n="wxLabel">Clima</p>
-    <div class="lv wx" id="weather" role="group" aria-label="Clima"><button type="button" data-wx="0" title="Niebla">🌫️</button><button type="button" data-wx="1" title="Lluvia">🌧️</button><button type="button" data-wx="2" title="Noche">🌙</button></div>
+    <div class="lv wx" id="weather" role="group" aria-label="Clima"><button type="button" data-wx="0" title="Niebla">🌫️</button><button type="button" data-wx="1" title="Lluvia">🌧️</button><button type="button" data-wx="2" title="Noche · linterna automática">🌙</button></div>
    </div>
    <p class="mf-tip" id="mfTip">Elige una opción y confirma con ✓</p>
    <div class="mf-foot">
@@ -5073,7 +5183,7 @@ const MOD_DEFS=[{id:'horde',label:'👥 Horda doble',mult:.35},{id:'nosupply',la
 const WEATHERS=[
  {id:'fog',icon:'🌫️',fogNear:1,fogFar:1,amb:1,sun:1,tint:0xffffff},
  {id:'rain',icon:'🌧️',fogNear:.86,fogFar:.84,amb:.82,sun:.6,tint:0xbfced9},
- {id:'night',icon:'🌙',fogNear:.75,fogFar:.68,amb:.42,sun:.2,tint:0x9db2d4}
+ {id:'night',icon:'🌙',fogNear:1.18,fogFar:1.38,amb:.48,sun:.22,tint:0x9db2d4}
 ];
 let weather=(+STORE.prefs.weather===1||+STORE.prefs.weather===2)?+STORE.prefs.weather:0;
 const WORLDS=[
@@ -5278,6 +5388,47 @@ function updateCam(){
 updateCam();
 const AL=new THREE.AmbientLight(0xffffff,.68);AL.layers.enable(1);S.add(AL);
 const L=new THREE.DirectionalLight(0xffffff,.8);L.position.set(8,20,5);L.layers.enable(1);S.add(L);
+// --- Linterna del jugador: se enciende con el clima de noche ---
+const torchLight=new THREE.SpotLight(0xffe3b0,0,34,.3,.55,1.15);
+torchLight.position.set(0,2,0);torchLight.layers.enable(1);S.add(torchLight);
+const torchTarget=new THREE.Object3D();S.add(torchTarget);torchLight.target=torchTarget;
+const torchBeamGeo=new THREE.ConeGeometry(1,1,26,1,true);
+torchBeamGeo.rotateX(-Math.PI/2);torchBeamGeo.translate(0,0,.5);
+const torchBeamMat=new THREE.ShaderMaterial({
+ transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,
+ uniforms:{uColor:{value:new THREE.Color(0xffeccb)},uOpacity:{value:.15}},
+ vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+ fragmentShader:'varying vec3 vP;uniform vec3 uColor;uniform float uOpacity;void main(){float r=length(vP.xy)/max(vP.z,.001);float radial=1.0-smoothstep(.35,1.0,r);float axial=1.0-smoothstep(.6,1.0,vP.z);float a=uOpacity*radial*axial;if(a<.002)discard;gl_FragColor=vec4(uColor,a);}'
+});
+const torchBeam=new THREE.Mesh(torchBeamGeo,torchBeamMat);
+torchBeam.frustumCulled=false;torchBeam.visible=false;torchBeam.renderOrder=4;S.add(torchBeam);
+function updateTorch(dt){
+ const on=weather===2&&!over&&!paused&&!upgradeOpen&&!escaping&&!cine&&!phoneOpen;
+ const lb=localBoy();
+ if(!on||!lb||lb.dead){torchLight.intensity=0;torchLight.visible=false;torchBeam.visible=false;return}
+ const ox=lb.x,oz=lb.z,oy=hAt(ox,oz)+.98;
+ const pt=pointerTerrainPoint();
+ let tx,tz,ty;
+ if(pt&&Number.isFinite(pt.x)&&Number.isFinite(pt.z)){
+  tx=pt.x;tz=pt.z;ty=(Number.isFinite(pt.y)?pt.y:hAt(tx,tz))+.15;
+ }else{
+  tx=ox+Math.cos(camAz)*8;tz=oz+Math.sin(camAz)*8;ty=hAt(tx,tz)+.15;
+ }
+ const dist=Math.hypot(tx-ox,ty-oy,tz-oz)||1;
+ const hl=Math.hypot(tx-ox,tz-oz)||1;
+ const sx=ox+(tx-ox)/hl*.32,sz=oz+(tz-oz)/hl*.32;
+ const flick=.9+.06*Math.sin(T*13.7)+.04*Math.sin(T*29.3+1.2);
+ torchLight.position.set(sx,oy,sz);
+ torchTarget.position.set(tx,ty,tz);
+ torchLight.intensity=2.6*flick;
+ torchLight.visible=true;
+ const reach=Math.max(4,Math.min(26,dist));
+ torchBeam.position.set(sx,oy-.02,sz);
+ torchBeam.lookAt(tx,ty,tz);
+ torchBeam.scale.set(reach*.3,reach*.3,reach);
+ torchBeamMat.uniforms.uOpacity.value=.15*flick;
+ torchBeam.visible=true;
+}
 function applyCamFrustum(){const w=innerWidth,h=innerHeight,a=w/h;let hw=29.5/camZoom,hh=hw/a;if(hh<19/camZoom){hh=19/camZoom;hw=hh*a}
 C.left=-hw;C.right=hw;C.top=hh;C.bottom=-hh;C.updateProjectionMatrix()}
 function rs(){applyCamFrustum();R.setSize(innerWidth,innerHeight)}
@@ -5414,7 +5565,6 @@ function computeElev(){
   elev[i]=Math.max(0,Math.min(1,hAt(c[0],c[1])/HM));
  }
 }
-let gh=new THREE.GridHelper(N*K,N/2,P.grid,P.grid);gh.position.y=.02;gh.material.transparent=true;gh.material.opacity=.4;S.add(gh);
 // --- Terreno por chunks con LOD y aparición animada ---
 const CH_CELLS=16,CH_RAD=5,CH_KEEP=6,XL_ZCAP=40;
 const chunkGroup=new THREE.Group();S.add(chunkGroup);
@@ -5594,11 +5744,6 @@ function applyMapSize(ms){
  ms=(ms===1||ms===2)?ms:0;
  mapSize=ms;N=MAPS[ms].n;H=N/2;seaCells=null;
  elev=new Float32Array(N*N);
- if(gh){S.remove(gh);gh.geometry.dispose();if(gh.material)gh.material.dispose()}
- gh=new THREE.GridHelper(N*K,N/2,P.grid,P.grid);gh.position.y=.02;gh.material.transparent=true;gh.material.opacity=.4;
- gh.material.clippingPlanes=[new THREE.Plane(new THREE.Vector3(-1,0,0),N*K/2-12.8)];
- R.localClippingEnabled=true;
- S.add(gh);
  clearChunks();
  // Relleno bajo las grietas entre LOD; en XL se oculta para no revelar chunks lejanos.
  if(crackFill){S.remove(crackFill);crackFill.geometry.dispose();crackFill.material.dispose();crackFill=null}
@@ -5710,6 +5855,65 @@ function mkBoatView(){
  flag.position.set(.12,2.36,0);flag.rotation.y=Math.PI/2;gr.add(flag);
  return gr;
 }
+function stageIsEN(){return document.documentElement.lang==='en'}
+function stageSignTexture(){
+ const en=stageIsEN();
+ const c=document.createElement('canvas');c.width=512;c.height=256;
+ const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,256);
+ g.addColorStop(0,'rgba(13,30,34,.95)');g.addColorStop(1,'rgba(6,14,18,.97)');
+ x.beginPath();
+ if(x.roundRect)x.roundRect(10,10,492,236,30);else x.rect(10,10,492,236);
+ x.fillStyle=g;x.fill();
+ x.lineWidth=6;x.strokeStyle='#5eead4';x.stroke();
+ x.beginPath();
+ if(x.roundRect)x.roundRect(24,24,464,208,22);else x.rect(24,24,464,208);
+ x.lineWidth=2;x.strokeStyle='rgba(255,159,122,.7)';x.stroke();
+ x.textAlign='center';
+ x.fillStyle='#ffb27a';x.font='800 23px system-ui,sans-serif';
+ x.fillText(en?'SOMETHING IS COMING':'ALGO ESTÁ POR LLEGAR',256,74);
+ x.fillStyle='#f7fffd';x.font='900 78px system-ui,sans-serif';
+ x.fillText((en?'STAGE ':'ETAPA ')+'2',256,152);
+ x.fillStyle='#8bd3ff';x.font='800 22px system-ui,sans-serif';
+ x.fillText(en?'WHALE SEA':'MAR DE LAS BALLENAS',256,204);
+ const tex=new THREE.CanvasTexture(c);tex.minFilter=THREE.LinearFilter;return tex;
+}
+function stageSealTexture(){
+ const en=stageIsEN();
+ const c=document.createElement('canvas');c.width=256;c.height=256;
+ const x=c.getContext('2d');
+ x.beginPath();x.arc(128,128,118,0,Math.PI*2);
+ const g=x.createRadialGradient(128,100,20,128,128,120);
+ g.addColorStop(0,'rgba(20,44,48,.96)');g.addColorStop(1,'rgba(5,12,16,.97)');
+ x.fillStyle=g;x.fill();
+ x.lineWidth=8;x.strokeStyle='#5eead4';x.stroke();
+ x.beginPath();x.arc(128,128,104,0,Math.PI*2);x.lineWidth=2;x.strokeStyle='rgba(255,159,122,.8)';x.stroke();
+ x.textAlign='center';
+ x.fillStyle='#ffb27a';x.font='800 19px system-ui,sans-serif';
+ x.fillText(en?'STAGE':'ETAPA',128,84);
+ x.fillStyle='#f7fffd';x.font='900 96px system-ui,sans-serif';
+ x.fillText('2',128,172);
+ x.fillStyle='#8bd3ff';x.font='800 14px system-ui,sans-serif';
+ x.fillText(en?'WHALE SEA':'MAR DE LAS BALLENAS',128,206);
+ const tex=new THREE.CanvasTexture(c);tex.minFilter=THREE.LinearFilter;return tex;
+}
+function stageSprite(tex,w,h){
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
+ sp.scale.set(w,h,1);sp.renderOrder=5;return sp;
+}
+let jettySign=null;
+function refreshStageSigns(){
+ if(jettySign&&jettySign.material){
+  const old=jettySign.material.map;
+  jettySign.material.map=stageSignTexture();jettySign.material.needsUpdate=true;
+  if(old)old.dispose();
+ }
+ if(houseStage2&&houseStage2.seal&&houseStage2.seal.material){
+  const old=houseStage2.seal.material.map;
+  houseStage2.seal.material.map=stageSealTexture();houseStage2.seal.material.needsUpdate=true;
+  if(old)old.dispose();
+ }
+}
 function mkJettyView(){
  const gr=new THREE.Group(),wood=M(0x7a5230),dark=M(0x5c3d22);
  const plank=new THREE.Mesh(bx,wood);plank.scale.set(2.7,.12,.95);plank.position.set(-1.95,.7,0);gr.add(plank);
@@ -5717,6 +5921,10 @@ function mkJettyView(){
   const post=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,1.5,6),dark);
   post.position.set(px,.3,pz);gr.add(post);
  }
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.09,2.6,6),dark);
+ pole.position.set(-3.05,1.3,1.05);gr.add(pole);
+ jettySign=stageSprite(stageSignTexture(),4.2,2.1);
+ jettySign.position.set(-3.05,2.9,1.05);gr.add(jettySign);
  return gr;
 }
 const seaBoat={group:mkBoatView(),jetty:mkJettyView(),spotX:0,spotZ:0,x:0,z:0,built:0,phase:Math.random()*6,sailed:0,cool:0};
@@ -7121,7 +7329,7 @@ const HOUSE_COST=500,HOUSE_TIME=(()=>{const v=parseFloat(new URLSearchParams(loc
 const HOUSE_HALF=1.7,HOUSE_WALL=.16,HOUSE_DOOR=.82,REPAIR_WOOD=5,REPAIR_HP=60;
 const THROW_MAX=28,THROW_HUNGER=.4,THROW_HUNGER_UNIT=.07;
 const SPAWNS=[[-1.8,-1.8],[1.8,-1.8],[-1.8,1.8],[1.8,1.8]];
-let house=null,houseG=null,houseUpper=null,houseMats=[],houseUsed=0,houseReadyDone=0,houseGhost=null,houseDrag=null;
+let house=null,houseG=null,houseUpper=null,houseMats=[],houseStage2=null,houseUsed=0,houseReadyDone=0,houseGhost=null,houseDrag=null;
 let g,whp,wmat,objs,zs,fs,sk,wood,food,sticks,kills,T,over=true,paused=false,trT,nt,flow,flow2,flow3,flow4,ft,pops,drag,hT,fl,cfg,lv=1,mode=0,cdT=0,weapon=0,ammo=24,uid=1,dynCap=28,perf=0,dynT=0,lastDmgT=0,runBest0=0;
 let shells=6,nades=2,traps=[],nadesFlying=[],trapMode=false,upgradeOpen=false,upgPending=0,infinite=0,dmgMul=1;
 let rifleAmmo=8,molos=1,molosFlying=[],fires=[],barricades=[],turrets=[],barMode=false,turretMode=false,sneak=false;
@@ -7150,7 +7358,7 @@ function nbr(x,y,d){const X=x+d[0],Y=y+d[1];if(X<0||Y<0||X>=N||Y>=N)return -1;co
 function reset(l){
  clearSel();falls.length=0;shakes.length=0;if(cine)endCine();if(phoneOpen)closePhone(1);cineDone.zombie=0;cineDone.boss=0;bossScanT=0;introDone=0;worldKills=0;
  applyMapSize(mapSize);
- world=forceWorld>=0?Math.max(0,Math.min(WORLDS.length-1,forceWorld)):0;if(gh)gh.visible=world<3;themeTerrainFill();clearPortal();escaping=0;boatTipShown=0;document.body.classList.remove('escaping');
+ world=forceWorld>=0?Math.max(0,Math.min(WORLDS.length-1,forceWorld)):0;themeTerrainFill();clearPortal();escaping=0;boatTipShown=0;document.body.classList.remove('escaping');
  runMods={};for(const d of MOD_DEFS)if(mods[d.id])runMods[d.id]=1;
  cfg=LV[l];lv=l;runBest0=STORE.best(lv,mapSize);for(const G of[Wg,Zg,Fg,Sg,Hg,Cg])while(G.children.length)G.remove(G.children[0]);
  // Nueva semilla por partida; el anfitrión la comparte en cooperativo.
@@ -8385,11 +8593,13 @@ function updateDogVisual(dt){
  const d=dog;if(!d)return;
  d.lunge=Math.max(0,d.lunge-dt);
  d.hurt=Math.max(0,d.hurt-dt);
- const pulse=d.lunge>0?Math.sin((1-d.lunge/.34)*Math.PI):0;
+ const phase=d.lunge>0?1-d.lunge/.34:0;
+ const wind=phase>0&&phase<.28?Math.sin(phase/.28*Math.PI):0;
+ const strike=phase>=.28?Math.sin((phase-.28)/.72*Math.PI):0;
  for(const m of d.mats)m.emissive.setHex(d.hurt>0?0xaa2222:0);
  if(d.dead){
   d.deadT+=dt;
-  d.head.position.set(0,.56,.5);d.head.rotation.x=0;d.body.rotation.x=0;
+  d.head.position.set(0,.56,.5);d.head.rotation.x=0;d.head.rotation.z=0;d.body.rotation.x=0;d.body.rotation.z=0;
   d.mesh.rotation.z=Math.min(1.45,d.deadT*4);
   d.mesh.position.set(d.x,hAt(d.x,d.z)+.02,d.z);
   return;
@@ -8398,17 +8608,21 @@ function updateDogVisual(dt){
  const swing=d.moving?Math.sin(d.gait)*.45:Math.sin(T*2+d.gait)*.04;
  for(let i=0;i<d.legs.length;i++){
   const leg=d.legs[i];
-  leg.rotation.x=pulse>0?((i===1||i===3)?-pulse*.55:pulse*.18):((i===0||i===3)?swing:-swing);
+  leg.rotation.x=strike>0?((i===1||i===3)?-strike*.9:strike*.34)
+   :wind>0?((i===1||i===3)?wind*.4:-wind*.22)
+   :((i===0||i===3)?swing:-swing);
  }
- // Mordisco: estirón suave del cuello/cuerpo y vuelta, no vaivén constante.
- d.head.position.set(0,.56-pulse*.03,.5+pulse*.2);
- d.head.rotation.x=-pulse*.42;
- d.body.rotation.x=-pulse*.08;
- d.tail.rotation.y=Math.sin(T*(d.hunger>30?10:5)+1)*.5;
- d.tail.rotation.x=-.55+(d.moving?.25:0);
+ // Mordisco: retroceso corto, embestida con las patas delanteras y sacudida final.
+ d.head.position.set(0,.56-wind*.09-strike*.05,.5-wind*.15+strike*.28);
+ d.head.rotation.x=wind*.22-strike*.55;
+ d.head.rotation.z=Math.sin(phase*Math.PI*7)*.08*strike;
+ d.body.rotation.x=wind*.06-strike*.1;
+ d.body.rotation.z=Math.sin(phase*Math.PI*5)*.06*strike;
+ d.tail.rotation.y=Math.sin(T*(d.hunger>30?10:5)+1)*(d.lunge>0?.95:.5);
+ d.tail.rotation.x=-.55+(d.moving?.25:0)+strike*.22;
  const bob=d.moving?Math.abs(Math.sin(d.gait))*.035:0;
- const off=pulse*.16;
- d.mesh.position.set(d.x+Math.sin(d.mesh.rotation.y)*off,hAt(d.x,d.z)+bob,d.z+Math.cos(d.mesh.rotation.y)*off);
+ const off=wind*.03+strike*.22;
+ d.mesh.position.set(d.x+Math.sin(d.mesh.rotation.y)*off,hAt(d.x,d.z)+bob+strike*.07,d.z+Math.cos(d.mesh.rotation.y)*off);
 }
 function updateDog(dt){
  const d=dog;if(!d)return;
@@ -8453,6 +8667,7 @@ function updateDog(dt){
     const dx=target.x-d.x||1,dz=target.z-d.z,l=Math.hypot(dx,dz)||1;
     dmgZ(target,DOG_CFG.bite,dx/l*2.4,dz/l*2.4);sfx('bite');
     burst(target.x,hAt(target.x,target.z)+.55,target.z,P.blood,5,1.8,.35,.06,9);
+    burst(d.x,hAt(d.x,d.z)+.04,d.z,P.dust,4,1.2,.5,.05,7);
    }
   }
  }else if(seekItem){
@@ -8517,7 +8732,7 @@ function removeHouseView(){
  S.remove(houseG);
  houseG.traverse(o=>{if(o.geometry)o.geometry.dispose()});
  houseMats.forEach(m=>m.dispose());
- houseG=null;houseUpper=null;houseMats=[];
+ houseG=null;houseUpper=null;houseMats=[];houseStage2=null;
 }
 function resetHouseVisuals(){
  removeHouseView();
@@ -8541,6 +8756,11 @@ function mkHouseView(){
  add(seg,WH,TH,door/2+seg/2,.16+WH/2,half-TH/2,wood);
  add(door,.42,TH,0,.16+WH-.21,half-TH/2,trim);
  const rf=new THREE.Mesh(new THREE.ConeGeometry(2.62,1.2,4),roof);rf.position.y=.16+WH+.58;rf.rotation.y=Math.PI/4;up.add(rf);
+ const stage2=new THREE.Group();
+ const hboat=mkBoatView();hboat.scale.setScalar(.44);hboat.position.y=3.4;stage2.add(hboat);
+ const seal=stageSprite(stageSealTexture(),2.1,2.1);seal.position.y=4.75;stage2.add(seal);
+ stage2.visible=!!house.built;
+ G.add(stage2);houseStage2={group:stage2,boat:hboat,seal};
  S.add(G);
  houseG=G;houseUpper=up;houseMats=mats;
  houseUpper.scale.y=house.built?1:Math.max(.001,Math.min(1,(house.buildT||0)/3.2));
@@ -8680,6 +8900,15 @@ function updateHouse(dt){
   if(house.buildT>=3.2){house.building=0;house.built=1;sfx('house');netToast('🏠 ¡Casa terminada! Aguanta '+house.maxhp+' golpes de zombi',5000);hud()}
  }
  if(houseUpper)houseUpper.scale.y=house.dead?Math.max(0,1-(house.deadt||0)/.9):Math.max(.001,Math.min(1,(house.buildT||0)/3.2));
+ if(houseStage2){
+  const show=!!house.built&&!house.dead;
+  houseStage2.group.visible=show;
+  if(show){
+   houseStage2.boat.rotation.y+=dt*.7;
+   houseStage2.boat.position.y=3.4+Math.sin(T*1.5)*.07;
+   houseStage2.seal.position.y=4.75+Math.sin(T*1.5+.8)*.05;
+  }
+ }
  house.flash=Math.max(0,(house.flash||0)-dt);
  if(houseMats.length){
   const lb=localBoy(),inside=!!(lb&&insideHouse(lb.x,lb.z));
@@ -9248,7 +9477,6 @@ function runScore(){
 }
 function themeTerrainFill(){
  if(crackFill)crackFill.material.color.setHex(world===0?0x8f7b58:world>=3?0x3a2f28:P.rock);
- if(gh&&gh.material)gh.material.color.setHex(world===0?0xb7a783:world>=3?0x3a4756:P.grid);
 }
 function applyFog(){
  const w=WORLDS[world]||WORLDS[0],wx=WEATHERS[weather]||WEATHERS[0],wc=new THREE.Color(wx.tint);
@@ -9781,6 +10009,7 @@ function applyLang(){
  renderMods();
  renderWeather();
  mfUpdateNav();
+ refreshStageSigns();
 }
 function toggleLang(){
  lang=lang==='es'?'en':'es';
@@ -10487,7 +10716,7 @@ function applyGridPairs(pairs){
 }
 function applyState(d){
  if(!d)return;
- if(d.w!=null&&(+d.w|0)!==world){world=Math.max(0,Math.min(WORLDS.length-1,+d.w||0));if(gh)gh.visible=world<3;themeTerrainFill();clearPortal();hidePortalOverlay();applyFog()}
+ if(d.w!=null&&(+d.w|0)!==world){world=Math.max(0,Math.min(WORLDS.length-1,+d.w||0));themeTerrainFill();clearPortal();hidePortalOverlay();applyFog()}
  if(Array.isArray(d.grid))applyGridPairs(d.grid);
  if(Array.isArray(d.pois))applyPois(d.pois);
  if(Array.isArray(d.tr))syncTrees(d.tr);
@@ -11172,7 +11401,7 @@ function onGuestData(d){
  }
  else if(d.t==='pause'){paused=!!d.v;if(paused){hideAim();resetMovement()}netToast(paused?'El anfitrión ha pausado la partida':'Partida reanudada')}
 }
-function applyInit(d){
+function applyInit(d,local){
  clearTimeout(joinHost.to);
  clearSel();falls.length=0;shakes.length=0;
  for(const G of [Wg,Zg,Fg,Sg,Hg,Cg])while(G.children.length)G.remove(G.children[0]);
@@ -11181,7 +11410,7 @@ function applyInit(d){
  zs=[];fs=[];sk=[];pops=[];objs=[];selTree=-1;drag=null;viewDrag=null;clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();closeUpgrade();trapMode=false;barMode=false;turretMode=false;upgradeOpen=false;upgPending=0;escaping=0;boatTipShown=0;if(cine)endCine();closePhone(1);cineDone.zombie=0;cineDone.boss=0;bossScanT=0;introDone=0;document.body.classList.remove('escaping');
  cfg=LV[d.lv]||LV[1];lv=d.lv==null?1:d.lv;
  runMods=(d.mods&&typeof d.mods==='object')?{...d.mods}:{};
- world=Math.max(0,Math.min(WORLDS.length-1,+d.w||0));if(gh)gh.visible=world<3;themeTerrainFill();weather=Math.max(0,Math.min(2,+d.wx||0));clearPortal();hidePortalOverlay();
+ world=Math.max(0,Math.min(WORLDS.length-1,+d.w||0));themeTerrainFill();weather=Math.max(0,Math.min(2,+d.wx||0));clearPortal();hidePortalOverlay();
  applyFog();blackoutT=0;removeMerchant();
  runBest0=STORE.best(lv,mapSize);
  terrainSeed=+d.seed||1;
@@ -11194,10 +11423,14 @@ function applyInit(d){
  wood=+d.wood||0;food=+d.food||0;sticks=+d.sticks||0;ammo=+d.ammo||0;shells=+d.shells||0;nades=+d.nades||0;rifleAmmo=d.rifle==null?8:+d.rifle||0;molos=d.molos==null?1:+d.molos||0;kills=+d.kills||0;
  T=+d.time||0;over=false;paused=!!d.paused;uid=+d.uid||100000;cdT=0;weapon=0;nt=0;hT=0;ft=0;fl=1;infinite=+d.inf?1:0;dmgMul=Math.max(.5,+d.dmg||1);
  flow=new Float32Array(N*N).fill(1e9);flow2=new Float32Array(N*N).fill(1e9);flow3=new Float32Array(N*N).fill(1e9);flow4=new Float32Array(N*N).fill(1e9);
- net.hostName=nName(d.host,16)||net.hostName||'Anfitrión';net.room=d.room||net.room;net.ended=false;net.inLobby=false;
- if(Array.isArray(d.names)){net.names=d.names.slice();if(!net.names[0])net.names[0]=net.hostName}
- if(!net.names[0])net.names[0]=net.hostName;
- net.names[localSlot()-1]=net.names[localSlot()-1]||net.name;
+ if(local){
+  net.names=['','','',''];net.names[0]=net.name||STORE.prefs.name||'Jugador';
+ }else{
+  net.hostName=nName(d.host,16)||net.hostName||'Anfitrión';net.room=d.room||net.room;net.ended=false;net.inLobby=false;
+  if(Array.isArray(d.names)){net.names=d.names.slice();if(!net.names[0])net.names[0]=net.hostName}
+  if(!net.names[0])net.names[0]=net.hostName;
+  net.names[localSlot()-1]=net.names[localSlot()-1]||net.name;
+ }
  for(let i=0;i<4;i++){boys[i].active=false;BMESH[i].visible=false}
  const arr=Array.isArray(d.players)?d.players:null;
  for(let i=0;i<4;i++){
@@ -11217,22 +11450,25 @@ function applyInit(d){
  spawnCrystals();
  for(const h of d.craters||[])holeFx(+h[0],+h[1]);
  const clog=$('chatlog');if(clog)clog.innerHTML='';
- net.started=true;net.joined=true;chatSet(true);chatSys('Conectado · '+(net.hostName||'sala'));
+ if(!local){net.started=true;net.joined=true;chatSet(true);chatSys('Conectado · '+(net.hostName||'sala'))}
  runWon=0;runCandles=+d.candles||0;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;
  applyState(d);
  $('online').style.display='none';$('over').style.display='none';$('pz').style.display='none';$('lobby').style.display='none';
  document.body.classList.remove('menu-open');
  setHelp(false);
- $('netRoom').textContent=net.room;
- updateNetWho();
- $('netbar').style.display='flex';
- setNameTags();
- prev();hud();hideAim();lastPointer.x=-1;lastPointer.y=-1;netStatus('');netButtons(false);
- if(!tutDone()&&!tutSeen.goal)setTimeout(()=>{if(!over&&net.joined){tutSeen.goal=1;tutSave();netToast(tr('tutGoal'),6500)}},3500);
+ if(!local){
+  $('netRoom').textContent=net.room;
+  updateNetWho();
+  $('netbar').style.display='flex';
+  setNameTags();
+ }
+ prev();hud();hideAim();lastPointer.x=-1;lastPointer.y=-1;
+ if(!local){netStatus('');netButtons(false)}
+ if(!local&&!tutDone()&&!tutSeen.goal)setTimeout(()=>{if(!over&&net.joined){tutSeen.goal=1;tutSave();netToast(tr('tutGoal'),6500)}},3500);
  resetMovement();
- netSend({t:'scheme',classic:isClassic()?1:0});
+ if(!local)netSend({t:'scheme',classic:isClassic()?1:0});
  last=performance.now();
- if(paused)netToast('La partida está pausada por el anfitrión');
+ if(!local&&paused)netToast('La partida está pausada por el anfitrión');
 }
 function followCam(dt){
  if(mapSize===0){if(camT.x||camT.z){camT.set(0,0,0);updateCam()}return}
@@ -11254,7 +11490,7 @@ function updatePerf(raw){
  perfEl.textContent=fps.toFixed(0)+' fps · '+(1000/Math.max(1,fps)).toFixed(1)+' ms · '+R.info.render.calls+' draw · '+(R.info.render.triangles/1000).toFixed(1)+'k tris · '+chunkList.length+' chunks';
  perfFrames=0;perfTime=0;
 }
-function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;updateMarket(dt);updateSea(dt);updateWeather(dt);updateBoatUi();updateCandleClock();updateHouseHud();netPingTick(dt);auTick();if(isGuest()&&net.joined)syncGuestDirection();if(!over&&!paused&&!upgradeOpen&&!escaping&&!cine&&!phoneOpen){if(isGuest())guestTick(dt);else step(dt)}updateChunks(dt);if(camShakeT>0){camShakeT=Math.max(0,camShakeT-dt);if(camShakeT<=0)camShakeAmp=0}if(cine)updateCine(dt);else followCam(dt);if(!paused&&!phoneOpen)updateChars(dt);updateTags();R.info.reset();renderFrame();updatePerf(raw)}
+function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;updateMarket(dt);updateSea(dt);updateWeather(dt);updateBoatUi();updateCandleClock();updateHouseHud();netPingTick(dt);auTick();if(isGuest()&&net.joined)syncGuestDirection();if(!over&&!paused&&!upgradeOpen&&!escaping&&!cine&&!phoneOpen){if(isGuest())guestTick(dt);else step(dt)}updateChunks(dt);if(camShakeT>0){camShakeT=Math.max(0,camShakeT-dt);if(camShakeT<=0)camShakeAmp=0}if(cine)updateCine(dt);else followCam(dt);if(!paused&&!phoneOpen)updateChars(dt);updateTorch(dt);updateTags();R.info.reset();renderFrame();updatePerf(raw)}
 // input
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),v3=new THREE.Vector3();
 function ndc(e){v2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1)}
@@ -11635,6 +11871,7 @@ applyMapChoice();
 renderMods();
 renderWeather();
 $('helpBtn').onclick=()=>setHelp(!$('help').classList.contains('open'));
+$('helpClose').onclick=()=>setHelp(false);
 $('langBtn').onclick=toggleLang;
 $('ctrlBtn').onclick=openControls;
 $('themeBtn').onclick=()=>{PREFS.theme=PREFS.theme==='auto'?'light':PREFS.theme==='light'?'dark':'auto';prefsSave();applyPrefs()};
@@ -11884,6 +12121,275 @@ function bootChars(){
  if(!humanGltf&&src.human)ld.parse(b64ToBuf(src.human),'',g=>{humanGltf=g;for(let i=0;i<4;i++)dressBoy(i)},e=>console.warn('human glb',e));
  if(!zomGltf&&src.zombie)ld.parse(b64ToBuf(src.zombie),'',g=>{zomGltf=g;for(const z of zs)dressZ(z)},e=>console.warn('zombie glb',e));
 }
+// --- cuenta y partidas en la nube (Upstash vía /api) ---
+const CLOUD={token:'',user:'',saves:[],tab:'login',pending:'',busy:false};
+const CLOUD_TOKEN_KEY='muros-cloud-token',CLOUD_USER_KEY='muros-cloud-user';
+function cloudEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function cloudInit(){
+ try{CLOUD.token=localStorage.getItem(CLOUD_TOKEN_KEY)||'';CLOUD.user=localStorage.getItem(CLOUD_USER_KEY)||''}catch(e){}
+ cloudUpdateDot();
+ $('cloudBtn').onclick=()=>cloudOpen();
+ $('cloudClose').onclick=cloudClose;
+ $('saveClose').onclick=cloudCloseSave;
+ $('saveCancel').onclick=cloudCloseSave;
+ $('saveGameBtn').onclick=cloudSaveOpen;
+ $('cloudTabLogin').onclick=()=>cloudSetTab('login');
+ $('cloudTabRegister').onclick=()=>cloudSetTab('register');
+ $('cloudForm').onsubmit=e=>{e.preventDefault();cloudAuth()};
+ $('cloudLogout').onclick=cloudLogout;
+ $('cloudRefresh').onclick=()=>cloudLoadSaves(1);
+ $('cloudContinue').onclick=()=>{if(CLOUD.saves[0])cloudLoad(CLOUD.saves[0].id)};
+ $('cloudSaves').onclick=e=>{
+  const b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;
+  if(b.dataset.act==='load')cloudLoad(b.dataset.save||'');
+  else if(b.dataset.act==='del')cloudDelete(b.dataset.save||'');
+ };
+ $('saveGo').onclick=cloudSave;
+ $('cloud').onclick=e=>{if(e.target===$('cloud'))cloudClose()};
+ $('saveDlg').onclick=e=>{if(e.target===$('saveDlg'))cloudCloseSave()};
+ addEventListener('keydown',e=>{
+  if(e.code!=='Escape')return;
+  if($('saveDlg').classList.contains('on')){e.preventDefault();e.stopPropagation();cloudCloseSave();return}
+  if($('cloud').classList.contains('on')){e.preventDefault();e.stopPropagation();cloudClose()}
+ },true);
+ cloudRender();
+}
+function cloudUpdateDot(){const b=$('cloudBtn');if(b)b.classList.toggle('on',!!CLOUD.token)}
+function cloudClear(){CLOUD.token='';CLOUD.user='';CLOUD.saves=[];try{localStorage.removeItem(CLOUD_TOKEN_KEY);localStorage.removeItem(CLOUD_USER_KEY)}catch(e){}cloudUpdateDot()}
+function cloudSetSession(token,user){CLOUD.token=token||'';CLOUD.user=user||'';try{localStorage.setItem(CLOUD_TOKEN_KEY,CLOUD.token);localStorage.setItem(CLOUD_USER_KEY,CLOUD.user)}catch(e){}cloudUpdateDot()}
+async function cloudApi(path,opts){
+ const headers={'Content-Type':'application/json'};
+ if(CLOUD.token)headers.Authorization='Bearer '+CLOUD.token;
+ const r=await fetch(path,Object.assign({},opts||{},{headers:Object.assign(headers,(opts&&opts.headers)||{})}));
+ let data=null;try{data=await r.json()}catch(e){}
+ if(!r.ok){const err=new Error((data&&data.error)||('Error '+r.status));err.status=r.status;throw err}
+ if(!data)throw new Error('La nube no está disponible en este servidor.');
+ return data;
+}
+function cloudSetTab(tab){
+ CLOUD.tab=tab==='register'?'register':'login';
+ const reg=CLOUD.tab==='register';
+ $('cloudTabLogin').classList.toggle('on',!reg);
+ $('cloudTabRegister').classList.toggle('on',reg);
+ $('cloudSubmit').textContent=reg?'Crear cuenta':'Entrar';
+ $('cloudPass').setAttribute('autocomplete',reg?'new-password':'current-password');
+ $('cloudErr').textContent='';
+}
+function cloudRender(){
+ const logged=!!CLOUD.token;
+ $('cloudAuth').hidden=logged;
+ $('cloudPanel').hidden=!logged;
+ $('cloudSub').textContent=logged?'Tu perfil y partidas guardadas':'Entra o crea tu cuenta';
+ if(logged){
+  $('cloudName').textContent=CLOUD.user||'Jugador';
+  const n=CLOUD.saves.length;
+  if(n){
+   const bestT=CLOUD.saves.reduce((m,s)=>Math.max(m,+s.time||0),0);
+   const totalKills=CLOUD.saves.reduce((m,s)=>m+(+s.kills||0),0);
+   $('cloudStats').textContent=n+' partida'+(n===1?'':'s')+' · mejor '+tf(bestT)+' · '+totalKills+' bajas';
+  }else{
+   const best=STORE.best(mfDiffSel,mapSize),wins=STORE.wins(mfDiffSel,mapSize);
+   $('cloudStats').textContent='Sin partidas en la nube · '+(best?'récord local '+tf(best):'sin récord')+' · '+wins+' victorias';
+  }
+  cloudRenderSaves();
+ }else cloudSetTab(CLOUD.tab);
+}
+function cloudOpen(){
+ $('saveDlg').classList.remove('on');
+ $('cloud').classList.add('on');
+ $('cloudErr').textContent='';
+ $('cloudPErr').textContent='';
+ cloudRender();
+ if(CLOUD.token)cloudLoadSaves();
+ setTimeout(()=>{if(!CLOUD.token)$('cloudUser').focus()},60);
+}
+function cloudClose(){$('cloud').classList.remove('on');$('cloudErr').textContent=''}
+function cloudShowErr(id,msg){const el=$(id);if(el)el.textContent=msg||''}
+async function cloudAuth(){
+ if(CLOUD.busy)return;
+ const user=String($('cloudUser').value||'').trim().toLowerCase();
+ const pass=String($('cloudPass').value||'');
+ if(!/^[a-z0-9_]{3,20}$/.test(user)){cloudShowErr('cloudErr','Usuario: 3–20 letras, números o guion bajo.');return}
+ if(pass.length<6){cloudShowErr('cloudErr','La contraseña debe tener al menos 6 caracteres.');return}
+ CLOUD.busy=true;$('cloudSubmit').disabled=true;cloudShowErr('cloudErr','');
+ try{
+  const action=CLOUD.tab==='register'?'register':'login';
+  const data=await cloudApi('/api/auth?action='+action,{method:'POST',body:JSON.stringify({user,pass})});
+  cloudSetSession(data.token,data.user);
+  $('cloudPass').value='';
+  cloudRender();
+  await cloudLoadSaves();
+  if(CLOUD.pending==='save'&&CLOUD.token){CLOUD.pending='';cloudClose();cloudOpenSave();}
+  else if(CLOUD.token)netToast('☁️ Sesión iniciada como '+CLOUD.user,2600);
+ }catch(e){
+  if(e.status===401&&CLOUD.tab==='login')cloudShowErr('cloudErr','Usuario o contraseña incorrectos.');
+  else cloudShowErr('cloudErr',e.message||'No se pudo conectar con la nube.');
+ }finally{CLOUD.busy=false;$('cloudSubmit').disabled=false}
+}
+async function cloudLogout(){
+ try{await cloudApi('/api/auth?action=logout',{method:'POST'})}catch(e){}
+ cloudClear();CLOUD.pending='';cloudRender();
+}
+async function cloudLoadSaves(manual){
+ if(!CLOUD.token)return;
+ try{
+  if(manual)$('cloudRefresh').disabled=true;
+  const data=await cloudApi('/api/saves?action=list');
+  CLOUD.saves=Array.isArray(data.saves)?data.saves:[];
+  cloudRender();
+  cloudShowErr('cloudPErr','');
+  if(manual)netToast('☁️ Partidas actualizadas',1800);
+ }catch(e){
+  if(e.status===401){cloudClear();cloudRender();cloudShowErr('cloudErr','La sesión caducó. Entra de nuevo.')}
+  else cloudShowErr('cloudPErr',e.message||'No se pudieron cargar las partidas.');
+ }finally{if(manual)$('cloudRefresh').disabled=false}
+}
+function cloudMissionFor(meta){
+ if(!meta)return '';
+ if(meta.world<4)return 'Cruza el portal y llega al Mundo '+(meta.world+2)+' de 5.';
+ if(!meta.boat)return 'Llega al embarcadero y construye el barco de la Etapa 2.';
+ return 'Aguanta en el modo infinito y bate tu récord de velas.';
+}
+function cloudRenderSaves(){
+ const box=$('cloudSaves');if(!box)return;
+ const saves=CLOUD.saves;
+ if(!saves.length){box.innerHTML='<div class="cloud-empty">Todavía no hay partidas.<br>Pausa el juego y pulsa 💾 Guardar partida.</div>'}
+ else{
+  box.innerHTML=saves.map(s=>{
+   const date=s.ts?new Date(s.ts).toLocaleString():'';
+   const bits=[];
+   bits.push(s.worldName?'🌍 '+s.worldName:'🌍 Mundo '+((+s.world||0)+1)+'/5');
+   bits.push('🕯️ Vela '+(Math.max(0,+s.candles||0)+1));
+   if(s.time)bits.push('⏱️ '+tf(s.time));
+   bits.push('☠️ '+(+s.kills||0));
+   bits.push('🪵 '+(+s.wood||0));
+   if(s.house)bits.push('🏠');
+   if(s.dog)bits.push('🐕');
+   if(s.boat)bits.push('⛵');
+   return '<div class="cloud-save"><div class="cloud-save-top"><b>'+cloudEsc(s.name||'Partida')+'</b><time>'+cloudEsc(date)+'</time></div><p>'+cloudEsc(bits.join(' · '))+'</p><div class="cs-actions"><button class="cs-load" type="button" data-act="load" data-save="'+cloudEsc(s.id)+'">▶ Cargar</button><button class="cs-del" type="button" data-act="del" data-save="'+cloudEsc(s.id)+'">Borrar</button></div></div>';
+  }).join('');
+ }
+ const latest=saves[0];
+ $('cloudMission').hidden=!latest;
+ if(latest)$('cloudMissionText').textContent=cloudMissionFor(latest);
+ $('cloudContinue').disabled=!latest;
+}
+async function cloudDelete(id){
+ const rec=CLOUD.saves.find(s=>s.id===id);
+ if(!rec)return;
+ if(!confirm('¿Borrar la partida «'+rec.name+'»?'))return;
+ try{
+  await cloudApi('/api/saves?action=delete',{method:'POST',body:JSON.stringify({id})});
+  netToast('🗑️ Partida borrada',2200);
+  await cloudLoadSaves();
+ }catch(e){cloudShowErr('cloudPErr',e.message||'No se pudo borrar.');if(e.status===401){cloudClear();cloudRender();cloudShowErr('cloudErr','La sesión caducó. Entra de nuevo.')}}
+}
+async function cloudLoad(id){
+ if(!id)return;
+ try{
+  netToast('☁️ Cargando partida…',1800);
+  const data=await cloudApi('/api/saves?action=load&id='+encodeURIComponent(id));
+  if(!data.save||data.save.v!==1)throw new Error('Ese guardado no es compatible.');
+  cloudClose();cloudCloseSave();
+  loadCloudSnapshot(data.save);
+ }catch(e){
+  cloudShowErr('cloudPErr',e.message||'No se pudo cargar la partida.');
+  if(e.status===401){cloudClear();cloudRender();cloudShowErr('cloudErr','La sesión caducó. Entra de nuevo.')}
+ }
+}
+function cloudDefaultName(){return (WORLDS[world]||WORLDS[0]).name+' · Vela '+(runCandles+1)+' · '+tf(T)}
+function cloudSaveOpen(){
+ if(over||online()){netToast('☁️ Los guardados en la nube son para partidas en solitario',3600);return}
+ if(upgradeOpen||upgPending){netToast('💪 Termina de elegir la mejora antes de guardar',3000);return}
+ if(!CLOUD.token){CLOUD.pending='save';cloudOpen();return}
+ cloudOpenSave();
+}
+function cloudOpenSave(){
+ $('saveDlg').classList.add('on');
+ $('cloud').classList.remove('on');
+ $('saveErr').textContent='';
+ $('saveSummary').innerHTML='<div class="ss-title">🌍 '+(WORLDS[world]||WORLDS[0]).name+' · Mundo '+(world+1)+'/5</div>'+
+  '<div class="ss-row"><span>Dificultad / mapa</span><b>'+['Fácil','Medio','Difícil'][lv]+' · '+['Pequeño','Grande','XL'][mapSize]+'</b></div>'+
+  '<div class="ss-row"><span>Progreso</span><b>Vela '+(runCandles+1)+' · '+tf(T)+' · ☠️ '+kills+'</b></div>'+
+  '<div class="ss-row"><span>Recursos</span><b>🪵 '+wood+' · 🍎 '+food+'</b></div>'+
+  '<div class="ss-row"><span>Refugio / perro / barco</span><b>'+(house?'🏠':'—')+' · '+(dog&&!dog.dead?'🐕':'—')+' · '+(seaBoat.built?'⛵':'—')+'</b></div>';
+ $('saveName').value=cloudDefaultName();
+ setTimeout(()=>{$('saveName').focus();$('saveName').select()},60);
+}
+function cloudCloseSave(){$('saveDlg').classList.remove('on');$('saveErr').textContent=''}
+function buildCloudSnapshot(name){
+ return {
+  v:1,
+  name,
+  meta:{
+   world,worldName:(WORLDS[world]||WORLDS[0]).name,lv,map:mapSize,time:+T.toFixed(1),
+   candles:runCandles,kills,wood,food,
+   house:house?1:0,dog:(dog&&!dog.dead)?1:0,boat:seaBoat.built?1:0
+  },
+  cfg:{
+   lv,map:mapSize,wx:weather,world,mods:{...mods},seed:terrainSeed,
+   time:+T.toFixed(1),worldKills,bossSpawned,inf:infinite?1:0,dmg:+dmgMul.toFixed(2),
+   weapon,sneak:sneak?1:0,btcHist:btcHist.slice(-90)
+  },
+  d:{
+   ms:mapSize,lv,mods:{...runMods},w:world,wx:weather,seed:terrainSeed,
+   time:+T.toFixed(1),uid:uid|0,inf:infinite?1:0,dmg:+dmgMul.toFixed(2),
+   grid:b64grid(),craters:(net.craters||[]).slice(),
+   campfires:campfires.map(c=>[+c.x.toFixed(2),+c.z.toFixed(2)]),
+   players:boys.map(p=>p.active?survivorState(p):null),
+   z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),
+   tr:treeList(),pois:poiState(),wood,food,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,cap:dynCap,
+   house:houseState(),hu:houseUsed?1:0,dog:dogState(),candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,
+   traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),bo:+blackoutT.toFixed(1),
+   merchant:merchantState(),boat:seaBoat.built?1:0,paused:0,upgOpen:0
+  }
+ };
+}
+async function cloudSave(){
+ if(CLOUD.busy)return;
+ if(!CLOUD.token){CLOUD.pending='save';cloudCloseSave();cloudOpen();return}
+ const name=String($('saveName').value||'').trim().slice(0,40)||cloudDefaultName();
+ if(!name){cloudShowErr('saveErr','Ponle un nombre a la partida.');return}
+ CLOUD.busy=true;$('saveGo').disabled=true;cloudShowErr('saveErr','');
+ try{
+  const snap=buildCloudSnapshot(name);
+  await cloudApi('/api/saves?action=save',{method:'POST',body:JSON.stringify({name,save:snap})});
+  netToast('☁️ Partida guardada · '+name,3600);
+  cloudCloseSave();
+  if($('cloud').classList.contains('on'))await cloudLoadSaves();
+ }catch(e){
+  if(e.status===401){cloudClear();CLOUD.pending='save';cloudCloseSave();cloudOpen();cloudShowErr('cloudErr','Entra de nuevo para guardar.');}
+  else cloudShowErr('saveErr',e.message||'No se pudo guardar la partida.');
+ }finally{CLOUD.busy=false;$('saveGo').disabled=false}
+}
+function loadCloudSnapshot(sv){
+ if(!sv||sv.v!==1||!sv.d||typeof sv.d!=='object')throw new Error('Guardado no compatible.');
+ leaveNet(false);
+ const cfg=sv.cfg||{};
+ mapSize=Math.max(0,Math.min(2,+cfg.map||0));
+ mfDiffSel=Math.max(0,Math.min(2,+cfg.lv||0));
+ lv=mfDiffSel;
+ weather=Math.max(0,Math.min(2,+cfg.wx||0));
+ mods=(cfg.mods&&typeof cfg.mods==='object')?{...cfg.mods}:{};
+ STORE.savePrefs({map:mapSize,diff:lv,weather,mods});
+ applyMapChoice();renderWeather();renderMods();mfLayout();
+ applyInit(sv.d,true);
+ worldKills=Math.max(0,+cfg.worldKills||0);
+ bossSpawned=Math.max(0,+cfg.bossSpawned||0);
+ runWon=infinite?1:0;
+ weapon=Math.max(0,Math.min(3,+cfg.weapon||0));
+ sneak=!!cfg.sneak;
+ const lbp=localBoy();if(lbp)lbp.sneak=sneak?1:0;
+ if(Array.isArray(cfg.btcHist))btcHist=cfg.btcHist.slice(-90);
+ setViewMode(false);
+ evtT=55;evtLast='';
+ clearCampfires();
+ for(const c of sv.d.campfires||[])if(c&&isFinite(c[0])&&isFinite(c[1]))makeCampfire(+c[0],+c[1]);
+ const pb=$('pause');if(pb)pb.textContent='⏸ Pausa';
+ hud();prev();
+ netToast('☁️ Partida cargada · '+sv.name,4800);
+}
+cloudInit();
 bootChars();
 applyLang();
 reset(1);over=true;menu(tr('title'),tr('subtitle'),'',true);
