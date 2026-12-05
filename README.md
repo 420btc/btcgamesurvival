@@ -91,7 +91,7 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Refugio | Casa desbloqueable a los 10 minutos por 500 de madera, con reparación y protección real. |
 | Audio procedural | Música y efectos generados con WebAudio; volumen general, música y efectos, y silencio persistente. Se retiró el viento ambiental. |
 | Cooperativo | Base P2P de hasta 4 jugadores con lobby, ping, chat y emotes; queda fuera del menú principal actual hasta cerrar el bloque cooperativo del roadmap. |
-| Mapas | Pequeño, Grande y XL con generación por chunks y seguimiento de cámara. |
+| Mapas | Pequeño (6×6 chunks), Grande (9×9) y XL (12×12): terreno 3×3, 6×6 o 9×9 y mar en los 3 chunks del este y del sur. Todos los chunks de tierra se cargan de golpe, sin streaming. |
 | Monitor de rendimiento | Overlay opcional con FPS, milisegundos, draw calls, triángulos y chunks activos. |
 | Bitácora visual | Chip arriba a la derecha con la hora del día, la era actual, el progreso de los cinco mundos y el barco de la Etapa 2; se abre al pasar el cursor o tocar. |
 | Menú principal | Portada con emblema, lore de las dos etapas y carruseles por pasos (dificultad, mapa, modificadores, clima, profesión y semilla) con confirmación ✕/✓; ajustes de tema, idioma y controles arriba a la derecha, más panel de logros 🏆. |
@@ -203,14 +203,15 @@ sequenceDiagram
 
 ### LOD y densidad
 
-| Mapa | Celdas | Chunks activos | LOD cerca | LOD medio | LOD borde | Triángulos de terreno |
+| Mapa | Celdas | Chunks de terreno | LOD cerca | LOD medio | LOD borde | Triángulos de terreno |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pequeño | 80 × 80 | 25 | 48 segmentos | 32 | 16 | ~74k |
-| Grande | 160 × 160 | 100 | 32 segmentos | 24 | 16 | ~75k |
-| XL | 256 × 256 | 121 | 32 segmentos | 24 | 16 | ~86k |
+| Pequeño | 96 × 96 | 9 (3×3) | 48 segmentos | 32 | 16 | ~42k |
+| Grande | 144 × 144 | 36 (6×6) | 32 segmentos | 24 | 16 | ~42k |
+| XL | 192 × 192 | 81 (9×9) | 16 segmentos | 12 | 8 | ~42k |
 
+- Cada tamaño ocupa un cuadrado de 6×6, 9×9 o 12×12 chunks: el terreno es 3×3, 6×6 o 9×9 y el mar cubre los 3 chunks del este y del sur.
+- Todos los chunks del terreno se cargan de golpe (**9/36/81**); no hay streaming ni huecos de carga. El mar es un único plano de agua y no genera chunks.
 - Cada chunk cubre 16 celdas y se reconstruye como máximo **2 veces por frame** cuando cambia el LOD.
-- Los chunks nuevos se crean por cercanía, hasta **6 por frame** en XL.
 - La densidad cerca del jugador es mayor que la resolución original del terreno.
 - El terreno usa colores por vértice: arena y dunas en el Valle, montañas antiguas en los picos y paletas propias en Ceniza, Escarcha, Cavernas y Abismo.
 
@@ -421,9 +422,9 @@ Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje 
 
 | Mapa | Tamaño | Estilo de carga |
 | --- | ---: | --- |
-| Pequeño | 80 × 80 | Terreno completo con chunks de alta densidad. |
-| Grande | 160 × 160 | Cámara que sigue al jugador y LOD variable. |
-| XL | 256 × 256 | Streaming de chunks cercanos y límite de horda para sostener el frame rate. |
+| Pequeño | 96 × 96 (6×6 chunks) | Terreno 3×3 y mar en los 3 chunks del este y del sur; 9 chunks de tierra cargados de golpe. |
+| Grande | 144 × 144 (9×9 chunks) | Terreno 6×6 y mar en L; 36 chunks de tierra de golpe y cámara que sigue al jugador. |
+| XL | 192 × 192 (12×12 chunks) | Terreno 9×9 y mar en L; 81 chunks de golpe, LOD 16/12/8, menos árboles y objetos. |
 
 ### Optimizaciones aplicadas
 
