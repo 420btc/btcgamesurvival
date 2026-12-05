@@ -164,16 +164,26 @@ h1,h2,h3,h4,b,strong{font-weight:400}
 #hp{background:var(--hp)}#hu{background:var(--hu)}
 #dogrow .bar b{background:#7bd88f}
 #dogchips{display:flex;align-items:center;gap:7px;font-size:13.5px}
-#dogchips #dogOrder{flex:1;min-width:0;min-height:0;padding:0;background:none;color:var(--hu);font:800 13.5px/1.2 system-ui,-apple-system,sans-serif;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#dogchips #dogOrder:hover{background:none;color:var(--hu)}
-#dogchips #dogstate{color:var(--hu);font-weight:800}
+#dogchips #dogOrder{flex:1;min-width:0;min-height:0;display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:9px;background:rgba(229,72,77,.14);border:1px solid rgba(229,72,77,.38);color:#ffb4b4;font:800 13.5px/1.2 system-ui,-apple-system,sans-serif;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .2s,border-color .2s,color .2s}
+#dogchips #dogOrder[data-order="follow"]{background:rgba(95,200,255,.13);border-color:rgba(95,200,255,.34);color:#bfe6ff}
+#dogchips #dogOrder[data-order="stay"]{background:rgba(154,163,168,.14);border-color:rgba(154,163,168,.36);color:#d7dde0}
+#dogchips #dogOrder[data-order="seek"]{background:rgba(110,231,168,.13);border-color:rgba(110,231,168,.34);color:#b9f5d3}
+#dogchips #dogOrder:hover{filter:brightness(1.15)}
+#dogchips #dogstate{display:inline-flex;align-items:center;gap:3px;min-width:0;overflow:hidden;color:inherit;font-weight:800}
+#dogchips .dogcarry{width:12px!important;height:12px!important;color:#ff9b9b}
+#dogchips .dogcyc{margin-left:auto;padding-left:3px;font:900 12px/1 ui-monospace,Consolas,monospace;opacity:.55}
+#dogchips #dogOrder.ping{animation:dogPing .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes dogPing{0%{transform:scale(1) rotate(0)}22%{transform:scale(1.16) rotate(-4deg)}48%{transform:scale(.95) rotate(2deg)}72%{transform:scale(1.06) rotate(-1deg)}100%{transform:scale(1) rotate(0)}}
+html[data-motion="reduced"] #dogchips #dogOrder.ping{animation:none}
 #dogFeed{min-height:34px;padding:4px 11px;border-radius:9px;background:var(--bar);color:var(--ink);line-height:1.2;font-size:14px;font-weight:800}
 #dogFeed:disabled{opacity:.45;cursor:default}
 #goalrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;background:rgba(242,161,52,.12);border:1px solid rgba(242,161,52,.3);color:var(--hu);font-size:13px;font-weight:800;line-height:1.2}
 #goalrow b{font-weight:800;letter-spacing:.01em}
 #goalrow.done{background:rgba(47,158,107,.14);border-color:rgba(47,158,107,.42);color:#2f9e6b}
-#fpsHud{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:6;padding:6px 9px;border-radius:10px;background:rgba(9,9,9,.74);border:1px solid rgba(170,170,170,.2);color:#c3c3c3;font:700 10.5px/1.35 ui-monospace,Consolas,monospace;letter-spacing:.05em;pointer-events:none;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.3);font-variant-numeric:tabular-nums}
-body.menu-open #fpsHud,body.sailing.menu-open #fpsHud{display:none}
+#fpsHud{flex:0 0 auto;margin-right:auto;padding:4px 8px;border-radius:999px;background:rgba(9,9,9,.55);border:1px solid rgba(170,170,170,.24);color:#c3c3c3;font:700 10.5px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.05em;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+#fpsHud.perf-wide{position:fixed;right:10px;top:50%;transform:translateY(-50%);margin:0;padding:6px 9px;border-radius:10px;background:rgba(9,9,9,.74);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+body.menu-open #fpsHud{display:none}
+@media(max-width:380px){#fpsHud{display:none}}
 .chips{display:flex;flex-wrap:wrap;gap:6px 13px;font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
 #specchip b{font-weight:700;opacity:.72;font-size:.88em}
 .chips em{font-style:normal}
@@ -1473,7 +1483,7 @@ body.menu-open #topActions{display:none}
  <div class="row"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-heart"></use></svg></span><i class="bar"><b id="hp"></b></i></div>
  <div class="row"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-meat"></use></svg></span><i class="bar"><b id="hu"></b></i></div>
  <div class="row" id="dogrow"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-paw"></use></svg></span><i class="bar"><b id="doghp"></b></i></div>
- <div id="dogchips"><button id="dogOrder" type="button" title="Orden del perro · pulsa para cambiar"><span id="dogstate"><svg class="ui-ico" aria-hidden="true"><use href="#ic-paw"></use></svg>Sigue</span></button><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-meat"></use></svg><em id="doghu">100</em></span><button id="dogFeed" type="button" title="Dar de comer al perro"><svg class="ui-ico" aria-hidden="true"><use href="#ic-bone"></use></svg></button></div>
+ <div id="dogchips"><button id="dogOrder" type="button" data-order="attack" title="Orden del perro · Ataca · pulsa para cambiar"><span id="dogstate"><svg class="ui-ico" aria-hidden="true"><use href="#ic-sword"></use></svg>Ataca</span><span class="dogcyc" aria-hidden="true">›</span></button><span><svg class="ui-ico"><use href="#ic-meat"></use></svg><em id="doghu">100</em></span><button id="dogFeed" type="button" title="Dar de comer al perro"><svg class="ui-ico" aria-hidden="true"><use href="#ic-bone"></use></svg></button></div>
  <div id="moodles" aria-live="polite"></div>
  <div id="pros"></div>
  <div id="goalrow"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-target"></use></svg></span><b id="goal">Mundo 1/5</b></div>
@@ -10491,7 +10501,17 @@ const STICK_CFG={initial:16,max:40,interval:2.2,treeBias:.62,life:45};
 const CRAFT_STICK_WOOD=2,CRAFT_STICK_TIME=3,CRAFT_STICK_GAIN=3;
 let craftT=0,craftMax=0,craftBusy=0,craftDoneT=0,craftUiKey='';
 let stkT=0;
-function dropStick(x,z){const m=pickupMesh(2);Fg.add(m);m.position.set(x,hAt(x,z)+.22,z);fs.push({id:uid++,m,x,z,life:STICK_CFG.life,ph:Math.random()*6,kind:2})}
+function dropSpot(x,z){
+ const c=ci(x,z);
+ if(!g[c]&&!seaAtCell(c))return [x,z];
+ const alt=nearestFreeCell(c);
+ if(alt>=0&&g[alt]===0&&!seaAtCell(alt))return ctr(alt);
+ return null;
+}
+function dropStick(x,z){
+ const sp=dropSpot(x,z);if(sp){x=sp[0]+(Math.random()-.5)*.28;z=sp[1]+(Math.random()-.5)*.28}
+ const m=pickupMesh(2);Fg.add(m);m.position.set(x,hAt(x,z)+.22,z);fs.push({id:uid++,m,x,z,life:STICK_CFG.life,ph:Math.random()*6,kind:2})
+}
 function scatterStick(){
  const trees=[];
  for(let i=0;i<N*N;i++){const o=objs[i];if(o&&o.tree&&!o.falling)trees.push(i)}
@@ -10512,7 +10532,10 @@ function initSticks(){
  for(let i=0;i<STICK_CFG.initial;i++)scatterStick();
  stkT=STICK_CFG.interval;
 }
-function dropAmmo(x,z){const m=pickupMesh(1);Fg.add(m);fs.push({id:uid++,m,x,z,life:30,ph:Math.random()*6,kind:1})}
+function dropAmmo(x,z){
+ const sp=dropSpot(x,z);if(sp){x=sp[0]+(Math.random()-.5)*.28;z=sp[1]+(Math.random()-.5)*.28}
+ const m=pickupMesh(1);Fg.add(m);fs.push({id:uid++,m,x,z,life:30,ph:Math.random()*6,kind:1})
+}
 // --- Bitcoin 3D, bola roja y lluvia de bendiciones ---
 S.add(C);
 const btcForceDemo=/[?&]btcdemo=1/.test(location.search);
@@ -12306,7 +12329,10 @@ function spawn(kind=0,ax=null,az=null,force=false){
  zs.push(z);dressZ(z);
  if(!cineDone.zombie&&!online()&&T>4&&kind!==4&&kind!==8)firstZombieCine(z);
  return z}
-function dropFood(x,z){const m=pickupMesh(0);Fg.add(m);fs.push({id:uid++,m,x,z,life:30,ph:Math.random()*6,kind:0})}
+function dropFood(x,z){
+ const sp=dropSpot(x,z);if(sp){x=sp[0]+(Math.random()-.5)*.28;z=sp[1]+(Math.random()-.5)*.28}
+ const m=pickupMesh(0);Fg.add(m);fs.push({id:uid++,m,x,z,life:30,ph:Math.random()*6,kind:0})
+}
 function spawnBoss(kind){
  if(bossSpawned||over)return;
  const k=kind===8?8:4;
@@ -13138,7 +13164,8 @@ function boyLogicFor(p,mesh,dt){
   else{
    const px0=p.x,pz0=p.z;
    const direct=!t.path||!t.path.length;
-   if(direct&&Math.hypot(obj.x-p.x,obj.z-p.z)<=TAKE_DIST){
+   const reach=walkable(obj.x,obj.z)?TAKE_DIST:1.35;
+   if(direct&&Math.hypot(obj.x-p.x,obj.z-p.z)<=reach){
     if(t.kind==='heal')pickHealFor(obj,p);else pickItemFor(obj,p);
     p.take=null;
    }else{
@@ -13155,14 +13182,14 @@ function boyLogicFor(p,mesh,dt){
     }
     p.bob=Math.abs(Math.sin(T*16))*.13;
     if(t.path&&t.path.length&&d<=step+.05)t.path.shift();
-    if(direct&&Math.hypot(obj.x-p.x,obj.z-p.z)<=TAKE_DIST){
+    if(direct&&Math.hypot(obj.x-p.x,obj.z-p.z)<=reach){
      if(t.kind==='heal')pickHealFor(obj,p);else pickItemFor(obj,p);
      p.take=null;
     }else{
      if(Math.abs(p.x-px0)<1e-5&&Math.abs(p.z-pz0)<1e-5&&d>.4)t.stuck+=dt*2;
      else if(d>t.lastD-.02)t.stuck+=dt;
      else{t.stuck=0;t.lastD=d}
-     if(t.stuck>1.5){p.take=null;if(p===localBoy())netToast('No encuentro un camino hasta el objeto',2400)}
+     if(t.stuck>1.5){p.take=null;if(p===localBoy())netToast('🧭 No puedo llegar hasta ese objeto',2400)}
     }
    }
   }
@@ -13206,9 +13233,9 @@ function feed(){
  feedBoy(b);
 }
 // --- Perro compañero: asset voxel propio, IA autónoma, hambre y vida --------
-const DOG_CFG={maxhp:60,followMin:1.8,followMax:3.3,leash:6.5,aggro:5.5,speed:3.4,run:4.3,bite:2,biteCd:.7,hurt:8,hurtCd:.85,hungerRate:.5};
-const DOG_ORDERS=[{id:'follow',label:'Sigue'},{id:'stay',label:'Quieto'},{id:'attack',label:'Ataca'},{id:'seek',label:'Busca'}];
-let dogOrder='follow';
+const DOG_CFG={maxhp:60,followMin:1.8,followMax:3.3,leash:6.5,aggro:5.5,speed:3.4,run:4.3,bite:2,biteCd:.7,hurt:8,hurtCd:.85,hungerRate:.5,applesMax:3,appleSeek:22,appleGive:1.15};
+const DOG_ORDERS=[{id:'attack',label:'Ataca',ico:'sword'},{id:'follow',label:'Sigue',ico:'paw'},{id:'stay',label:'Quieto',ico:'pause'},{id:'seek',label:'Recoge',ico:'target'}];
+let dogOrder='attack';
 const dogBodyMat=new THREE.MeshLambertMaterial({color:0x9a6a43});
 const dogDarkMat=new THREE.MeshLambertMaterial({color:0x4a3326});
 const dogCreamMat=new THREE.MeshLambertMaterial({color:0xe6d3ad});
@@ -13233,11 +13260,16 @@ function mkDog(){
   const leg=new THREE.Mesh(dogLegGeo,dogBodyMat);leg.position.set(.14*sx,.32,.24*sz);gr.add(leg);legs.push(leg);
  }
  const tail=new THREE.Mesh(dogTailGeo,dogBodyMat);tail.position.set(0,.5,-.35);tail.rotation.x=-.55;gr.add(tail);
- return {mesh:gr,body,legs,head,tail,mats:[dogBodyMat,dogDarkMat,dogCreamMat]};
+ const mouth=new THREE.Group();
+ const apple=new THREE.Mesh(new THREE.SphereGeometry(.085,7,5),new THREE.MeshLambertMaterial({color:0xc23b2e}));apple.scale.set(1,.92,.95);mouth.add(apple);
+ const stem=new THREE.Mesh(new THREE.BoxGeometry(.018,.05,.018),new THREE.MeshLambertMaterial({color:0x5a4a2a}));stem.position.y=.08;mouth.add(stem);
+ const leaf=new THREE.Mesh(new THREE.BoxGeometry(.055,.014,.028),new THREE.MeshLambertMaterial({color:0x4c9a4c}));leaf.position.set(.03,.092,0);leaf.rotation.z=-.4;mouth.add(leaf);
+ mouth.position.set(0,-.11,.36);mouth.visible=false;mouth.scale.setScalar(.001);head.add(mouth);
+ return {mesh:gr,body,legs,head,tail,mouth,mats:[dogBodyMat,dogDarkMat,dogCreamMat]};
 }
 function ensureDog(){
  if(dog)return dog;
- dog=Object.assign(mkDog(),{x:0,z:0,tx:0,tz:0,hp:DOG_CFG.maxhp,maxhp:DOG_CFG.maxhp,hunger:100,dead:0,deadT:0,state:'follow',target:null,hurt:0,biteCd:0,hurtCd:0,gait:0,moving:false,lunge:0,attackLock:0,lungeBit:0,stuck:0});
+ dog=Object.assign(mkDog(),{x:0,z:0,tx:0,tz:0,hp:DOG_CFG.maxhp,maxhp:DOG_CFG.maxhp,hunger:100,dead:0,deadT:0,state:'follow',target:null,hurt:0,biteCd:0,hurtCd:0,gait:0,moving:false,lunge:0,attackLock:0,lungeBit:0,stuck:0,carry:0,apples:0,appleWin:60,fetch:null});
  S.add(dog.mesh);
  return dog;
 }
@@ -13245,23 +13277,26 @@ function resetDog(){
  const d=ensureDog(),owner=localBoy()||b;
  const cell=nearestFreeCell(ci(owner.x+1,owner.z+1));
  const c=cell>=0?ctr(cell):[owner.x+1,owner.z+1];
- Object.assign(d,{x:c[0],z:c[1],tx:c[0],tz:c[1],hp:DOG_CFG.maxhp,maxhp:DOG_CFG.maxhp,hunger:100,dead:0,deadT:0,state:'follow',target:null,hurt:0,biteCd:0,hurtCd:0,gait:0,moving:false,lunge:0,attackLock:0,lungeBit:0,stuck:0});
+ Object.assign(d,{x:c[0],z:c[1],tx:c[0],tz:c[1],hp:DOG_CFG.maxhp,maxhp:DOG_CFG.maxhp,hunger:100,dead:0,deadT:0,state:'follow',target:null,hurt:0,biteCd:0,hurtCd:0,gait:0,moving:false,lunge:0,attackLock:0,lungeBit:0,stuck:0,carry:0,apples:0,appleWin:60,fetch:null});
  d.mesh.position.set(c[0],hAt(c[0],c[1]),c[1]);
  d.mesh.rotation.set(0,0,0);
  d.head.position.set(0,.56,.5);d.head.rotation.x=0;d.body.rotation.x=0;
+ if(d.mouth){d.mouth.visible=false;d.mouth.scale.setScalar(.001)}
  d.mesh.visible=true;
- dogOrder='follow';
+ dogOrder='attack';
  for(const m of d.mats)m.emissive.setHex(0);
 }
 function dogStateLabel(d){
  if(!d)return '—';
  if(d.dead)return 'Cayó';
  const o=DOG_ORDERS.find(q=>q.id===dogOrder)||DOG_ORDERS[0];
+ if(d.carry)return 'Reparte · manzana en la boca';
+ if(d.fetch&&d.state==='seek')return 'Coge manzana';
  if(d.hp<d.maxhp*.3)return o.label+' · herido';
  if(d.hunger<25)return o.label+' · hambriento';
  return o.label;
 }
-function dogState(){return dog?[+dog.x.toFixed(2),+dog.z.toFixed(2),Math.max(0,+dog.hp.toFixed(1)),Math.max(0,+dog.hunger.toFixed(1)),dog.dead?1:0,dog.state==='attack'?1:(dog.dead?2:0),dog.hurt>0?1:0,dog.lunge>0?1:0,+dog.mesh.rotation.y.toFixed(2),Math.max(1,+dog.maxhp||100),Math.max(0,DOG_ORDERS.findIndex(q=>q.id===dogOrder))]:null}
+function dogState(){return dog?[+dog.x.toFixed(2),+dog.z.toFixed(2),Math.max(0,+dog.hp.toFixed(1)),Math.max(0,+dog.hunger.toFixed(1)),dog.dead?1:0,dog.state==='attack'?1:(dog.dead?2:0),dog.hurt>0?1:0,dog.lunge>0?1:0,+dog.mesh.rotation.y.toFixed(2),Math.max(1,+dog.maxhp||100),Math.max(0,DOG_ORDERS.findIndex(q=>q.id===dogOrder)),dog.carry?1:0]:null}
 function applyDogState(s,instant){
  if(!Array.isArray(s))return;
  const d=ensureDog();
@@ -13275,22 +13310,38 @@ function applyDogState(s,instant){
  const lb=+s[7]?1:0;
  if(lb&&!d.lungeBit&&!d.dead)d.lunge=.34;
  d.lungeBit=lb;
+ if(s[11]!=null)d.carry=+s[11]?1:0;
  if(Number.isFinite(+s[8]))d.mesh.rotation.y=+s[8];
  if(instant){d.x=d.tx;d.z=d.tz;d.mesh.position.set(d.x,hAt(d.x,d.z),d.z);d.mesh.rotation.set(0,d.mesh.rotation.y||0,d.dead?1.45:0)}
+}
+let dogPingAt=0;
+function dogPing(){
+ const b=$('dogOrder');if(!b)return;
+ const now=performance.now();
+ if(now-dogPingAt<420)return;
+ dogPingAt=now;
+ b.classList.remove('ping');void b.offsetWidth;b.classList.add('ping');
+ clearTimeout(dogPing._t);
+ dogPing._t=setTimeout(()=>b.classList.remove('ping'),600);
 }
 function updateDogHud(){
  if(!dog)return;
  const hp=$('doghp'),hu=$('doghu'),st=$('dogstate'),btn=$('dogFeed'),ob=$('dogOrder');
  if(hp)hp.style.width=Math.max(0,dog.hp)/Math.max(1,dog.maxhp)*100+'%';
  if(hu)hu.textContent=String(Math.round(dog.hunger));
- if(st)st.textContent=dogStateLabel(dog);
- if(ob){ob.disabled=!!dog.dead;ob.title='Orden del perro · '+dogStateLabel(dog)+' · pulsa para cambiar'}
+ const o=DOG_ORDERS.find(q=>q.id===dogOrder)||DOG_ORDERS[0];
+ if(st){
+  const key=o.id+'|'+(dog.carry?'c':'')+'|'+(dog.dead?'d':'');
+  if(st.dataset.key!==key){st.dataset.key=key;st.innerHTML='<svg class="ui-ico" aria-hidden="true"><use href="#ic-'+o.ico+'"></use></svg>'+o.label+(dog.carry?'<svg class="ui-ico dogcarry" aria-hidden="true"><use href="#ic-apple"></use></svg>':'')}
+ }
+ if(ob){ob.disabled=!!dog.dead;ob.dataset.order=dogOrder;ob.title='Orden del perro · '+dogStateLabel(dog)+' · pulsa para cambiar · sin enemigos recoge manzanas y te las trae ('+dog.apples+'/'+DOG_CFG.applesMax+' por minuto)'}
  if(btn){btn.disabled=food<1||dog.dead||(dog.hunger>97&&dog.hp>=dog.maxhp-.5);btn.title=dog.dead?'El perro ha muerto':((dog.hunger>97&&dog.hp>=dog.maxhp-.5)?'Ya está saciado':'Dar de comer al perro · 1 de comida')}
 }
 function setDogOrder(o){
  if(!DOG_ORDERS.some(q=>q.id===o))return;
  dogOrder=o;
  updateDogHud();
+ dogPing();
  checkAch();
 }
 function cycleDogOrder(){
@@ -13313,6 +13364,7 @@ function doFeedDog(){
  if(d.hunger>97&&d.hp>=d.maxhp-.5){netToast('🐕 El perro está saciado',1800);return}
  food--;d.hunger=Math.min(100,d.hunger+40);d.hp=Math.min(d.maxhp,d.hp+15);sfx('feed');
  burst(d.x,hAt(d.x,d.z)+.7,d.z,0x7bd88f,8,1.8,.5,.06,6);
+ dogPing();
  netToast('🦴 +40 saciedad · +15 vida del perro',2500);
  hud();
 }
@@ -13361,6 +13413,11 @@ function updateDogVisual(dt){
  d.head.position.set(0,.56-wind*.09-strike*.05,.5-wind*.15+strike*.28);
  d.head.rotation.x=wind*.22-strike*.55;
  d.head.rotation.z=Math.sin(phase*Math.PI*7)*.08*strike;
+ if(d.mouth){
+  const mt=d.carry?1:0,mc=d.mouth.scale.x,ms=mc+(mt-mc)*(1-Math.exp(-14*dt));
+  d.mouth.scale.setScalar(Math.max(.001,ms));
+  d.mouth.visible=mt>0||ms>.02;
+ }
  d.body.rotation.x=wind*.06-strike*.1;
  d.body.rotation.z=Math.sin(phase*Math.PI*5)*.06*strike;
  d.tail.rotation.y=Math.sin(T*(d.hunger>30?10:5)+1)*(d.lunge>0?.95:.5);
@@ -13369,6 +13426,26 @@ function updateDogVisual(dt){
  const off=wind*.03+strike*.22;
  const baseY=sailing?SEA_LEVEL+waveY(d.x,d.z,seaT)+.52:hAt(d.x,d.z);
  d.mesh.position.set(d.x+Math.sin(d.mesh.rotation.y)*off,baseY+bob+strike*.07,d.z+Math.cos(d.mesh.rotation.y)*off);
+}
+function dogPickApple(f){
+ const d=dog;if(!d||!f)return;
+ const i=fs.indexOf(f);if(i<0){d.fetch=null;return}
+ fs.splice(i,1);Fg.remove(f.m);
+ d.carry=1;d.fetch=null;d.apples++;d.lunge=.34;d.attackLock=.26;
+ if(d.mouth)d.mouth.visible=true;
+ sfx('pick');
+ burst(f.x,hAt(f.x,f.z)+.3,f.z,P.food,6,1.4,.4,.05,6);
+ dogPing();
+ if(!isGuest())netToast('🐕 El perro cogió una manzana · te la lleva',2000);
+}
+function dogGiveApple(owner){
+ const d=dog;if(!d||!d.carry)return;
+ if(!isGuest()&&food>=9)return;
+ d.carry=0;d.fetch=null;d.lunge=.26;
+ if(!isGuest()&&!over&&!runWon){food=Math.min(9,food+1);hud();netToast('🐕 +1 🍎 · el perro te trae una manzana',2200)}
+ sfx('feed');
+ burst(owner.x,hAt(owner.x,owner.z)+.9,owner.z,0x7bd88f,7,1.6,.5,.05,7);
+ dogPing();
 }
 function updateDog(dt){
  const d=dog;if(!d)return;
@@ -13389,12 +13466,14 @@ function updateDog(dt){
  }
  d.target=target;
  const ownerDist=Math.hypot(owner.x-d.x,owner.z-d.z);
+ d.appleWin-=dt;
+ if(d.appleWin<=0){d.appleWin=60;d.apples=0}
  let state=order==='stay'?'stay':'follow',tx=d.x,tz=d.z,speed=0;
  let seekItem=null;
  if(order==='seek'){
   let bd=22;
   for(const f of fs){
-   if(f.fall)continue;
+   if(f.fall||f.kind===0)continue;
    const dd=Math.hypot(f.x-d.x,f.z-d.z);
    if(dd<bd&&g[ci(f.x,f.z)]===0){bd=dd;seekItem=f}
   }
@@ -13405,6 +13484,20 @@ function updateDog(dt){
   else if(order==='seek')chase=td<1.25;
   else if(order!=='attack')chase=ownerDist<DOG_CFG.leash||Math.hypot(target.x-owner.x,target.z-owner.z)<3.5;
  }
+ // Manzanas: sin enemigos, el perro recoge comida y se la lleva al dueño en la boca.
+ if(!chase&&order!=='stay'&&!d.carry&&d.apples<DOG_CFG.applesMax&&food<9){
+  if(d.fetch&&(fs.indexOf(d.fetch)<0||d.fetch.fall))d.fetch=null;
+  if(!d.fetch){
+   let bd=DOG_CFG.appleSeek,best=null;
+   for(const f of fs){
+    if(f.fall||f.kind!==0)continue;
+    if(g[ci(f.x,f.z)]!==0)continue;
+    const dd=Math.hypot(f.x-d.x,f.z-d.z);
+    if(dd<bd){bd=dd;best=f}
+   }
+   d.fetch=best;
+  }
+ }else if(!d.carry)d.fetch=null;
  if(chase){
   state='attack';tx=target.x;tz=target.z;speed=DOG_CFG.run;
   if(td<1.08){
@@ -13415,8 +13508,15 @@ function updateDog(dt){
     dmgZ(target,DOG_CFG.bite,dx/l*2.4,dz/l*2.4);sfx('bite');
     burst(target.x,hAt(target.x,target.z)+.55,target.z,P.blood,5,1.8,.35,.06,9);
     burst(d.x,hAt(d.x,d.z)+.04,d.z,P.dust,4,1.2,.5,.05,7);
+    dogPing();
    }
   }
+ }else if(d.carry&&order!=='stay'){
+  state='fetch';tx=owner.x;tz=owner.z;speed=DOG_CFG.run;
+  if(ownerDist<DOG_CFG.appleGive){speed=0;dogGiveApple(owner)}
+ }else if(d.fetch){
+  state='seek';tx=d.fetch.x;tz=d.fetch.z;speed=DOG_CFG.run;
+  if(Math.hypot(d.fetch.x-d.x,d.fetch.z-d.z)<.85){speed=0;dogPickApple(d.fetch)}
  }else if(seekItem){
   state='seek';tx=seekItem.x;tz=seekItem.z;speed=DOG_CFG.run;
   if(Math.hypot(seekItem.x-d.x,seekItem.z-d.z)<.8){
@@ -13430,7 +13530,7 @@ function updateDog(dt){
  }else if(ownerDist<DOG_CFG.followMin){
   tx=d.x+(d.x-owner.x);tz=d.z+(d.z-owner.z);speed=DOG_CFG.speed*.7;
  }
- if(state==='attack'&&d.state!=='attack'){sfx('bark');makeNoise(d.x,d.z,9)}
+ if(state==='attack'&&d.state!=='attack'){sfx('bark');makeNoise(d.x,d.z,9);dogPing()}
  d.state=state;
  if(state==='attack'&&target)d.mesh.rotation.y=Math.atan2(target.x-d.x,target.z-d.z);
  if(speed>0&&d.attackLock<=0)moveDog(d,tx,tz,dt,speed);
@@ -13447,7 +13547,7 @@ function updateDog(dt){
  }
  // Si se queda atascado lejos del dueño, reaparece a su lado.
  if(ownerDist>9&&!target){d.stuck+=dt;if(d.stuck>2.5){const cell=nearestFreeCell(ci(owner.x,owner.z));if(cell>=0&&g[cell]!==3){const c=ctr(cell);d.x=c[0];d.z=c[1]}d.stuck=0}}else d.stuck=0;
- if(d.hp<=0){d.hp=0;d.dead=1;d.deadT=0;d.state='dead';d.moving=false;d.lunge=0;d.attackLock=0;sfx('dogdie');burst(d.x,hAt(d.x,d.z)+.5,d.z,P.blood,16,2.4,.6,.08,10);netToast(d.hunger<=0?'🐕 El perro se ha debilitado por el hambre':'🐕 El perro ha caído defendiéndote',4500);hud()}
+ if(d.hp<=0){d.hp=0;d.dead=1;d.deadT=0;d.state='dead';d.moving=false;d.lunge=0;d.attackLock=0;if(d.carry){d.carry=0;if(d.mouth)d.mouth.visible=false;dropFood(d.x,d.z)};sfx('dogdie');burst(d.x,hAt(d.x,d.z)+.5,d.z,P.blood,16,2.4,.6,.08,10);netToast(d.hunger<=0?'🐕 El perro se ha debilitado por el hambre':'🐕 El perro ha caído defendiéndote',4500);hud()}
  updateDogVisual(dt);
 }
 function updateGuestDog(dt){
@@ -17010,7 +17110,9 @@ function updatePerf(raw){
  if(perfTime<.5)return;
  if(!perfEl){
   perfEl=document.createElement('div');perfEl.id='fpsHud';perfEl.setAttribute('aria-hidden','true');
-  document.body.appendChild(perfEl);
+  const head=document.querySelector('#hud .hud-head'),pw=document.getElementById('powchip');
+  if(PERF_MODE||!head||!pw){perfEl.classList.add('perf-wide');document.body.appendChild(perfEl)}
+  else head.insertBefore(perfEl,pw.nextSibling);
  }
  const fps=perfFrames/Math.max(.001,perfTime);
  const txt=PERF_MODE?fps.toFixed(0)+' fps · '+(1000/Math.max(1,fps)).toFixed(1)+' ms · '+R.info.render.calls+' draw · '+(R.info.render.triangles/1000).toFixed(1)+'k tris · '+chunkList.length+' chunks':fps.toFixed(0)+' FPS';
@@ -17022,7 +17124,8 @@ function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),v3=new THREE.Vector3();
 function ndc(e){v2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1)}
 function terr(e){ndc(e);ray.setFromCamera(v2,C);const h=ray.intersectObjects(chunkList,false)[0];return h?h.point:null}
-function nearXY(px,py,x,y,z,r){v3.set(x,y,z).project(C);return Math.hypot((v3.x+1)/2*innerWidth-px,(1-v3.y)/2*innerHeight-py)<r}
+function nearDist(px,py,x,y,z){v3.set(x,y,z).project(C);return Math.hypot((v3.x+1)/2*innerWidth-px,(1-v3.y)/2*innerHeight-py)}
+function nearXY(px,py,x,y,z,r){return nearDist(px,py,x,y,z)<r}
 function near(e,x,y,z,r){return nearXY(e.clientX,e.clientY,x,y,z,r)}
 // --- órdenes manuales: mover al chico y talar árboles ---
 function pathToCell(target,p=b){
@@ -17057,6 +17160,24 @@ function nearestFreeAdjacent(cell,p=b){
  let best=-1,bd=1e9;
  for(const d of D){const X=cx+d[0],Y=cy+d[1];if(X<0||Y<0||X>=N||Y>=N)continue;const n=X+Y*N;if(g[n]||seaAtCell(n))continue;const c=ctr(n),dist=Math.hypot(c[0]-p.x,c[1]-p.z);if(dist<bd){bd=dist;best=n}}
  return best;
+}
+function nearestReachCell(cell,p){
+ const cx=cell%N,cy=(cell/N)|0;
+ for(let r=0;r<=3;r++){
+  let best=null,bd=1e9,found=false;
+  for(let y=cy-r;y<=cy+r;y++)for(let x=cx-r;x<=cx+r;x++){
+   if(x<0||y<0||x>=N||y>=N)continue;
+   if(Math.max(Math.abs(x-cx),Math.abs(y-cy))!==r)continue;
+   const n=x+y*N;
+   if(g[n]||seaAtCell(n))continue;
+   const pp=pathToCell(n,p);
+   if(pp===null)continue;
+   const d=Math.hypot(x-cx,y-cy);
+   if(d<bd){bd=d;best=pp;found=true}
+  }
+  if(found)return best;
+ }
+ return null;
 }
 function moveBoyToCellFor(p,cell){
  if(!p.active||p.dead)return;
@@ -17107,6 +17228,7 @@ function requestShelter(){
  const d=Math.hypot(p.x-house.x,p.z-house.z);
  if(d>SHELTER_RANGE){netToast('Acércate a la casa para entrar · faltan '+Math.ceil(d-SHELTER_RANGE)+' m',2400);return false}
  if(isGuest()){netSend({t:'shelter'});netToast('Modo refugio automático · entrando en la casa',2000);return true}
+ if(actQueueOn()&&actQueueAdd('shelter'))return true;
  return requestShelterFor(p);
 }
 function shelterStep(p,dt){
@@ -17152,6 +17274,7 @@ function requestChop(cell){
  if(over||paused)return;
  const p=localBoy();if(p.dead)return;
  if(isGuest()){selectTree(cell);netSend({t:'chop',cell});return}
+ if(actQueueOn()&&actQueueAdd('chop',0,cell))return;
  orderChopFor(p,cell);
 }
 function requestBuild(cells,er){
@@ -17165,9 +17288,15 @@ function orderTakeFor(p,kind,id){
  if(!p||!p.active||p.dead)return;
  const obj=kind==='heal'?heals.find(q=>q.id===id):fs.find(q=>q.id===id);
  if(!obj||(kind==='heal'&&(!obj.landed||obj.holeFall)))return;
- let path=[];
- const cell=nearestFreeCell(ci(obj.x,obj.z));
- if(cell>=0)path=pathToCell(cell,p)||[];
+ if(g[ci(obj.x,obj.z)]===3)return;
+ const base=ci(obj.x,obj.z);
+ let path=null;
+ if(walkable(obj.x,obj.z))path=pathToCell(base,p);
+ else path=nearestReachCell(base,p);
+ if(path===null){
+  if(p===localBoy())netToast('🧭 No hay un camino hasta ese objeto',2400);
+  return;
+ }
  p.take={kind,id,x:obj.x,z:obj.z,path,stuck:0,lastD:1e9};
  p.shelter=null;p.path=null;p.goal=-1;p.goal2=-1;p.work=0;p.rep=0;p.dir={x:0,z:0};
  if(p===localBoy()){clearSel();hideAim()}
@@ -17184,6 +17313,53 @@ function actItemMeta(kind,id){
  if(k===1)return {ico:'ammo',label:'Munición'};
  if(k===2)return {ico:'log',label:'Leña'};
  return {ico:'apple',label:'Comida'};
+}
+function actKeyOf(e){
+ if(e.kind==='chop')return 'chop:'+e.cell;
+ if(e.kind==='shelter')return 'shelter';
+ return e.kind+':'+e.id;
+}
+function actValid(e){
+ if(e.kind==='chop'){const o=objs[e.cell];return !!(o&&o.tree&&!o.falling&&g[e.cell]===2)}
+ if(e.kind==='shelter')return !!(house&&house.built&&!house.dead);
+ const obj=actObjOf(e);
+ return !!obj&&!(e.kind==='heal'&&(!obj.landed||obj.holeFall));
+}
+function actPointOf(e){
+ if(e.kind==='chop'){const c=ctr(e.cell);return {x:c[0],z:c[1]}}
+ if(e.kind==='shelter')return house?{x:house.x,z:house.z+HOUSE_HALF}:null;
+ return actObjOf(e);
+}
+function actActiveKey(p){
+ if(!p)return '';
+ if(p.take)return p.take.kind+':'+p.take.id;
+ if(p.shelter)return 'shelter';
+ if(p.goal>=0&&objs[p.goal]&&objs[p.goal].tree)return 'chop:'+p.goal;
+ if(p.work>0&&p.goal2>=0)return 'chop:'+p.goal2;
+ return '';
+}
+function cancelActFor(p,e){
+ if(!p)return;
+ if(e.kind==='chop'){
+  if(p.goal===e.cell||p.goal2===e.cell){p.goal=-1;p.goal2=-1;p.work=0;p.path=null}
+ }else if(e.kind==='shelter')p.shelter=null;
+ else if(p.take&&p.take.kind===e.kind&&p.take.id===e.id)p.take=null;
+}
+function actDispatch(p,e){
+ if(e.kind==='chop')orderChopFor(p,e.cell);
+ else if(e.kind==='shelter')requestShelterFor(p);
+ else orderTakeFor(p,e.kind,e.id);
+}
+function enqueueCurrentAct(p){
+ if(!p)return;
+ const key=actActiveKey(p);if(!key)return;
+ if(actQueue.some(e=>actKeyOf(e)===key))return;
+ let e=null;
+ if(key==='shelter')e={kind:'shelter',ico:'house',label:'Refugiarse',dispatched:1,tries:0,ring:null};
+ else if(key.indexOf('chop:')===0)e={kind:'chop',cell:p.goal>=0?p.goal:p.goal2,ico:'log',label:'Talar',dispatched:1,tries:0,ring:null};
+ else if(p.take){const m=actItemMeta(p.take.kind,p.take.id);e={kind:p.take.kind,id:p.take.id,ico:m.ico,label:m.label,dispatched:1,tries:0,ring:null}}
+ if(!e)return;
+ actQueue.unshift(e);actRingFor(e);
 }
 function actRingFor(e){
  if(e.ring)return e.ring;
@@ -17203,22 +17379,24 @@ function actQueueVisible(){
 }
 function actQueuePrune(p){
  for(let i=actQueue.length-1;i>=0;i--){
-  const e=actQueue[i],obj=actObjOf(e);
-  if(!obj||(e.kind==='heal'&&(!obj.landed||obj.holeFall))){
-   if(p&&p.take&&p.take.kind===e.kind&&p.take.id===e.id)p.take=null;
+  const e=actQueue[i];
+  if(e.kind==='shelter'&&p&&insideHouse(p.x,p.z)){dropActRing(e);actQueue.splice(i,1);continue}
+  if(!actValid(e)){
+   if(p&&actKeyOf(e)===actActiveKey(p))cancelActFor(p,e);
    dropActRing(e);actQueue.splice(i,1);
   }
  }
 }
 function actQueueSigOf(){
  const p=localBoy();
- const activeIx=actQueue.findIndex(e=>p&&p.take&&p.take.kind===e.kind&&p.take.id===e.id);
- return actQueue.length+'|'+activeIx+'|'+actQueue.map(e=>e.kind+':'+e.id).join(',');
+ const active=actActiveKey(p);
+ const activeIx=actQueue.findIndex(e=>actKeyOf(e)===active);
+ return actQueue.length+'|'+activeIx+'|'+actQueue.map(actKeyOf).join(',');
 }
 function renderActQueue(){
  const box=$('actQueue');if(!box)return;
  if(!actQueueVisible()){box.classList.remove('on');box.innerHTML='';actQueueSig='';return}
- const p=localBoy(),activeIx=actQueue.findIndex(e=>p&&p.take&&p.take.kind===e.kind&&p.take.id===e.id);
+ const p=localBoy(),active=actActiveKey(p),activeIx=actQueue.findIndex(e=>actKeyOf(e)===active);
  const max=Math.min(5,actQueue.length);
  let html='<div class="aq-head"><span>Acciones</span><b>'+actQueue.length+'</b><button type="button" data-aq-clear="1" title="Vaciar cola" aria-label="Vaciar cola">×</button></div><div class="aq-list">';
  for(let i=0;i<max;i++){
@@ -17231,14 +17409,14 @@ function renderActQueue(){
  box.classList.add('on');
  actQueueSig=actQueueSigOf();
 }
-function actQueueAdd(kind,id){
+function actQueueAdd(kind,id,cell){
  if(!actQueueOn()||isGuest())return false;
- const obj=actObjOf({kind,id});
- if(!obj||(kind==='heal'&&(!obj.landed||obj.holeFall)))return false;
- if(actQueue.some(e=>e.kind===kind&&e.id===id))return true;
+ const e={kind,id:kind==='chop'||kind==='shelter'?0:id,cell:cell==null?-1:cell,ico:'log',label:'Talar',dispatched:0,tries:0,ring:null};
+ if(kind==='shelter'){e.ico='house';e.label='Refugiarse'}
+ else if(kind!=='chop'){const m=actItemMeta(kind,id);e.ico=m.ico;e.label=m.label}
+ if(!actValid(e))return false;
+ if(actQueue.some(q=>actKeyOf(q)===actKeyOf(e)))return true;
  if(actQueue.length>=12){netToast('Cola de acciones llena · cancela alguna acción primero',2600);return false}
- const meta=actItemMeta(kind,id);
- const e={kind,id,ico:meta.ico,label:meta.label,dispatched:0,tries:0,ring:null};
  actQueue.push(e);actRingFor(e);
  renderActQueue();pumpActQueue();
  return true;
@@ -17246,13 +17424,13 @@ function actQueueAdd(kind,id){
 function removeActQueueAt(i,silent){
  const e=actQueue[i];if(!e)return;
  const p=localBoy();
- if(e.dispatched&&p&&p.take&&p.take.kind===e.kind&&p.take.id===e.id)p.take=null;
+ if(p&&actKeyOf(e)===actActiveKey(p))cancelActFor(p,e);
  dropActRing(e);actQueue.splice(i,1);
  if(!silent){sfx('click');renderActQueue()}
 }
 function clearActQueue(silent){
  const p=localBoy();
- if(p&&p.take&&actQueue.some(e=>e.kind===p.take.kind&&e.id===p.take.id))p.take=null;
+ if(p){const act=actActiveKey(p);const e=actQueue.find(q=>actKeyOf(q)===act);if(e)cancelActFor(p,e)}
  for(const e of actQueue)dropActRing(e);
  actQueue.length=0;actQueueSig='';
  renderActQueue();
@@ -17264,9 +17442,9 @@ function pumpActQueue(){
  if(!p||!p.active||p.dead||p.falling||over||paused||dying||sailing)return;
  actQueuePrune(p);
  if(!actQueue.length){renderActQueue();return}
- if(p.take)return;
+ if(p.take||p.shelter)return;
  const e=actQueue[0];
- const busy=p.shelter||(p.dir&&(p.dir.x||p.dir.z))||(p.manual&&((p.path&&p.path.length)||p.goal>=0||p.goal2>=0||p.work>0));
+ const busy=(p.dir&&(p.dir.x||p.dir.z))||(p.manual&&((p.path&&p.path.length)||p.goal>=0||p.goal2>=0||p.work>0));
  if(busy){if(e.dispatched)e.dispatched=0;return}
  if(e.dispatched){
   e.dispatched=0;e.tries=(e.tries||0)+1;
@@ -17274,7 +17452,7 @@ function pumpActQueue(){
  }
  const e2=actQueue[0];if(!e2)return;
  e2.dispatched=1;
- orderTakeFor(p,e2.kind,e2.id);
+ actDispatch(p,e2);
  renderActQueue();
 }
 function updateActQueue(dt){
@@ -17283,9 +17461,9 @@ function updateActQueue(dt){
  actQueuePrune(p);
  if(!actQueue.length){renderActQueue();return}
  for(const e of actQueue){
-  const obj=actObjOf(e);if(!obj)continue;
-  const ring=actRingFor(e),active=!!(p&&p.take&&p.take.kind===e.kind&&p.take.id===e.id);
-  ring.m.position.set(obj.x,hAt(obj.x,obj.z)+.06,obj.z);
+  const pt=actPointOf(e);if(!pt)continue;
+  const ring=actRingFor(e),active=actKeyOf(e)===actActiveKey(p);
+  ring.m.position.set(pt.x,hAt(pt.x,pt.z)+.06,pt.z);
   ring.m.scale.setScalar(1+.14*Math.sin(T*6+(active?1.7:0)));
   ring.mat.color.setHex(active?0xd7dde0:0x9aa3a8);
   ring.mat.opacity=(active?.75:.45)*(.75+.25*Math.sin(T*5));
@@ -17309,8 +17487,13 @@ function requestTake(kind,id){
  if(over||paused||dying||sailing)return false;
  const p=localBoy();if(!p||p.dead)return false;
  if(isGuest()){netSend({t:kind==='heal'?'heal':'pick',id});return true}
- if(actQueueOn()){actQueueAdd(kind,id);return true}
- orderTakeFor(p,kind,id);
+ if(!actQueueOn()){
+  if(p.take){netToast('🕯️ Termina la recogida actual · activa la cola en Ajustes → Juego para apilar acciones',2400);return true}
+  orderTakeFor(p,kind,id);
+  return true;
+ }
+ enqueueCurrentAct(p);
+ actQueueAdd(kind,id);
  return true;
 }
 function pickHealFor(h,p){
@@ -17452,8 +17635,19 @@ function attackAt(e){
   if(isGuest())netSend({t:'trade'});else tradeMerchant(lp);
   return true;
  }
- for(let k=0;k<heals.length;k++){const h=heals[k];if(h.landed&&near(e,h.x,h.y+.1,h.z,R0)){requestTake('heal',h.id);return true}}
- for(let k=0;k<fs.length;k++)if(near(e,fs[k].x,hAt(fs[k].x,fs[k].z)+.3,fs[k].z,R0)){requestTake('item',fs[k].id);return true}
+ let best=null,bd=1e9;
+ for(const h of heals){
+  if(!h.landed||h.holeFall)continue;
+  const d=nearDist(e.clientX,e.clientY,h.x,h.y+.1,h.z);
+  if(d<R0&&d<bd){bd=d;best=h}
+ }
+ if(best){requestTake('heal',best.id);return true}
+ best=null;bd=1e9;
+ for(const f of fs){
+  const d=nearDist(e.clientX,e.clientY,f.x,hAt(f.x,f.z)+.3,f.z);
+  if(d<R0&&d<bd){bd=d;best=f}
+ }
+ if(best){requestTake('item',best.id);return true}
  const tc=treeAt(e);if(tc>=0){requestChop(tc);return true}
  if(dog&&!dog.dead&&near(e,dog.x,hAt(dog.x,dog.z)+.35,dog.z,R0)){lp.take=null;feedDog();return true}
  if(near(e,lp.x,hAt(lp.x,lp.z)+.6,lp.z,R0)){lp.take=null;feed();return true}
@@ -17804,7 +17998,7 @@ function checkAch(){
  if(T>=300)unlockAch('survive5');
  if(runCandles>=3)unlockAch('candle3');
  if(world>=WORLDS.length-1)unlockAch('world5');
- if(dog&&!dog.dead&&dogOrder==='attack')unlockAch('dogfight');
+ if(dog&&!dog.dead&&dogOrder==='attack'&&dog.state==='attack')unlockAch('dogfight');
  if(infinite&&runCandles>=5)unlockAch('inf5');
 }
 function renderAch(){

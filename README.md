@@ -309,12 +309,16 @@ sequenceDiagram
 | Mordida | 2 de daño cada 0.7 s |
 | Daño por zombi | 8 cada 0.85 s |
 | Alimentación | 1 comida: +40 hambre, +15 vida |
+| Manzanas | Hasta 3 por minuto; las lleva en la boca y las entrega al dueño |
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Sigue
+    [*] --> Ataca
+    Ataca --> Sigue: sin amenaza cercana
     Sigue --> Ataca: zombi dentro de 5.5
-    Ataca --> Sigue: sin amenaza
+    Sigue --> Recoge: manzana en el suelo y cupo libre
+    Recoge --> Reparte: recoge la manzana en la boca
+    Reparte --> Sigue: se la entrega al dueño
     Ataca --> Vuelve: distancia al jugador mayor a 6.5
     Vuelve --> Sigue: dentro de 3.3
     Sigue --> Herido: vida bajo 30 %
@@ -327,8 +331,10 @@ stateDiagram-v2
 
 - El ataque usa un impulso suave de cabeza, cuerpo y patas, con bloqueo breve para evitar el vaivén constante.
 - El perro es aproximadamente un **58 %** de su tamaño de prototipo original, claramente más pequeño que el chico.
-- El HUD muestra vida, saciedad y estado: Sigue, Ataca, Herido, Hambriento o Cayó.
-- En cooperativo, el anfitrión simula al perro y los invitados interpolan posición, orientación y mordisco.
+- El HUD muestra vida, saciedad y estado: Sigue, Ataca, Quieto, Recoge, Herido, Hambriento o Cayó. El chip de orden tiene color e icono por modo y un chevron que indica que se puede pulsar.
+- **Ayuda con manzanas**: con el modo Ataca activo, si no hay enemigos busca comida en el suelo, la coge con la boca (se ve la manzana), la lleva hasta el jugador y desaparece al entregarla. El límite es de 3 manzanas por minuto.
+- El chip de orden hace un pequeño rebote cuando el perro ataca, recoge, entrega o cambia de modo, y muestra una manzana junto al texto mientras la lleva.
+- En cooperativo, el anfitrión simula al perro y los invitados interpolan posición, orientación, mordisco y manzana en la boca.
 
 ### Hogueras
 
@@ -350,10 +356,11 @@ stateDiagram-v2
 
 ### Cola de acciones
 
-- Con la cola activada (por defecto), cada clic sobre leña, comida, munición o un botiquín del suelo añade una orden a la lista escalonada de arriba a la derecha; el chico las resuelve en orden.
-- Cada objetivo pendiente muestra un **anillo gris pulsante** en el suelo; la tarjeta activa se marca como «Ahora» y las demás como «En espera».
-- Pulsa una tarjeta para cancelar esa orden o el ✕ de la cabecera para vaciar la cola. Los objetos que desaparecen o caen a un agujero se retiran solos.
-- La cola se pausa mientras caminas con WASD o ejecutas una orden manual de movimiento, tala o refugio; al quedar libre, retoma la recogida. Un objetivo imposible se descarta tras un reintento.
+- Con la cola activada (por defecto), cada clic sobre leña, comida, munición, un botiquín, un árbol o el refugio añade una orden a la lista escalonada de arriba a la derecha; el chico las resuelve en orden.
+- **Atacar y mover** quedan fuera de la cola: son control directo. Todo lo demás que implique desplazarse o trabajar se apila sin cancelar lo que ya estaba en marcha.
+- Cada objetivo pendiente muestra un **anillo gris pulsante** en el suelo (también en el árbol o en la puerta de la casa); la tarjeta activa se marca como «Ahora» y las demás como «En espera».
+- Pulsa una tarjeta para cancelar esa orden o el ✕ de la cabecera para vaciar la cola. Cancelar la orden activa detiene también la acción del chico. Los objetos que desaparecen o caen a un agujero se retiran solos.
+- La cola se pausa mientras caminas con WASD o ejecutas una orden manual de movimiento; al quedar libre, retoma la siguiente. Un objetivo imposible se descarta tras un reintento.
 - En **Ajustes → Juego → Cola de acciones** puedes desactivarla: vuelve la recogida inmediata, una orden por clic. En cooperativo, los invitados siguen enviando una orden por clic.
 
 ### Mercado y velas
