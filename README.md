@@ -89,7 +89,7 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Móvil pixel art | Apps de mercado, mensajes, cámara y notas, más **mapa de recursos** con la semilla y botón de copiar, **bandeja de avisos** con historial y contador, **galería** de capturas del visor y **mochila** con los objetos que llevas, huecos libres y nivel de desbloqueo. El fondo y los mensajes cambian según el mundo. |
 | Barco y mar | Tres niveles de barco —bote de remos, velero y goleta— con costes, velocidad, radar y mejoras visuales (segundo mástil, cabina, farol y cañones de cubierta). Casco con vida (60/90/130), averías por choque, tormentas marinas, bancos de niebla, mareas de restos, hundimiento con pérdida de bodega y reparación en el muelle. Al embarcar, el HUD de supervivencia se sustituye por una interfaz náutica: casco, bodega, rumbo, velocidad, radar circular, lista de amenazas, objetivo y barra de jefe. En solitario, una vez abierta la Etapa 2, puedes navegar libremente por el archipiélago; en cooperativo, zarpar cierra la run. Cinco tiburones —de arrecife y cazadores— patrullan los arrecifes y se refuerzan con el tiempo, dos balsas de zombis derivan en mar abierto y una ballena alterada embiste. Un tiburón colosal o un kraken aparecen como jefes marinos y se combaten con el cañón (<kbd>F</kbd>). Un puerto seguro permite descargar y reparar una vez por vela; a bordo puedes reparar con madera de la bodega o lanzar una baliza de rescate. |
 | Ballenas y archipiélago | Seis islas de cuatro tipos —arena, roca, ruina y puerto— con botín distinto, una vez por vela, y bodega que se descarga al atracar. Tres manadas de ballenas animadas con surtidores que migran al cambiar la vela, y la app **ballena.btc** del móvil: sonar, dos escaneos por vela, datos para la goleta e índice que da madera al cerrar la vela. |
-| Mercado del móvil | Velas de 5 min: en verde +20 🪵, +1 🍎 y +8 ❤️; en rojo +1 💣 y +1 🔥. Sin objetos cayendo del cielo. |
+| Mercado del móvil | Velas de 5 min: en verde +20 🪵, +1 🍎 y +8 ❤️; en rojo +1 💣 y +1 🔥. Sin objetos cayendo del cielo. Índice de **miedo/codicia** que tiñe la luz y la viñeta, mueve el precio del mercader y sesga los eventos; el clima del mundo altera las velas demo y añade bonus extra. |
 | Objetivo de run | Explora cinco mundos (Valle, Ceniza, Escarcha, Cavernas y Abismo). Cada vela da una pequeña ventaja de mercado y el portal exige refugio y bajas. Al cerrar la cadena terrenal se abre la Etapa 2: el barco y el mar de las ballenas. |
 | Refugio | Casa desbloqueable a los 10 minutos por 300 de madera, con reparación y protección real. |
 | Audio procedural | Música y efectos generados con WebAudio; la música cambia de tono y ritmo en calma, Noche de horda y jefes. Rugidos al aparecer o enfurecerse, pasos pesados de El Muro y canto de La Ballena cuando rondan cerca. Volumen general, música y efectos, y silencio persistente. |
@@ -348,6 +348,14 @@ stateDiagram-v2
 - Cada leña recogida da **+2 🪵 de madera**, no palos.
 - Los palos se fabrican desde el último hueco de la barra rápida (<kbd>0</kbd> o botón 🥢 Fabricar): **2 🪵 → 3 🥢** en **3 s**, con cuenta atrás y relleno visual en el propio slot. En cooperativo el anfitrión valida y descuenta la madera.
 
+### Cola de acciones
+
+- Con la cola activada (por defecto), cada clic sobre leña, comida, munición o un botiquín del suelo añade una orden a la lista escalonada de arriba a la derecha; el chico las resuelve en orden.
+- Cada objetivo pendiente muestra un **anillo gris pulsante** en el suelo; la tarjeta activa se marca como «Ahora» y las demás como «En espera».
+- Pulsa una tarjeta para cancelar esa orden o el ✕ de la cabecera para vaciar la cola. Los objetos que desaparecen o caen a un agujero se retiran solos.
+- La cola se pausa mientras caminas con WASD o ejecutas una orden manual de movimiento, tala o refugio; al quedar libre, retoma la recogida. Un objetivo imposible se descarta tras un reintento.
+- En **Ajustes → Juego → Cola de acciones** puedes desactivarla: vuelve la recogida inmediata, una orden por clic. En cooperativo, los invitados siguen enviando una orden por clic.
+
 ### Mercado y velas
 
 - Cada 5 minutos cierra una vela del mercado del móvil.
@@ -356,6 +364,16 @@ stateDiagram-v2
 - El botón 📱 de la esquina inferior derecha muestra precio, gráfico, cuenta atrás y previsión del bonus, con badge e icono de aviso.
 - El modo `?btcdemo=1` acelera las velas para probar el sistema.
 
+#### Miedo y codicia: el clima del mercado
+
+El móvil muestra un **índice de miedo/codicia (0–100)** que resume la vela, la tendencia y la volatilidad. No es solo un número: se conecta con el mundo en tiempo real.
+
+- **Mercado en codicia**: la niebla se abre, la luz se enfría y aparece una viñeta dorada; suben los avisos de **suministro aéreo** y el mercader cobra menos madera.
+- **Mercado en miedo**: la niebla se cierra, la luz cae y la viñeta se tiñe de rojo; el mercader sube de precio y es más probable que aparezca una **estampida** de zombis.
+- **Clima del mundo + BTC**: la lluvia inclina las velas demo a la baja y aumenta su volatilidad; la noche también empuja ventas. Cada estado climático añade un extra al cerrar la vela: lluvia +3 🪵, noche +4 ❤️, niebla +1 🍎.
+- La barra de recursos lleva un **chip BTC** con precio, porcentaje y color según el signo de la vela.
+- Los cambios de zona del índice (miedo extremo, miedo, neutral, codicia, codicia extrema) llegan como aviso al móvil con una frase de contexto, como un pequeño telediario del mercado.
+
 ### Móvil: mercado, mochila, mapa y avisos
 
 - **Mochila**: rejilla de 12 huecos con los objetos que llevas, cantidades y huecos vacíos; granada, molotov y rifle aparecen bloqueados con su nivel hasta desbloquearse.
@@ -363,7 +381,8 @@ stateDiagram-v2
 - **Semilla visible** con botón de copiar al portapapeles, también en Notas; sirve para compartir el mismo mundo.
 - **Avisos**: historial de eventos, oleadas, portales, heridas y mercader, con contador de no leídos en el icono y botón de limpiar.
 - **Galería**: cada foto del visor se guarda como miniatura (hasta 8).
-- **Interfaz ampliada**: pantalla de móvil más grande y textos de apps, mercado, notas y avisos con mayor tamaño para leerlos de un vistazo.
+- **Interfaz ampliada**: pantalla de móvil más grande (hasta 460 × 880), una sola columna y tipografías mayores en mercado, notas, mochila y avisos; los textos largos parten de línea en lugar de comprimirse o duplicar columnas.
+- **Mercado con historia**: el widget de inicio ya muestra el estado del mercado y su frase; dentro de la app hay barra de miedo/codicia con marcador, palabra del momento, relato corto y el efecto del clima sobre la próxima vela.
 - El fondo del móvil y los mensajes de Ballena/Sistema cambian según el mundo (Valle, Ceniza, Escarcha, Cavernas o Abismo).
 
 ### Progresión y cronología
@@ -446,7 +465,7 @@ stateDiagram-v2
 | Mover al chico | <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> | Clic derecho en el mapa |
 | Atacar / interactuar | Clic izquierdo | Clic izquierdo |
 | Esquivar una bala | <kbd>A</kbd> o <kbd>D</kbd> durante el disparo en cámara lenta, o toca un lado | Igual |
-| Recoger objetos del suelo | Clic izquierdo sobre el objeto: el chico corre hasta él y solo lo recoge al tocarlo | Igual |
+| Recoger objetos del suelo | Clic izquierdo sobre el objeto: con la cola activa se apila a la derecha; si no, el chico corre hasta él y solo lo recoge al tocarlo | Igual |
 | Mover cámara | Clic derecho y arrastrar | Clic derecho |
 | Zoom del mapa | Ctrl + rueda, <kbd>+</kbd>/<kbd>−</kbd>, botones +/− o pellizco táctil | Igual |
 | Colocar muros | Clic central o rueda | Clic izquierdo sobre el terreno |
@@ -480,7 +499,7 @@ Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje 
 - **Modo desarrollador local**: se abre desde la pantalla de pausa con el botón «Modo desarrollador» y la contraseña; el panel permite modo dios, recursos, niveles, mundos, barco, navegación, hordas, jefes, pausa, cambiar el aspecto del personaje entre aventurero y clásico y **colocación manual con fantasma** de casa, hoguera, trampa, barricada, torreta y luz. La casa se coloca gratis haciendo clic en el suelo y el resto usa sus modos normales de colocación. La sesión queda guardada solo en este navegador.
 - **Subtítulos de eventos**: los avisos de suministro, nivel, casa, perro y victoria/derrota se muestran como texto legible.
 - **Audio**: mezclador general/música/efectos y silencio persistente.
-- Las preferencias se guardan en `muros-prefs` v2 (audio, controles, idioma, mapa, dificultad, clima, modificadores, nombre, tutorial y accesibilidad) y el progreso en `muros-progress` (récords y victorias por dificultad y mapa).
+- Las preferencias se guardan en `muros-prefs` v2 (audio, controles, idioma, mapa, dificultad, clima, modificadores, nombre, tutorial, cola de acciones y accesibilidad) y el progreso en `muros-progress` (récords y victorias por dificultad y mapa).
 
 ## Mapas y rendimiento
 
