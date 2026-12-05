@@ -77,7 +77,7 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Armas | Palos balísticos, pistola, escopeta de cono y rifle de precisión, con recarga y munición propia. Granada, molotov y rifle se desbloquean por nivel de run. |
 | Terreno procedural | Cordilleras repartidas por el terreno, picos con nieve, laderas de roca, biomas de bosque y pradera y zona de aparición despejada. El mar rodea el terreno por el este y el sur. |
 | LOD por chunks | El terreno se divide en chunks de 16 celdas con tres niveles de detalle para sostener el rendimiento. |
-| Recursos | Madera de árboles, comida, munición y ramas de palo repartidas por el mundo. |
+| Recursos | Madera de árboles y de las ramas del suelo, comida y munición repartidas por el mundo; los palos se fabrican desde la barra rápida. |
 | Puntos de interés | 2–3 puestos por partida (tienda, clínica, comisaría y depósito) más un **esqueleto de ballena** como hito visual, con una caja de botín que se saquea al acercarse: comida, curación, munición, madera o vendas. |
 | Perro compañero | Sigue, ataca, vuelve, recibe daño, se alimenta y puede morir. Tiene HUD y estado propio. |
 | Hogueras | Se construyen con 15 🪵 (máximo 3) **eligiendo el sitio** con un fantasma de colocación; aparecen con animación, luz cálida, chispas y humo; no curan. |
@@ -91,7 +91,7 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Refugio | Casa desbloqueable a los 10 minutos por 300 de madera, con reparación y protección real. |
 | Audio procedural | Música y efectos generados con WebAudio; la música cambia de tono y ritmo en calma, Noche de horda y jefes. Rugidos al aparecer o enfurecerse, pasos pesados de El Muro y canto de La Ballena cuando rondan cerca. Volumen general, música y efectos, y silencio persistente. |
 | Cooperativo | Base P2P de hasta 4 jugadores con lobby, ping, chat, emotes, reanimación de compañeros caídos y reconexión de invitados con el puesto reservado 60 s y su estado restaurado. Queda fuera del menú principal actual hasta cerrar el bloque cooperativo del roadmap. |
-| Mapas | Pequeño (6×6 chunks), Grande (9×9) y XL (12×12): terreno 3×3, 6×6 o 9×9 y mar en los 3 chunks del este y del sur. Todos los chunks de tierra se cargan de golpe, sin streaming. |
+| Mapas | Pequeño (7×7 chunks), Grande (9×9) y XL (12×12): terreno 4×4, 6×6 o 9×9 y mar en los 3 chunks del este y del sur. Todos los chunks de tierra se cargan de golpe, sin streaming. |
 | Monitor de rendimiento | Overlay opcional con FPS, milisegundos, draw calls, triángulos y chunks activos. |
 | Bitácora visual | Chip arriba a la derecha con la hora del día, la era actual, el progreso de los cinco mundos y el barco de la Etapa 2; se abre al pasar el cursor o tocar. |
 | Menú principal | Portada con emblema, lore de las dos etapas y carruseles por pasos (dificultad, mapa, modificadores, clima, profesión y semilla) con confirmación ✕/✓; ajustes de tema, idioma y controles arriba a la derecha, más panel de logros 🏆. |
@@ -213,12 +213,12 @@ sequenceDiagram
 
 | Mapa | Celdas | Chunks de terreno | LOD cerca | LOD medio | LOD borde | Triángulos de terreno |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pequeño | 96 × 96 | 9 (3×3) | 48 segmentos | 32 | 16 | ~42k |
+| Pequeño | 112 × 112 | 16 (4×4) | 48 segmentos | 32 | 16 | por medir |
 | Grande | 144 × 144 | 36 (6×6) | 32 segmentos | 24 | 16 | ~42k |
 | XL | 192 × 192 | 81 (9×9) | 16 segmentos | 12 | 8 | ~42k |
 
-- Cada tamaño ocupa un cuadrado de 6×6, 9×9 o 12×12 chunks: el terreno es 3×3, 6×6 o 9×9 y el mar cubre los 3 chunks del este y del sur.
-- Todos los chunks del terreno se cargan de golpe (**9/36/81**); no hay streaming ni huecos de carga. El mar es un único plano de agua y no genera chunks.
+- Cada tamaño ocupa un cuadrado de 7×7, 9×9 o 12×12 chunks: el terreno es 4×4, 6×6 o 9×9 y el mar cubre los 3 chunks del este y del sur.
+- Todos los chunks del terreno se cargan de golpe (**16/36/81**); no hay streaming ni huecos de carga. El mar es un único plano de agua y no genera chunks.
 - Cada chunk cubre 16 celdas y se reconstruye como máximo **2 veces por frame** cuando cambia el LOD.
 - La densidad cerca del jugador es mayor que la resolución original del terreno.
 - El terreno usa colores por vértice: arena y dunas en el Valle, montañas antiguas en los picos y paletas propias en Ceniza, Escarcha, Cavernas y Abismo.
@@ -341,7 +341,8 @@ stateDiagram-v2
 - Antes los palos solo salían al talar árboles (+2 por árbol).
 - Ahora el mundo reparte **16 ramas iniciales** y añade una nueva cada **2.2 s** hasta un máximo de **40**.
 - El **62 %** aparece junto a árboles; el resto en claros transitables.
-- Cada rama recogida da **+2 palos**.
+- Cada rama recogida da **+2 🪵 de madera**, no palos.
+- Los palos se fabrican desde el último hueco de la barra rápida (<kbd>0</kbd> o botón 🥢 Fabricar): **2 🪵 → 3 🥢** en **3 s**, con cuenta atrás y relleno visual en el propio slot. En cooperativo el anfitrión valida y descuenta la madera.
 
 ### Mercado y velas
 
@@ -429,6 +430,7 @@ stateDiagram-v2
 | Colocar muros | Clic central o rueda | Clic izquierdo sobre el terreno |
 | Cambiar material o borrar muro | Botón de material o <kbd>M</kbd> | Igual |
 | Cambiar arma | <kbd>1</kbd> palos · <kbd>2</kbd> pistola | Igual |
+| Fabricar palos | <kbd>0</kbd> o botón 🥢 Fabricar de la barra rápida (2 🪵 → 3 🥢 · 3 s) | Igual |
 | Recargar | <kbd>R</kbd> | <kbd>R</kbd> |
 | Dar de comer al chico | <kbd>F</kbd> | <kbd>F</kbd> |
 | Vendar una herida | <kbd>K</kbd> o botón 🩹 de la consola | Igual |
@@ -461,7 +463,7 @@ Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje 
 
 | Mapa | Tamaño | Estilo de carga |
 | --- | ---: | --- |
-| Pequeño | 96 × 96 (6×6 chunks) | Terreno 3×3 y mar en los 3 chunks del este y del sur; 9 chunks de tierra cargados de golpe. |
+| Pequeño | 112 × 112 (7×7 chunks) | Terreno 4×4 y mar en los 3 chunks del este y del sur; 16 chunks de tierra cargados de golpe. |
 | Grande | 144 × 144 (9×9 chunks) | Terreno 6×6 y mar en L; 36 chunks de tierra de golpe y cámara que sigue al jugador. |
 | XL | 192 × 192 (12×12 chunks) | Terreno 9×9 y mar en L; 81 chunks de golpe, LOD 16/12/8, menos árboles y objetos. |
 
@@ -482,7 +484,7 @@ Medidos en Node con el bloque real de generación del terreno, sin GPU:
 
 | Mapa | Generación del campo de altura | Triángulos de terreno |
 | --- | ---: | ---: |
-| Pequeño | por medir con `?perf=1` | ~42k |
+| Pequeño | por medir con `?perf=1` | por medir |
 | Grande | por medir con `?perf=1` | ~42k |
 | XL | por medir con `?perf=1` | ~42k |
 
@@ -540,6 +542,7 @@ Pendiente de ejecución manual: requiere navegador y GPU reales; no se puede med
 | Cooperativo: revivir, espectador y reconexión de invitados | Pendiente | Pendiente | Pendiente |
 | Barco: navegación, puerto, reparación, baliza, tiburones, balsas y ballena alterada | Pendiente | Pendiente | Pendiente |
 | Progresión: casa 300, cinco mundos y apertura de la Etapa 2 | Pendiente | Pendiente | Pendiente |
+| Crafteo: ramas dan madera y fabricación de palos con cuenta atrás (2 🪵 → 3 🥢 · 3 s) | Pendiente | Pendiente | Pendiente |
 | Ajustes: escala, contraste, movimiento y audio | Pendiente | — | — |
 | Táctil y ventanas estrechas | Pendiente | — | — |
 | Navegadores: Chrome, Edge, Firefox y Safari | Pendiente | Pendiente | Pendiente |
