@@ -459,22 +459,38 @@ html[data-motion="reduced"] #console #boatBtn{animation:none}
 #pz{background:var(--card);backdrop-filter:blur(4px);z-index:6}
 #over{background:#080a0e;overflow:hidden}
 #shot{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(18px) saturate(.9) brightness(.5);transform:scale(1.06)}
-#over::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 14% 22%,rgba(94,234,212,.17),transparent 32%),radial-gradient(circle at 86% 78%,rgba(255,159,122,.13),transparent 34%),radial-gradient(ellipse at center,rgba(8,10,14,.08) 0%,rgba(8,10,14,.78) 100%)}
+#over::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 14% 22%,rgba(41,103,148,.22),transparent 32%),radial-gradient(circle at 86% 78%,rgba(255,159,122,.13),transparent 34%),radial-gradient(ellipse at center,rgba(8,10,14,.08) 0%,rgba(8,10,14,.78) 100%)}
 .menu-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:1100px;max-height:calc(100vh - 24px);overflow-y:auto;overflow-x:hidden;padding:12px 6px;box-sizing:border-box}
 .menu-inner,.menu-inner *{box-sizing:border-box}
 .menu-inner .tag{margin:0 0 10px;font-size:11px;letter-spacing:.42em;color:#5eead4;font-weight:700}
 #over h2,#pz h2{margin:0 0 8px;font-size:28px}
 #over h2{font-size:clamp(42px,7.2vw,78px);line-height:.95;letter-spacing:.16em;color:#f7f3e9;text-transform:uppercase;font-weight:800;text-shadow:0 10px 40px rgba(0,0,0,.45)}
 #over h2.small{font-size:clamp(26px,4.6vw,46px);letter-spacing:.06em;line-height:1.05}
-#over h2.title-main{font-size:clamp(44px,7.6vw,100px);letter-spacing:.015em;line-height:.92;text-wrap:balance;background:linear-gradient(100deg,#fff 2%,#dcfff9 28%,#5eead4 56%,#8bd3ff 76%,#ffb27a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 14px 38px rgba(0,0,0,.55))}
+#over h2.title-main{font-size:clamp(44px,7.6vw,100px);letter-spacing:.015em;line-height:.92;text-wrap:balance;background:linear-gradient(100deg,#fff 2%,#dcfff9 28%,#5eead4 56%,#5b9ed0 76%,#ffb27a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 14px 38px rgba(0,0,0,.55))}
 #over #menuBtc{display:flex;gap:7px;align-items:baseline;justify-content:center;margin:12px 0 0;color:#ffd166;font-size:13px;letter-spacing:.14em;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px rgba(0,0,0,.4)}
 #menuBtc .glyph{font-size:17px;line-height:1;color:#f2a134;font-weight:800}
 #menuBtc #menuBtcVal{font-weight:700}
 #menuTools{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:8;display:none;gap:8px;align-items:center}
 body.menu-open #menuTools{display:flex}
-#themeBtn,#ctrlBtn,#langBtn,#cloudBtn,#achBtn{position:static;width:40px;height:40px;padding:0;border-radius:999px;background:rgba(247,243,233,.1);color:#f7f3e9;border:1px solid rgba(247,243,233,.3);display:grid;place-items:center;font:800 16px/1 system-ui,-apple-system,sans-serif;backdrop-filter:blur(6px);letter-spacing:0}
+#themeBtn,#ctrlBtn,#langBtn,#cloudBtn,#achBtn{position:static;width:40px;height:40px;padding:0;border-radius:999px;background:rgba(247,243,233,.1);color:#f7f3e9;border:1px solid rgba(247,243,233,.3);display:grid;place-items:center;font:800 16px/1 system-ui,-apple-system,sans-serif;backdrop-filter:blur(6px);letter-spacing:0;box-shadow:0 8px 18px rgba(0,0,0,.26)}
 #langBtn{width:auto;min-width:44px;padding:0 12px;font-size:12px;letter-spacing:.08em}
 #menuTools button:hover{background:#5eead4;border-color:#5eead4;color:#08201d}
+#menuHelp{position:fixed;inset:0;z-index:14;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,8,12,.78);backdrop-filter:blur(8px)}
+#menuHelp.on{display:flex}
+.mh-panel{width:min(660px,94vw);max-height:min(88vh,760px);overflow:auto;padding:22px 24px 18px;border-radius:22px;border:1px solid rgba(94,234,212,.22);background:linear-gradient(160deg,rgba(18,34,42,.98),rgba(9,17,24,.99));color:#f7f3e9;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+.mh-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.mh-head b{display:block;font-family:Anton,var(--font-ui);font-size:24px;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.mh-head small{display:block;margin-top:4px;font-size:12px;letter-spacing:.04em;color:rgba(247,243,233,.56)}
+.mh-close{width:38px;height:38px;flex:0 0 auto;border-radius:50%;border:1px solid rgba(247,243,233,.22);background:rgba(247,243,233,.08);color:#f7f3e9;font:800 20px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.mh-close:hover{background:#5eead4;border-color:#5eead4;color:#08201d}
+.mh-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mh-item{display:flex;gap:11px;padding:12px 13px;border-radius:14px;background:rgba(247,243,233,.05);border:1px solid rgba(247,243,233,.1);box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.mh-item .mh-ico{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.22);color:#5eead4}
+.mh-item .mh-ico .ui-ico{width:18px;height:18px}
+.mh-item h3{margin:0 0 4px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#9ff0e5}
+.mh-item p{margin:0;font-size:13px;line-height:1.52;color:rgba(247,243,233,.8)}
+.mh-foot{margin:14px 0 0;padding-top:11px;border-top:1px solid rgba(247,243,233,.1);font-size:12px;line-height:1.5;color:rgba(247,243,233,.56);text-align:center}
+@media(max-width:640px){.mh-grid{grid-template-columns:1fr}.mh-panel{padding:18px 16px 14px}.mh-head b{font-size:20px}}
 #controls{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,10,14,.78);backdrop-filter:blur(10px)}
 #controls .card{width:min(480px,94vw);max-height:min(86vh,720px);overflow:auto;box-sizing:border-box;background:var(--bg);color:var(--ink);border:1px solid rgba(128,128,128,.3);border-radius:20px;padding:22px;display:grid;gap:12px;box-shadow:0 24px 80px rgba(0,0,0,.5)}
 #controls h3{margin:0;font-size:22px;letter-spacing:.08em;text-transform:uppercase}
@@ -496,7 +512,7 @@ body.menu-open #menuTools{display:flex}
 #over #res{font-size:clamp(14px,1.6vw,17.5px);max-width:560px;line-height:1.55}
 #over #best{font-size:12.5px;color:rgba(247,243,233,.55)}
 #over p:empty{display:none}
-#runsummary{display:none;width:min(440px,90vw);margin:10px auto 0;padding:11px 14px;border-radius:14px;background:rgba(247,243,233,.06);border:1px solid rgba(247,243,233,.14);text-align:left}
+#runsummary{display:none;width:min(440px,90vw);margin:10px auto 0;padding:11px 14px;border-radius:14px;background:rgba(247,243,233,.06);border:1px solid rgba(247,243,233,.14);text-align:left;box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.04)}
 #runsummary.on{display:block}
 #runsummary .rs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px}
 #runsummary .rs-item{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:rgba(247,243,233,.72)}
@@ -508,7 +524,7 @@ body.menu-open #menuTools{display:flex}
 .mf-step{display:none;width:100%;padding:28px 34px 26px;border-radius:24px;border:1px solid rgba(94,234,212,.16);background:linear-gradient(180deg,rgba(16,32,38,.62),rgba(7,13,18,.84));box-shadow:0 26px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px)}
 .mf-step.on{display:block;animation:mfStepIn .32s cubic-bezier(.2,.7,.2,1)}
 @keyframes mfStepIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
-.mf-label{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(94,234,212,.72)}
+.mf-label{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:rgba(94,234,212,.72)}
 .mf-carousel{position:relative;height:clamp(66px,8vw,96px);margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr) minmax(0,1fr);align-items:center;gap:clamp(6px,2vw,22px);overflow:hidden;cursor:pointer;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .mf-carousel:hover .mf-slide.posL,.mf-carousel:hover .mf-slide.posR{opacity:.68;filter:blur(1.6px)}
 .mf-slide{position:relative;grid-row:1;width:100%;min-width:0;border:0;background:none;color:#f7f3e9;font:inherit;text-align:center;cursor:pointer;padding:6px 0;opacity:.5;filter:blur(2px);transform:scale(.62);transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .32s,filter .42s;white-space:nowrap;z-index:1;pointer-events:none}
@@ -522,8 +538,8 @@ body.menu-open #menuTools{display:flex}
 .mf-slide.pos0:hover span{animation-play-state:paused}
 @keyframes mfPulse{0%,100%{transform:scale(1);text-shadow:0 10px 30px rgba(0,0,0,.4)}50%{transform:scale(1.035);text-shadow:0 10px 30px rgba(0,0,0,.4),0 0 28px rgba(94,234,212,.45)}}
 #over .lv{margin-top:16px}
-#over .lv button{background:rgba(247,243,233,.08);color:#f7f3e9;border:1px solid rgba(247,243,233,.28);backdrop-filter:blur(4px);transition:background .18s,color .18s,border-color .18s,transform .18s}
-#over .lv button:hover{background:#5eead4;border-color:#5eead4;color:#08201d;transform:translateY(-1px)}
+#over .lv button{background:rgba(247,243,233,.08);color:#f7f3e9;border:1px solid rgba(247,243,233,.28);backdrop-filter:blur(4px);transition:background .18s,color .18s,border-color .18s,transform .18s,box-shadow .18s;box-shadow:0 8px 18px rgba(0,0,0,.24)}
+#over .lv button:hover{background:#5eead4;border-color:#5eead4;color:#08201d;transform:translateY(-1px);box-shadow:0 12px 24px rgba(0,0,0,.28),0 0 18px rgba(94,234,212,.24)}
 #over .lv.maps{margin-top:4px}
 #over .lv.maps button{padding:9px 16px;font-size:13px}
 #over .lv.maps button.on{background:#5eead4;border-color:#5eead4;color:#08201d}
@@ -544,12 +560,12 @@ body.menu-open #menuTools{display:flex}
 .mf-profs button:hover{transform:translateY(-1px);border-color:rgba(94,234,212,.42)}
 .mf-profs button.on{border-color:#5eead4;background:rgba(94,234,212,.15);box-shadow:inset 0 0 0 1px rgba(94,234,212,.4),0 8px 20px rgba(0,0,0,.3)}
 .mf-profs b{font-size:24px;line-height:1;font-weight:400;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
-.mf-profs em{max-width:100%;font-style:normal;font-size:10.5px;line-height:1.2;letter-spacing:.02em;opacity:.85;white-space:normal;overflow:visible;text-overflow:clip;text-align:center}
+.mf-profs em{max-width:100%;font-style:normal;font-size:11.5px;line-height:1.22;letter-spacing:.02em;opacity:.85;white-space:normal;overflow:visible;text-overflow:clip;text-align:center}
 .mf-profs button.on em{opacity:1}
-.mf-profdesc{min-height:32px;margin:0 0 4px;font-size:11.5px;letter-spacing:.03em;line-height:1.5;text-align:center;color:rgba(247,243,233,.72)}
+.mf-profdesc{min-height:32px;margin:0 0 4px;font-size:12.5px;letter-spacing:.03em;line-height:1.5;text-align:center;color:rgba(247,243,233,.74)}
 .mf-profdesc b{color:#5eead4;font-weight:400}
 .mf-seed{display:flex;gap:6px;margin-top:2px}
-.mf-seed input{flex:1;min-width:0;padding:10px 14px;border-radius:12px;border:1px solid rgba(94,234,212,.2);background:rgba(8,18,24,.55);color:#f7f3e9;font:inherit;font-size:13px;letter-spacing:.1em;box-shadow:inset 0 1px 3px rgba(0,0,0,.28)}
+.mf-seed input{flex:1;min-width:0;padding:10px 14px;border-radius:12px;border:1px solid rgba(94,234,212,.2);background:rgba(8,18,24,.55);color:#f7f3e9;font:inherit;font-size:14px;letter-spacing:.1em;box-shadow:inset 0 1px 3px rgba(0,0,0,.28)}
 .mf-seed input:focus{outline:none;border-color:#5eead4;box-shadow:inset 0 1px 3px rgba(0,0,0,.28),0 0 0 3px rgba(94,234,212,.16)}
 .mf-seed button{width:46px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(94,234,212,.2);background:rgba(8,18,24,.55);color:#f7f3e9;font-size:20px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 4px 12px rgba(0,0,0,.22);transition:border-color .18s,background .18s}
 .mf-seed button:hover{border-color:#5eead4;background:rgba(94,234,212,.14)}
@@ -570,34 +586,51 @@ body.menu-open #menuTools{display:flex}
 .hero-rule::after{background:linear-gradient(90deg,rgba(255,159,122,.55),transparent)}
 .hero-rule span{width:8px;height:8px;transform:rotate(45deg);background:#5eead4;box-shadow:0 0 14px rgba(94,234,212,.85);flex:0 0 auto}
 .hero-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:13px}
-.hero-chips span{padding:6px 11px;border-radius:999px;border:1px solid rgba(94,234,212,.16);background:rgba(94,234,212,.05);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(226,255,250,.7);backdrop-filter:blur(5px)}
+.hero-chips span{padding:6px 11px;border-radius:999px;border:1px solid rgba(94,234,212,.16);background:rgba(94,234,212,.05);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(226,255,250,.7);backdrop-filter:blur(5px);box-shadow:0 6px 14px rgba(0,0,0,.2)}
 #menuBody{width:100%;max-width:920px;display:grid;grid-template-columns:56px minmax(0,720px) 56px;grid-template-rows:auto auto;column-gap:clamp(14px,2.6vw,32px);row-gap:16px;justify-content:center;align-items:stretch;margin-top:clamp(22px,2.8vw,32px);position:relative;z-index:1}
 .menu-side{grid-row:1 / span 2;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .menu-side.l{grid-column:1}
 .menu-side.r{grid-column:3}
-.menu-side span{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:17px;background:rgba(94,234,212,.055);border:1px solid rgba(94,234,212,.18);box-shadow:inset 0 0 14px rgba(94,234,212,.05)}
+.menu-side span{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:17px;background:rgba(94,234,212,.055);border:1px solid rgba(94,234,212,.18);box-shadow:inset 0 0 14px rgba(94,234,212,.05),0 8px 18px rgba(0,0,0,.25)}
 .menu-side.r span{background:rgba(255,159,122,.06);border-color:rgba(255,159,122,.22)}
 .menu-side i{width:1px;flex:0 0 18px;background:linear-gradient(180deg,transparent,rgba(94,234,212,.3),transparent)}
 .menu-side.r i{background:linear-gradient(180deg,transparent,rgba(255,159,122,.3),transparent)}
 #menuAside{grid-column:2;grid-row:1;min-width:0;display:flex}
-.aside-card{position:relative;width:100%;min-height:0;padding:16px 20px;border-radius:20px;border:1px solid rgba(94,234,212,.14);background:linear-gradient(155deg,rgba(16,34,40,.84),rgba(7,12,17,.94));box-shadow:0 20px 54px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(14px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:3px 20px;align-items:center;text-align:left;overflow:hidden}
+.aside-card{position:relative;width:100%;min-height:0;padding:19px 24px;border-radius:20px;border:1px solid rgba(94,234,212,.14);background:linear-gradient(155deg,rgba(16,34,40,.84),rgba(7,12,17,.94));box-shadow:0 20px 54px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(14px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:5px 24px;align-items:center;text-align:left;overflow:hidden}
 .aside-card::before{content:'';position:absolute;right:-30px;top:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(94,234,212,.16),transparent 66%);pointer-events:none}
 .aside-card::after{content:'';position:absolute;left:-40px;bottom:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,159,122,.12),transparent 66%);pointer-events:none}
-.aside-kicker{grid-column:1;grid-row:1;margin:0;font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:#ff9f7a}
-.aside-card h3{position:relative;grid-column:1;grid-row:2;margin:0;font-size:clamp(17px,1.6vw,21px);line-height:1.08;letter-spacing:.02em;text-transform:uppercase;color:#f7f3e9;z-index:1}
-.aside-lore{position:relative;grid-column:2;grid-row:1 / span 2;margin:0;font-size:12px;line-height:1.5;color:rgba(226,255,250,.6);max-width:none;z-index:1}
+.aside-kicker{grid-column:1;grid-row:1;margin:0;font-size:11.5px;letter-spacing:.23em;text-transform:uppercase;font-weight:800;color:#ff9f7a}
+.aside-card h3{position:relative;grid-column:1;grid-row:2;margin:0;font-size:clamp(21px,1.9vw,26px);line-height:1.1;letter-spacing:.02em;text-transform:uppercase;color:#f7f3e9;z-index:1}
+.aside-lore{position:relative;grid-column:2;grid-row:1 / span 2;margin:0;font-size:14.5px;line-height:1.55;color:rgba(226,255,250,.68);max-width:none;z-index:1}
 .aside-journey{position:relative;grid-column:3;grid-row:1 / span 2;display:flex;align-items:center;gap:2px;padding:0;border:0;margin:0;z-index:1}
-.aside-journey i{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;font-size:12px;background:rgba(94,234,212,.06);border:1px solid rgba(94,234,212,.14);font-style:normal;flex:0 0 auto}
+.aside-journey i{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:rgba(94,234,212,.06);border:1px solid rgba(94,234,212,.14);font-style:normal;flex:0 0 auto}
 .aside-journey b{flex:1;height:1px;background:rgba(94,234,212,.18);min-width:3px}
 .aside-journey .aj-boat{background:rgba(255,159,122,.1);border-color:rgba(255,159,122,.35);color:#ffc4a6}
 .aside-feats{display:none}
 #menuPlay{grid-column:2;grid-row:2;min-width:0;display:flex;flex-direction:column;gap:14px;padding:0}
 .play-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 10px 2px;text-align:left}
-.play-head span{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:900;color:#5eead4}
-.play-head em{font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(247,243,233,.4);font-weight:700}
-.mf-tip{margin:11px 0 0;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:rgba(247,243,233,.5);text-align:center}
+.play-head span{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:900;color:#5eead4}
+.play-head em{font-style:normal;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:rgba(247,243,233,.4);font-weight:700}
+.play-help{display:inline-flex;align-items:center;align-self:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(94,234,212,.34);background:rgba(94,234,212,.09);color:#d9fff8;font:800 11px/1 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.24);transition:background .18s,border-color .18s,color .18s,transform .18s}
+.play-help:hover{background:rgba(94,234,212,.2);border-color:#5eead4;color:#fff;transform:translateY(-1px)}
+.play-help span[aria-hidden]{font-size:14px;font-weight:900;line-height:1}
+.menu-online{display:flex;align-items:center;gap:12px;width:100%;padding:11px 15px;border-radius:16px;border:1px solid rgba(58,120,170,.48);background:linear-gradient(100deg,rgba(21,54,84,.66),rgba(8,18,30,.6));color:#f7f3e9;text-align:left;cursor:pointer;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;box-shadow:0 16px 36px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06)}
+.menu-online:hover{background:linear-gradient(100deg,rgba(28,74,112,.78),rgba(10,24,40,.7));border-color:#4b93c7;transform:translateY(-1px);box-shadow:0 20px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.09)}
+.menu-online:focus-visible{outline:2px solid #4b93c7;outline-offset:2px}
+.menu-online .mo-ico{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:rgba(38,92,136,.4);color:#8fc6ff;box-shadow:inset 0 0 0 1px rgba(120,180,230,.18)}
+.menu-online .mo-ico .ui-ico{width:23px;height:23px}
+.menu-online .mo-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.menu-online .mo-txt b{font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.menu-online .mo-txt small{font-size:12.5px;line-height:1.32;color:rgba(247,243,233,.62)}
+.menu-online .mo-ping{position:relative;width:9px;height:9px;flex:0 0 auto;margin-left:auto}
+.menu-online .mo-ping i{position:absolute;inset:0;border-radius:50%;background:#6ee7a8;box-shadow:0 0 9px rgba(110,231,168,.95)}
+.menu-online .mo-ping::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(110,231,168,.75);animation:moPing 1.8s ease-out infinite}
+.menu-online .mo-go{flex:0 0 auto;margin-left:8px;color:#7fb7e6;font-size:22px;line-height:1}
+@keyframes moPing{0%{transform:scale(.45);opacity:.95}70%,100%{transform:scale(1.7);opacity:0}}
+@media(max-width:600px){.menu-online{padding:10px 12px}.menu-online .mo-txt small{font-size:10.5px}}
+.mf-tip{margin:11px 0 0;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:rgba(247,243,233,.52);text-align:center}
 .mf-foot{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 6px 0}
-.mf-x,.mf-ok{width:48px;height:48px;border-radius:50%;font-size:20px;font-weight:900;display:grid;place-items:center;border:1px solid transparent;transition:transform .18s,background .18s,box-shadow .18s,opacity .18s;padding:0}
+.mf-x,.mf-ok{width:48px;height:48px;border-radius:50%;font-size:20px;font-weight:900;display:grid;place-items:center;border:1px solid transparent;transition:transform .18s,background .18s,box-shadow .18s,opacity .18s;padding:0;box-shadow:0 8px 20px rgba(0,0,0,.28)}
 .mf-x{background:rgba(229,72,77,.1);border-color:rgba(229,72,77,.35);color:#ff9b9b}
 .mf-x:hover:not(:disabled){background:rgba(229,72,77,.25);transform:translateY(-2px)}
 .mf-x:disabled{opacity:.28;cursor:default}
@@ -684,7 +717,7 @@ body.menu-open #netbar,body.menu-open #toast{display:none!important}
 #lobby h3{margin:0;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
 #lobby p{margin:0;font-size:12.5px;color:rgba(247,243,233,.62);line-height:1.45}
 #lobbySlots{display:grid;gap:7px}
-.lslot{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(247,243,233,.1);font-size:13px}
+.lslot{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(247,243,233,.1);font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .lslot i{width:12px;height:12px;border-radius:50%;flex:none}
 .lslot b{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.55;width:74px;flex:none}
 .lslot span{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -695,7 +728,7 @@ body.menu-open #netbar,body.menu-open #toast{display:none!important}
 #lobby .nrow button.primary{background:var(--hu);color:#2b1a00;border-color:var(--hu);font-weight:800}
 #lobby .nrow button.on{background:#6ee7a8;color:#0b2418;border-color:#6ee7a8;font-weight:800}
 #lobby .lslot em.rd{color:#6ee7a8}
-#lobbyCfg{display:grid;gap:6px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(247,243,233,.1)}
+#lobbyCfg{display:grid;gap:6px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(247,243,233,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 6px 14px rgba(0,0,0,.2)}
 #lobbyCfg .lc-row{display:flex;align-items:center;gap:8px}
 #lobbyCfg .lc-row>span{width:74px;flex:none;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
 .lc-btns{display:flex;gap:4px;flex-wrap:wrap}
@@ -1760,7 +1793,13 @@ body.menu-open #topActions{display:none}
   </div>
  </aside>
  <div id="menuPlay">
-  <div class="play-head" id="menuPlayHead"><span data-i18n="playKicker">NUEVA PARTIDA</span><em data-i18n="playSub">Configura tu run</em></div>
+  <div class="play-head" id="menuPlayHead"><span data-i18n="playKicker">NUEVA PARTIDA</span><button id="menuHelpBtn" class="play-help" type="button" aria-haspopup="dialog" aria-controls="menuHelp" aria-expanded="false"><span aria-hidden="true">?</span><span data-i18n="howToTitle">Cómo jugar</span></button></div>
+  <button id="menuOnline" class="menu-online" type="button" title="Crear una sala cooperativa o unirte a una existente">
+   <span class="mo-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-net"></use></svg></span>
+   <span class="mo-txt"><b data-i18n="onlineTitle">Cooperativo online</b><small data-i18n="onlineMenuSub">Configura tu sala · hasta 4 jugadores · luego mapa y dificultad</small></span>
+   <span class="mo-ping" aria-hidden="true"><i></i></span>
+   <span class="mo-go" aria-hidden="true">›</span>
+  </button>
   <div id="menuFlow">
    <div class="mf-step on" id="mfStepDiff">
     <p class="mf-label" data-i18n="diffLabel">Dificultad</p>
@@ -1906,6 +1945,21 @@ body.menu-open #topActions{display:none}
 <div class="nrow"><button id="lobbyStart" class="primary"><svg class="ui-ico" aria-hidden="true"><use href="#ic-play"></use></svg><span data-i18n="lobbyStart">Comenzar partida</span></button><button id="lobbyBack" data-i18n="lobbyBack">Salir</button></div>
 <p id="lobbyHint">Esperando al anfitrión…</p>
 </div></div>
+<div id="menuHelp" role="dialog" aria-modal="true" aria-labelledby="mhTitle">
+ <div class="mh-panel">
+  <div class="mh-head">
+   <div><b id="mhTitle" data-i18n="howToTitle">Cómo jugar</b><small data-i18n="howToSub">Guía rápida · el juego sigue en desarrollo</small></div>
+   <button id="menuHelpClose" class="mh-close" type="button" aria-label="Cerrar la guía">×</button>
+  </div>
+  <div class="mh-grid">
+   <section class="mh-item"><span class="mh-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-zombie"></use></svg></span><div><h3 data-i18n="howToWhatT">Qué es</h3><p data-i18n="howToWhat">Supervivencia 3D en el navegador: protege a un chico de la horda, construye defensas y cruza cinco tierras hasta el mar.</p></div></section>
+   <section class="mh-item"><span class="mh-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-wall"></use></svg></span><div><h3 data-i18n="howToPlayT">Cómo se juega</h3><p data-i18n="howToPlay">Muévete con WASD, ataca o interactúa con clic izquierdo y dibuja muros con la rueda o el clic central. Tala árboles y recoge ramas para conseguir madera.</p></div></section>
+   <section class="mh-item"><span class="mh-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-target"></use></svg></span><div><h3 data-i18n="howToGoalT">Objetivo</h3><p data-i18n="howToGoal">Aguanta las oleadas y las velas de 5 min, sube de nivel y abre el portal de cada mundo. En la costa, construye el barco y escapa por el mar.</p></div></section>
+   <section class="mh-item"><span class="mh-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-net"></use></svg></span><div><h3 data-i18n="howToCoopT">Cooperativo</h3><p data-i18n="howToCoop">Crea una sala online para jugar con hasta 4 personas desde esta portada.</p></div></section>
+  </div>
+  <p class="mh-foot" data-i18n="howToFoot">El cooperativo online y la Etapa 2 del mar siguen en pruebas. Durante la partida, pulsa ? para la guía completa.</p>
+ </div>
+</div>
 <div id="controls"><div class="card">
 <h3>Controles y audio</h3>
 <p>Elige el esquema nuevo, el clásico o personaliza cada tecla y botón. Ajusta el volumen y silencia el juego. Los cambios se guardan automáticamente.</p>
@@ -14454,8 +14508,8 @@ function captureShot(){
  try{renderFrame();$('shot').style.backgroundImage='url("'+R.domElement.toDataURL('image/jpeg',.82)+'")'}catch(e){}
 }
 const I18N={
- es:{tag:'SUPERVIVENCIA 3D',title:'Muros y Ballenas',subtitle:'Dibuja muros. Defiende al chico. Sobrevive.',easy:'Fácil',medium:'Medio',hard:'Difícil',online:'Cooperativo online',hint:'DIBUJA MUROS · ATACA · SOBREVIVE',madeBy:'Hecho x',cineTag:'ESCENA',cineSkip:'Pulsa para saltar',cineIntroT:'☀️ Otro amanecer',cineIntroS:'La horda también madruga.',cineZombieT:'☠️ Primer contacto',cineZombieS:'Venía a quejarse del ruido.',cineBossWT:'💀 El Muro',cineBossWS:'Le encanta el ruido de muros cayendo.',cineBossBT:'🐋 La Ballena',cineBossBS:'Bombardea desde arriba. Muy elegante.',choose:'Elige dificultad:',bothFell:'Habéis caído todos',boyFell:'Han podido con él',survived:'Sobrevivisteis {time} · {kills} zombis abatidos',bestLevel:'Mejor marca en este nivel: {time}',disconnected:'Desconectado',hostClosed:'El anfitrión ha cerrado la sala.',onlineTitle:'Cooperativo online',onlineDesc:'El anfitrión crea la sala automáticamente. Caben hasta 4 jugadores con el nombre de la sala y la contraseña.',nameLabel:'Tu nombre',namePh:'Ej. Choco',roomLabel:'Nombre de la sala',roomPh:'Ej. refugio',passLabel:'Contraseña de la sala',passPh:'Secreta',createRoom:'Crear sala',joinRoom:'Unirse',backMenu:'← Volver al menú',shareTitle:'Sala creada · comparte estos datos',shareRoomLabel:'Sala',sharePassLabel:'Contraseña',copy:'Copiar',copyAll:'Copiar todo',shareHide:'Se oculta en {s}s · copia ahora',shareAllText:'Sala: {room}\nContraseña: {pass}',lobbyTitle:'Sala de espera',lobbyPlayer:'Jugador {n}',lobbyFree:'Libre',lobbyHost:'Anfitrión',lobbyStart:'Comenzar partida',lobbyBack:'Salir',lobbyInfoHost:'Sala "{room}" · Contraseña "{pass}" · {n}/4 jugadores',lobbyInfoGuest:'Sala "{room}" · {n}/4 jugadores',lobbyWaitHost:'Esperando a que el anfitrión empiece…',lobbyHintHost:'Comparte el nombre y la contraseña. Puedes empezar con 1–4 jugadores.',mapLabel:'Tamaño del mapa',mapSmall:'Pequeño',mapLarge:'Grande',mapXL:'XL',diffLabel:'Dificultad',profLabel:'Profesión',seedLabel:'Semilla del mundo',seedPh:'Aleatoria',seedDiceT:'Semilla aleatoria',rsProf:'Profesión',achTitle:'Logros',achSub:'Progreso permanente',achHint:'Los logros se guardan en este navegador.',play:'▶ Jugar',back:'← Atrás',themeLabel:'Tema de interfaz',themeAuto:'Auto',themeLight:'Claro',themeDark:'Oscuro',chipWalls:'Muros',chipHorde:'Horda',chipWorlds:'5 mundos',chipSea:'Etapa 2',asideKicker:'EL ÚLTIMO REFUGIO',asideTitleA:'Construye. Resiste.',asideTitleB:'Llega al mar.',asideLore:'Cinco tierras se apagan. Dibuja muros, enciende hogueras y cruza los portales hasta el mar de las ballenas.',featWalls:'Muros',featFires:'Hogueras',featDog:'Perro',featWorlds:'5 mundos',featSea:'Etapa 2',playKicker:'NUEVA PARTIDA',playSub:'Configura tu run',wmWood:'Madera',wmStone:'Piedra',wmMetal:'Metal',wmErase:'Borrar',wmatTitle:'Material de muro (M)',repair:'🔨 Reparar',victory:'¡Victoria!',victorySub:'Exploraste 5 mundos · {time} · {kills} zombis abatidos',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Nv.{level} · {dog}',dogAlive:'🐕 a tu lado',dogDead:'🐕 cayó',goal:'Mundo {n}/{max}',tutWood:'🌲 Consigue madera: ataca un árbol o recoge leña 🪵 del suelo.',tutWall:'🧱 Dibuja muros con la rueda o el botón de muros para frenar a los zombis.',tutGoal:'🎯 Objetivo: explora 5 mundos, incluido el subsuelo. La vela 🕯️ da mejoras y el portal solo abre con refugio y bajas.',tutReset:'♻️ Consejos reactivados',rsTime:'Tiempo',rsCandles:'Velas',rsWaves:'Oleadas',rsKills:'Zombis',rsLevel:'Nivel',rsWood:'Madera',rsFood:'Comida',rsDog:'Perro',rsInf:'Récord infinito',rsInfUnit:'velas',infOver:'♾️ Modo infinito terminado',rsDiff:'Dificultad',rsMap:'Mapa',craftSticks:'Fabricar',rsRecord:'🏆 ¡Nuevo récord personal!',rsBest:'Mejor: {time} · {wins} victorias',modLabel:'Modificadores',modHorde:'Horda doble',modNoSupply:'Sin suministros',modEarly:'Jefe temprano',wxLabel:'Clima',wxFog:'Niebla',wxRain:'Lluvia',wxNight:'Noche',modMult:'Multiplicador de récord ×{m}',modNone:'Sin modificadores · récord ×1.00',rsScore:'Puntuación',rsScoreBest:'Récord de puntuación',boatLocked:'⛵ Barco · listo en {t}',boatNeed:'⛵ Barco · faltan {n} 🪵',boatBuild:'⛵ Construir barco · {n} 🪵',boatSail:'⛵ Zarpar · escapar al mar',boatTip:'🌊 Has llegado al mar. Reúne {n} 🪵 y construye un barco en el embarcadero para escapar sin zombis.',boatRich:'⛵ Ya tienes {n} 🪵. El embarcadero está en la costa este: construye el barco y escapa sin zombis.',boatBuiltToast:'⛵ ¡Barco listo! Vuelve a pulsar para zarpar.',boatNeedToast:'⛵ Necesitas {n} 🪵 para el barco (tienes {w}).',boatLockToast:'⛵ El barco estará listo en {t}.',seaStart:'⛵ ¡Rumbo al mar! Nadie puede seguirte…',seaWin:'⛵ ¡Escapaste por el mar!',seaWinSub:'Mar abierto · {time} · {kills} zombis abatidos',seaWinStats:'La horda se quedó en la orilla. Final alternativo alcanzado.',seaBusy:'♾️ En modo infinito no puedes escapar: sigue batiendo el récord.',seaGuest:'⛵ Pidiendo zarpar al anfitrión…',docTitle:'Muros y Ballenas · Juego de zombis 3D online gratis'},
- en:{tag:'3D SURVIVAL',title:'Walls & Whales',subtitle:'Draw walls. Defend the boy. Survive.',easy:'Easy',medium:'Medium',hard:'Hard',online:'Online co-op',hint:'DRAW WALLS · ATTACK · SURVIVE',madeBy:'Made by',cineTag:'SCENE',cineSkip:'Click to skip',cineIntroT:'☀️ Another sunrise',cineIntroS:'The horde gets up early too.',cineZombieT:'☠️ First contact',cineZombieS:'He came to complain about the noise.',cineBossWT:'💀 The Wall',cineBossWS:'He loves the sound of falling walls.',cineBossBT:'🐋 The Whale',cineBossBS:'Bombs from above. Very classy.',choose:'Choose difficulty:',bothFell:'You all fell',boyFell:'They got him',survived:'You survived {time} · {kills} zombies defeated',bestLevel:'Best on this level: {time}',disconnected:'Disconnected',hostClosed:'The host closed the room.',onlineTitle:'Online co-op',onlineDesc:'The host creates the room automatically. Up to 4 players can join with the room name and password.',nameLabel:'Your name',namePh:'e.g. Choco',roomLabel:'Room name',roomPh:'e.g. shelter',passLabel:'Room password',passPh:'Secret',createRoom:'Create room',joinRoom:'Join',backMenu:'← Back to menu',shareTitle:'Room created · share these details',shareRoomLabel:'Room',sharePassLabel:'Pass',copy:'Copy',copyAll:'Copy all',shareHide:'Hides in {s}s · copy now',shareAllText:'Room: {room}\nPassword: {pass}',lobbyTitle:'Waiting room',lobbyPlayer:'Player {n}',lobbyFree:'Free',lobbyHost:'Host',lobbyStart:'Start game',lobbyBack:'Leave',lobbyInfoHost:'Room "{room}" · Password "{pass}" · {n}/4 players',lobbyInfoGuest:'Room "{room}" · {n}/4 players',lobbyWaitHost:'Waiting for the host to start…',lobbyHintHost:'Share the room name and password. You can start with 1–4 players.',mapLabel:'Map size',mapSmall:'Small',mapLarge:'Large',mapXL:'XL',diffLabel:'Difficulty',profLabel:'Profession',seedLabel:'World seed',seedPh:'Random',seedDiceT:'Random seed',rsProf:'Profession',achTitle:'Achievements',achSub:'Permanent progress',achHint:'Achievements are saved in this browser.',play:'▶ Play',back:'← Back',themeLabel:'Interface theme',themeAuto:'Auto',themeLight:'Light',themeDark:'Dark',chipWalls:'Walls',chipHorde:'Horde',chipWorlds:'5 worlds',chipSea:'Stage 2',asideKicker:'THE LAST SHELTER',asideTitleA:'Build. Hold.',asideTitleB:'Reach the sea.',asideLore:'Five lands are fading. Draw walls, light campfires and cross the portals to the whale sea.',featWalls:'Walls',featFires:'Campfires',featDog:'Dog',featWorlds:'5 worlds',featSea:'Stage 2',playKicker:'NEW RUN',playSub:'Set up your run',wmWood:'Wood',wmStone:'Stone',wmMetal:'Metal',wmErase:'Erase',wmatTitle:'Wall material (M)',repair:'🔨 Repair',victory:'Victory!',victorySub:'You explored 5 worlds · {time} · {kills} zombies defeated',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Lv.{level} · {dog}',dogAlive:'🐕 by your side',dogDead:'🐕 fell',goal:'World {n}/{max}',tutWood:'🌲 Get wood: hit a tree or pick up firewood 🪵 from the ground.',tutWall:'🧱 Draw walls with the wheel or the walls button to stop zombies.',tutGoal:'🎯 Goal: explore 5 worlds, including the underground. The 🕯️ candle gives upgrades and the portal only opens with a shelter and kills.',tutReset:'♻️ Tips re-enabled',rsTime:'Time',rsCandles:'Candles',rsWaves:'Waves',rsKills:'Zombies',rsLevel:'Level',rsWood:'Wood',rsFood:'Food',rsDog:'Dog',rsInf:'Infinite record',rsInfUnit:'candles',infOver:'♾️ Infinite run over',rsDiff:'Difficulty',rsMap:'Map',craftSticks:'Craft',rsRecord:'🏆 New personal best!',rsBest:'Best: {time} · {wins} wins',modLabel:'Modifiers',modHorde:'Double horde',modNoSupply:'No supplies',modEarly:'Early boss',wxLabel:'Weather',wxFog:'Fog',wxRain:'Rain',wxNight:'Night',modMult:'Record multiplier ×{m}',modNone:'No modifiers · record ×1.00',rsScore:'Score',rsScoreBest:'Best score',boatLocked:'⛵ Boat · unlocks in {t}',boatNeed:'⛵ Boat · {n} 🪵 missing',boatBuild:'⛵ Build boat · {n} 🪵',boatSail:'⛵ Set sail · escape to sea',boatTip:'🌊 You reached the sea. Gather {n} 🪵 and build a boat at the dock to escape without zombies.',boatRich:'⛵ You have {n} 🪵. The dock is on the east coast: build the boat and escape without zombies.',boatBuiltToast:'⛵ Boat ready! Press again to set sail.',boatNeedToast:'⛵ You need {n} 🪵 for the boat (you have {w}).',boatLockToast:'⛵ The boat will be ready in {t}.',seaStart:'⛵ Heading out to sea! Nothing can follow you…',seaWin:'⛵ You escaped by sea!',seaWinSub:'Open sea · {time} · {kills} zombies defeated',seaWinStats:'The horde stayed on the shore. Alternate ending reached.',seaBusy:'♾️ You cannot escape in infinite mode: keep beating the record.',seaGuest:'⛵ Asking the host to set sail…',docTitle:'Walls & Whales · Free 3D zombie survival game online'}
+ es:{tag:'SUPERVIVENCIA 3D',title:'Muros y Ballenas',subtitle:'Dibuja muros. Defiende al chico. Sobrevive.',easy:'Fácil',medium:'Medio',hard:'Difícil',online:'Cooperativo online',hint:'DIBUJA MUROS · ATACA · SOBREVIVE',madeBy:'Hecho x',cineTag:'ESCENA',cineSkip:'Pulsa para saltar',cineIntroT:'☀️ Otro amanecer',cineIntroS:'La horda también madruga.',cineZombieT:'☠️ Primer contacto',cineZombieS:'Venía a quejarse del ruido.',cineBossWT:'💀 El Muro',cineBossWS:'Le encanta el ruido de muros cayendo.',cineBossBT:'🐋 La Ballena',cineBossBS:'Bombardea desde arriba. Muy elegante.',choose:'Elige dificultad:',bothFell:'Habéis caído todos',boyFell:'Han podido con él',survived:'Sobrevivisteis {time} · {kills} zombis abatidos',bestLevel:'Mejor marca en este nivel: {time}',disconnected:'Desconectado',hostClosed:'El anfitrión ha cerrado la sala.',onlineTitle:'Cooperativo online',onlineDesc:'El anfitrión crea la sala automáticamente. Caben hasta 4 jugadores con el nombre de la sala y la contraseña.',onlineMenuSub:'Configura tu sala · hasta 4 jugadores · luego mapa y dificultad',howToTitle:'Cómo jugar',howToSub:'Guía rápida · el juego sigue en desarrollo',howToWhatT:'Qué es',howToWhat:'Supervivencia 3D en el navegador: protege a un chico de la horda, construye defensas y cruza cinco tierras hasta el mar.',howToPlayT:'Cómo se juega',howToPlay:'Muévete con WASD, ataca o interactúa con clic izquierdo y dibuja muros con la rueda o el clic central. Tala árboles y recoge ramas para conseguir madera.',howToGoalT:'Objetivo',howToGoal:'Aguanta las oleadas y las velas de 5 min, sube de nivel y abre el portal de cada mundo. En la costa, construye el barco y escapa por el mar.',howToCoopT:'Cooperativo',howToCoop:'Crea una sala online para jugar con hasta 4 personas desde esta portada.',howToFoot:'El cooperativo online y la Etapa 2 del mar siguen en pruebas. Durante la partida, pulsa ? para la guía completa.',nameLabel:'Tu nombre',namePh:'Ej. Choco',roomLabel:'Nombre de la sala',roomPh:'Ej. refugio',passLabel:'Contraseña de la sala',passPh:'Secreta',createRoom:'Crear sala',joinRoom:'Unirse',backMenu:'← Volver al menú',shareTitle:'Sala creada · comparte estos datos',shareRoomLabel:'Sala',sharePassLabel:'Contraseña',copy:'Copiar',copyAll:'Copiar todo',shareHide:'Se oculta en {s}s · copia ahora',shareAllText:'Sala: {room}\nContraseña: {pass}',lobbyTitle:'Sala de espera',lobbyPlayer:'Jugador {n}',lobbyFree:'Libre',lobbyHost:'Anfitrión',lobbyStart:'Comenzar partida',lobbyBack:'Salir',lobbyInfoHost:'Sala "{room}" · Contraseña "{pass}" · {n}/4 jugadores',lobbyInfoGuest:'Sala "{room}" · {n}/4 jugadores',lobbyWaitHost:'Esperando a que el anfitrión empiece…',lobbyHintHost:'Comparte el nombre y la contraseña. Puedes empezar con 1–4 jugadores.',mapLabel:'Tamaño del mapa',mapSmall:'Pequeño',mapLarge:'Grande',mapXL:'XL',diffLabel:'Dificultad',profLabel:'Profesión',seedLabel:'Semilla del mundo',seedPh:'Aleatoria',seedDiceT:'Semilla aleatoria',rsProf:'Profesión',achTitle:'Logros',achSub:'Progreso permanente',achHint:'Los logros se guardan en este navegador.',play:'▶ Jugar',back:'← Atrás',themeLabel:'Tema de interfaz',themeAuto:'Auto',themeLight:'Claro',themeDark:'Oscuro',chipWalls:'Muros',chipHorde:'Horda',chipWorlds:'5 mundos',chipSea:'Etapa 2',asideKicker:'EL ÚLTIMO REFUGIO',asideTitleA:'Construye. Resiste.',asideTitleB:'Llega al mar.',asideLore:'Cinco tierras se apagan. Dibuja muros, enciende hogueras y cruza los portales hasta el mar de las ballenas.',featWalls:'Muros',featFires:'Hogueras',featDog:'Perro',featWorlds:'5 mundos',featSea:'Etapa 2',playKicker:'NUEVA PARTIDA',playSub:'Configura tu run',wmWood:'Madera',wmStone:'Piedra',wmMetal:'Metal',wmErase:'Borrar',wmatTitle:'Material de muro (M)',repair:'🔨 Reparar',victory:'¡Victoria!',victorySub:'Exploraste 5 mundos · {time} · {kills} zombis abatidos',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Nv.{level} · {dog}',dogAlive:'🐕 a tu lado',dogDead:'🐕 cayó',goal:'Mundo {n}/{max}',tutWood:'🌲 Consigue madera: ataca un árbol o recoge leña 🪵 del suelo.',tutWall:'🧱 Dibuja muros con la rueda o el botón de muros para frenar a los zombis.',tutGoal:'🎯 Objetivo: explora 5 mundos, incluido el subsuelo. La vela 🕯️ da mejoras y el portal solo abre con refugio y bajas.',tutReset:'♻️ Consejos reactivados',rsTime:'Tiempo',rsCandles:'Velas',rsWaves:'Oleadas',rsKills:'Zombis',rsLevel:'Nivel',rsWood:'Madera',rsFood:'Comida',rsDog:'Perro',rsInf:'Récord infinito',rsInfUnit:'velas',infOver:'♾️ Modo infinito terminado',rsDiff:'Dificultad',rsMap:'Mapa',craftSticks:'Fabricar',rsRecord:'🏆 ¡Nuevo récord personal!',rsBest:'Mejor: {time} · {wins} victorias',modLabel:'Modificadores',modHorde:'Horda doble',modNoSupply:'Sin suministros',modEarly:'Jefe temprano',wxLabel:'Clima',wxFog:'Niebla',wxRain:'Lluvia',wxNight:'Noche',modMult:'Multiplicador de récord ×{m}',modNone:'Sin modificadores · récord ×1.00',rsScore:'Puntuación',rsScoreBest:'Récord de puntuación',boatLocked:'⛵ Barco · listo en {t}',boatNeed:'⛵ Barco · faltan {n} 🪵',boatBuild:'⛵ Construir barco · {n} 🪵',boatSail:'⛵ Zarpar · escapar al mar',boatTip:'🌊 Has llegado al mar. Reúne {n} 🪵 y construye un barco en el embarcadero para escapar sin zombis.',boatRich:'⛵ Ya tienes {n} 🪵. El embarcadero está en la costa este: construye el barco y escapa sin zombis.',boatBuiltToast:'⛵ ¡Barco listo! Vuelve a pulsar para zarpar.',boatNeedToast:'⛵ Necesitas {n} 🪵 para el barco (tienes {w}).',boatLockToast:'⛵ El barco estará listo en {t}.',seaStart:'⛵ ¡Rumbo al mar! Nadie puede seguirte…',seaWin:'⛵ ¡Escapaste por el mar!',seaWinSub:'Mar abierto · {time} · {kills} zombis abatidos',seaWinStats:'La horda se quedó en la orilla. Final alternativo alcanzado.',seaBusy:'♾️ En modo infinito no puedes escapar: sigue batiendo el récord.',seaGuest:'⛵ Pidiendo zarpar al anfitrión…',docTitle:'Muros y Ballenas · Juego de zombis 3D online gratis'},
+ en:{tag:'3D SURVIVAL',title:'Walls & Whales',subtitle:'Draw walls. Defend the boy. Survive.',easy:'Easy',medium:'Medium',hard:'Hard',online:'Online co-op',hint:'DRAW WALLS · ATTACK · SURVIVE',madeBy:'Made by',cineTag:'SCENE',cineSkip:'Click to skip',cineIntroT:'☀️ Another sunrise',cineIntroS:'The horde gets up early too.',cineZombieT:'☠️ First contact',cineZombieS:'He came to complain about the noise.',cineBossWT:'💀 The Wall',cineBossWS:'He loves the sound of falling walls.',cineBossBT:'🐋 The Whale',cineBossBS:'Bombs from above. Very classy.',choose:'Choose difficulty:',bothFell:'You all fell',boyFell:'They got him',survived:'You survived {time} · {kills} zombies defeated',bestLevel:'Best on this level: {time}',disconnected:'Disconnected',hostClosed:'The host closed the room.',onlineTitle:'Online co-op',onlineDesc:'The host creates the room automatically. Up to 4 players can join with the room name and password.',onlineMenuSub:'Set up your room · up to 4 players · then map and difficulty',howToTitle:'How to play',howToSub:'Quick guide · the game is still in development',howToWhatT:'What is it?',howToWhat:'A 3D browser survival game: protect a boy from the horde, build defenses and cross five lands to the sea.',howToPlayT:'How to play',howToPlay:'Move with WASD, attack or interact with left click and draw walls with the wheel or middle click. Chop trees and pick up branches for wood.',howToGoalT:'Goal',howToGoal:'Survive the waves and the 5-minute candles, level up and open each world portal. At the coast, build the boat and escape by sea.',howToCoopT:'Co-op',howToCoop:'Create an online room for up to 4 players from this cover.',howToFoot:'Online co-op and Stage 2 (sea) are still in testing. During a run, press ? for the full guide.',nameLabel:'Your name',namePh:'e.g. Choco',roomLabel:'Room name',roomPh:'e.g. shelter',passLabel:'Room password',passPh:'Secret',createRoom:'Create room',joinRoom:'Join',backMenu:'← Back to menu',shareTitle:'Room created · share these details',shareRoomLabel:'Room',sharePassLabel:'Pass',copy:'Copy',copyAll:'Copy all',shareHide:'Hides in {s}s · copy now',shareAllText:'Room: {room}\nPassword: {pass}',lobbyTitle:'Waiting room',lobbyPlayer:'Player {n}',lobbyFree:'Free',lobbyHost:'Host',lobbyStart:'Start game',lobbyBack:'Leave',lobbyInfoHost:'Room "{room}" · Password "{pass}" · {n}/4 players',lobbyInfoGuest:'Room "{room}" · {n}/4 players',lobbyWaitHost:'Waiting for the host to start…',lobbyHintHost:'Share the room name and password. You can start with 1–4 players.',mapLabel:'Map size',mapSmall:'Small',mapLarge:'Large',mapXL:'XL',diffLabel:'Difficulty',profLabel:'Profession',seedLabel:'World seed',seedPh:'Random',seedDiceT:'Random seed',rsProf:'Profession',achTitle:'Achievements',achSub:'Permanent progress',achHint:'Achievements are saved in this browser.',play:'▶ Play',back:'← Back',themeLabel:'Interface theme',themeAuto:'Auto',themeLight:'Light',themeDark:'Dark',chipWalls:'Walls',chipHorde:'Horde',chipWorlds:'5 worlds',chipSea:'Stage 2',asideKicker:'THE LAST SHELTER',asideTitleA:'Build. Hold.',asideTitleB:'Reach the sea.',asideLore:'Five lands are fading. Draw walls, light campfires and cross the portals to the whale sea.',featWalls:'Walls',featFires:'Campfires',featDog:'Dog',featWorlds:'5 worlds',featSea:'Stage 2',playKicker:'NEW RUN',playSub:'Set up your run',wmWood:'Wood',wmStone:'Stone',wmMetal:'Metal',wmErase:'Erase',wmatTitle:'Wall material (M)',repair:'🔨 Repair',victory:'Victory!',victorySub:'You explored 5 worlds · {time} · {kills} zombies defeated',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Lv.{level} · {dog}',dogAlive:'🐕 by your side',dogDead:'🐕 fell',goal:'World {n}/{max}',tutWood:'🌲 Get wood: hit a tree or pick up firewood 🪵 from the ground.',tutWall:'🧱 Draw walls with the wheel or the walls button to stop zombies.',tutGoal:'🎯 Goal: explore 5 worlds, including the underground. The 🕯️ candle gives upgrades and the portal only opens with a shelter and kills.',tutReset:'♻️ Tips re-enabled',rsTime:'Time',rsCandles:'Candles',rsWaves:'Waves',rsKills:'Zombies',rsLevel:'Level',rsWood:'Wood',rsFood:'Food',rsDog:'Dog',rsInf:'Infinite record',rsInfUnit:'candles',infOver:'♾️ Infinite run over',rsDiff:'Difficulty',rsMap:'Map',craftSticks:'Craft',rsRecord:'🏆 New personal best!',rsBest:'Best: {time} · {wins} wins',modLabel:'Modifiers',modHorde:'Double horde',modNoSupply:'No supplies',modEarly:'Early boss',wxLabel:'Weather',wxFog:'Fog',wxRain:'Rain',wxNight:'Night',modMult:'Record multiplier ×{m}',modNone:'No modifiers · record ×1.00',rsScore:'Score',rsScoreBest:'Best score',boatLocked:'⛵ Boat · unlocks in {t}',boatNeed:'⛵ Boat · {n} 🪵 missing',boatBuild:'⛵ Build boat · {n} 🪵',boatSail:'⛵ Set sail · escape to sea',boatTip:'🌊 You reached the sea. Gather {n} 🪵 and build a boat at the dock to escape without zombies.',boatRich:'⛵ You have {n} 🪵. The dock is on the east coast: build the boat and escape without zombies.',boatBuiltToast:'⛵ Boat ready! Press again to set sail.',boatNeedToast:'⛵ You need {n} 🪵 for the boat (you have {w}).',boatLockToast:'⛵ The boat will be ready in {t}.',seaStart:'⛵ Heading out to sea! Nothing can follow you…',seaWin:'⛵ You escaped by sea!',seaWinSub:'Open sea · {time} · {kills} zombies defeated',seaWinStats:'The horde stayed on the shore. Alternate ending reached.',seaBusy:'♾️ You cannot escape in infinite mode: keep beating the record.',seaGuest:'⛵ Asking the host to set sail…',docTitle:'Walls & Whales · Free 3D zombie survival game online'}
 };
 let lang=STORE.prefs.lang;
 let tutSeen={wood:0,wall:0,goal:0};
@@ -14977,6 +15031,16 @@ function setHelp(v){
  b.classList.toggle('on',!!v);
  b.textContent=v?'×':'?';
  b.setAttribute('aria-expanded',v?'true':'false');
+}
+function openMenuHelp(){
+ const el=$('menuHelp');if(!el)return;
+ el.classList.add('on');
+ const b=$('menuHelpBtn');if(b)b.setAttribute('aria-expanded','true');
+}
+function closeMenuHelp(){
+ const el=$('menuHelp');if(!el)return;
+ el.classList.remove('on');
+ const b=$('menuHelpBtn');if(b)b.setAttribute('aria-expanded','false');
 }
 function setPause(v){
  if(over||dying)return;
@@ -15873,7 +15937,9 @@ function activateBoySlot(slot){
 }
 function startGame(){
  if(!net.isHost||net.started)return;
- net.started=1;hideLobby();
+ net.started=1;hideLobby();hideShareTip();
+ $('online').style.display='none';$('over').style.display='none';$('pz').style.display='none';
+ document.body.classList.remove('menu-open');
  hostRun();
  if(slotCount()>1){
   for(const s in net.slots)activateBoySlot(+s);
@@ -17082,6 +17148,10 @@ $('ctrlPause').onclick=openControls;
 $('ctrlClose').onclick=closeControls;
 $('ctrlReset').onclick=()=>applyScheme('new');
 $('tutReset').onclick=e=>{tutSeen={wood:0,wall:0,goal:0};tutSave();seaTutReset();tutArmed=false;const b=e.currentTarget;b.textContent='✓';setTimeout(()=>{b.textContent='Reiniciar'},1200);netToast(tr('tutReset'),2600)};
+$('menuOnline').onclick=netOpen;
+$('menuHelpBtn').onclick=openMenuHelp;
+$('menuHelpClose').onclick=closeMenuHelp;
+$('menuHelp').onclick=e=>{if(e.target===$('menuHelp'))closeMenuHelp()};
 $('onHost').onclick=startHost;
 $('onJoin').onclick=joinHost;
 $('netBack').onclick=()=>{leaveNet(false);$('online').style.display='none'};
@@ -17133,6 +17203,7 @@ function typingField(e){
 }
 addEventListener('keydown',e=>{
  if(typingField(e))return;
+ if($('menuHelp')&&$('menuHelp').classList.contains('on')){if(e.code==='Escape'){e.preventDefault();closeMenuHelp()}return}
  if(dying){if(e.code==='Escape')e.preventDefault();return}
  if(e.code==='Escape'&&weaponPickOpen()){e.preventDefault();setWeaponPick(false);return}
  if(boatMenuOpen){

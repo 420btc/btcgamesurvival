@@ -23,7 +23,7 @@
 
 **Muros y Ballenas** es un juego de supervivencia isométrico en 3D hecho para navegador. El jugador protege a un chico de una horda de zombis levantando muros con la madera que consigue, mientras administra comida, munición, palos, construye hogueras y levanta un refugio a los 10 minutos.
 
-El proyecto combina un render 3D ligero con sistemas de juego clásicos: pathfinding por flow field, muros destructibles, recursos, un mercado del móvil con velas de Bitcoin de 5 minutos (datos públicos o modo demo) y una base cooperativa P2P para hasta cuatro jugadores, hoy sin entrada en el menú principal.
+El proyecto combina un render 3D ligero con sistemas de juego clásicos: pathfinding por flow field, muros destructibles, recursos, un mercado del móvil con velas de Bitcoin de 5 minutos (datos públicos o modo demo) y una base cooperativa P2P para hasta cuatro jugadores, accesible desde la portada.
 
 La dirección de diseño toma la supervivencia sistémica de Project Zomboid (moodles, heridas, profesiones y crafteo), la construcción de fortalezas de Rust (materiales, integridad, permisos y mantenimiento) y la presión de los infectados de DayZ (ruido, aggro por vista, infectados militares y eventos), adaptadas a runs de varias velas, a una cadena de cinco mundos que desemboca en el mar de las ballenas y al estilo low-poly.
 
@@ -93,11 +93,11 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Objetivo de run | Explora cinco mundos (Valle, Ceniza, Escarcha, Cavernas y Abismo). Cada vela da una pequeña ventaja de mercado y el portal exige refugio y bajas. Al cerrar la cadena terrenal se abre la Etapa 2: el barco y el mar de las ballenas. |
 | Refugio | Casa desbloqueable a los 10 minutos por 300 de madera, con reparación y protección real. |
 | Audio procedural | Música y efectos generados con WebAudio; la música cambia de tono y ritmo en calma, Noche de horda y jefes. Rugidos al aparecer o enfurecerse, pasos pesados de El Muro y canto de La Ballena cuando rondan cerca. Volumen general, música y efectos, y silencio persistente. |
-| Cooperativo | Base P2P de hasta 4 jugadores con lobby, ping, chat, emotes, reanimación de compañeros caídos y reconexión de invitados con el puesto reservado 60 s y su estado restaurado. Queda fuera del menú principal actual hasta cerrar el bloque cooperativo del roadmap. |
+| Cooperativo | Base P2P de hasta 4 jugadores con lobby, ping, chat, emotes, reanimación de compañeros caídos y reconexión de invitados con el puesto reservado 60 s y su estado restaurado. Se abre desde el botón **Cooperativo online** del menú principal (icono de red), que configura la sala; el lobby permite elegir mapa y dificultad antes de empezar. |
 | Mapas | Pequeño (7×7 chunks), Grande (9×9) y XL (12×12): terreno 4×4, 6×6 o 9×9 y mar en los 3 chunks del este y del sur. Todos los chunks de tierra se cargan de golpe, sin streaming. |
 | Monitor de rendimiento | Overlay opcional con FPS, milisegundos, draw calls, triángulos y chunks activos. |
 | Bitácora visual | Chip arriba a la derecha con la hora del día, la era actual, el progreso de los cinco mundos y el barco de la Etapa 2; se abre al pasar el cursor o tocar. |
-| Menú principal | Portada con emblema, lore de las dos etapas y carruseles por pasos (dificultad, mapa, modificadores, clima, profesión y semilla) con confirmación ✕/✓; ajustes de tema, idioma y controles arriba a la derecha, más panel de logros 🏆. |
+| Menú principal | Portada con emblema, lore de las dos etapas y carruseles por pasos (dificultad, mapa, modificadores, clima, profesión y semilla) con confirmación ✕/✓; ajustes de idioma y controles arriba a la derecha, más panel de logros 🏆. La cabecera «Nueva partida» incluye **? Cómo jugar**, una guía breve con qué es el juego, controles, objetivo y cooperativo, además del aviso de que sigue en desarrollo. |
 
 ## Tecnologías y dependencias
 
@@ -415,7 +415,7 @@ stateDiagram-v2
 
 ### Cooperativo
 
-> La base P2P sigue en el runtime, pero el botón de online está fuera del menú principal actual; se reactivará al cerrar el bloque cooperativo del roadmap.
+> Se abre con el botón **Cooperativo online** del menú principal, encima del selector de dificultad. Permite crear una sala o unirse con nombre y contraseña; después, la sala de espera configura mapa y dificultad y el anfitrión inicia la partida.
 
 - Salas privadas con nombre y contraseña; hasta 4 jugadores.
 - Lobby con anfitrión, invitados y botón de inicio.
@@ -466,14 +466,13 @@ Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje 
 ## Accesibilidad y ajustes
 
 - **Escala de interfaz**: 100 %, 115 % o 130 % para HUD, avisos y botones de juego.
-- **Tema de interfaz**: automático, claro u oscuro, con botón rápido arriba a la derecha del menú y selector en Ajustes.
 - **Reducir movimiento**: cámara sin suavizado, sin sacudidas de cámara ni de árboles y sin animaciones de interfaz.
 - **Alto contraste**: paneles casi opacos, texto reforzado y bordes visibles en tema claro y oscuro.
 - **Controles remapeables** y esquemas nuevo, clásico o personalizado.
 - **Modo desarrollador local**: se abre desde la pantalla de pausa con el botón «Modo desarrollador» y la contraseña; el panel permite modo dios, recursos, niveles, mundos, barco, navegación, hordas, jefes, pausa y cambiar el aspecto del personaje entre aventurero y clásico. La sesión queda guardada solo en este navegador.
 - **Subtítulos de eventos**: los avisos de suministro, nivel, casa, perro y victoria/derrota se muestran como texto legible.
 - **Audio**: mezclador general/música/efectos y silencio persistente.
-- Las preferencias se guardan en `muros-prefs` v2 (audio, controles, idioma, mapa, dificultad, clima, modificadores, tema, nombre, tutorial y accesibilidad) y el progreso en `muros-progress` (récords y victorias por dificultad y mapa).
+- Las preferencias se guardan en `muros-prefs` v2 (audio, controles, idioma, mapa, dificultad, clima, modificadores, nombre, tutorial y accesibilidad) y el progreso en `muros-progress` (récords y victorias por dificultad y mapa).
 
 ## Mapas y rendimiento
 
