@@ -85,6 +85,8 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Cooperativo | Base P2P de hasta 4 jugadores con lobby, ping, chat y emotes; queda fuera del menú principal actual hasta la Fase 9. |
 | Mapas | Pequeño, Grande y XL con generación por chunks y seguimiento de cámara. |
 | Monitor de rendimiento | Overlay opcional con FPS, milisegundos, draw calls, triángulos y chunks activos. |
+| Bitácora visual | Chip arriba a la derecha con la hora del día, la era actual, el progreso de los cinco mundos y el barco de la Etapa 2; se abre al pasar el cursor o tocar. |
+| Menú principal | Portada con emblema, lore de las dos etapas y carruseles por pasos (dificultad, mapa, modificadores y clima) con confirmación ✕/✓; ajustes de tema, idioma y controles arriba a la derecha. |
 
 ## Tecnologías y dependencias
 
@@ -337,12 +339,13 @@ Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje 
 ## Accesibilidad y ajustes
 
 - **Escala de interfaz**: 100 %, 115 % o 130 % para HUD, avisos y botones de juego.
+- **Tema de interfaz**: automático, claro u oscuro, con botón rápido arriba a la derecha del menú y selector en Ajustes.
 - **Reducir movimiento**: cámara sin suavizado, sin sacudidas de cámara ni de árboles y sin animaciones de interfaz.
 - **Alto contraste**: paneles casi opacos, texto reforzado y bordes visibles en tema claro y oscuro.
 - **Controles remapeables** y esquemas nuevo, clásico o personalizado.
 - **Subtítulos de eventos**: los avisos de suministro, nivel, casa, perro y victoria/derrota se muestran como texto legible.
 - **Audio**: mezclador general/música/efectos y silencio persistente.
-- Las preferencias se guardan en `muros-prefs` v2 (audio, controles, idioma, mapa, dificultad, clima, modificadores, nombre, tutorial y accesibilidad) y el progreso en `muros-progress` (récords y victorias por dificultad y mapa).
+- Las preferencias se guardan en `muros-prefs` v2 (audio, controles, idioma, mapa, dificultad, clima, modificadores, tema, nombre, tutorial y accesibilidad) y el progreso en `muros-progress` (récords y victorias por dificultad y mapa).
 
 ## Mapas y rendimiento
 
@@ -649,6 +652,7 @@ Lo que ya existe y sirve como base:
 - [x] Hogueras construibles (15 🪵, máximo 3) con luz y partículas.
 - [x] Mercado del móvil con velas de 5 min y bonus directos; sin objetos cayendo del cielo.
 - [x] Botón 📱 grande en la esquina inferior derecha, sin mercado ni reloj en el HUD, con badge, cambio de icono y pulso cuando hay avisos.
+- [x] Menú principal con portada, carruseles confirmables y tema auto/claro/oscuro.
 - [x] Casa refugio, reparación y protección.
 - [x] Base P2P para 4 jugadores con anfitrión autoritativo, hoy sin entrada en el menú principal (ver Fase 9).
 - [x] Indicador de ping y estabilidad de conexión durante el cooperativo.
