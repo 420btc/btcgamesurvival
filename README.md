@@ -29,7 +29,7 @@ La dirección de diseño toma la supervivencia sistémica de Project Zomboid (mo
 
 La versión publicada es un **runtime autocontenido** en `muros-3d/index.html`: incluye el motor, la interfaz, los modelos GLB en base64 y la lógica del juego. La carpeta `muros-3d/src/` conserva módulos TypeScript del proceso de refactorización.
 
-> El mundo se genera de nuevo en cada partida. Las montañas, árboles y ramas cambian de posición; las hogueras las construyes tú.
+> El mundo se genera de nuevo en cada partida. Las montañas, árboles y montones de leña cambian de posición; las hogueras las construyes tú.
 
 ## Contenido
 
@@ -77,7 +77,9 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Armas | Palos balísticos, pistola, escopeta de cono y rifle de precisión, con recarga y munición propia. Granada, molotov y rifle se desbloquean por nivel de run. |
 | Terreno procedural | Cordilleras repartidas por el terreno, picos con nieve, laderas de roca, biomas de bosque y pradera y zona de aparición despejada. El mar rodea el terreno por el este y el sur. |
 | LOD por chunks | El terreno se divide en chunks de 16 celdas con tres niveles de detalle para sostener el rendimiento. |
-| Recursos | Madera de árboles y de las ramas del suelo, comida y munición repartidas por el mundo; los palos se fabrican desde la barra rápida. |
+| Recursos | Madera de árboles y de la leña del suelo, comida y munición repartidas por el mundo; los palos se fabrican desde la barra rápida. |
+| Props 3D low poly | Munición, comida, leña, botiquín, hoguera, torreta, barricada y cofre usan modelos GLB CC0 embebidos; si un modelo no carga, queda el primitivo de respaldo. |
+| Cinta de recursos | Arriba en el centro y sin caja: medallones 3D por recurso con cifra grande, halo difuminado y desvanecido en los extremos; en móvil se desliza en horizontal. |
 | Puntos de interés | 2–3 puestos por partida (tienda, clínica, comisaría y depósito) más un **esqueleto de ballena** como hito visual, con una caja de botín que se saquea al acercarse: comida, curación, munición, madera o vendas. |
 | Perro compañero | Sigue, ataca, vuelve, recibe daño, se alimenta y puede morir. Tiene HUD y estado propio. |
 | Hogueras | Se construyen con 15 🪵 (máximo 3) **eligiendo el sitio** con un fantasma de colocación; aparecen con animación, luz cálida, chispas y humo; no curan. |
@@ -182,7 +184,7 @@ sequenceDiagram
 2. El anfitrión usa la semilla indicada o sortea una y genera el terreno.
 3. El chico aparece en el centro del terreno, con la costa al sureste y una zona despejada a su alrededor.
 4. Los zombis aparecen en los bordes norte/oeste del terreno en el mapa Pequeño, o alrededor del jugador en Grande/XL, y el flow field calcula su ruta evitando el agua.
-5. El jugador tala árboles, recoge ramas, construye muros, hogueras y defensas, y administra comida.
+5. El jugador tala árboles, recoge leña, construye muros, hogueras y defensas, y administra comida.
 6. Cada 5 minutos cierra una vela del mercado del móvil y da una ventaja pequeña y directa: no caen objetos del cielo.
 7. A los 10 minutos se desbloquea la casa refugio.
 8. La cadena de cinco mundos se recorre con portales. Al completar el mundo 5 con el refugio y 15 bajas, la siguiente vela abre la **Etapa 2**: llegada a la costa, desbloqueo del barco y mar de las ballenas. La run termina al caer o al zarpar al horizonte.
@@ -336,12 +338,12 @@ stateDiagram-v2
 - `PointLight` cálida con parpadeo suave y partículas de chispas y humo.
 - No curan por sí solas: son refugio visual y ambiental. La hoguera será estación de crafteo en el bloque de supervivencia del roadmap.
 
-### Ramas y palos
+### Leña y palos
 
 - Antes los palos solo salían al talar árboles (+2 por árbol).
-- Ahora el mundo reparte **16 ramas iniciales** y añade una nueva cada **2.2 s** hasta un máximo de **40**.
+- Ahora el mundo reparte **16 montones de leña iniciales** y añade uno nuevo cada **2.2 s** hasta un máximo de **40**.
 - El **62 %** aparece junto a árboles; el resto en claros transitables.
-- Cada rama recogida da **+2 🪵 de madera**, no palos.
+- Cada leña recogida da **+2 🪵 de madera**, no palos.
 - Los palos se fabrican desde el último hueco de la barra rápida (<kbd>0</kbd> o botón 🥢 Fabricar): **2 🪵 → 3 🥢** en **3 s**, con cuenta atrás y relleno visual en el propio slot. En cooperativo el anfitrión valida y descuenta la madera.
 
 ### Mercado y velas
@@ -525,7 +527,9 @@ Pendiente de ejecución manual: requiere navegador y GPU reales; no se puede med
 | --- | --- | --- | --- |
 | Three.js r170 | threejs.org | MIT | Integrado |
 | PeerJS 1.5.4 | peerjs.com | MIT | Integrado |
-| GLB de personajes y zombis | Pendiente de documentar | Pendiente | Embebido en base64 |
+| GLB de personajes y zombis | Embebidos en el runtime | Propios/CC0 | Embebido en base64 |
+| Kenney Survival Kit, Food Kit y Tower Defense Kit | kenney.nl | CC0 1.0 | Integrado: leña, hoguera, valla, cofre, manzana y torreta |
+| Quaternius Bullets Pickup y First Aid Kit | poly.pizza | CC0 | Integrado: munición y botiquín |
 | Kenney Pirate Kit 2.1 | kenney.nl | CC0 1.0 | Evaluado; referencia visual y fuente opcional |
 | Quaternius LowPoly Ship Pack | opengameart.org / quaternius.com | CC0 | Evaluado; alternativa no integrada |
 | Poly Pizza (barcos) | poly.pizza | CC0/mixta por modelo | Evaluado; solo props verificados |
@@ -542,7 +546,8 @@ Pendiente de ejecución manual: requiere navegador y GPU reales; no se puede med
 | Cooperativo: revivir, espectador y reconexión de invitados | Pendiente | Pendiente | Pendiente |
 | Barco: navegación, puerto, reparación, baliza, tiburones, balsas y ballena alterada | Pendiente | Pendiente | Pendiente |
 | Progresión: casa 300, cinco mundos y apertura de la Etapa 2 | Pendiente | Pendiente | Pendiente |
-| Crafteo: ramas dan madera y fabricación de palos con cuenta atrás (2 🪵 → 3 🥢 · 3 s) | Pendiente | Pendiente | Pendiente |
+| Crafteo: leña da madera y fabricación de palos con cuenta atrás (2 🪵 → 3 🥢 · 3 s) | Pendiente | Pendiente | Pendiente |
+| Props: munición, comida, leña, botiquín, hoguera, torreta, valla y cofre con modelos GLB | Pendiente | Pendiente | Pendiente |
 | Ajustes: escala, contraste, movimiento y audio | Pendiente | — | — |
 | Táctil y ventanas estrechas | Pendiente | — | — |
 | Navegadores: Chrome, Edge, Firefox y Safari | Pendiente | Pendiente | Pendiente |
@@ -703,8 +708,8 @@ La validación de frame rate final debe hacerse en el navegador con `?perf=1`, p
 - **Three.js**: motor de render 3D.
 - **PeerJS**: transporte WebRTC para el cooperativo.
 - **Binance**: datos públicos de velas BTCUSDT.
-- **Modelos GLB**: personajes embebidos en el runtime.
-- **Kits evaluados**: Kenney Pirate Kit y Quaternius LowPoly Ship Pack (CC0), solo referencia visual; no integrados en el runtime.
+- **Modelos GLB**: personajes, zombis y props low-poly embebidos en base64 dentro del runtime.
+- **Assets 3D integrados (CC0)**: Kenney Survival Kit, Food Kit y Tower Defense Kit; Quaternius Bullets Pickup y First Aid Kit.
 - **Arte y esquemas del README**: SVG y Mermaid creados para el proyecto.
 
 Proyecto privado (`"private": true`). No se distribuye como paquete de npm.
