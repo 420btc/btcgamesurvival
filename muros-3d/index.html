@@ -1923,7 +1923,15 @@ body.menu-open #topActions{display:none}
    <button id="devCandle" class="dev-act" type="button">Avanzar vela</button>
    <button id="devUpgrade" class="dev-act" type="button">Mejora de vela</button>
    <button id="devNextWorld" class="dev-act" type="button">Siguiente mundo</button>
-   <button id="devHouse" class="dev-act" type="button">Casa lista</button>
+  </div>
+  <p class="dev-label">Colocación manual</p>
+  <div class="dev-grid">
+   <button id="devHouse" class="dev-act" type="button">Casa</button>
+   <button id="devPlaceCampfire" class="dev-act" type="button">Hoguera</button>
+   <button id="devPlaceTrap" class="dev-act" type="button">Trampa</button>
+   <button id="devPlaceBarr" class="dev-act" type="button">Barricada</button>
+   <button id="devPlaceTurret" class="dev-act" type="button">Torreta</button>
+   <button id="devPlaceLight" class="dev-act" type="button">Luz</button>
   </div>
   <p class="dev-label">Aspecto</p>
   <div class="dev-grid">
@@ -1947,7 +1955,7 @@ body.menu-open #topActions{display:none}
    <button id="devPause" class="dev-act" type="button">Pausar</button>
    <button id="devRevive" class="dev-act" type="button">Revivir equipo</button>
   </div>
-  <p class="dev-hint" id="devHint">Los botones de mundo, barco y navegación cierran el panel y reanudan la partida. El modo dios repone vida, hambre, munición y recursos básicos. La contraseña queda guardada en este navegador.</p>
+  <p class="dev-hint" id="devHint">Los botones de mundo, barco, navegación y colocación cierran el panel y reanudan la partida. Colocación manual deja el fantasma sobre el mapa: mueve el cursor y haz clic para confirmar, Esc para cancelar. El modo dios repone vida, hambre, munición y recursos básicos. La contraseña queda guardada en este navegador.</p>
   <div class="dev-foot"><button id="devLock" type="button">Salir del modo desarrollador</button></div>
  </div>
 </div>
@@ -6489,6 +6497,7 @@ function devRefresh(){
  dis('devDock',!playable||!sailing);
  dis('devSeaBoss',!playable||!sailing);
  dis('devHouse',!playable||!!sailing);
+ for(const id of ['devPlaceCampfire','devPlaceTrap','devPlaceBarr','devPlaceTurret','devPlaceLight'])dis(id,!playable||!!sailing);
  dis('devHorde',!playable||!!sailing);
  dis('devBoss',!playable||!!sailing);
  const pb=$('devPause');if(pb){pb.disabled=!playable||!!dying;pb.textContent=paused?'Reanudar':'Pausar'}
@@ -6597,18 +6606,36 @@ function devHouse(){
  if(!DEV.active||over||online())return;
  if(sailing){netToast('Atraca antes de construir la casa',2400);return}
  if(house&&!house.dead){netToast('Ya hay una casa en la partida',1800);return}
- const fb=focusBoy();if(!fb)return;
- let hx=null,hz=null;
- for(let r=3;r<=14&&hx==null;r+=1.5)for(let a=0;a<20;a++){
-  const ang=a/20*Math.PI*2,x=fb.x+Math.cos(ang)*r,z=fb.z+Math.sin(ang)*r;
-  if(houseSpotValid(x,z)){hx=x;hz=z;break}
- }
- if(hx==null){netToast('No hay sitio libre para la casa',2400);return}
+ if(houseDrag)houseDragCancel();
+ clearPlaceModes();
+ cancelCampfirePlace();
+ houseDevMode=1;
+ mkHouseGhost();hideGhost();
+ document.body.classList.add('house-place');
+ const fb=focusBoy();
+ if(fb){const c=ctr(ci(fb.x+1.2,fb.z));setGhost(c[0],c[1],houseSpotValid(c[0],c[1]))}
+ netToast('🏠 Modo desarrollo · mueve el cursor y haz clic en el suelo para colocar la casa · Esc cancela',4400);
+}
+function cancelDevHousePlace(msg){
+ if(!houseDevMode)return;
+ houseDevMode=0;hideGhost();
+ document.body.classList.remove('house-place');
+ if(msg)netToast(msg,2000);
+}
+function buildDevHouse(x,z){
  const hpmax=Math.round(480+Math.random()*300);
  houseUsed=1;
- house={x:hx,z:hz,hp:hpmax,maxhp:hpmax,built:1,building:0,buildT:3.2,dead:0,deadt:0,flash:0,wasBuilt:1};
- mkHouseView();
- netToast('Casa de desarrollo construida',2400);hud();
+ house={x,z,hp:hpmax,maxhp:hpmax,built:1,building:0,buildT:3.2,dead:0,deadt:0,flash:0,wasBuilt:1};
+ mkHouseView();sfx('level');
+ netToast('🏠 Casa de desarrollo construida en el sitio elegido · '+hpmax+' ❤️',3600);
+ hud();
+}
+function devHouseAt(x,z){
+ if(!houseDevMode)return false;
+ if(!houseSpotValid(x,z)){netToast('🏠 Elige un trozo llano, libre de árboles, muros, cráteres y hogueras',3200);return false}
+ cancelDevHousePlace();
+ buildDevHouse(x,z);
+ return true;
 }
 function devGiveBoat(){
  if(!DEV.active||over||online())return;
@@ -6714,6 +6741,12 @@ function devReviveTeam(){
  const upg=$('devUpgrade');if(upg)upg.onclick=()=>devRun(devUpgrade);
  const next=$('devNextWorld');if(next)next.onclick=()=>devJumpWorld(world+1);
  const houseBtn=$('devHouse');if(houseBtn)houseBtn.onclick=()=>devRun(devHouse);
+ const devPlace=(id,fn)=>{const b=$(id);if(b)b.onclick=()=>devRun(fn)};
+ devPlace('devPlaceCampfire',toggleCampfireMode);
+ devPlace('devPlaceTrap',toggleTrapMode);
+ devPlace('devPlaceBarr',toggleBarMode);
+ devPlace('devPlaceTurret',toggleTurretMode);
+ devPlace('devPlaceLight',toggleLightPlace);
  const sea=$('devSea');if(sea)sea.onclick=()=>devRun(devEnterSea);
  const boat=$('devBoat');if(boat)boat.onclick=()=>devRun(devGiveBoat);
  const sail=$('devSail');if(sail)sail.onclick=()=>devRun(devSail);
@@ -9248,7 +9281,7 @@ function startSailing(){
  if(online()){startSeaEscape();return}
  if(seaBoat.hull<=0){netToast('🛠️ El casco está destrozado · repáralo en el menú del barco (O)',3200);return}
  sailing=1;
- hideAim();clearSel();setHelp(false);closeUpgrade();closePhone(1);resetMovement();drag=null;viewDrag=null;clearPlaceModes();cancelCampfirePlace();closeBoatMenu();
+ hideAim();clearSel();setHelp(false);closeUpgrade();closePhone(1);resetMovement();drag=null;viewDrag=null;clearPlaceModes();cancelCampfirePlace();if(houseDevMode)cancelDevHousePlace();closeBoatMenu();
  document.body.classList.add('sailing');
  const sh=$('seaHud');if(sh)sh.setAttribute('aria-hidden','false');
  clearSeaBoss();
@@ -9791,6 +9824,7 @@ function toggleCampfireMode(){
  if(campfireMode){cancelCampfirePlace();netToast('🔥 Colocación de hoguera cancelada',1600);return}
  if(campfires.length>=CAMPFIRE_MAX){netToast('🔥 Máximo de hogueras · '+CAMPFIRE_MAX,3000);return}
  if(wood<CAMPFIRE_COST){netToast('🔥 Necesitas '+CAMPFIRE_COST+' 🪵 para la hoguera (tienes '+wood+')',3400);return}
+ if(houseDevMode)cancelDevHousePlace();
  campfireMode=true;
  const b=$('campfireBtn');if(b)b.classList.add('on');
  const lb=localBoy();
@@ -11388,7 +11422,7 @@ const HOUSE_COST=300,HOUSE_TIME=(()=>{const v=parseFloat(new URLSearchParams(loc
 const HOUSE_HALF=1.7,HOUSE_WALL=.16,HOUSE_DOOR=.82,REPAIR_WOOD=5,REPAIR_HP=60,SHELTER_RANGE=8.5;
 const THROW_MAX=28,THROW_HUNGER=.4,THROW_HUNGER_UNIT=.07;
 const SPAWNS=[[-1.8,-1.8],[1.8,-1.8],[-1.8,1.8],[1.8,1.8]];
-let house=null,houseG=null,houseUpper=null,houseMats=[],houseStage2=null,houseUsed=0,houseReadyDone=0,houseGhost=null,houseDrag=null;
+let house=null,houseG=null,houseUpper=null,houseMats=[],houseStage2=null,houseUsed=0,houseReadyDone=0,houseGhost=null,houseDrag=null,houseDevMode=0;
 let g,whp,wmat,objs,zs,fs,sk,wood,food,bandages=1,sticks,kills,T,over=true,paused=false,trT,nt,flow,flow2,flow3,flow4,ft,pops,drag,hT,fl,cfg,lv=1,mode=0,cdT=0,weapon=0,ammo=10,uid=1,dynCap=28,perf=0,dynT=0,lastDmgT=0,runBest0=0;
 let dying=0,dyingT=0,dyingRemote=0,lastBreathT=0,lastBreathN=0,breathFxT=0,pbHideT=0;
 const DEATH_SEQ=3.6,LAST_BREATH_CHANCE=.1,LAST_BREATH_INV=3.2;
@@ -11479,6 +11513,7 @@ function nbr(x,y,d){const X=x+d[0],Y=y+d[1];if(X<0||Y<0||X>=N||Y>=N)return -1;co
  if(d[2]>1&&(g[n]||g[X+y*N]||g[x+Y*N]))return -1;return n}
 function reset(l){
  const z0=mapSize===0?1.12:1;zoomGoal=z0;camZoom=z0;applyCamFrustum();updateZoomUi();document.body.classList.remove('paused');
+ if(houseDevMode)cancelDevHousePlace();
  if(bulletDodge)endBulletDodge(0);
  dying=0;dyingT=0;dyingRemote=0;lastBreathT=0;lastBreathN=0;document.body.classList.remove('dying');document.body.classList.remove('phase-on');clearTimeout(pbHideT);const pbR=$('phaseBanner');if(pbR){pbR.classList.remove('on');pbR.setAttribute('aria-hidden','true')}const dfr=$('deathFx');if(dfr){dfr.classList.remove('on');dfr.setAttribute('aria-hidden','true')}
  clearSel();falls.length=0;shakes.length=0;if(cineSeq){clearTimeout(cineSeqTimer);cineSeq=null;cineSeqTimer=null}if(cine)endCine();if(phoneOpen)closePhone(1);cineDone.zombie=0;cineDone.boss=0;bossScanT=0;introDone=0;boardCineDone=0;seaSailingT=0;worldKills=0;
@@ -13850,6 +13885,7 @@ function showTurretRange(x,z){turretRangeCue.scale.setScalar(turretRange());turr
 function hideTurretRange(){turretRangeCue.visible=false}
 function clearPlaceModes(){
  trapMode=false;barMode=false;turretMode=false;cancelLightPlace();hideTurretRange();
+ if(houseDevMode)cancelDevHousePlace();
  for(const id of ['trapBtn','barrBtn','turretBtn']){const el=$(id);if(el)el.classList.remove('on')}
 }
 function toggleTrapMode(){
@@ -17143,6 +17179,11 @@ cv.addEventListener('pointerdown',e=>{
   }
  }
  if(viewMode||spectating){viewDrag={x:e.clientX,y:e.clientY};return}
+ if(houseDevMode&&(e.button===(isClassic()?0:controls.mouse.attack))){
+  const q=terr(e);
+  if(q){const c=ctr(ci(q.x,q.z));devHouseAt(c[0],c[1])}
+  return;
+ }
  if((trapMode||barMode||turretMode||campfireMode||lightMode)&&(e.button===(isClassic()?0:controls.mouse.attack))){
   const q=terr(e);
   if(q){
@@ -17192,7 +17233,7 @@ cv.addEventListener('pointerdown',e=>{
  if(e.button===controls.mouse.walls){if(sailing)return;e.preventDefault();startWallDrag(e);return}
  if(e.button===controls.mouse.attack)handleAttackClick(e,false);
 });
-cv.addEventListener('pointermove',e=>{lastPointer.x=e.clientX;lastPointer.y=e.clientY;if(e.pointerType==='touch'&&touchPts.has(e.pointerId)){touchPts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&touchPts.size>=2){const pts=[...touchPts.values()];const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)||1;setZoomGoal(pinch.z*(d/pinch.d));hideAim();return}}if(lightMode){const q=terr(e);if(q)showLightGhost(q.x,q.z);hideAim();return}if(campfireMode){const q=terr(e);if(q)showCampfireGhost(q.x,q.z);hideAim();return}if(turretMode){const q=terr(e);if(q)showTurretRange(q.x,q.z);hideAim();return}if(viewDrag){const dx=e.clientX-viewDrag.x,dy=e.clientY-viewDrag.y;viewDrag.x=e.clientX;viewDrag.y=e.clientY;camAz-=dx*.006;camEl=Math.max(.35,Math.min(1.2,camEl+dy*.005));updateCam();hideAim();return}if(!drag){updateAim(e.clientX,e.clientY);return}hideAim();const p=terr(e);if(!p)return;const c={x:cl(p.x),y:cl(p.z)};
+cv.addEventListener('pointermove',e=>{lastPointer.x=e.clientX;lastPointer.y=e.clientY;if(e.pointerType==='touch'&&touchPts.has(e.pointerId)){touchPts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&touchPts.size>=2){const pts=[...touchPts.values()];const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)||1;setZoomGoal(pinch.z*(d/pinch.d));hideAim();return}}if(houseDevMode){const q=terr(e);if(q){const c=ctr(ci(q.x,q.z));setGhost(c[0],c[1],houseSpotValid(c[0],c[1]))}hideAim();return}if(lightMode){const q=terr(e);if(q)showLightGhost(q.x,q.z);hideAim();return}if(campfireMode){const q=terr(e);if(q)showCampfireGhost(q.x,q.z);hideAim();return}if(turretMode){const q=terr(e);if(q)showTurretRange(q.x,q.z);hideAim();return}if(viewDrag){const dx=e.clientX-viewDrag.x,dy=e.clientY-viewDrag.y;viewDrag.x=e.clientX;viewDrag.y=e.clientY;camAz-=dx*.006;camEl=Math.max(.35,Math.min(1.2,camEl+dy*.005));updateCam();hideAim();return}if(!drag){updateAim(e.clientX,e.clientY);return}hideAim();const p=terr(e);if(!p)return;const c={x:cl(p.x),y:cl(p.z)};
  if(drag.st)drag.cells=line(drag.a,c);
  else if(c.x!==drag.l.x||c.y!==drag.l.y){for(const i of line(drag.l,c))if(!drag.set.has(i)){drag.set.add(i);drag.cells.push(i)}drag.l=c}
  prev()});
@@ -17577,6 +17618,7 @@ addEventListener('keydown',e=>{
   return;
  }
  if(upgradeOpen)return;
+ if(e.code==='Escape'&&houseDevMode){e.preventDefault();cancelDevHousePlace('Colocación de casa cancelada');return}
  if(e.code==='Escape'&&campfireMode){e.preventDefault();cancelCampfirePlace();return}
  if(e.code==='Escape'&&lightMode){e.preventDefault();cancelLightPlace();return}
  if(e.code==='Escape'&&!over&&!escaping){e.preventDefault();setPause(!paused);return}

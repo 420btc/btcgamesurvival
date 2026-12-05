@@ -477,7 +477,7 @@ Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje 
 - **Reducir movimiento**: cámara sin suavizado, sin sacudidas de cámara ni de árboles y sin animaciones de interfaz.
 - **Alto contraste**: paneles casi opacos, texto reforzado y bordes visibles en tema claro y oscuro.
 - **Controles remapeables** y esquemas nuevo, clásico o personalizado.
-- **Modo desarrollador local**: se abre desde la pantalla de pausa con el botón «Modo desarrollador» y la contraseña; el panel permite modo dios, recursos, niveles, mundos, barco, navegación, hordas, jefes, pausa y cambiar el aspecto del personaje entre aventurero y clásico. La sesión queda guardada solo en este navegador.
+- **Modo desarrollador local**: se abre desde la pantalla de pausa con el botón «Modo desarrollador» y la contraseña; el panel permite modo dios, recursos, niveles, mundos, barco, navegación, hordas, jefes, pausa, cambiar el aspecto del personaje entre aventurero y clásico y **colocación manual con fantasma** de casa, hoguera, trampa, barricada, torreta y luz. La casa se coloca gratis haciendo clic en el suelo y el resto usa sus modos normales de colocación. La sesión queda guardada solo en este navegador.
 - **Subtítulos de eventos**: los avisos de suministro, nivel, casa, perro y victoria/derrota se muestran como texto legible.
 - **Audio**: mezclador general/música/efectos y silencio persistente.
 - Las preferencias se guardan en `muros-prefs` v2 (audio, controles, idioma, mapa, dificultad, clima, modificadores, nombre, tutorial y accesibilidad) y el progreso en `muros-progress` (récords y victorias por dificultad y mapa).
