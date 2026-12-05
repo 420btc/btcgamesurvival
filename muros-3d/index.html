@@ -237,9 +237,20 @@ body.view-mode canvas{cursor:grab}
 #console #bandageBtn{width:100%;min-height:48px;font-size:14px;background:rgba(229,72,77,.1);border:1px solid rgba(229,72,77,.35)}
 #console #bandageBtn.go{background:rgba(229,72,77,.2);box-shadow:0 0 0 3px rgba(229,72,77,.14);animation:p .9s infinite alternate}
 #console #bandageBtn:disabled{opacity:.45}
-#console #boatBtn{display:none;width:100%;min-height:58px;font-size:14.5px;line-height:1.2;background:linear-gradient(135deg,rgba(95,200,255,.26),rgba(242,161,52,.22));border:1px solid rgba(95,200,255,.55);color:var(--ink);box-shadow:0 0 0 3px rgba(95,200,255,.12),0 6px 18px rgba(0,0,0,.2);animation:boatGlow 1.6s ease-in-out infinite alternate}
-#console #boatBtn.show{display:block}
-#console #boatBtn:disabled{animation:none;opacity:.6}
+#console #boatBtn{position:relative;display:grid;grid-template-columns:54px 1fr;grid-template-rows:auto auto;align-items:center;gap:0 10px;width:100%;height:auto;min-height:74px;padding:8px 12px;overflow:hidden;background:rgba(95,200,255,.12);color:var(--ink);border-radius:14px;border:1px solid rgba(95,200,255,.32);touch-action:manipulation;cursor:pointer;text-align:left}
+#console #boatBtn #boatFill{position:absolute;left:0;right:0;bottom:0;height:0%;background:rgba(95,200,255,.3);pointer-events:none;transition:height .3s}
+#console #boatBtn #boatIco{grid-column:1;grid-row:1/3;position:relative;z-index:1;justify-self:center;font-size:38px;line-height:1;filter:grayscale(1);opacity:.55}
+#console #boatBtn #boatTime{grid-column:2;grid-row:1;position:static;justify-self:start;z-index:1;font-size:25px;font-style:normal;font-weight:900;letter-spacing:.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+#console #boatBtn #boatCd{grid-column:2;grid-row:2;justify-self:start;z-index:1;font-style:normal;font-size:11.5px;font-weight:800;color:#3aa8d8;white-space:normal;max-width:none;overflow:visible;text-overflow:clip;line-height:1.15}
+#console #boatBtn.unlocked #boatIco{filter:none;opacity:.95}
+#console #boatBtn.ready{background:#5fc8ff;color:#06202b;border-color:#5fc8ff;box-shadow:0 0 0 3px rgba(95,200,255,.3),0 6px 18px rgba(0,0,0,.25);animation:hb 1.1s infinite alternate}
+#console #boatBtn.ready #boatIco{filter:none;opacity:1}
+#console #boatBtn.ready #boatCd{background:#06202b;color:#5fc8ff;border-radius:7px;padding:2px 6px;opacity:1}
+#console #boatBtn.built #boatIco{filter:none;opacity:1}
+#console #boatBtn.low #boatCd{color:#d98a1f}
+#console #boatBtn.crit #boatCd{color:#e05252}
+#console #boatBtn.on{box-shadow:0 0 0 3px rgba(95,200,255,.55),0 6px 18px rgba(0,0,0,.25)}
+#console #boatBtn:disabled{opacity:.5;cursor:default}
 @keyframes boatGlow{to{box-shadow:0 0 0 5px rgba(95,200,255,.2),0 6px 22px rgba(0,0,0,.28)}}
 /* Barra rápida inferior: slots al estilo de los juegos de acción. */
 #hotbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);transform:translateX(-50%);z-index:5;display:flex;gap:6px;padding:7px;border-radius:18px;background:var(--card);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.22);color:var(--ink);max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;box-sizing:border-box}
@@ -722,7 +733,6 @@ html[data-motion="reduced"] #cine{display:none!important}
 #worldActions button{width:44px;height:44px;padding:0;border-radius:999px;background:var(--card);color:var(--ink);border:0;backdrop-filter:blur(6px);display:grid;place-items:center;font-size:19px;cursor:pointer;transition:transform .12s,background .15s}
 #worldActions button:hover{transform:translateY(-1px)}
 #worldActions #lightBtn.on{background:#5eead4;color:#08201d}
-#worldActions #boatTopBtn.on{background:#5fc8ff;color:#08201d}
 body.menu-open #worldActions,body.paused #worldActions,body.cinematic #worldActions,body.phone-open #worldActions,body.escaping #worldActions{display:none}
 body.menu-open #lightMenu,body.paused #lightMenu,body.cinematic #lightMenu,body.escaping #lightMenu,body.menu-open #boatMenu,body.paused #boatMenu,body.cinematic #boatMenu,body.escaping #boatMenu{display:none!important}
 @media(max-width:600px){#worldActions{right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);flex-direction:row;gap:6px}#worldActions button{width:40px;height:40px;font-size:17px}}
@@ -964,20 +974,20 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
    <section class="help-card"><span class="hc-ico" aria-hidden="true">🎯</span><div><h4>Objetivo</h4><p>Sobrevive en los 5 mundos y llega al mar de las ballenas. Cada vela de 5 min cambia el mercado y te da una ventaja.</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">🧱</span><div><h4>Muros</h4><p>Botón de muros o rueda. M cambia material: 🪵 madera 1/40 · 🪨 piedra 2/110 · ⚙️ metal 4/240. Mismo material repara; uno mejor mejora; 🧹 borra y devuelve el coste.</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">⚔️</span><div><h4>Armas y objetos</h4><p>Empiezas con palos, pistola y escopeta. Granada (Nv.2), molotov y rifle (Nv.3) se desbloquean al subir de nivel. 1–4 cambia de arma · R recarga. T trampa 6🪵 · B barricada 8🪵 · L torreta 20🪵 (1 al principio, 2 desde Nv.2). N sigilo · Espacio esquiva (8🍖) · K venda.</p></div></section>
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">🏠</span><div><h4>Refugio y hoguera</h4><p>A los 10 min desbloqueas la casa (500🪵): arrástrala a suelo llano y libre. Dentro no te atacan y aguanta ~600 golpes; repara con 🔨 (5🪵 = +60). Hoguera: 15🪵, máximo 3. Cerca de una torreta o barricada dañada, 🔨 la repara (4🪵 = +35).</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">🏠</span><div><h4>Refugio y hoguera</h4><p>A los 10 min desbloqueas la casa (300🪵): arrástrala a suelo llano y libre. Dentro no te atacan y aguanta ~600 golpes; repara con 🔨 (5🪵 = +60). Hoguera: 15🪵, máximo 3. Cerca de una torreta o barricada dañada, 🔨 la repara (4🪵 = +35).</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">🐕</span><div><h4>Perro</h4><p>Te sigue y muerde a los zombis. Pulsa 🐾 para seguir, quedarse, atacar o buscar suministros. Aliméntalo con 🦴 (1🍎); si recibe demasiados golpes, cae.</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">📈</span><div><h4>Mercado y niveles</h4><p>Cada 5 min cierra la vela: verde +20🪵 +1🍎 +8❤️; rojo +1💣 +1🔥 (se guardan hasta desbloquear). Abre el móvil con J o la mochila con I. A los 5/10/15 min subes de nivel: +25 de vida máxima, curación completa y nuevos objetos.</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">💀</span><div><h4>Enemigos</h4><p>Caminantes, corredores, brutos, soldados y variantes ácidas o blindadas. Cada 5 oleadas llega la Noche de horda: cae la oscuridad y La Horda ataca en 3 fases; los soldados disparan a tus torretas. En la última vela, El Muro o La Ballena. Si caes, el último aliento te da 1 oportunidad entre 10 de seguir con 15 ❤️; si no llega, empieza la fase final. En cooperativo, mantén <b>E</b> junto a un compañero caído para reanimarlo.</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">🗺️</span><div><h4>Mundo y eventos</h4><p>Tala árboles y recoge ramas. Cada partida reparte 2–3 puestos para saquear más el esqueleto de ballena. Eventos: suministros, manada, apagón y mercader. Las mordeduras abren heridas que sangran hasta vendar (K). La infección sube si las descuidas: fiebre y más hambre. El clima noche activa tu linterna.</p></div></section>
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">⛵</span><div><h4>Etapa 2 · Mar</h4><p>El este es la costa. Pulsa <b>O</b> para el menú del barco: bote, velero y goleta. En solitario, <b>V</b> cerca del muelle sube al barco y <b>WASD</b> navega; «Zarpar al horizonte» cierra la run. La app 🐋 Ballena del móvil escanea manadas (2 por vela) y da datos para la goleta. Cuidado con los tiburones y las balsas de zombis: muerden el casco.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">⛵</span><div><h4>Etapa 2 · Mar</h4><p>Se desbloquea al completar la Etapa 1 (los 5 mundos) con la casa y 15 bajas: la próxima vela abre la costa. El barco no tiene temporizador propio. Pulsa <b>O</b> o la tarjeta ⛵ para el menú del barco: bote (500🪵), velero y goleta. En solitario, <b>V</b> cerca del muelle sube al barco y <b>WASD</b> navega; «Zarpar al horizonte» cierra la run. La app 🐋 Ballena del móvil escanea manadas (2 por vela) y da datos para la goleta. Cuidado con los tiburones, las balsas de zombis y la ballena alterada.</p></div></section>
   </div>
   <p class="help-foot">🌐 Online hasta 4 jugadores · Chat con Enter · Z/X/C/G saludos · 🔥 Fuego amigo · J móvil · I mochila · Teclas y audio en ⚙️ Controles.</p>
  </div>
 </div>
 <div id="console" role="group" aria-label="Consola de mandos">
  <div class="con-head"><span class="con-title">🕹️ Consola</span><span class="con-led" aria-hidden="true"></span></div>
- <button id="boatBtn" type="button" title="Barco de escape · se desbloquea al primer cambio de vela">⛵ Barco</button>
- <button id="houseBtn" type="button" title="Casa refugio · se desbloquea a los 10 min"><span id="houseFill"></span><span id="houseIco">🏠</span><em id="houseCd">Faltan 500 🪵</em><em id="houseTime">10:00</em></button>
+ <button id="boatBtn" type="button" aria-haspopup="dialog" title="Barco y mar · se desbloquea al llegar a la Etapa 2"><span id="boatFill"></span><span id="boatIco">⛵</span><em id="boatCd">Al completar la Etapa 1</em><em id="boatTime">Etapa 2</em></button>
+ <button id="houseBtn" type="button" title="Casa refugio · se desbloquea a los 10 min"><span id="houseFill"></span><span id="houseIco">🏠</span><em id="houseCd">Faltan 300 🪵</em><em id="houseTime">10:00</em></button>
  <button id="repairBtn" type="button" title="Reparar la casa"><span data-i18n="repair">🔨 Reparar</span> <em id="repairCost">5 🪵 = +60 ❤️</em></button>
  <button id="reviveBtn" type="button" title="Revivir a un compañero caído"><span id="reviveTxt">🫀 Revivir</span> <em id="reviveState">Mantén E</em></button>
  <button id="campfireBtn" type="button" title="Construir una hoguera a tu lado">🔥 Hoguera · <em id="campfireCost">15 🪵</em></button>
@@ -1132,9 +1142,8 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
   </div>
  </div>
 </div>
-<div id="worldActions" role="group" aria-label="Luces y barco">
+<div id="worldActions" role="group" aria-label="Luces">
  <button id="lightBtn" type="button" aria-label="Menú de luces" aria-haspopup="dialog" title="Luces del mapa · U">💡</button>
- <button id="boatTopBtn" type="button" aria-label="Menú del barco" aria-haspopup="dialog" title="Barco y mar · O">⛵</button>
 </div>
 <div id="zoomCtl" role="group" aria-label="Zoom del mapa">
  <button id="zoomIn" type="button" aria-label="Acercar" title="Acercar · Ctrl + rueda · tecla +">+</button>
@@ -6014,7 +6023,7 @@ const CH_LOD_SMALL=[48,32,16],CH_LOD_BIG=[32,24,16],CH_LOD_XL=[16,12,8];
 let terrainSeed=1,hf=null,hfN=0,hfRes=4,terrainMounts=[];
 let elev=new Float32Array(N*N);
 // --- mar y costa: el terreno ocupa el noroeste y el mar cubre este y sur ---
-const SEA_LEVEL=-.42,BOAT_COST=120,BOAT_TIME=300,SEA_SEATS=[[-.6,.16],[.3,.32],[-.15,-.3],[.68,-.18]];
+const SEA_LEVEL=-.42,BOAT_COST=500,SEA_SEATS=[[-.6,.16],[.3,.32],[-.15,-.3],[.68,-.18]];
 function seaShoreX(z){const p=terrainSeed*.000137;return SHORE_X+Math.sin(z*.33+p*2.3)*1.25+Math.sin(z*.11-p*1.7)*2.1}
 function seaShoreZ(x){const p=terrainSeed*.000137;return SHORE_Z+Math.sin(x*.29-p*1.9)*1.15+Math.sin(x*.13+p*2.7)*1.9}
 function seaAt(x,z){return hAt(x,z)<SEA_LEVEL-.02}
@@ -6536,15 +6545,15 @@ function mkJettyView(){
 }
 const seaBoat={group:mkBoatView(),jetty:mkJettyView(),spotX:0,spotZ:0,x:0,z:0,built:0,tier:0,heading:0,phase:Math.random()*6,sailed:0,cool:0,hull:0,sinkT:0,bumpCool:0,hullMsgT:0,repairCd:0,cargo:{wood:0,food:0,sticks:0,ammo:0,bandage:0,whale:0}};
 const BOAT_TIERS=[
- {n:'Bote de remos',ico:'🛶',speed:3.4,seats:2,scan:52,desc:'Ligero y barato. Te lleva por la costa.',cost:{wood:120}},
- {n:'Velero',ico:'⛵',speed:5.2,seats:4,scan:64,desc:'Segundo mástil y más sitio para el equipo.',cost:{wood:150,sticks:20}},
- {n:'Goleta',ico:'🚢',speed:6.6,seats:4,scan:78,desc:'Casco reforzado, cabina y farol. Mar abierto.',cost:{wood:320,sticks:45,data:3}}
+ {n:'Bote de remos',ico:'🛶',speed:3.4,seats:2,scan:52,desc:'Ligero y barato. Te lleva por la costa.',cost:{wood:500}},
+ {n:'Velero',ico:'⛵',speed:5.2,seats:4,scan:64,desc:'Segundo mástil y más sitio para el equipo.',cost:{wood:750,sticks:40}},
+ {n:'Goleta',ico:'🚢',speed:6.6,seats:4,scan:78,desc:'Casco reforzado, cabina y farol. Mar abierto.',cost:{wood:1100,sticks:80,data:3}}
 ];
 const BOAT_HULL=[0,60,90,130],BOAT_CARGO=[0,30,45,60];
 const ISLAND_LOOT=[{wood:18,food:8,sticks:3},{wood:10,sticks:12,ammo:8},{wood:8,bandage:2,ammo:6,whale:1},{wood:14,food:6,bandage:2,whale:1}];
 const ISLAND_NAMES=['Isla de arena','Arrecife de roca','Ruina hundida','Puerto seguro'];
 seaBoat.group.visible=false;S.add(seaBoat.group);S.add(seaBoat.jetty);
-let escaping=0,escT=0,boatTipShown=0,boatRichTold=0,boatUiTxt='',sailing=0,boatMenuOpen=0,sailUiT=0,seaStormT=0,seaStormNext=0,seaStormTick=0,seaFogT=0,seaFogNext=0;
+let escaping=0,escT=0,boatTipShown=0,boatRichTold=0,boatCardKey='',sailing=0,boatMenuOpen=0,sailUiT=0,seaStormT=0,seaStormNext=0,seaStormTick=0,seaFogT=0,seaFogNext=0;
 function applyBoatTier(t){
  const n=Math.max(0,Math.min(3,+t||0));
  if(seaBoat.group.userData){
@@ -6761,10 +6770,10 @@ function resetBoat(){
  applyBoatTier(0);
  seaBoat.group.rotation.set(0,0,0);
  seaBoat.jetty.position.set(x,SEA_LEVEL,z);seaBoat.jetty.visible=world<3;
- escaping=0;escT=0;wakeT=0;boatTipShown=0;boatRichTold=0;boatUiTxt='';
+ escaping=0;escT=0;wakeT=0;boatTipShown=0;boatRichTold=0;boatCardKey='';
  sailing=0;boatMenuOpen=0;sailUiT=0;seaStormT=0;seaStormNext=0;seaStormTick=0;seaFogT=0;seaFogNext=0;
  const bm=$('boatMenu');if(bm){bm.classList.remove('on');bm.setAttribute('aria-hidden','true')}
- const tb=$('boatTopBtn');if(tb)tb.classList.remove('on');
+ const tb=$('boatBtn');if(tb)tb.classList.remove('on');
  document.body.classList.remove('escaping','sailing','foggy');
  spawnWhales();
 }
@@ -7440,20 +7449,44 @@ function renderWhaleApp(){
  drawPhoneSonar();
 }
 function updateBoatUi(){
- const el=$('boatBtn');if(!el)return; if(world>=3){if(el.classList.contains('show')){el.classList.remove('show');el.disabled=true}return}
- const lb=localBoy();
- if(!over&&!escaping&&!cine&&!seaBoat.built&&!infinite&&!boatRichTold&&T>=BOAT_TIME&&wood>=BOAT_COST){boatRichTold=1;netToast(tr('boatRich',{n:BOAT_COST}),7000)}
- const near=!over&&!paused&&!upgrading()&&!escaping&&!cine&&!sailing&&lb&&!lb.dead&&Math.hypot(lb.x-seaBoat.spotX,lb.z-seaBoat.spotZ)<4.8;
- if(!near){if(el.classList.contains('show')){el.classList.remove('show');el.disabled=true}return}
- if(!el.classList.contains('show')){el.classList.add('show');if(!boatTipShown){boatTipShown=1;netToast(tr('boatTip',{n:BOAT_COST}),6200)}}
- let txt,dis=false;
- if(seaBoat.built)txt=seaBoat.hull<=0?'🛠️ Casco roto · Reparar (O)':'⛵ Nv.'+boatTier()+' · Zarpar';
- else if(infinite){txt=tr('seaBusy');dis=true}
- else if(T<BOAT_TIME){txt=tr('boatLocked',{t:tf(BOAT_TIME-T)});dis=true}
- else if(wood<BOAT_COST){txt=tr('boatNeed',{n:BOAT_COST-wood});dis=true}
- else txt=tr('boatBuild',{n:BOAT_COST});
- if(txt!==boatUiTxt){boatUiTxt=txt;el.textContent=txt}
- el.disabled=dis;
+ const el=$('boatBtn');if(!el)return;
+ if(seaOpen&&!over&&!escaping&&!cine&&!seaBoat.built&&!infinite&&!boatRichTold&&wood>=BOAT_COST){boatRichTold=1;netToast(tr('boatRich',{n:BOAT_COST}),7000)}
+ const tEl=$('boatTime'),cEl=$('boatCd'),fill=$('boatFill');
+ const max=boatMaxHull(),hull=Math.max(0,Math.round(seaBoat.hull));
+ let key,time,cd,pct=0,cls='',dis=false,title='';
+ if(world>=3){
+  key='nosea';time='—';cd='Sin mar en el subsuelo';pct=0;dis=true;title='El barco espera en la superficie';
+ }else if(!seaOpen){
+  key='locked|'+world;
+  time='Etapa 2';cd='Al completar la Etapa 1';pct=Math.min(1,world/WORLDS.length);dis=true;
+  title='El barco se desbloquea al llegar a la Etapa 2 · completa la Etapa 1 (5 mundos)';
+ }else if(seaBoat.built){
+  const p=max?Math.max(0,Math.min(1,hull/max)):0,down=seaBoat.sinkT>0;
+  key='b'+boatTier()+'|'+hull+'|'+max+'|'+(sailing?1:0)+'|'+(boatMenuOpen?1:0);
+  time='Nv.'+boatTier();
+  cd=down?'Casco destrozado · abre el menú':(sailing?('Navegando · casco '+Math.round(p*100)+'%'):('Casco '+hull+'/'+max+' · abre el menú'));
+  pct=p;
+  cls='built'+(p<=.2?' crit':p<=.45?' low':'');
+  title='Barco Nv.'+boatTier()+' · casco '+hull+'/'+max+' · abre el menú del barco';
+ }else{
+  const wp=Math.min(1,wood/BOAT_COST);
+  key='u|'+wood+'|'+(boatMenuOpen?1:0);
+  time='Listo';
+  cd=wood<BOAT_COST?('Faltan '+(BOAT_COST-wood)+' 🪵 · abre el menú'):('Abre el menú · '+BOAT_COST+' 🪵');
+  pct=wp;
+  cls='unlocked'+(wood>=BOAT_COST?' ready':'');
+  title='Abre el menú para construir el barco en el muelle';
+ }
+ if(key!==boatCardKey){
+  boatCardKey=key;
+  if(tEl)tEl.textContent=time;
+  if(cEl)cEl.textContent=cd;
+  if(fill)fill.style.height=Math.round(pct*100)+'%';
+  el.className=cls;
+  el.disabled=dis;
+  el.title=title;
+ }
+ el.classList.toggle('on',!!boatMenuOpen);
 }
 function upgrading(){return !!upgradeOpen}
 function tryBoat(){
@@ -7469,8 +7502,8 @@ function tryBoatFor(p){
  if(over||paused||upgrading()||escaping||world>=3||!p||p.dead||!p.active||seaBoat.sinkT>0)return;
  if(Math.hypot(p.x-seaBoat.spotX,p.z-seaBoat.spotZ)>4.8)return;
  if(infinite){if(p===localBoy())netToast(tr('seaBusy'),3600);return}
+ if(!seaOpen){if(p===localBoy())netToast('⛵ El barco se desbloquea al llegar a la Etapa 2 · completa la Etapa 1',3600);return}
  if(!seaBoat.built){
-  if(T<BOAT_TIME){if(p===localBoy())netToast(tr('boatLockToast',{t:tf(BOAT_TIME-T)}),3000);return}
   if(wood<BOAT_COST){if(p===localBoy())netToast(tr('boatNeedToast',{n:BOAT_COST,w:wood}),3200);return}
   wood-=BOAT_COST;applyBoatState(1);seaBoat.cool=seaT+1.4;
   burst(seaBoat.spotX,SEA_LEVEL+.5,seaBoat.spotZ,P.dust,20,2.8,.8,.11,10);
@@ -7531,18 +7564,19 @@ function finishSink(){
 function openBoatMenu(){
  if(over||paused||cine||escaping||traveling||seaBoat.sinkT>0||upgradeOpen||phoneOpen)return;
  if(world>=3){netToast('⛵ Sin mar en el subsuelo · el barco espera en la superficie',2600);return}
+ if(!seaOpen){netToast('⛵ El barco se desbloquea al llegar a la Etapa 2 · completa la Etapa 1',3800);return}
  setWeaponPick(false);
  closeLightMenu();clearPlaceModes();
  boatMenuOpen=1;
  const el=$('boatMenu');if(el){el.classList.add('on');el.setAttribute('aria-hidden','false')}
- const tb=$('boatTopBtn');if(tb)tb.classList.add('on');
+ const tb=$('boatBtn');if(tb)tb.classList.add('on');
  const er=$('bmErr');if(er)er.textContent='';
  renderBoatMenu();
 }
 function closeBoatMenu(){
  boatMenuOpen=0;
  const el=$('boatMenu');if(el){el.classList.remove('on');el.setAttribute('aria-hidden','true')}
- const tb=$('boatTopBtn');if(tb)tb.classList.remove('on');
+ const tb=$('boatBtn');if(tb)tb.classList.remove('on');
 }
 function boatCostText(c){
  const p=[];if(c.wood)p.push(c.wood+' 🪵');if(c.sticks)p.push(c.sticks+' 🥢');if(c.data)p.push(c.data+' 🐋');
@@ -7555,8 +7589,8 @@ function buildBoatTier(n){
  const t=BOAT_TIERS[n-1],er=$('bmErr');if(!t)return;
  if(sailing){if(er)er.textContent='Atraca en el muelle para mejorar el barco.';return}
  if(n===1){
+  if(!seaOpen){if(er)er.textContent='El barco se desbloquea al llegar a la Etapa 2.';return}
   if(seaBoat.built){if(er)er.textContent='El barco ya está construido.';return}
-  if(T<BOAT_TIME){if(er)er.textContent='El barco se desbloquea en '+tf(BOAT_TIME-T)+'.';return}
  }else if(boatTier()!==n-1){
   if(er)er.textContent='Primero construye el nivel '+(n-1)+'.';return;
  }
@@ -7580,7 +7614,7 @@ function renderBoatMenu(){
    row.innerHTML='<span class="bm-ico">'+t.ico+'</span><div><b>'+t.n+'</b><small>'+t.desc+' · '+t.speed+' vel · '+t.seats+' plazas · radar '+t.scan+' m · casco '+BOAT_HULL[n]+'</small><em>'+(owned?'En uso':'Coste '+boatCostText(t.cost))+'</em></div>';
    const btn=document.createElement('button');btn.type='button';
    if(owned){btn.textContent='Listo';btn.disabled=true}
-   else if(n===1){btn.textContent=T<BOAT_TIME?tf(BOAT_TIME-T):'Construir';btn.disabled=T<BOAT_TIME||!boatCanPay(t.cost)}
+   else if(n===1){btn.textContent=seaOpen?'Construir':'Etapa 2';btn.disabled=!seaOpen||!boatCanPay(t.cost)}
    else{btn.textContent='Mejorar';btn.disabled=!!sailing||boatTier()!==n-1||!boatCanPay(t.cost)}
    btn.onclick=()=>buildBoatTier(n);
    row.appendChild(btn);box.appendChild(row);
@@ -9232,14 +9266,18 @@ function onCandleChange(dir){
   setTimeout(()=>{if(!over&&infinite&&runCandles===n){netToast('♾️ Vela '+n+' · la horda crece ('+(n-GOAL_CANDLES)+' extra)',4200);openUpgradeChoice()}},1600);
   return;
  }
- if(world>=WORLDS.length-1){winRun();return}
+ if(seaOpen){netToast('🌊 Etapa 2 · el mar sigue abierto · construye o mejora el barco',4600);return}
+ const lastWorld=world>=WORLDS.length-1;
  const gate=portalGateMissing();
- if(!gate.length){beginWorldTravel();return}
- netToast('🕯️ Portal sellado · falta '+gate.join(' · ')+' · la vela te deja su mejora',5800);
+ if(!gate.length){
+  if(lastWorld)enterStage2();else beginWorldTravel();
+  return;
+ }
+ netToast((lastWorld?'🌊 Costa sellada · falta ':'🕯️ Portal sellado · falta ')+gate.join(' · ')+' · la vela te deja su mejora',5800);
  setTimeout(()=>{
   if(over||paused||runWon||upgradeOpen)return;
   openUpgradeChoice();
-  const sub=$('upgSub');if(sub)sub.textContent='🕯️ Portal sellado · falta '+gate.join(' · ')+' · elige una ventaja mientras tanto';
+  const sub=$('upgSub');if(sub)sub.textContent=(lastWorld?'🌊 Costa sellada · falta ':'🕯️ Portal sellado · falta ')+gate.join(' · ')+' · elige una ventaja mientras tanto';
  },1900);
 }
 function updateCandleClock(){
@@ -9458,8 +9496,8 @@ const boys=[b,b2,b3,b4];
 const MST=(()=>{const v=parseFloat(new URLSearchParams(location.search).get('mstep'));return v>0?v:300})();
 const MSTAGES=3;
 const GOAL_CANDLES=3,PORTAL_KILLS=15;
-let runCandles=0,runWon=0,bossSpawned=0,hordePhase=0,hordeT=0,hordeLeft=0,hordeAnchors=[],worldKills=0;
-const HOUSE_COST=500,HOUSE_TIME=(()=>{const v=parseFloat(new URLSearchParams(location.search).get('house'));return v>0?v:600})();
+let runCandles=0,runWon=0,seaOpen=0,bossSpawned=0,hordePhase=0,hordeT=0,hordeLeft=0,hordeAnchors=[],worldKills=0;
+const HOUSE_COST=300,HOUSE_TIME=(()=>{const v=parseFloat(new URLSearchParams(location.search).get('house'));return v>0?v:600})();
 const HOUSE_HALF=1.7,HOUSE_WALL=.16,HOUSE_DOOR=.82,REPAIR_WOOD=5,REPAIR_HP=60;
 const THROW_MAX=28,THROW_HUNGER=.4,THROW_HUNGER_UNIT=.07;
 const SPAWNS=[[-1.8,-1.8],[1.8,-1.8],[-1.8,1.8],[1.8,1.8]];
@@ -9566,7 +9604,7 @@ function reset(l){
  g=new Uint8Array(N*N);whp=new Float32Array(N*N);wmat=new Uint8Array(N*N);objs=[];zs=[];fs=[];sk=[];pops=[];clearBushes();
  clearCampfires();
  clearPlacedLights();cancelLightPlace();closeLightMenu();
- wood=cfg.w+(parseFloat(new URLSearchParams(location.search).get('wood'))||0);food=1;bandages=1;sticks=6;kills=0;T=0;over=false;paused=false;trT=0;nt=0;drag=null;hT=0;ft=0;fl=1;cdT=0;weapon=0;ammo=10;shells=2;nades=0;rifleAmmo=0;molos=0;uid=1;dynCap=Math.min(cfg.mz,mapSize===2?XL_ZCAP:cfg.mz);perf=0;dynT=0;lastDmgT=0;btcPending=0;btcPendingExtra=0;houseReadyDone=0;runCandles=0;runWon=0;bossSpawned=0;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;tutArmed=true;waveN=0;waveT=8;waveLabel='Marea';zNoises.length=0;clearBubbles();resetHouseVisuals();resetEffects();resetSky();defReady={trap:0,barricade:0,turret:0};cancelCampfirePlace();campfireGhost=null;trapMode=false;barMode=false;turretMode=false;sneak=false;upgradeOpen=false;upgPending=0;infinite=0;dmgMul=1;closeUpgrade();clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();removeMerchant();applyFog();evtT=55;blackoutT=0;evtLast='';
+ wood=cfg.w+(parseFloat(new URLSearchParams(location.search).get('wood'))||0);food=1;bandages=1;sticks=6;kills=0;T=0;over=false;paused=false;trT=0;nt=0;drag=null;hT=0;ft=0;fl=1;cdT=0;weapon=0;ammo=10;shells=2;nades=0;rifleAmmo=0;molos=0;uid=1;dynCap=Math.min(cfg.mz,mapSize===2?XL_ZCAP:cfg.mz);perf=0;dynT=0;lastDmgT=0;btcPending=0;btcPendingExtra=0;houseReadyDone=0;runCandles=0;runWon=0;seaOpen=0;bossSpawned=0;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;tutArmed=true;waveN=0;waveT=8;waveLabel='Marea';zNoises.length=0;clearBubbles();resetHouseVisuals();resetEffects();resetSky();defReady={trap:0,barricade:0,turret:0};cancelCampfirePlace();campfireGhost=null;trapMode=false;barMode=false;turretMode=false;sneak=false;upgradeOpen=false;upgPending=0;infinite=0;dmgMul=1;closeUpgrade();clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();removeMerchant();applyFog();evtT=55;blackoutT=0;evtLast='';
  flow=new Float32Array(N*N).fill(1e9);flow2=new Float32Array(N*N).fill(1e9);flow3=new Float32Array(N*N).fill(1e9);flow4=new Float32Array(N*N).fill(1e9);
  for(const p of boys)Object.assign(p,{x:HOME_X,z:HOME_Z,hp:100,maxhp:100,hu:100,spdT:0,mst:0,path:null,goal:-1,goal2:-1,work:0,rep:0,fl:0,hurt:0,bob:0,manual:0,falling:0,fallT:0,dead:0,active:false,shotCd:0,reloadT:0,reloadW:0,nadeCd:0,moloCd:0,rollT:0,rollCd:0,invT:0,rollDir:null,sneak:0,spdUp:0,wounds:0,bleedAmt:0,infection:0,bandT:0,tx:null,tz:null,dir:{x:0,z:0}});
  b.active=true;
@@ -12625,7 +12663,7 @@ function buildRunSummary(win){
   wins:STORE.wins(lv,ms),
   rows:[
    ['⏱️ '+tr('rsTime'),tf(T)],
-   ['🕯️ '+tr('rsCandles'),(infinite?runCandles:Math.min(runCandles,GOAL_CANDLES))+'/'+(infinite?'∞':GOAL_CANDLES)],
+   ['🕯️ '+tr('rsCandles'),infinite?(runCandles+' / ∞'):(runCandles+' · '+(seaOpen?(lang==='en'?'Stage 2':'Etapa 2'):(lang==='en'?'World ':'Mundo ')+Math.min(world+1,WORLDS.length)+'/'+WORLDS.length))],
    ['♾️ '+tr('rsInf'),String(STORE.infBest(lv,ms))+' '+tr('rsInfUnit')],
    ['🌊 '+tr('rsWaves'),String(waveN)],
    ...(lastBreathN>0?[['🫀 '+(lang==='en'?'Last breath':'Último aliento'),String(lastBreathN)]]:[]),
@@ -12724,6 +12762,35 @@ function requestInfinite(){
  if(online()&&!net.isHost){netSend({t:'infreq'});netToast('♾️ Pidiendo modo infinito al anfitrión…',2200);return}
  startInfinite();
 }
+function enterStage2(){
+ if(seaOpen||over)return;
+ seaOpen=1;runWon=0;
+ seaBoat.built=0;seaBoat.tier=0;seaBoat.hull=0;seaBoat.sailed=0;seaBoat.sinkT=0;
+ applyBoatTier(0);seaBoat.group.visible=false;
+ boatTipShown=0;boatRichTold=0;boatCardKey='';
+ closeBoatMenu();clearPortal();hideAim();setHelp(false);resetMovement();closePhone(1);closeUpgrade();
+ showPortalOverlay('🌊 Etapa 2 · La costa');
+ setTimeout(hidePortalOverlay,1600);
+ const off=[[-2.2,-1.2],[2.2,-1.2],[-2.2,1.2],[2.2,1.2]];
+ for(let i=0;i<boys.length;i++){
+  const p=boys[i];if(!p.active)continue;
+  let x=seaBoat.spotX-4.2+off[i][0],z=seaBoat.spotZ+off[i][1];
+  if(!walkable(x,z)){x=seaBoat.spotX-5.4;z=seaBoat.spotZ}
+  if(!walkable(x,z))continue;
+  p.x=x;p.z=z;p.path=null;p.goal=-1;p.goal2=-1;p.work=0;p.manual=1;p.dir={x:0,z:0};p.invT=Math.max(p.invT||0,1.2);p.bob=0;
+  meshOf(p).position.set(x,hAt(x,z),z);
+ }
+ if(dog&&!dog.dead&&dog.mesh){
+  const dx=seaBoat.spotX-5,dz=seaBoat.spotZ+1.4;
+  if(walkable(dx,dz)){dog.x=dx;dog.z=dz;dog.mesh.position.set(dx,hAt(dx,dz),dz)}
+ }
+ const fb=focusBoy();if(fb){camT.set(fb.x,0,fb.z);updateCam()}
+ sfx('win');
+ showPhaseBanner('ETAPA 2 · MAR','La costa','Construye el barco en el muelle y explora el archipiélago',5600,'');
+ netToast('🌊 Etapa 2 · has llegado a la costa · construye el barco en el muelle ('+BOAT_COST+' 🪵)',6500);
+ hud();
+ if(online()&&net.isHost&&net.joined)netSend(buildInit());
+}
 function winRun(){
  if(over||runWon)return;
  if(!partners().some(p=>p.active&&!p.dead))return;
@@ -12756,7 +12823,7 @@ function updateEraChip(){
  const time=(hh<10?'0':'')+hh+':'+(mi<10?'0':'')+mi;
  const sun=hh>=6&&hh<19?'☀️':(hh>=19&&hh<21?'🌇':'🌙');
  const wi=Math.max(0,Math.min(WORLDS.length-1,world));
- const key=time+'|'+day+'|'+wi+'|'+(runWon?1:0)+'|'+(infinite?1:0)+'|'+lang;
+ const key=time+'|'+day+'|'+wi+'|'+(runWon?1:0)+'|'+(infinite?1:0)+'|'+(seaOpen?1:0)+'|'+lang;
  if(key===eraKey)return;
  eraKey=key;
  const en=lang==='en';
@@ -12766,8 +12833,8 @@ function updateEraChip(){
  $('etDay').textContent=(en?'Day ':'Día ')+day;
  $('etWorldIco').textContent=ERA_ICONS[wi];
  $('etWorld').textContent=(en?ERA_EN:ERA_ES)[wi];
- $('etLayer').textContent=wi>=3?(en?'Stage 1 · Underground':'Etapa 1 · Subsuelo'):(en?'Stage 1 · Surface':'Etapa 1 · Superficie');
- $('etPhase').textContent=(en?'Stage 1 · World ':'Etapa 1 · Mundo ')+(wi+1)+'/'+WORLDS.length;
+ $('etLayer').textContent=seaOpen?(en?'Stage 2 · Coast':'Etapa 2 · Costa'):wi>=3?(en?'Stage 1 · Underground':'Etapa 1 · Subsuelo'):(en?'Stage 1 · Surface':'Etapa 1 · Superficie');
+ $('etPhase').textContent=seaOpen?(en?'Stage 2 · Sea':'Etapa 2 · Mar'):(en?'Stage 1 · World ':'Etapa 1 · Mundo ')+(wi+1)+'/'+WORLDS.length;
  $('etBoatLabel').textContent=en?'Stage 2 · Sea':'Etapa 2 · Mar';
  const chip=$('eraChip');if(chip)chip.title=en?'Time, era and phases':'Hora, época y fases';
  document.querySelectorAll('#etTrack .et-node[data-w]').forEach(n=>{
@@ -12862,9 +12929,9 @@ function hud(){
  const zc=$('zchip');if(zc)zc.title=cfg.mode+' · la horda sube si vas bien y se relaja si vas justo.';
  const glow=$('goal'),gr=$('goalrow');
  if(glow){
-  glow.textContent=infinite?(lang==='en'?'∞ Infinite mode · '+runCandles+' candles':'♾️ Modo infinito · '+runCandles+' velas'):tr('goal',{n:Math.min(world+1,WORLDS.length),max:WORLDS.length});
-  const gate=(over||runWon||infinite||(online()&&!net.isHost))?[]:portalGateMissing();
-  glow.title=world>=WORLDS.length-1?'Último mundo · aguanta hasta el próximo cambio de vela para ganar':(gate.length?('Portal sellado · falta '+gate.join(' · ')):'Portal listo en el próximo cambio de vela');
+  glow.textContent=infinite?(lang==='en'?'∞ Infinite mode · '+runCandles+' candles':'♾️ Modo infinito · '+runCandles+' velas'):seaOpen?'⛵ Etapa 2 · Mar':tr('goal',{n:Math.min(world+1,WORLDS.length),max:WORLDS.length});
+  const gate=(over||runWon||infinite||seaOpen||(online()&&!net.isHost))?[]:portalGateMissing();
+  glow.title=seaOpen?'Construye el barco en el muelle y explora el archipiélago':world>=WORLDS.length-1?(gate.length?('Costa sellada · falta '+gate.join(' · ')):'Costa lista en el próximo cambio de vela'):(gate.length?('Portal sellado · falta '+gate.join(' · ')):'Portal listo en el próximo cambio de vela');
   if(gr)gr.classList.toggle('done',!!runWon);
  }
  const pc2=$('pow');if(pc2){pc2.textContent=(p.mst||0)+1;const pw=$('powchip');if(pw)pw.title='Nv.'+((p.mst||0)+1)+' · vida máx. '+(p.maxhp||100)+' · cada 5/10/15 min +25 de vida máxima y hambre más lenta'}
@@ -13221,10 +13288,10 @@ function gridPairs(){
 function buildInit(){
  return {t:'init',lv,time:+T.toFixed(2),paused,seed:terrainSeed,w:world,wx:weather,
   grid:b64grid(),craters:net.craters.slice(),players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),tr:treeList(),pois:poiState(),
-   wood,food,bandages,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,uid,cap:dynCap,host:net.name,room:net.room,house:houseState(),hu:houseUsed?1:0,ms:mapSize,dog:dogState(),candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),campfires:campfireState(),lights:lightState(),mods:runMods,bo:+blackoutT.toFixed(1),merchant:merchantState(),upgOpen:upgradeOpen,boat:seaBoat.built?boatTier():0,whaleData,whaleIndex,hull:Math.round(seaBoat.hull||0),il:islandLootState()};
+   wood,food,bandages,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,uid,cap:dynCap,host:net.name,room:net.room,house:houseState(),hu:houseUsed?1:0,ms:mapSize,dog:dogState(),candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),campfires:campfireState(),lights:lightState(),mods:runMods,bo:+blackoutT.toFixed(1),merchant:merchantState(),upgOpen:upgradeOpen,boat:seaBoat.built?boatTier():0,seaOpen:seaOpen?1:0,whaleData,whaleIndex,hull:Math.round(seaBoat.hull||0),il:islandLootState()};
 }
 function buildState(){
- const tr=treeList(),sig=tr.length+':'+tr.map(a=>a.join('.')).join(','),st={t:'state',w:world,players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),grid:gridPairs(),wood,food,bandages,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,cap:dynCap,paused,upgOpen:upgradeOpen,candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,hph:hordePhase,hpl:hordeLeft,fx:net.fx.splice(0,net.fx.length),house:houseState(),hu:houseUsed?1:0,dog:dogState(),pois:poiState(),inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),campfires:campfireState(),lights:lightState(),bo:+blackoutT.toFixed(1),merchant:merchantState(),boat:seaBoat.built?boatTier():0,whaleData,whaleIndex,hull:Math.round(seaBoat.hull||0),il:islandLootState()};
+ const tr=treeList(),sig=tr.length+':'+tr.map(a=>a.join('.')).join(','),st={t:'state',w:world,players:boys.map(p=>p.active?survivorState(p):null),names:net.names.slice(),z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),grid:gridPairs(),wood,food,bandages,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,cap:dynCap,paused,upgOpen:upgradeOpen,candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,hph:hordePhase,hpl:hordeLeft,fx:net.fx.splice(0,net.fx.length),house:houseState(),hu:houseUsed?1:0,dog:dogState(),pois:poiState(),inf:infinite,dmg:+dmgMul.toFixed(2),traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),campfires:campfireState(),lights:lightState(),bo:+blackoutT.toFixed(1),merchant:merchantState(),boat:seaBoat.built?boatTier():0,seaOpen:seaOpen?1:0,whaleData,whaleIndex,hull:Math.round(seaBoat.hull||0),il:islandLootState()};
  if(sig!==net.treeSig){st.tr=tr;net.treeSig=sig}
  if(net.holeFx.length)st.holes=net.holeFx.splice(0,net.holeFx.length);
  return st;
@@ -13475,6 +13542,7 @@ function applyState(d){
  if(d.hpl!=null)hordeLeft=Math.max(0,+d.hpl||0);
  if('house' in d)applyHouse(d.house);
  if(d.boat!=null)applyBoatState(+d.boat||0);
+ if(d.seaOpen!=null)seaOpen=+d.seaOpen?1:0;
  if(d.whaleData!=null)whaleData=Math.max(0,+d.whaleData||0);
  if(d.whaleIndex!=null)whaleIndex=Math.max(0,Math.min(100,+d.whaleIndex||0));
  if(d.hull!=null)applyBoatHull(+d.hull||0);
@@ -14263,11 +14331,13 @@ function applyInit(d,local){
  computeElev();
  ensureChunks(true);
  layoutSea();resetBoat();markSeaCells();
+ if(d.boat!=null)applyBoatState(+d.boat||0);
+ if(d.hull!=null)applyBoatHull(+d.hull||0);
  g=gridFromB64(d.grid);whp=new Float32Array(N*N);
  clearCampfires();
  clearPlacedLights();cancelLightPlace();closeLightMenu();
  wood=+d.wood||0;food=+d.food||0;bandages=d.bandages==null?1:+d.bandages||0;sticks=+d.sticks||0;ammo=+d.ammo||0;shells=+d.shells||0;nades=+d.nades||0;rifleAmmo=d.rifle==null?8:+d.rifle||0;molos=d.molos==null?1:+d.molos||0;kills=+d.kills||0;
- T=+d.time||0;over=false;paused=!!d.paused;uid=+d.uid||100000;cdT=0;weapon=0;nt=0;hT=0;ft=0;fl=1;infinite=+d.inf?1:0;dmgMul=Math.max(.5,+d.dmg||1);
+ T=+d.time||0;over=false;paused=!!d.paused;uid=+d.uid||100000;cdT=0;weapon=0;nt=0;hT=0;ft=0;fl=1;infinite=+d.inf?1:0;seaOpen=+d.seaOpen?1:0;dmgMul=Math.max(.5,+d.dmg||1);
  flow=new Float32Array(N*N).fill(1e9);flow2=new Float32Array(N*N).fill(1e9);flow3=new Float32Array(N*N).fill(1e9);flow4=new Float32Array(N*N).fill(1e9);
  if(local){
   net.names=['','','',''];net.names[0]=net.name||STORE.prefs.name||'Jugador';
@@ -14656,7 +14726,6 @@ cv.addEventListener('wheel',e=>{
 },{passive:false});
 $('feed').onclick=feed;
 $('bandageBtn').onclick=()=>useBandage(localBoy());
-$('boatBtn').onclick=tryBoat;
 $('campfireBtn').onclick=buildCampfire;
 $('wallMat').onclick=cycleWallMat;
 $('dogFeed').onclick=feedDog;
@@ -14763,7 +14832,7 @@ $('phHomeBtn').onclick=()=>showPhoneView('home');
 $('phCopySeed').onclick=()=>{copySeed();sfx('click')};
 $('phInboxClear').onclick=()=>{clearInbox();sfx('click')};
 $('phScanBtn').onclick=()=>{scanWhale();sfx('click')};
-$('boatTopBtn').onclick=()=>{boatMenuOpen?closeBoatMenu():openBoatMenu()};
+$('boatBtn').onclick=()=>{boatMenuOpen?closeBoatMenu():openBoatMenu()};
 $('bmClose').onclick=closeBoatMenu;
 $('boatMenu').onclick=e=>{if(e.target===$('boatMenu'))closeBoatMenu()};
 $('bmSail').onclick=()=>{
@@ -15391,7 +15460,7 @@ function buildCloudSnapshot(name){
   meta:{
    world,worldName:(WORLDS[world]||WORLDS[0]).name,lv,map:mapSize,time:+T.toFixed(1),
    candles:runCandles,kills,wood,food,
-   house:house?1:0,dog:(dog&&!dog.dead)?1:0,boat:seaBoat.built?1:0,
+   house:house?1:0,dog:(dog&&!dog.dead)?1:0,boat:seaBoat.built?1:0,sea:seaOpen?1:0,
    inf:infinite?1:0,won:runWon?1:0,boss:bossSpawned?1:0,horde:hordePhase||0,
    campfires:campfires.length,
    defenses:traps.length+barricades.length+turrets.length,
@@ -15417,7 +15486,7 @@ function buildCloudSnapshot(name){
    tr:treeList(),pois:poiState(),wood,food,bandages,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,cap:dynCap,
    house:houseState(),hu:houseUsed?1:0,dog:dogState(),candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,
    traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),bo:+blackoutT.toFixed(1),hn:+hordeNightT.toFixed(1),
-   merchant:merchantState(),boat:seaBoat.built?boatTier():0,whaleData,whaleIndex,hull:Math.round(seaBoat.hull||0),il:islandLootState(),paused:0,upgOpen:0
+   merchant:merchantState(),boat:seaBoat.built?boatTier():0,seaOpen:seaOpen?1:0,whaleData,whaleIndex,hull:Math.round(seaBoat.hull||0),il:islandLootState(),paused:0,upgOpen:0
   }
  };
 }
