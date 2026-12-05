@@ -281,11 +281,12 @@ sequenceDiagram
 | Caminante | Verde claro | Equilibrado; presión base y 9 de daño por segundo a muros. | Marea y cacería |
 | Corredor | Verde lima | Rápido y frágil; alcanza al jugador y castiga muros a 7/s. | Cacería |
 | Bruto | Verde oscuro | Lento, mucha vida y daño; castiga muros a 16/s. | Asedio |
-| Soldado | Verde oliva | Casco, chaleco y pistola; detecta a 22 m, dispara entre 3,2 y 11 m y prioriza torretas cercanas. | Patrulla armada pasados ~100 s |
+| Soldado | Verde oliva | Casco, chaleco y pistola; detecta a 22 m, dispara entre 3,2 y 11 m y prioriza torretas cercanas. Sus disparos contra ti abren un minijuego de reflejos. | Patrulla armada pasados ~100 s |
 
 **IA y oleadas**
 
 - La vista usa línea de visión por rejilla: muros y árboles bloquean la detección.
+- **Disparo en cámara lenta**: cuando un soldado te dispara en solitario, el mundo baja al 16 % de velocidad y la cámara tiembla mientras una bala luminosa recorre la línea de tiro en 3 s. El HUD muestra «¡ESQUIVA!», una barra de tiempo y los botones A/D: pulsa una de las dos teclas o toca un lado para hacer una esquiva lateral; si no reaccionas, la bala impacta con daño alto y herida. Mientras dura el minijuego el resto de disparos pasa de largo, y el movimiento normal queda bloqueado.
 - El ruido atrae: disparos (18 m), palos (10 m), tala (8 m), construcción (7 m) y ladridos (9 m). El zombi investiga el último punto y recuerda al objetivo 2,6 s. El grito del chillón alerta a todos los infectados en 18 m.
 - Sin objetivo deambulan por el mapa; los corredores animan con `Run` y el resto con `Walk`.
 - Las oleadas se anuncian en pantalla y alternan **Marea**, **Cacería**, **Asedio**, **Patrulla armada** y **La Horda** cada cinco oleadas, cada una con su composición. La Horda es un evento de tres fases: **avanzadilla** de caminantes y corredores, **asedio** con brutos, blindados y escupidores, y **estampida final** con soldados, chillones y el resto de la horda.
@@ -437,6 +438,8 @@ stateDiagram-v2
 | --- | --- | --- |
 | Mover al chico | <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> | Clic derecho en el mapa |
 | Atacar / interactuar | Clic izquierdo | Clic izquierdo |
+| Esquivar una bala | <kbd>A</kbd> o <kbd>D</kbd> durante el disparo en cámara lenta, o toca un lado | Igual |
+| Recoger objetos del suelo | Clic izquierdo sobre el objeto: el chico corre hasta él y solo lo recoge al tocarlo | Igual |
 | Mover cámara | Clic derecho y arrastrar | Clic derecho |
 | Zoom del mapa | Ctrl + rueda, <kbd>+</kbd>/<kbd>−</kbd>, botones +/− o pellizco táctil | Igual |
 | Colocar muros | Clic central o rueda | Clic izquierdo sobre el terreno |
