@@ -698,13 +698,14 @@ body.menu-open #portalFx{display:none!important}
 body.cinematic #console,body.cinematic #hotbar,body.cinematic #hud,body.cinematic #clock,body.cinematic #phoneBtn,body.cinematic #eraWrap,body.cinematic #pause,body.cinematic #view,body.cinematic #help,body.cinematic #helpBtn,body.cinematic #toast{opacity:0!important;pointer-events:none!important;transition:opacity .35s ease}
 body.menu-open #cine{display:none!important}
 html[data-motion="reduced"] #cine{display:none!important}
-#topActions #lightBtn,#topActions #boatTopBtn{width:40px;height:40px;padding:0;border-radius:999px;background:var(--card);color:var(--ink);border:0;backdrop-filter:blur(6px);display:grid;place-items:center;font-size:17px;cursor:pointer;transition:transform .12s,background .15s}
-#topActions #lightBtn:hover,#topActions #boatTopBtn:hover{transform:translateY(-1px)}
-#topActions #lightBtn.on{background:#5eead4;color:#08201d}
-#topActions #boatTopBtn.on{background:#5fc8ff;color:#08201d}
-body.menu-open #lightBtn,body.paused #lightBtn,body.cinematic #lightBtn,body.phone-open #lightBtn,body.escaping #lightBtn,body.menu-open #boatTopBtn,body.paused #boatTopBtn,body.cinematic #boatTopBtn,body.phone-open #boatTopBtn,body.escaping #boatTopBtn{display:none}
+#worldActions{position:fixed;right:100px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:6;display:flex;flex-direction:column;gap:8px;align-items:center;transform:scale(var(--ui-scale,1));transform-origin:bottom right}
+#worldActions button{width:44px;height:44px;padding:0;border-radius:999px;background:var(--card);color:var(--ink);border:0;backdrop-filter:blur(6px);display:grid;place-items:center;font-size:19px;cursor:pointer;transition:transform .12s,background .15s}
+#worldActions button:hover{transform:translateY(-1px)}
+#worldActions #lightBtn.on{background:#5eead4;color:#08201d}
+#worldActions #boatTopBtn.on{background:#5fc8ff;color:#08201d}
+body.menu-open #worldActions,body.paused #worldActions,body.cinematic #worldActions,body.phone-open #worldActions,body.escaping #worldActions{display:none}
 body.menu-open #lightMenu,body.paused #lightMenu,body.cinematic #lightMenu,body.escaping #lightMenu,body.menu-open #boatMenu,body.paused #boatMenu,body.cinematic #boatMenu,body.escaping #boatMenu{display:none!important}
-@media(max-width:520px){#topActions #lightBtn,#topActions #boatTopBtn{width:36px;height:36px;font-size:15px;padding:0}}
+@media(max-width:600px){#worldActions{right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);flex-direction:row;gap:6px}#worldActions button{width:40px;height:40px;font-size:17px}}
 #lightMenu{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:16px;background:rgba(8,11,15,.55);backdrop-filter:blur(5px)}
 #lightMenu.on{display:grid}
 .lm-card{width:min(430px,100%);max-height:min(80vh,660px);overflow:auto;border-radius:20px;background:var(--card);color:var(--ink);border:1px solid rgba(128,128,128,.24);box-shadow:0 30px 80px rgba(0,0,0,.5);backdrop-filter:blur(16px)}
@@ -807,7 +808,7 @@ body.menu-open #weaponPick,body.cinematic #weaponPick,body.escaping #weaponPick,
 @media (max-width:700px){#weaponPick{bottom:calc(env(safe-area-inset-bottom,0px) + 170px);max-height:min(48vh,300px)}}
 @media (max-width:760px){#weaponPick .wp-row{padding:8px 9px;gap:8px}#weaponPick .wp-txt b{font-size:12.5px}#weaponPick .wp-txt small{font-size:10px}}
 /* --- Legibilidad de la interfaz en juego: sistema en vez de tipografía condensada --- */
-#hud,#console,#hotbar,#help,#weaponPick,#eraTip,#topActions,#zoomCtl,#toast,#netbar,#chat,#pz,#clock{--font-game:var(--font-ui)}
+#hud,#console,#hotbar,#help,#weaponPick,#eraTip,#topActions,#worldActions,#zoomCtl,#toast,#netbar,#chat,#pz,#clock{--font-game:var(--font-ui)}
 #hud,#hud *{font-weight:600!important}
 #clock,#clock *{font-weight:700!important}
 #hotbar,#hotbar *{font-weight:700!important}
@@ -828,7 +829,7 @@ body.menu-open #weaponPick,body.cinematic #weaponPick,body.escaping #weaponPick,
 #help .help-card p{font-size:12.5px;font-weight:500!important;line-height:1.5;opacity:.82}
 #help .help-controls{font-size:12.5px;font-weight:500!important;line-height:1.55}
 #help .help-foot{font-size:11px;font-weight:500!important;line-height:1.5;opacity:.65}
-#topActions,#topActions *,#netbar,#netbar *,#chat,#chat *{font-weight:600!important}
+#topActions,#topActions *,#worldActions,#worldActions *,#netbar,#netbar *,#chat,#chat *{font-weight:600!important}
 #zoomCtl,#zoomCtl *{font-weight:700!important}
 #zoomPct{font-size:10px}
 #toast{font-weight:600!important;letter-spacing:.01em}
@@ -877,7 +878,7 @@ body.horde-night #nightFx{opacity:1}
 #deathFx .df-rail{display:block;width:min(320px,70vw);height:4px;margin-top:10px;border-radius:4px;background:rgba(247,243,233,.14);overflow:hidden}
 #deathFx .df-rail b{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#ff8f8f,#ffd166)}
 #deathFx .df-count{font-size:12px!important;font-weight:700!important;letter-spacing:.2em;color:rgba(247,243,233,.5);margin-top:1px}
-body.dying #hud,body.dying #console,body.dying #hotbar,body.dying #clock,body.dying #phoneBtn,body.dying #eraWrap,body.dying #pause,body.dying #view,body.dying #help,body.dying #helpBtn,body.dying #topActions,body.dying #zoomCtl,body.dying #chat,body.dying #netbar,body.dying #toast{opacity:0!important;pointer-events:none!important;transition:opacity .4s ease}
+body.dying #hud,body.dying #console,body.dying #hotbar,body.dying #clock,body.dying #phoneBtn,body.dying #eraWrap,body.dying #pause,body.dying #view,body.dying #help,body.dying #helpBtn,body.dying #topActions,body.dying #worldActions,body.dying #zoomCtl,body.dying #chat,body.dying #netbar,body.dying #toast{opacity:0!important;pointer-events:none!important;transition:opacity .4s ease}
 body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
 @media (max-width:760px){#phaseBanner{padding:11px 14px 12px}#phaseBanner .pb-title{font-size:18px!important}#phaseBanner .pb-sub{font-size:10.5px!important}#deathFx .df-title{font-size:clamp(26px,8vw,40px)!important}}
 @media (max-height:520px){#deathFx.on .df-bar{height:5vh}#phaseBanner{padding:9px 14px 10px}}
@@ -1095,6 +1096,10 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
    <div class="et-legend"><span id="etPhase">Etapa 1 · Mundo 1/5</span><span class="et-boat">⛵ 🐋 <em id="etBoatLabel">Etapa 2 · Mar</em></span></div>
   </div>
  </div>
+</div>
+<div id="worldActions" role="group" aria-label="Luces y barco">
+ <button id="lightBtn" type="button" aria-label="Menú de luces" aria-haspopup="dialog" title="Luces del mapa · U">💡</button>
+ <button id="boatTopBtn" type="button" aria-label="Menú del barco" aria-haspopup="dialog" title="Barco y mar · O">⛵</button>
 </div>
 <div id="zoomCtl" role="group" aria-label="Zoom del mapa">
  <button id="zoomIn" type="button" aria-label="Acercar" title="Acercar · Ctrl + rueda · tecla +">+</button>
