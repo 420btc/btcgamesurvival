@@ -857,6 +857,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #phaseBanner.danger{border-color:rgba(255,143,143,.38)}
 body.menu-open #phaseBanner,body.cinematic #phaseBanner,body.escaping #phaseBanner,body.sailing #phaseBanner,body.dying #phaseBanner,body.phone-open #phaseBanner,body.paused #phaseBanner{display:none!important}
 body.phase-on #toast{display:none!important}
+#nightFx{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:0;transition:opacity 1.4s ease;background:radial-gradient(ellipse at 50% 42%,rgba(10,18,38,0) 36%,rgba(4,9,22,.58) 100%)}
+body.horde-night #nightFx{opacity:1}
 #breathFx{position:fixed;inset:0;z-index:10;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(255,209,102,.04) 24%,rgba(229,72,77,.5) 100%)}
 #breathFx.on{animation:breathPulse 1.6s ease-out}
 @keyframes breathPulse{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
@@ -891,6 +893,7 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
  <span class="pb-sub" id="pbSub"></span>
  <i class="pb-rail"><b id="pbFill"></b></i>
 </div>
+<div id="nightFx" aria-hidden="true"></div>
 <div id="breathFx" aria-hidden="true"></div>
 <div id="deathFx" aria-hidden="true">
  <i class="df-bar top"></i><i class="df-bar bot"></i>
@@ -932,11 +935,11 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
   <div class="help-grid">
    <section class="help-card"><span class="hc-ico" aria-hidden="true">🎯</span><div><h4>Objetivo</h4><p>Sobrevive en los 5 mundos y llega al mar de las ballenas. Cada vela de 5 min cambia el mercado y te da una ventaja.</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">🧱</span><div><h4>Muros</h4><p>Botón de muros o rueda. M cambia material: 🪵 madera 1/40 · 🪨 piedra 2/110 · ⚙️ metal 4/240. Mismo material repara; uno mejor mejora; 🧹 borra y devuelve el coste.</p></div></section>
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">⚔️</span><div><h4>Armas y objetos</h4><p>Palo, pistola, escopeta y rifle con 1–4 y recarga. Toca el arma de la barra para abrir el selector. Q granada · T trampa 6🪵 · Y molotov · B barricada 8🪵 · L torreta 10🪵. N sigilo · Espacio esquiva (8🍖) · K venda.</p></div></section>
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">🏠</span><div><h4>Refugio y hoguera</h4><p>A los 10 min desbloqueas la casa (500🪵): arrástrala a suelo llano y libre. Dentro no te atacan y aguanta ~600 golpes; repara con 🔨 (5🪵 = +60). Hoguera: 15🪵, máximo 3.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">⚔️</span><div><h4>Armas y objetos</h4><p>Palo, pistola, escopeta y rifle con 1–4 y recarga. Toca el arma de la barra para abrir el selector. Q granada · T trampa 6🪵 · Y molotov · B barricada 8🪵 · L torreta 14🪵. N sigilo · Espacio esquiva (8🍖) · K venda.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">🏠</span><div><h4>Refugio y hoguera</h4><p>A los 10 min desbloqueas la casa (500🪵): arrástrala a suelo llano y libre. Dentro no te atacan y aguanta ~600 golpes; repara con 🔨 (5🪵 = +60). Hoguera: 15🪵, máximo 3. Cerca de una torreta o barricada dañada, 🔨 la repara (4🪵 = +35).</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">🐕</span><div><h4>Perro</h4><p>Te sigue y muerde a los zombis. Pulsa 🐾 para seguir, quedarse, atacar o buscar suministros. Aliméntalo con 🦴 (1🍎); si recibe demasiados golpes, cae.</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">📈</span><div><h4>Mercado y niveles</h4><p>Cada 5 min cierra la vela: verde +20🪵 +1🍎 +8❤️; rojo +1💣 +1🔥. Abre el móvil con J. A los 5, 10 y 15 min subes de nivel: +25 de vida máxima y curación completa.</p></div></section>
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">💀</span><div><h4>Enemigos</h4><p>Caminantes, corredores, brutos, soldados y variantes ácidas o blindadas. Cada 5 oleadas llega La Horda en 3 fases; en la última vela, El Muro o La Ballena. Si caes, el último aliento te da 1 oportunidad entre 10 de seguir con 15 ❤️; si no llega, empieza la fase final.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">💀</span><div><h4>Enemigos</h4><p>Caminantes, corredores, brutos, soldados y variantes ácidas o blindadas. Cada 5 oleadas llega la Noche de horda: cae la oscuridad y La Horda ataca en 3 fases; los soldados disparan a tus torretas. En la última vela, El Muro o La Ballena. Si caes, el último aliento te da 1 oportunidad entre 10 de seguir con 15 ❤️; si no llega, empieza la fase final.</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">🗺️</span><div><h4>Mundo y eventos</h4><p>Tala árboles y recoge ramas. Cada partida reparte 2–3 puestos para saquear más el esqueleto de ballena. Eventos: suministros, manada, apagón y mercader. Las mordeduras abren heridas que sangran hasta vendar (K). La infección sube si las descuidas: fiebre y más hambre. El clima noche activa tu linterna.</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">⛵</span><div><h4>Etapa 2 · Mar</h4><p>El este es la costa. Pulsa <b>O</b> para el menú del barco: bote, velero y goleta. En solitario, <b>V</b> cerca del muelle sube al barco y <b>WASD</b> navega; «Zarpar al horizonte» cierra la run. La app 🐋 Ballena del móvil escanea manadas (2 por vela) y da datos para la goleta.</p></div></section>
   </div>
@@ -964,7 +967,7 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
  <button id="trapBtn" class="hb-slot" type="button" title="Trampa de pinchos (T) · 6 🪵"><i class="key">6</i><span class="ico">🪤</span><small id="trapName">Trampa</small><em id="trapCost">6🪵</em></button>
  <button id="moloBtn" class="hb-slot" type="button" title="Cóctel molotov (Y) · fuego persistente"><i class="key">7</i><span class="ico">🔥</span><small id="moloName">Molotov</small><em id="moloN">1</em></button>
  <button id="barrBtn" class="hb-slot" type="button" title="Barricada (B) · 8 🪵 · frena a los infectados"><i class="key">8</i><span class="ico">🛡️</span><small id="barrName">Barrera</small><em id="barrCost">8🪵</em></button>
- <button id="turretBtn" class="hb-slot" type="button" title="Torreta (L) · 10 🪵 · dispara sola y gasta munición"><i class="key">9</i><span class="ico">🔫</span><small id="turretName">Torreta</small><em id="turretCost">10🪵</em></button>
+ <button id="turretBtn" class="hb-slot" type="button" title="Torreta (L) · 14 🪵 · dispara sola, cargador de 12 y se calienta"><i class="key">9</i><span class="ico">🔫</span><small id="turretName">Torreta</small><em id="turretCost">14🪵</em></button>
 </div>
 <div id="weaponPick" role="dialog" aria-label="Selector de armas" aria-hidden="true">
  <div class="wp-head"><b id="wpTitle">Armas</b><span id="wpHint">Teclas 1–4 · clic o toca</span></div>
@@ -1081,8 +1084,6 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
 <div id="topActions" role="group" aria-label="Vista y pausa">
  <button id="pause" type="button">⏸ Pausa</button>
  <button id="view" type="button">🎥 Vista</button>
- <button id="lightBtn" type="button" aria-label="Menú de luces" aria-haspopup="dialog" title="Luces del mapa · U">💡</button>
- <button id="boatTopBtn" type="button" aria-label="Menú del barco" aria-haspopup="dialog" title="Barco y mar · O">⛵</button>
  <div id="eraWrap">
   <button id="eraChip" type="button" aria-label="Hora, época y fases de la partida" aria-expanded="false" aria-controls="eraTip" title="Hora, época y fases">
    <span id="eraSun" aria-hidden="true">☀️</span>
@@ -9005,7 +9006,7 @@ const DEATH_SEQ=3.6,LAST_BREATH_CHANCE=.1,LAST_BREATH_INV=3.2;
 let shells=6,nades=2,traps=[],nadesFlying=[],trapMode=false,upgradeOpen=false,upgPending=0,infinite=0,dmgMul=1;
 let rifleAmmo=8,molos=1,molosFlying=[],fires=[],barricades=[],turrets=[],barMode=false,turretMode=false,sneak=false;
 const SHOT_RANGE=9.5,SHOT_CONE=Math.PI/7,SHOT_PELLETS=7,NADE_MAX=20,TRAP_COST=6,TRAP_MAX=12,TRAP_CAP=6,TRAP_CD=7;
-const RIFLE_MAG=8,RIFLE_RANGE=24,RIFLE_PIERCE=3,MOLO_FIRE_R=2.4,MOLO_FIRE_T=9,BARR_COST=8,BARR_HP=90,BARR_CAP=4,BARR_CD=12,TURRET_COST=10,TURRET_HP=60,TURRET_RANGE=9.5,TURRET_CAP=2,TURRET_CD=20;
+const RIFLE_MAG=8,RIFLE_RANGE=24,RIFLE_PIERCE=3,MOLO_FIRE_R=2.4,MOLO_FIRE_T=9,BARR_COST=8,BARR_HP=90,BARR_CAP=4,BARR_CD=12,TURRET_COST=14,TURRET_HP=60,TURRET_RANGE=9.5,TURRET_CAP=2,TURRET_CD=22,TURRET_MAG=12,TURRET_RELOAD=2.8,TURRET_HEAT=.075,TURRET_VENT=2.2;
 const DEF_CD={trap:TRAP_CD,barricade:BARR_CD,turret:TURRET_CD};
 let defReady={trap:0,barricade:0,turret:0};
 function defenseCdLeft(kind){return Math.max(0,Math.ceil((defReady[kind]||0)-T))}
@@ -9028,7 +9029,7 @@ function defenseSlotUI(id,kind,icon,name,cost){
  const en=lang==='en';
  el.title=icon+' '+name+' · '+cost+' 🪵 · '+n+'/'+cap+(left>0?(en?' · recharging '+left+' s':' · recarga '+left+' s'):(wood<cost?(en?' · need '+(cost-wood)+' 🪵':' · faltan '+(cost-wood)+' 🪵'):''));
 }
-let waveN=0,waveT=8,waveLabel='Marea';
+let waveN=0,waveT=8,waveLabel='Marea',hordeNightT=0;
 let runMods={},evtT=55,blackoutT=0,merchant=null,evtLast='';
 let world=0,forceWorld=-1,traveling=0,portal=null;
 let viewMode=false,viewDrag=null;
@@ -9712,6 +9713,26 @@ function zFire(z,tb){
  sfx('zshot');
  if(online()&&net.isHost&&net.joined)net.fx.push({k:'zshot',sx:+z.x.toFixed(2),sz:+z.z.toFixed(2),zx:+tb.x.toFixed(2),zz:+tb.z.toFixed(2)});
 }
+function zFireTurret(z,t){
+ const fy=hAt(z.x,z.z)+.95,gy=hAt(t.x,t.z)+.9;
+ tracer(z.x,fy,z.z,t.x,gy,t.z);
+ burst(z.x,fy,z.z,P.flash,5,2.4,.16,.055,4);
+ if(zLOS(z.x,z.z,t.x,t.z)&&Math.random()<.72){
+  t.hp-=7;
+  burst(t.x,gy,t.z,0xffc46b,10,2.1,.45,.08,8);
+ }
+ sfx('zshot');
+ if(online()&&net.isHost&&net.joined)net.fx.push({k:'zshot',sx:+z.x.toFixed(2),sz:+z.z.toFixed(2),zx:+t.x.toFixed(2),zz:+t.z.toFixed(2)});
+}
+function nearestTurretTo(z,r){
+ let best=null,bd=r;
+ for(const t of turrets){
+  if(t.hp<=0)continue;
+  const d=Math.hypot(t.x-z.x,t.z-z.z);
+  if(d<bd&&zLOS(z.x,z.z,t.x,t.z)){bd=d;best=t}
+ }
+ return best;
+}
 function zWander(z){
  const a=Math.random()*6.2832,r=2+Math.random()*4;
  z.wx=z.x+Math.cos(a)*r;z.wz=z.z+Math.sin(a)*r;z.wanderT=2+Math.random()*3;
@@ -9906,16 +9927,24 @@ function zUp(z,dt){
  }
  if(tb&&z.gun){
   const dist=Math.hypot(tb.x-z.x,tb.z-z.z);
+  const ft=z.kind===3?nearestTurretTo(z,10.5):null;
   if(z.aiming){
-   zTurn(z,tb.x,tb.z,dt);zLoco(z,'attack');
-   if(dist>13){z.aiming=0;z.aimT=0}
-   else if(z.aimT>0){z.aimT-=dt;if(z.aimT<=0){z.aiming=0;zFire(z,tb)}}
+   const ftt=z.fireTurret&&z.fireTurret.hp>0?z.fireTurret:null;
+   zTurn(z,ftt?ftt.x:tb.x,ftt?ftt.z:tb.z,dt);zLoco(z,'attack');
+   if(dist>13&&!ftt){z.aiming=0;z.aimT=0}
+   else if(z.aimT>0){z.aimT-=dt;if(z.aimT<=0){z.aiming=0;if(ftt)zFireTurret(z,ftt);else zFire(z,tb);z.fireTurret=null}}
    z.m.position.set(z.x,hAt(z.x,z.z)+Math.abs(Math.sin(T*8+z.ph))*.06,z.z);
    return;
   }
   if(dist>=3.2&&dist<=11&&z.gunCd<=0&&!insideHouse(tb.x,tb.z)&&zLOS(z.x,z.z,tb.x,tb.z)){
    z.aiming=1;z.aimT=.45;z.gunCd=3.2+Math.random()*2;zPlay(z,'attack',true);z.animLock=.5;
-   zTurn(z,tb.x,tb.z,dt);
+   z.fireTurret=(ft&&Math.random()<.6)?ft:null;
+   zTurn(z,z.fireTurret?z.fireTurret.x:tb.x,z.fireTurret?z.fireTurret.z:tb.z,dt);
+   return;
+  }
+  if(ft&&z.gunCd<=0&&!insideHouse(tb.x,tb.z)){
+   z.aiming=1;z.aimT=.45;z.gunCd=3.2+Math.random()*2;zPlay(z,'attack',true);z.animLock=.5;
+   z.fireTurret=ft;zTurn(z,ft.x,ft.z,dt);
    return;
   }
  }
@@ -10034,6 +10063,7 @@ function waveGap(){return Math.max(infinite?9:16,(infinite?22:28)-waveN*.6)}
 function waveTick(dt){
  if(over||paused)return;
  if(hordePhase>0){
+  hordeNightT=Math.max(hordeNightT,10);
   hordeT-=dt;
   if(hordeT<=0){
    if(hordePhase<3){
@@ -10042,7 +10072,15 @@ function waveTick(dt){
     waveLabel='La Horda';netToast('🔥 '+msg,4200);sfx('wave');
     hordePhaseBanner(hordePhase);
     if(online()&&net.isHost)netSend({t:'wave',n:waveN,label:msg,ph:hordePhase});
-   }else{hordePhase=0;waveT=waveGap()}
+   }else{
+    hordePhase=0;waveT=waveGap();
+    if(!isGuest()){
+     wood+=12;ammo+=6;bandages=Math.min(9,bandages+1);hud();
+     const rw=lang==='en'?'🌅 Dawn breaks · the horde retreats · +12 🪵 +6 🔫 +1 🩹':'🌅 Amanece · la horda se retira · +12 🪵 +6 🔫 +1 🩹';
+     netToast(rw,4600);sfx('supply');
+     if(online()&&net.isHost&&net.joined)net.fx.push({k:'evt',s:rw});
+    }
+   }
   }
   return;
  }
@@ -10070,7 +10108,7 @@ function waveTick(dt){
   }
  }
  if(plan.key==='horda'){
-  hordePhase=1;hordeT=7.5;hordeLeft=count;hordeAnchors=anchors;
+  hordePhase=1;hordeT=7.5;hordeLeft=count;hordeAnchors=anchors;hordeNightT=34;
   spawnHordePhase(1);
   waveLabel=plan.label;
   const msg=hordeMsg(1);
@@ -10583,10 +10621,37 @@ function tryRepairHouse(p){
  netToast('🔨 Reparación +'+REPAIR_HP+' ❤️ · '+Math.ceil(house.hp)+'/'+house.maxhp,2600);
  hud();return true;
 }
+const DEF_REPAIR_WOOD=4,DEF_REPAIR_HP=35;
+function nearestDamagedDefense(p){
+ if(!p||p.dead)return null;
+ let best=null,bd=3.8;
+ for(const t of turrets){
+  if(t.hp>=TURRET_HP-.5)continue;
+  const d=Math.hypot(t.x-p.x,t.z-p.z);
+  if(d<bd){bd=d;best={kind:'turret',o:t}}
+ }
+ for(const b of barricades){
+  if(b.hp>=BARR_HP-.5)continue;
+  const d=Math.hypot(b.x-p.x,b.z-p.z);
+  if(d<bd){bd=d;best={kind:'barricade',o:b}}
+ }
+ return best;
+}
+function tryRepairDefense(p){
+ const hit=nearestDamagedDefense(p);if(!hit)return false;
+ if(wood<DEF_REPAIR_WOOD){netToast('🔨 Necesitas '+DEF_REPAIR_WOOD+' 🪵 para reparar la defensa',2500);return false}
+ wood-=DEF_REPAIR_WOOD;p.hu=Math.max(0,p.hu-.2);
+ const max=hit.kind==='turret'?TURRET_HP:BARR_HP,name=hit.kind==='turret'?'torreta':'barricada';
+ hit.o.hp=Math.min(max,hit.o.hp+DEF_REPAIR_HP);
+ burst(hit.o.x,hAt(hit.o.x,hit.o.z)+.7,hit.o.z,0x6ee7a8,8,1.8,.45,.06,4);
+ netToast('🔨 Reparación de '+name+' +'+DEF_REPAIR_HP+' ❤️ · '+Math.ceil(hit.o.hp)+'/'+max,2500);
+ hud();return true;
+}
+function tryRepair(p){return tryRepairHouse(p)||tryRepairDefense(p)}
 function repairHouse(){
- if(over||paused||!house||!house.built||house.dead)return;
+ if(over||paused)return;
  if(isGuest()){netSend({t:'repair'});return}
- tryRepairHouse(localBoy());
+ tryRepair(localBoy());
 }
 function damageHouse(d){
  if(!house||!house.built||house.dead)return;
@@ -10660,14 +10725,21 @@ function updateHouseHud(){
  }
  const rb=$('repairBtn');
  if(rb){
-  const lb=localBoy();
-  const show=!!(house&&house.built&&!house.dead&&house.hp<house.maxhp-.5&&!over&&!paused&&lb&&!lb.dead&&Math.hypot(lb.x-house.x,lb.z-house.z)<4.2);
+  const lb=localBoy(),en=lang==='en';
+  let kind='',obj=null,cost=REPAIR_WOOD,gain=REPAIR_HP;
+  if(house&&house.built&&!house.dead&&house.hp<house.maxhp-.5&&lb&&!lb.dead&&Math.hypot(lb.x-house.x,lb.z-house.z)<4.2){kind='house';obj=house}
+  else if(lb&&!lb.dead){
+   const hit=nearestDamagedDefense(lb);
+   if(hit){kind=hit.kind;obj=hit.o;cost=DEF_REPAIR_WOOD;gain=DEF_REPAIR_HP}
+  }
+  const show=!!obj&&!over&&!paused&&!!lb&&!lb.dead;
   rb.style.display=show?'block':'none';
   if(show){
-   rb.disabled=wood<REPAIR_WOOD;
+   rb.disabled=wood<cost;
    const rc=$('repairCost');
-   if(rc)rc.textContent=wood>=REPAIR_WOOD?(REPAIR_WOOD+' 🪵 = +'+REPAIR_HP):('🪵 '+wood+'/'+REPAIR_WOOD);
-   rb.title=tr('repair')+' · '+REPAIR_WOOD+' 🪵 = +'+REPAIR_HP+' ❤️';
+   if(rc)rc.textContent=wood>=cost?(cost+' 🪵 = +'+gain):('🪵 '+wood+'/'+cost);
+   const what=kind==='house'?(en?'shelter':'casa refugio'):kind==='turret'?(en?'turret':'torreta'):(en?'barrier':'barricada');
+   rb.title=(en?'Repair ':'Reparar ')+what+' · '+cost+' 🪵 = +'+gain+' ❤️';
   }
  }
  const cfb=$('campfireBtn');
@@ -10937,7 +11009,7 @@ function toggleTurretMode(){
  if(!turretMode&&defenseBlocked('turret','🔫','Torreta'))return;
  const turn=!turretMode;clearPlaceModes();turretMode=turn;
  const b=$('turretBtn');if(b)b.classList.toggle('on',turretMode);
- if(turretMode)netToast('🔫 Toca el suelo para colocar una torreta · '+TURRET_COST+' 🪵 · '+turrets.length+'/'+TURRET_CAP+' · L para salir',4200);
+ if(turretMode)netToast('🔫 Toca el suelo para colocar una torreta · '+TURRET_COST+' 🪵 · cargador '+TURRET_MAG+' · '+turrets.length+'/'+TURRET_CAP+' · L para salir',4200);
  else netToast('🔫 Modo torreta desactivado',1400);
 }
 function trapState(){return traps.map(t=>[t.id,+t.x.toFixed(2),+t.z.toFixed(2),t.hp])}
@@ -11139,7 +11211,7 @@ function applyBarricadeState(list){
  }
  for(const b of barricades.slice())if(!seen.has(b.id)){Sg.remove(b.m);barricades.splice(barricades.indexOf(b),1)}
 }
-// --- Torreta automática: gasta la munición común y los zombis pueden destruirla ---
+// --- Torreta automática: munición común, cargador, calor y soldados que la derriban ---
 const turretLegGeo=new THREE.CylinderGeometry(.045,.045,.7,6);
 const turretBodyGeo=new THREE.CylinderGeometry(.2,.24,.24,8);
 const turretHeadGeo=new THREE.BoxGeometry(.3,.22,.44);
@@ -11172,11 +11244,11 @@ function placeTurret(x,z,p=b){
  }
  wood-=TURRET_COST;defReady.turret=T+TURRET_CD;
  const m=mkTurret();m.position.set(x,hAt(x,z),z);m.scale.setScalar(.01);Sg.add(m);
- turrets.push({id:uid++,m,x,z,hp:TURRET_HP,cd:0,spawnT:0});
+ turrets.push({id:uid++,m,x,z,hp:TURRET_HP,cd:0,spawnT:0,mag:TURRET_MAG,reload:0,heat:0,vent:0});
  sfx('build');makeNoise(p.x,p.z,6);
- if(p===localBoy())netToast('🔫 Torreta colocada · '+TURRET_COST+' 🪵 · recarga '+TURRET_CD+' s',1900);
+ if(p===localBoy())netToast('🔫 Torreta colocada · '+TURRET_COST+' 🪵 · cargador '+TURRET_MAG+'',1900);
  hud();
- if(p===localBoy())firstPlaceCine('turret',x,z,'🔫 Torreta','Dispara sola usando tu munición. Recarga '+TURRET_CD+' s · máx. '+TURRET_CAP+'.',4.2);
+ if(p===localBoy())firstPlaceCine('turret',x,z,'🔫 Torreta','Dispara sola con tu munición. Cargador de '+TURRET_MAG+' · se calienta si dispara seguido · recarga '+TURRET_CD+' s.',4.2);
  return true;
 }
 function updateTurrets(dt){
@@ -11184,6 +11256,10 @@ function updateTurrets(dt){
  for(let k=turrets.length-1;k>=0;k--){
   const t=turrets[k];t.cd-=dt;
   if(t.spawnT<1){t.spawnT=Math.min(1,(t.spawnT||0)+dt*3.4);const e=1-Math.pow(1-t.spawnT,3);t.m.scale.setScalar(.01+e*.99)}
+  if(t.reload>0){t.reload-=dt;if(t.reload<=0){t.reload=0;t.mag=TURRET_MAG}}
+  if(t.vent>0){t.vent-=dt;t.heat=Math.max(0,t.heat-dt*1.1);if(t.vent<=0)t.vent=0}
+  else t.heat=Math.max(0,t.heat-dt*.06);
+  if(t.vent>0&&Math.random()<dt*7)burst(t.x,hAt(t.x,t.z)+1.05,t.z,0xd7dee2,2,1.1,.5,.05,4);
   let target=null,td=TURRET_RANGE;
   for(const z of zs){
    if(z.dead)continue;
@@ -11196,16 +11272,18 @@ function updateTurrets(dt){
    while(diff>Math.PI)diff-=Math.PI*2;
    while(diff<-Math.PI)diff+=Math.PI*2;
    t.m.rotation.y+=diff*Math.min(1,dt*7);
-   if(t.cd<=0&&ammo>0){
-    ammo--;t.cd=.55;
+   if(t.cd<=0&&t.vent<=0&&t.reload<=0&&t.mag>0&&ammo>0){
+    ammo--;t.mag--;t.cd=.7;t.heat=Math.min(1,t.heat+TURRET_HEAT);
     const fy=hAt(t.x,t.z)+.95,ty=hAt(target.x,target.z)+.75;
     tracer(t.x,fy,t.z,target.x,ty,target.z);
     burst(t.x,fy,t.z,P.flash,4,2.2,.15,.05,4);
     burst(target.x,ty,target.z,P.blood,6,1.6,.3,.06,8);
-    dmgZ(target,2.4,0,0,1);
+    dmgZ(target,2,0,0,1);
     sfx('shot');makeNoise(t.x,t.z,14);
+    if(t.heat>=1){t.vent=TURRET_VENT;burst(t.x,fy,t.z,0xe6edf0,10,1.8,.7,.07,6)}
+    else if(t.mag<=0&&ammo>0){t.reload=TURRET_RELOAD}
     if(online()&&net.isHost&&net.joined)net.fx.push({k:'turret',sx:+t.x.toFixed(2),sz:+t.z.toFixed(2),zx:+target.x.toFixed(2),zz:+target.z.toFixed(2)});
-   }
+   }else if(t.cd<=0&&t.mag<=0&&t.reload<=0&&ammo>0){t.reload=TURRET_RELOAD}
   }
   let claw=0;
   for(const z of zs)if(!z.dead&&Math.hypot(z.x-t.x,z.z-t.z)<1.3){claw=1;break}
@@ -11219,7 +11297,7 @@ function updateTurrets(dt){
   }
  }
 }
-function turretState(){return turrets.map(t=>[t.id,+t.x.toFixed(2),+t.z.toFixed(2),+Math.max(0,t.hp).toFixed(0),+t.m.rotation.y.toFixed(2)])}
+function turretState(){return turrets.map(t=>[t.id,+t.x.toFixed(2),+t.z.toFixed(2),+Math.max(0,t.hp).toFixed(0),+t.m.rotation.y.toFixed(2),t.vent>0?2:(t.reload>0?1:0)])}
 function applyTurretState(list){
  if(!Array.isArray(list))return;
  const seen=new Set();
@@ -11227,9 +11305,9 @@ function applyTurretState(list){
   const id=a[0]|0;let t=turrets.find(q=>q.id===id);
   if(!t){
    const m=mkTurret();m.position.set(+a[1],hAt(+a[1],+a[2]),+a[2]);Sg.add(m);
-   t={id,m,x:+a[1],z:+a[2],hp:+a[3]||TURRET_HP,cd:0};turrets.push(t);
+   t={id,m,x:+a[1],z:+a[2],hp:+a[3]||TURRET_HP,cd:0,spawnT:1,mag:TURRET_MAG,reload:0,heat:0,vent:0};turrets.push(t);
   }
-  if(t){t.hp=+a[3]||t.hp;t.m.rotation.y=+a[4]||0;seen.add(id)}
+  if(t){t.hp=+a[3]||t.hp;t.m.rotation.y=+a[4]||0;if(+a[5]===2&&Math.random()<.4)burst(t.x,hAt(t.x,t.z)+1.05,t.z,0xd7dee2,2,1.1,.5,.05,4);seen.add(id)}
  }
  for(const t of turrets.slice())if(!seen.has(t.id)){Sg.remove(t.m);turrets.splice(turrets.indexOf(t),1)}
 }
@@ -11344,13 +11422,16 @@ function updateEvents(dt){
   if(merchant){merchant.t-=dt;if(merchant.t<=0)removeMerchant()}
  }
  if(blackoutT>0)blackoutT=Math.max(0,blackoutT-dt);
+ if(!isGuest()&&hordeNightT>0)hordeNightT=Math.max(0,hordeNightT-dt);
+ document.body.classList.toggle('horde-night',hordeNightT>0);
+ const dark=blackoutT>0?2:(hordeNightT>0?1:0);
  const k=1-Math.exp(-3*dt);
  const w=WORLDS[world]||WORLDS[0],wx=WEATHERS[weather]||WEATHERS[0];
  const amb=(w.ambI!=null?w.ambI:AMB_DEF)*wx.amb,sun=(w.sunI!=null?w.sunI:SUN_DEF)*wx.sun;
- AL.intensity+=((blackoutT>0?.12:amb)-AL.intensity)*k;
- L.intensity+=((blackoutT>0?.16:sun)-L.intensity)*k;
- HL.intensity+=((blackoutT>0?.05:HEMI_DEF*wx.sun)-HL.intensity)*k;
- FILL.intensity+=((blackoutT>0?.04:FILL_DEF*wx.sun)-FILL.intensity)*k;
+ AL.intensity+=((dark===2?.12:dark===1?amb*.4:amb)-AL.intensity)*k;
+ L.intensity+=((dark===2?.16:dark===1?sun*.45:sun)-L.intensity)*k;
+ HL.intensity+=((dark===2?.05:dark===1?HEMI_DEF*wx.sun*.42:HEMI_DEF*wx.sun)-HL.intensity)*k;
+ FILL.intensity+=((dark===2?.04:dark===1?FILL_DEF*wx.sun*.4:FILL_DEF*wx.sun)-FILL.intensity)*k;
  if(merchant&&merchant.m&&merchant.m.userData.coin)merchant.m.userData.coin.rotation.z+=dt*2.4;
  if(portal&&portal.ring){portal.ring.rotation.z+=dt*2.2;portal.ring.scale.setScalar(1+.06*Math.sin(T*8));}
 }
@@ -11449,11 +11530,11 @@ function travelWorld(){
  bossSpawned=0;
  const needBoss=world===WORLDS.length-1||(runMods.earlyboss&&world===1);
  if(needBoss)spawnBoss(world>=3?4:(Math.random()<.45?8:4));
- waveT=12;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;
+ waveT=12;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;hordeNightT=0;
  evtT=45;blackoutT=0;evtLast='';lastDmgT=T;
  hud();
  netToast((world>=3?'⬇️ ':'🌍 Mundo '+(world+1)+' · ')+WORLDS[world].name+(needBoss?' · jefe final':''),5200);
- setTimeout(()=>{if(!over)showPhaseBanner((lang==='en'?'WORLD ':'MUNDO ')+(world+1)+'/'+WORLDS.length,(WORLDS[world]||WORLDS[0]).name,lang==='en'?'A new phase of the run':'Nueva fase de la partida',4000,'')},800);
+ if(!needBoss)setTimeout(()=>{if(!over)showPhaseBanner((lang==='en'?'WORLD ':'MUNDO ')+(world+1)+'/'+WORLDS.length,(WORLDS[world]||WORLDS[0]).name,lang==='en'?'A new phase of the run':'Nueva fase de la partida',4000,'')},800);
  if(online()&&net.isHost&&net.joined)netSend(buildInit());
  setTimeout(hidePortalOverlay,700);
  setTimeout(()=>{traveling=0},700);
@@ -12093,9 +12174,9 @@ function showPhaseBanner(tag,title,sub,dur=3200,kind=''){
 }
 function hordePhaseBanner(phase){
  const en=lang==='en';
- const titles=en?['Vanguard','Siege','Stampede']:['Avanzadilla','Asedio','Estampida'];
- const subs=en?['The first line hits the walls','Brutes and spitters join the siege','Everything charges at once']:['La primera línea golpea los muros','Brutos y escupidores se suman','Todo carga a la vez'];
- showPhaseBanner((en?'HORDE · PHASE ':'LA HORDA · FASE ')+phase+'/3',titles[phase-1]||'',(en?'Wave ':'Oleada ')+waveN+' · '+(subs[phase-1]||''),3200,'danger');
+ const titles=phase===1?(en?['Night falls','Siege','Stampede']:['Cae la noche','Asedio','Estampida']):(en?['Vanguard','Siege','Stampede']:['Avanzadilla','Asedio','Estampida']);
+ const subs=phase===1?(en?['The horde wakes in the dark','Brutes and spitters join the siege','Everything charges at once']:['La horda despierta en la oscuridad','Brutos y escupidores se suman','Todo carga a la vez']):(en?['The first line hits the walls','Brutes and spitters join the siege','Everything charges at once']:['La primera línea golpea los muros','Brutos y escupidores se suman','Todo carga a la vez']);
+ showPhaseBanner((phase===1?(en?'HORDE NIGHT':'NOCHE DE HORDA'):(en?'HORDE':'LA HORDA'))+' · '+(en?'PHASE ':'FASE ')+phase+'/3',titles[phase-1]||'',(en?'Wave ':'Oleada ')+waveN+' · '+(subs[phase-1]||''),3400,'danger');
 }
 function weaponPickOpen(){const b=$('weaponPick');return !!(b&&b.classList.contains('on'))}
 function refreshWeaponPick(){
@@ -12167,7 +12248,9 @@ function hud(){
  const bb2=$('barrBtn');
  if(bb2){bb2.disabled=!!p.dead;bb2.classList.toggle('on',barMode);bb2.classList.toggle('poor',wood<BARR_COST);defenseSlotUI('barrBtn','barricade','🛡️',wEn?'Barrier':'Barrera',BARR_COST)}
  const ub=$('turretBtn');
- if(ub){ub.disabled=!!p.dead;ub.classList.toggle('on',turretMode);ub.classList.toggle('poor',wood<TURRET_COST);defenseSlotUI('turretBtn','turret','🔫',wEn?'Turret':'Torreta',TURRET_COST)}
+ if(ub){ub.disabled=!!p.dead;ub.classList.toggle('on',turretMode);ub.classList.toggle('poor',wood<TURRET_COST);defenseSlotUI('turretBtn','turret','🔫',wEn?'Turret':'Torreta',TURRET_COST);
+  let hot=0,rel=0;for(const t of turrets){if(t.vent>0)hot++;else if(t.reload>0)rel++}
+  ub.title+=(hot||rel)?(' · '+(hot?(wEn?hot+' venting':hot+' ventilando'):'')+(hot&&rel?' · ':'')+(rel?(wEn?rel+' reloading':rel+' recargando'):'')):(' · '+(wEn?'magazine ':'cargador ')+TURRET_MAG+(wEn?' · heats up when firing':' · se calienta al disparar'))}
  const f=$('feed');f.textContent='🍎 Dar de comer ×'+food;f.disabled=food<1||p.dead;f.className=food>0&&p.hu<45&&!p.dead?'go':'';
  const bb=$('bandageBtn');if(bb){const w=p.wounds|0;bb.classList.toggle('go',w>0&&bandages>0&&!p.dead);$('bandN').textContent=bandages;bb.disabled=!!p.dead||w<1||bandages<1;bb.title=(p.dead?'Has caído':(w<1?'Sin heridas abiertas':(bandages<1?'Sin vendas · saquea la clínica o el esqueleto de ballena':'Vendar una herida (K) · quedan '+bandages)))}
  const wc2=$('woundchip');if(wc2){const w=p.wounds|0;wc2.style.display=w?'':'none';$('woundN').textContent=w}
@@ -12708,6 +12791,7 @@ function applyState(d){
  if(d.molos!=null)molos=+d.molos;
  if(d.inf!=null)infinite=+d.inf?1:0;
  if(d.bo!=null)blackoutT=Math.max(0,+d.bo||0);
+ if(d.hn!=null)hordeNightT=Math.max(0,+d.hn||0);
  if('merchant' in d)applyMerchantState(d.merchant);
  if(d.dmg!=null)dmgMul=Math.max(.5,+d.dmg||1);
  if(d.upgOpen!=null&&isGuest()){if(d.upgOpen&&!upgradeOpen)openUpgradeWait();else if(!d.upgOpen&&upgradeOpen)closeUpgrade()}
@@ -13283,7 +13367,7 @@ function onHostData(d,c){
  else if(d.t==='feed')feedBoy(p);
  else if(d.t==='feedDog')doFeedDog();
  else if(d.t==='house')tryBuildHouse(+d.x,+d.z);
- else if(d.t==='repair')tryRepairHouse(p);
+ else if(d.t==='repair')tryRepair(p);
  else if(d.t==='pick'){const f=fs.find(q=>q.id===d.id);if(f&&Math.hypot(f.x-p.x,f.z-p.z)<5)pickItemFor(f,p)}
  else if(d.t==='heal'){const h=heals.find(q=>q.id===d.id);if(h&&h.landed&&!h.holeFall&&Math.hypot(h.x-p.x,h.z-p.z)<5)pickHealFor(h,p)}
  else if(d.t==='reload')startReload(p,d.w==null?1:(+d.w|0));
@@ -13358,7 +13442,7 @@ function onGuestData(d){
  if(!d||typeof d!=='object')return;
  if(d.t==='ping'){const c=net.conn;try{if(c&&c.open)c.send({t:'pong',ts:d.ts})}catch(e){}return}
  if(d.t==='pong'){netPingPong(net.conn,d.ts);return}
- if(d.t==='wave'){waveN=+d.n||waveN;if(d.label)waveLabel=String(d.label);sfx('wave');netToast('🌊 Oleada '+(+d.n||'')+' · '+(d.label||''),4200);if(d.ph){hordePhase=+d.ph||1;hordePhaseBanner(hordePhase)}return}
+ if(d.t==='wave'){waveN=+d.n||waveN;if(d.label)waveLabel=String(d.label);sfx('wave');netToast('🌊 Oleada '+(+d.n||'')+' · '+(d.label||''),4200);if(d.ph){hordePhase=+d.ph||1;hordeNightT=Math.max(hordeNightT,34);hordePhaseBanner(hordePhase)}return}
  if(d.t==='denied'){failGuest(d.msg||'Entrada rechazada.');return}
  if(d.t==='welcome'){
   clearTimeout(joinHost.to);
@@ -13418,7 +13502,7 @@ function applyInit(d,local){
  cfg=LV[d.lv]||LV[1];lv=d.lv==null?1:d.lv;
  runMods=(d.mods&&typeof d.mods==='object')?{...d.mods}:{};
  world=Math.max(0,Math.min(WORLDS.length-1,+d.w||0));themeTerrainFill();weather=Math.max(0,Math.min(2,+d.wx||0));clearPortal();hidePortalOverlay();
- applyFog();blackoutT=0;removeMerchant();
+ applyFog();blackoutT=0;hordeNightT=0;document.body.classList.remove('horde-night');removeMerchant();
  runBest0=STORE.best(lv,mapSize);
  terrainSeed=+d.seed||1;
  generateHeightField(terrainSeed);
@@ -13459,7 +13543,7 @@ function applyInit(d,local){
  for(const h of d.craters||[])holeFx(+h[0],+h[1]);
  const clog=$('chatlog');if(clog)clog.innerHTML='';
  if(!local){net.started=true;net.joined=true;chatSet(true);chatSys('Conectado · '+(net.hostName||'sala'))}
- runWon=0;runCandles=+d.candles||0;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;
+ runWon=0;runCandles=+d.candles||0;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;hordeNightT=0;
  applyState(d);
  $('online').style.display='none';$('over').style.display='none';$('pz').style.display='none';$('lobby').style.display='none';
  document.body.classList.remove('menu-open');
@@ -14555,7 +14639,7 @@ function buildCloudSnapshot(name){
    z:zombieState(),fs:fsState(),heals:healState(),balls:ballState(),sk:skState(),rf:rfState(),
    tr:treeList(),pois:poiState(),wood,food,bandages,sticks,ammo,shells,nades,rifle:rifleAmmo,molos,kills,cap:dynCap,
    house:houseState(),hu:houseUsed?1:0,dog:dogState(),candles:runCandles,wave:waveN,waveT:+waveT.toFixed(1),waveLabel,
-   traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),bo:+blackoutT.toFixed(1),
+   traps:trapState(),fires:fireState(),barricades:barricadeState(),turrets:turretState(),bo:+blackoutT.toFixed(1),hn:+hordeNightT.toFixed(1),
    merchant:merchantState(),boat:seaBoat.built?boatTier():0,whaleData,whaleIndex,hull:Math.round(seaBoat.hull||0),il:islandLootState(),paused:0,upgOpen:0
   }
  };

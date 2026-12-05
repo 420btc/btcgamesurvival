@@ -71,7 +71,8 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Muros dibujables | Traza líneas con el ratón o coloca bloques con la rueda: madera (1 🪵 · 40 de aguante), piedra (2 🪵 · 110) o metal (4 🪵 · 240). Puedes reparar muros dañados con el mismo material (1 🪵 = +40), mejorarlos pagando la diferencia o borrarlos con 🧹 recuperando su coste. |
 | Horda adaptativa | La capacidad de zombis crece con el tiempo y se ajusta al rendimiento del jugador: presión cuando va bien, respiro cuando va justo. |
 | Zombis variados | Caminante, corredor, bruto, soldado armado, escupidor, chillón y blindado, cada uno con color, tamaño, vida, daño y equipo propios. En el último mundo aparece un jefe final: **El Muro** o **La Ballena**. |
-| Oleadas dirigidas | Marea, cacería, asedio, patrulla armada y La Horda en tres fases, con composición propia, aviso en pantalla y escala de dificultad. |
+| Oleadas dirigidas | Marea, cacería, asedio, patrulla armada y la **Noche de horda** en tres fases: la oscuridad cubre el mapa, suena el aviso y cada fase trae su composición. Al amanecer, la horda deja madera, munición y vendas. Los jefes anuncian su fase 2 al 50 % de vida. |
+| Defensas y mantenimiento | Torretas de 14 🪵 (máx. 2) con cargador de 12 balas, recarga de 2,8 s y calentamiento que obliga a ventilar; consumen tu munición común. Los soldados disparan a las torretas y los zombis golpean barricadas. Cerca de una defensa dañada, 🔨 la repara (4 🪵 = +35). |
 | Flow field | Los zombis calculan rutas hacia el superviviente más cercano evitando árboles y muros, y penalizando los desniveles. |
 | Armas | Palos balísticos, pistola, escopeta de cono y rifle de precisión, con recarga y munición propia. |
 | Terreno procedural | Cordilleras repartidas por el mapa, picos con nieve, laderas de roca y zona central despejada. |
@@ -222,6 +223,22 @@ sequenceDiagram
 - El chico puede moverse manualmente con WASD en el esquema nuevo. En el esquema clásico conserva la huida y la tala automáticas.
 - Comer restaura hambre y vida, y da velocidad extra temporal.
 
+### Muerte, último aliento y fases
+
+- **Último aliento**: cada golpe letal tiene un **10 %** de salvarte con un 15 % de vida, 3,2 s de invulnerabilidad y un banner dorado. El HUD muestra el estado 🫀 y el resumen de la partida cuenta los últimos alientos.
+- **Secuencia de muerte**: si el último aliento no llega, la partida no corta en seco. Entra una fase final de 3,6 s con barras cinematográficas, viñeta, cuenta atrás y el estado de la run antes de abrir el resumen.
+- **Fases anunciadas**: La Horda muestra un banner por cada una de sus tres fases, los jefes anuncian su aparición y su furia al 50 % de vida, y cada mundo nuevo presenta su fase con un banner tras el portal. El HUD añade un chip 🔥 con la fase de La Horda activa.
+- En cooperativo, la secuencia de muerte y los banners se replican desde el anfitrión; revivir compañeros caídos sigue pendiente en el roadmap.
+
+### Noche de horda y defensas
+
+- Cada **cinco oleadas** llega la Noche de horda: la luz baja, el mapa se oscurece con una viñeta azul y un banner anuncia la fase 1 de 3. Las fases 2 y 3 mantienen la oscuridad y suman brutos, escupidores y blindados.
+- Al terminar la tercera fase **amanece**: la horda se retira y deja +12 🪵, +6 🔫 y +1 🩹. El aviso se replica en cooperativo.
+- **Torreta**: 14 🪵, máximo 2, recarga de colocación 22 s. Cargador de 12 balas, cadencia de 0,7 s, 2 de daño por disparo y munición común del equipo.
+- La torreta **se calienta** al disparar seguido: al llegar al 100 % se ventila 2,2 s y echa vapor. Al vaciar el cargador recarga 2,8 s.
+- Contrapesos: los **soldados** eligen la torreta como objetivo y le disparan (7 de daño por impacto); cualquier zombi pegado a menos de 1,3 m la golpea. Las barricadas siguen frenando y recibiendo daño.
+- **Mantenimiento**: cerca de una torreta o barricada dañada aparece 🔨 Reparar en la consola (4 🪵 = +35 ❤️). La casa mantiene su reparación de 5 🪵 = +60 ❤️. En cooperativo, el anfitrión valida la reparación usando la posición del jugador que pulsa.
+
 ### Heridas, vendas e infección
 
 - Mordeduras, cargas del jefe, escupitajos, disparos y fuego amigo pueden abrir hasta **3 heridas**.
@@ -245,7 +262,7 @@ sequenceDiagram
 | Caminante | Verde claro | Equilibrado; presión base y 9 de daño por segundo a muros. | Marea y cacería |
 | Corredor | Verde lima | Rápido y frágil; alcanza al jugador y castiga muros a 7/s. | Cacería |
 | Bruto | Verde oscuro | Lento, mucha vida y daño; castiga muros a 16/s. | Asedio |
-| Soldado | Verde oliva | Casco, chaleco y pistola; detecta a 22 m y dispara entre 3,2 y 11 m. | Patrulla armada pasados ~100 s |
+| Soldado | Verde oliva | Casco, chaleco y pistola; detecta a 22 m, dispara entre 3,2 y 11 m y prioriza torretas cercanas. | Patrulla armada pasados ~100 s |
 
 **IA y oleadas**
 
@@ -596,7 +613,7 @@ La validación de frame rate final debe hacerse en el navegador con `?perf=1`, p
 ### Supervivencia y mundo
 
 - [ ] **Moodles completos**: sed, fatiga, pánico, temperatura y suciedad, con tooltips y penalizaciones claras (hambre, dolor, sangrado e infección ya están en el HUD).
-- [ ] **Salud**: desinfectante, estados del perro y muerte/revivir en cooperativo.
+- [ ] **Salud**: desinfectante, estados del perro y revivir en cooperativo.
 - [ ] **Rasgos y habilidades por uso**: rasgos positivos y negativos al crear el personaje, y habilidades que suben al usar armas y herramientas.
 - [ ] **Objetos**: durabilidad, kits de reparación, cantimplora, botiquín y comida que caduca.
 - [ ] **Crafteo por estaciones**: hoguera, banco de carpintería y mesa de trabajo, con ingredientes, tiempo y ruido.
