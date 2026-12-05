@@ -35,7 +35,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Muros y Ballenas","alternateName":"Walls & Whales","url":"https://wallsbtc.vercel.app/","description":"Juego de supervivencia y defensa 3D en el navegador: dibuja muros, coloca trampas y sobrevive oleadas de zombis en solitario o cooperativo.","image":"https://wallsbtc.vercel.app/og.png","genre":["Survival","Tower defense","Action"],"gamePlatform":["Web browser","PC","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","playMode":["SinglePlayer","MultiPlayer"],"inLanguage":["es","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <script>if(location.protocol==='https:'&&!/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname)){var va=document.createElement('script');va.defer=true;va.src='/_vercel/insights/script.js';document.head.appendChild(va)}</script>
 <style>
-:root{--bg:#e8e4d9;--ink:#2b3440;--card:rgba(255,255,255,.78);--bar:#c7cfc2;--hp:#e5484d;--hu:#f2a134;--ui-scale:1;--font-game:"Anton",sans-serif;--panel-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 6px rgba(24,34,44,.1),0 18px 44px rgba(24,34,44,.16);--panel-shadow-lg:inset 0 1px 0 rgba(255,255,255,.6),0 4px 10px rgba(24,34,44,.12),0 32px 80px rgba(20,30,40,.28);--btn-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 5px rgba(20,30,40,.14)}
+:root{--bg:#e8e4d9;--ink:#2b3440;--card:rgba(255,255,255,.78);--bar:#c7cfc2;--hp:#e5484d;--hu:#f2a134;--ui-scale:1;--font-game:"Anton",sans-serif;--font-ui:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--panel-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 6px rgba(24,34,44,.1),0 18px 44px rgba(24,34,44,.16);--panel-shadow-lg:inset 0 1px 0 rgba(255,255,255,.6),0 4px 10px rgba(24,34,44,.12),0 32px 80px rgba(20,30,40,.28);--btn-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 5px rgba(20,30,40,.14)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d242c;--ink:#e6e9ec;--card:rgba(24,31,38,.82);--bar:#36414d;--panel-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 3px 10px rgba(0,0,0,.32),0 18px 44px rgba(0,0,0,.42);--panel-shadow-lg:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.4),0 34px 90px rgba(0,0,0,.62);--btn-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.3)}}
 :root[data-theme="dark"]{--bg:#1d242c;--ink:#e6e9ec;--card:rgba(24,31,38,.82);--bar:#36414d;--panel-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 3px 10px rgba(0,0,0,.32),0 18px 44px rgba(0,0,0,.42);--panel-shadow-lg:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.4),0 34px 90px rgba(0,0,0,.62);--btn-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.3)}
 html[data-contrast="high"]{--ink:#000;--card:rgba(255,255,255,.97);--bar:#9aa79a}
@@ -241,30 +241,33 @@ body.view-mode canvas{cursor:grab}
 #console #boatBtn:disabled{animation:none;opacity:.6}
 @keyframes boatGlow{to{box-shadow:0 0 0 5px rgba(95,200,255,.2),0 6px 22px rgba(0,0,0,.28)}}
 /* Barra rápida inferior: slots al estilo de los juegos de acción. */
-#hotbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);transform:translateX(-50%);z-index:5;display:flex;gap:4px;padding:6px;border-radius:16px;background:var(--card);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.22);color:var(--ink);max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none;box-sizing:border-box}
+#hotbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);transform:translateX(-50%);z-index:5;display:flex;gap:6px;padding:7px;border-radius:18px;background:var(--card);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.22);color:var(--ink);max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;box-sizing:border-box}
 #hotbar::-webkit-scrollbar{display:none}
 #hotbar *{box-sizing:border-box}
-#hotbar .hb-slot{position:relative;flex:0 0 auto;width:52px;height:60px;border-radius:11px;background:rgba(128,128,128,.16);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 2px 5px;font:800 10px/1 system-ui,-apple-system,sans-serif;transition:transform .12s,background .15s,color .15s,box-shadow .15s}
-#hotbar .hb-slot .key{position:absolute;top:4px;left:5px;font:800 8px/1 ui-monospace,Consolas,monospace;color:rgba(128,128,128,.9);font-style:normal;letter-spacing:0}
-#hotbar .hb-slot .ico{font-size:20px;line-height:1}
-#hotbar .hb-slot small{font:800 8.5px/1 system-ui,-apple-system,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-#hotbar .hb-slot em{position:absolute;right:4px;bottom:3px;min-width:14px;padding:1px 3px;border-radius:5px;background:rgba(0,0,0,.14);font:800 9px/1.1 ui-monospace,Consolas,monospace;font-style:normal;text-align:center}
+#hotbar .hb-slot{position:relative;flex:0 0 auto;width:58px;height:68px;border-radius:13px;background:rgba(128,128,128,.16);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 3px 7px;font:700 10px/1 var(--font-ui);transition:transform .12s,background .15s,color .15s,box-shadow .15s}
+#hotbar .hb-slot .key{position:absolute;top:5px;left:5px;min-width:16px;padding:1px 3px;border-radius:4px;background:rgba(128,128,128,.26);font:700 9px/1 ui-monospace,Consolas,monospace;color:var(--ink);opacity:.72;font-style:normal;letter-spacing:0;text-align:center}
+#hotbar .hb-slot .ico{font-size:22px;line-height:1}
+#hotbar .hb-slot small{font:700 9.5px/1.05 var(--font-ui);letter-spacing:.01em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#hotbar .hb-slot em{position:absolute;top:4px;right:4px;min-width:17px;padding:2px 4px;border-radius:6px;background:rgba(128,128,128,.3);border:1px solid rgba(128,128,128,.24);color:var(--ink);font:700 9.5px/1 ui-monospace,Consolas,monospace;font-style:normal;text-align:center;font-variant-numeric:tabular-nums}
 #hotbar .hb-slot:hover:not(:disabled){background:var(--hu);color:#241700;transform:translateY(-2px)}
-#hotbar .hb-slot:hover:not(:disabled) .key{color:rgba(36,23,0,.55)}
-#hotbar .hb-slot.sel,#hotbar .hb-slot.on{background:var(--hu);color:#241700;box-shadow:0 0 0 2px rgba(242,161,52,.32)}
-#hotbar .hb-slot.sel .key,#hotbar .hb-slot.on .key{color:rgba(36,23,0,.55)}
-#hotbar .hb-slot:disabled{opacity:.42;cursor:default}
-#hotbar .hb-slot.poor em{background:rgba(229,72,77,.2);color:#e5484d}
-#hotbar .hb-slot.cooling em{background:rgba(255,159,122,.22);color:#ff9f7a}
-#hotbar .hb-slot.full em{background:rgba(94,234,212,.18);color:#5eead4}
-#hotbar #trapBtn em,#hotbar #barrBtn em,#hotbar #turretBtn em{bottom:6px}
-#hotbar #trapBtn::after,#hotbar #barrBtn::after,#hotbar #turretBtn::after{content:'';position:absolute;left:5px;right:5px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#5eead4 var(--cd,100%),rgba(128,128,128,.18) 0);pointer-events:none}
+#hotbar .hb-slot:hover:not(:disabled) .key{background:rgba(36,23,0,.14);color:#241700;opacity:1}
+#hotbar .hb-slot:hover:not(:disabled) em{background:rgba(36,23,0,.8);border-color:rgba(36,23,0,.3);color:#ffe6bf}
+#hotbar .hb-slot.sel,#hotbar .hb-slot.on{background:var(--hu);color:#241700;box-shadow:0 0 0 2px rgba(242,161,52,.32),var(--btn-shadow)}
+#hotbar .hb-slot.sel .key,#hotbar .hb-slot.on .key{background:rgba(36,23,0,.14);color:#241700;opacity:1}
+#hotbar .hb-slot.sel em,#hotbar .hb-slot.on em{background:rgba(36,23,0,.8);border-color:rgba(36,23,0,.3);color:#ffe6bf}
+#hotbar .hb-slot:disabled{opacity:.45;cursor:default}
+#hotbar .hb-slot.poor em{background:rgba(201,52,58,.96);border-color:rgba(201,52,58,.6);color:#fff}
+#hotbar .hb-slot.cooling em{background:rgba(255,159,122,.96);border-color:rgba(255,159,122,.55);color:#3d1600}
+#hotbar .hb-slot.full em{background:rgba(94,234,212,.94);border-color:rgba(94,234,212,.55);color:#06231a}
+#hotbar #trapBtn::after,#hotbar #barrBtn::after,#hotbar #turretBtn::after{content:'';position:absolute;left:6px;right:6px;bottom:3px;height:3px;border-radius:2px;background:linear-gradient(90deg,#5eead4 var(--cd,100%),rgba(128,128,128,.18) 0);pointer-events:none}
 #hotbar #trapBtn.cooling::after,#hotbar #barrBtn.cooling::after,#hotbar #turretBtn.cooling::after{background:linear-gradient(90deg,#ff9f7a var(--cd,0%),rgba(128,128,128,.18) 0)}
-html[data-contrast="high"] #hotbar .hb-slot{border:1px solid rgba(128,128,128,.75)}
-@media (max-width:1100px){#hotbar .hb-slot{width:46px;height:56px}#hotbar .hb-slot .ico{font-size:18px}}
+html[data-contrast="high"] #hotbar .hb-slot{border:1px solid rgba(128,128,128,.8)}
+html[data-contrast="high"] #hotbar .hb-slot em{background:#fff;color:#000;border-color:#000}
+html[data-contrast="high"] #hotbar .hb-slot.sel em{background:#241700;color:#fff;border-color:#241700}
+@media (max-width:1100px){#hotbar .hb-slot{width:52px;height:64px}#hotbar .hb-slot .ico{font-size:20px}#hotbar .hb-slot small{font-size:9px}}
 @media (max-width:1000px){#hotbar{left:calc(50% + 60px);bottom:calc(env(safe-area-inset-bottom,0px) + 64px)}}
 @media (max-width:700px){#hotbar{bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}}
-@media (max-width:760px){#hotbar .hb-slot{width:38px;height:48px;padding:6px 1px 4px}#hotbar .hb-slot .ico{font-size:17px}#hotbar .hb-slot small{display:none}#hotbar .hb-slot .key{top:3px;left:3px;font-size:7px}#hotbar .hb-slot em{right:2px;bottom:2px;font-size:8px}}
+@media (max-width:760px){#hotbar{gap:5px;padding:6px}#hotbar .hb-slot{width:44px;height:56px;padding:8px 2px 6px;gap:2px}#hotbar .hb-slot .ico{font-size:18px}#hotbar .hb-slot small{font-size:8px;letter-spacing:0}#hotbar .hb-slot .key{top:3px;left:3px;min-width:14px;padding:1px 2px;font-size:8px}#hotbar .hb-slot em{top:3px;right:3px;min-width:14px;padding:1px 3px;font-size:8.5px}}
 /* Móvil 2D pixel art: menú con navegador, mensajes, cámara y notas. */
 #phoneBtn{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:6;width:78px;height:78px;border-radius:26px;border:1px solid rgba(242,161,52,.42);background:linear-gradient(160deg,rgba(28,36,44,.96),rgba(10,14,20,.96));color:#f7f3e9;display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.38),0 0 0 4px rgba(242,161,52,.08);backdrop-filter:blur(8px);cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;transform-origin:bottom right}
 #phoneBtn:hover{transform:translateY(-2px);border-color:var(--hu);box-shadow:0 18px 40px rgba(0,0,0,.42),0 0 0 5px rgba(242,161,52,.14)}
@@ -775,6 +778,68 @@ body.foggy #seaFog{opacity:1}
 body:not(.sailing) #seaFog{opacity:0!important}
 @media(prefers-reduced-motion:no-preference){#seaFog{animation:fogDrift 18s ease-in-out infinite alternate}}
 @keyframes fogDrift{from{background-position:0 0,0 0,0 0}to{background-position:5% 3%,-4% -2%,0 0}}
+/* --- Selector de armas: panel legible sobre la barra rápida --- */
+#weaponPick{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translateX(-50%) translateY(6px);z-index:7;width:min(430px,calc(100vw - 16px));max-height:min(52vh,320px);display:none;flex-direction:column;padding:10px;border-radius:18px;background:var(--card);border:1px solid rgba(128,128,128,.28);box-shadow:0 20px 54px rgba(0,0,0,.38);backdrop-filter:blur(14px);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .14s ease,transform .14s ease;box-sizing:border-box}
+#weaponPick *{box-sizing:border-box}
+#weaponPick.on{display:flex;opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#weaponPick .wp-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 6px 8px;margin:0 0 7px;border-bottom:1px solid rgba(128,128,128,.2)}
+#weaponPick .wp-head b{font:700 11px/1 var(--font-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--hu)}
+#weaponPick .wp-head span{font:600 10px/1.2 var(--font-ui);letter-spacing:.02em;opacity:.6;text-align:right}
+#weaponPick .wp-list{display:grid;gap:5px;overflow:auto;scrollbar-width:none;padding:1px}
+#weaponPick .wp-list::-webkit-scrollbar{display:none}
+#weaponPick .wp-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:12px;background:rgba(128,128,128,.08);border:1px solid transparent;color:var(--ink);text-align:left;font:inherit;transition:background .12s,border-color .12s}
+#weaponPick .wp-row:hover,#weaponPick .wp-row:focus-visible{background:rgba(242,161,52,.16);border-color:rgba(242,161,52,.34)}
+#weaponPick .wp-row.sel{background:rgba(242,161,52,.22);border-color:rgba(242,161,52,.55);box-shadow:inset 3px 0 0 var(--hu)}
+#weaponPick .wp-key{flex:0 0 auto;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(128,128,128,.2);font:700 11px/1 var(--font-ui);font-style:normal}
+#weaponPick .wp-row.sel .wp-key{background:var(--hu);color:#241700}
+#weaponPick .wp-ico{flex:0 0 28px;font-size:23px;line-height:1;text-align:center}
+#weaponPick .wp-txt{flex:1;min-width:0;display:grid;gap:2px}
+#weaponPick .wp-txt b{display:block;font:700 13.5px/1.2 var(--font-ui);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#weaponPick .wp-txt small{display:block;font:500 11.5px/1.3 var(--font-ui);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#weaponPick .wp-row.sel .wp-txt small{opacity:.78}
+#weaponPick .wp-ammo{flex:0 0 auto;min-width:38px;text-align:right;font-style:normal;font-variant-numeric:tabular-nums}
+#weaponPick .wp-ammo b{display:block;font:700 13px/1 var(--font-ui)}
+#weaponPick .wp-ammo small{display:block;margin-top:2px;font:600 9.5px/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+html[data-contrast="high"] #weaponPick{border-color:rgba(128,128,128,.85)}
+html[data-contrast="high"] #weaponPick .wp-row{border-color:rgba(128,128,128,.45)}
+body.menu-open #weaponPick,body.cinematic #weaponPick,body.escaping #weaponPick,body.sailing #weaponPick,body.paused #weaponPick,body.phone-open #weaponPick{display:none!important}
+@media (max-width:1000px){#weaponPick{bottom:calc(env(safe-area-inset-bottom,0px) + 146px)}}
+@media (max-width:700px){#weaponPick{bottom:calc(env(safe-area-inset-bottom,0px) + 170px);max-height:min(48vh,300px)}}
+@media (max-width:760px){#weaponPick .wp-row{padding:8px 9px;gap:8px}#weaponPick .wp-txt b{font-size:12.5px}#weaponPick .wp-txt small{font-size:10px}}
+/* --- Legibilidad de la interfaz en juego: sistema en vez de tipografía condensada --- */
+#hud,#console,#hotbar,#help,#weaponPick,#eraTip,#topActions,#zoomCtl,#toast,#netbar,#chat,#pz,#clock{--font-game:var(--font-ui)}
+#hud,#hud *{font-weight:600!important}
+#clock,#clock *{font-weight:700!important}
+#hotbar,#hotbar *{font-weight:700!important}
+#hud .chips,#hud .chips *{font-weight:700!important;font-variant-numeric:tabular-nums;font-size:13.5px}
+#hud .chips{gap:5px 11px}
+#hud #powchip,#hud #powchip *{font-weight:700!important}
+#hud #powchip em{font-weight:800!important}
+#hud #dogchips,#hud #dogchips *{font-weight:600!important}
+#hud #dogOrder,#hud #dogFeed,#hud #helpBtn,#hud #goal{font-weight:700!important}
+#hud #moodles .mood,#hud #moodles .mood *{font-weight:600!important;letter-spacing:.01em}
+#console,#console *{font-weight:600!important}
+#console button{font-weight:700!important}
+#console .con-title{font-weight:700!important;letter-spacing:.14em}
+#weaponPick,#weaponPick *{font-weight:600!important}
+#weaponPick .wp-head b,#weaponPick .wp-key,#weaponPick .wp-txt b,#weaponPick .wp-ammo b{font-weight:700!important}
+#help .help-head b,#help .help-card h4{font-weight:700!important;letter-spacing:.06em}
+#help .help-card h4{font-size:11.5px}
+#help .help-card p{font-size:12.5px;font-weight:500!important;line-height:1.5;opacity:.82}
+#help .help-controls{font-size:12.5px;font-weight:500!important;line-height:1.55}
+#help .help-foot{font-size:11px;font-weight:500!important;line-height:1.5;opacity:.65}
+#topActions,#topActions *,#netbar,#netbar *,#chat,#chat *{font-weight:600!important}
+#zoomCtl,#zoomCtl *{font-weight:700!important}
+#zoomPct{font-size:10px}
+#toast{font-weight:600!important;letter-spacing:.01em}
+#perf{font-family:ui-monospace,Consolas,monospace!important;font-weight:600!important}
+#eraTip .et-era small,#eraTip .et-legend{font-size:10px;font-weight:600!important}
+#pz button{font-weight:700!important}
+#phone{--font-game:ui-monospace,Consolas,monospace}
+#phone,#phone *{font-weight:600!important}
+#chatlog{font-size:12px}
+html[data-contrast="high"] #help .help-card p,html[data-contrast="high"] #help .help-foot{opacity:1}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--hu);outline-offset:2px}
 </style></head><body>
 <div id="app"></div>
 <div id="seaFog" aria-hidden="true"></div>
@@ -811,7 +876,7 @@ body:not(.sailing) #seaFog{opacity:0!important}
   <div class="help-grid">
    <section class="help-card"><span class="hc-ico" aria-hidden="true">🎯</span><div><h4>Objetivo</h4><p>Sobrevive en los 5 mundos y llega al mar de las ballenas. Cada vela de 5 min cambia el mercado y te da una ventaja.</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">🧱</span><div><h4>Muros</h4><p>Botón de muros o rueda. M cambia material: 🪵 madera 1/40 · 🪨 piedra 2/110 · ⚙️ metal 4/240. Mismo material repara; uno mejor mejora; 🧹 borra y devuelve el coste.</p></div></section>
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">⚔️</span><div><h4>Armas y objetos</h4><p>Palo, pistola, escopeta y rifle con 1–4 y recarga. Q granada · T trampa 6🪵 · Y molotov · B barricada 8🪵 · L torreta 10🪵. N sigilo · Espacio esquiva (8🍖) · K venda.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true">⚔️</span><div><h4>Armas y objetos</h4><p>Palo, pistola, escopeta y rifle con 1–4 y recarga. Toca el arma de la barra para abrir el selector. Q granada · T trampa 6🪵 · Y molotov · B barricada 8🪵 · L torreta 10🪵. N sigilo · Espacio esquiva (8🍖) · K venda.</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">🏠</span><div><h4>Refugio y hoguera</h4><p>A los 10 min desbloqueas la casa (500🪵): arrástrala a suelo llano y libre. Dentro no te atacan y aguanta ~600 golpes; repara con 🔨 (5🪵 = +60). Hoguera: 15🪵, máximo 3.</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">🐕</span><div><h4>Perro</h4><p>Te sigue y muerde a los zombis. Pulsa 🐾 para seguir, quedarse, atacar o buscar suministros. Aliméntalo con 🦴 (1🍎); si recibe demasiados golpes, cae.</p></div></section>
    <section class="help-card"><span class="hc-ico" aria-hidden="true">📈</span><div><h4>Mercado y niveles</h4><p>Cada 5 min cierra la vela: verde +20🪵 +1🍎 +8❤️; rojo +1💣 +1🔥. Abre el móvil con J. A los 5, 10 y 15 min subes de nivel: +25 de vida máxima y curación completa.</p></div></section>
@@ -838,12 +903,21 @@ body:not(.sailing) #seaFog{opacity:0!important}
  <button id="bandageBtn" type="button" title="Vendar una herida (K) · consume 1 venda">🩹 Vendas ×<em id="bandN">1</em></button>
 </div>
 <div id="hotbar" role="toolbar" aria-label="Barra rápida de armas y objetos">
- <button id="hbWeapon" class="hb-slot sel" type="button" title="Arma actual · clic para cambiar · teclas 1-4"><i class="key">1-4</i><span class="ico" id="hbWIco">🥢</span><small id="hbWName">Palos</small><em id="hbWAmmo">0</em></button>
- <button id="nadeBtn" class="hb-slot" type="button" title="Granada (Q) · daño en área"><i class="key">5</i><span class="ico">💣</span><small>Granada</small><em id="nadeN">2</em></button>
- <button id="trapBtn" class="hb-slot" type="button" title="Trampa de pinchos (T) · 6 🪵"><i class="key">6</i><span class="ico">🪤</span><small>Trampa</small><em id="trapCost">6🪵</em></button>
- <button id="moloBtn" class="hb-slot" type="button" title="Cóctel molotov (Y) · fuego persistente"><i class="key">7</i><span class="ico">🔥</span><small>Molotov</small><em id="moloN">1</em></button>
- <button id="barrBtn" class="hb-slot" type="button" title="Barricada (B) · 8 🪵 · frena a los infectados"><i class="key">8</i><span class="ico">🛡️</span><small>Barricada</small><em id="barrCost">8🪵</em></button>
- <button id="turretBtn" class="hb-slot" type="button" title="Torreta (L) · 10 🪵 · dispara sola y gasta munición"><i class="key">9</i><span class="ico">🔫</span><small>Torreta</small><em id="turretCost">10🪵</em></button>
+ <button id="hbWeapon" class="hb-slot sel" type="button" aria-haspopup="dialog" aria-expanded="false" title="Arma actual · abre el selector · teclas 1-4"><i class="key">1-4</i><span class="ico" id="hbWIco">🥢</span><small id="hbWName">Palos</small><em id="hbWAmmo">0</em></button>
+ <button id="nadeBtn" class="hb-slot" type="button" title="Granada (Q) · daño en área"><i class="key">5</i><span class="ico">💣</span><small id="nadeName">Granada</small><em id="nadeN">2</em></button>
+ <button id="trapBtn" class="hb-slot" type="button" title="Trampa de pinchos (T) · 6 🪵"><i class="key">6</i><span class="ico">🪤</span><small id="trapName">Trampa</small><em id="trapCost">6🪵</em></button>
+ <button id="moloBtn" class="hb-slot" type="button" title="Cóctel molotov (Y) · fuego persistente"><i class="key">7</i><span class="ico">🔥</span><small id="moloName">Molotov</small><em id="moloN">1</em></button>
+ <button id="barrBtn" class="hb-slot" type="button" title="Barricada (B) · 8 🪵 · frena a los infectados"><i class="key">8</i><span class="ico">🛡️</span><small id="barrName">Barrera</small><em id="barrCost">8🪵</em></button>
+ <button id="turretBtn" class="hb-slot" type="button" title="Torreta (L) · 10 🪵 · dispara sola y gasta munición"><i class="key">9</i><span class="ico">🔫</span><small id="turretName">Torreta</small><em id="turretCost">10🪵</em></button>
+</div>
+<div id="weaponPick" role="dialog" aria-label="Selector de armas" aria-hidden="true">
+ <div class="wp-head"><b id="wpTitle">Armas</b><span id="wpHint">Teclas 1–4 · clic o toca</span></div>
+ <div class="wp-list">
+  <button class="wp-row" type="button" data-w="0" aria-pressed="false" title="Tecla 1"><i class="wp-key">1</i><span class="wp-ico">🥢</span><span class="wp-txt"><b>Palos</b><small></small></span><em class="wp-ammo"><b>0</b><small>palos</small></em></button>
+  <button class="wp-row" type="button" data-w="1" aria-pressed="false" title="Tecla 2"><i class="wp-key">2</i><span class="wp-ico">🔫</span><span class="wp-txt"><b>Pistola</b><small></small></span><em class="wp-ammo"><b>0</b><small>balas</small></em></button>
+  <button class="wp-row" type="button" data-w="2" aria-pressed="false" title="Tecla 3"><i class="wp-key">3</i><span class="wp-ico">💥</span><span class="wp-txt"><b>Escopeta</b><small></small></span><em class="wp-ammo"><b>0</b><small>cartuchos</small></em></button>
+  <button class="wp-row" type="button" data-w="3" aria-pressed="false" title="Tecla 4"><i class="wp-key">4</i><span class="wp-ico">🎯</span><span class="wp-txt"><b>Rifle</b><small></small></span><em class="wp-ammo"><b>0</b><small>balas</small></em></button>
+ </div>
 </div>
 <div id="phone" aria-hidden="true">
  <div class="ph-shell" role="dialog" aria-label="Móvil">
@@ -7039,6 +7113,7 @@ function finishSink(){
 function openBoatMenu(){
  if(over||paused||cine||escaping||traveling||seaBoat.sinkT>0||upgradeOpen||phoneOpen)return;
  if(world>=3){netToast('⛵ Sin mar en el subsuelo · el barco espera en la superficie',2600);return}
+ setWeaponPick(false);
  closeLightMenu();clearPlaceModes();
  boatMenuOpen=1;
  const el=$('boatMenu');if(el){el.classList.add('on');el.setAttribute('aria-hidden','false')}
@@ -7581,6 +7656,7 @@ function removeLightFromMenu(i){
 }
 function openLightMenu(){
  if(over||paused||cine||escaping||traveling||upgradeOpen||phoneOpen)return;
+ setWeaponPick(false);
  cancelLightPlace();
  lightMenuOpen=true;
  const el=$('lightMenu');
@@ -8453,6 +8529,7 @@ function openPhone(){
  if(phoneOpen)return;
  if(over||paused||upgradeOpen||cine||escaping||traveling||houseDrag)return;
  if(online()){netToast('📱 El móvil no tiene cobertura en cooperativo',2800);return}
+ setWeaponPick(false);
  phoneOpen=1;phoneNotif=0;updatePhoneBadge();hideAim();setHelp(false);resetMovement();drag=null;viewDrag=null;prev();
  phWorld=world;drawPhoneWallpaper();renderPhoneInbox();
  const el=$('phone');if(el){el.classList.add('on');el.setAttribute('aria-hidden','false')}
@@ -8890,7 +8967,8 @@ function defenseSlotUI(id,kind,icon,name,cost){
  const em=el.querySelector('em');
  if(em)em.textContent=left>0?('⏳'+left):(n+'/'+cap);
  el.style.setProperty('--cd',(left>0?Math.max(0,1-left/DEF_CD[kind]):1)*100+'%');
- el.title=icon+' '+name+' · '+cost+' 🪵 · '+n+'/'+cap+(left>0?' · recarga '+left+' s':(wood<cost?' · faltan '+(cost-wood)+' 🪵':''));
+ const en=lang==='en';
+ el.title=icon+' '+name+' · '+cost+' 🪵 · '+n+'/'+cap+(left>0?(en?' · recharging '+left+' s':' · recarga '+left+' s'):(wood<cost?(en?' · need '+(cost-wood)+' 🪵':' · faltan '+(cost-wood)+' 🪵'):''));
 }
 let waveN=0,waveT=8,waveLabel='Marea';
 let runMods={},evtT=55,blackoutT=0,merchant=null,evtLast='';
@@ -11605,6 +11683,7 @@ function renderUpgradeOptions(ids){
 function openUpgradeChoice(){
  if(over||upgradeOpen||runWon||isGuest())return;
  if(paused){upgPending=1;return}
+ setWeaponPick(false);
  upgradeOpen=true;hideAim();resetMovement();drag=null;viewDrag=null;prev();
  $('upgTag').textContent=lang==='en'?'CANDLE UPGRADE':'MEJORA DE VELA';
  $('upgTitle').textContent=lang==='en'?'Choose an upgrade':'Elige una mejora';
@@ -11849,6 +11928,45 @@ function updateEraChip(){
  const boat=document.querySelector('#etTrack .et-boat-node');
  if(boat){boat.classList.toggle('next',wi>=WORLDS.length-1||!!runWon);boat.title=en?'Stage 2 · Whale sea':'Etapa 2 · Mar de las ballenas'}
 }
+const WEAPON_META=[
+ {ico:'🥢',es:{n:'Palos',d:'Se lanzan · recoges ramas del suelo',u:'palos'},en:{n:'Sticks',d:'Throwable · pick sticks up from the ground',u:'sticks'}},
+ {ico:'🔫',es:{n:'Pistola',d:'Disparo preciso · recarga con R',u:'balas'},en:{n:'Pistol',d:'Precise shot · reload with R',u:'rounds'}},
+ {ico:'💥',es:{n:'Escopeta',d:'Cono de perdigones · ideal de cerca',u:'cartuchos'},en:{n:'Shotgun',d:'Pellet spread · best up close',u:'shells'}},
+ {ico:'🎯',es:{n:'Rifle',d:'Precisión a larga distancia',u:'balas'},en:{n:'Rifle',d:'Long-range precision',u:'rounds'}}
+];
+function weaponMeta(i){const m=WEAPON_META[i]||WEAPON_META[0];return lang==='en'?m.en:m.es}
+function weaponAmmoOf(i,p){
+ if(i===0)return sticks;
+ if(i===1)return (p&&p.reloadT>0&&p.reloadW===1)?'…':ammo;
+ if(i===2)return shells;
+ return (p&&p.reloadT>0&&p.reloadW===3)?'…':rifleAmmo;
+}
+function setTxt(id,txt){const el=$(id);if(el&&el.textContent!==txt)el.textContent=txt}
+function weaponPickOpen(){const b=$('weaponPick');return !!(b&&b.classList.contains('on'))}
+function refreshWeaponPick(){
+ const box=$('weaponPick');if(!box)return;
+ const en=lang==='en',p=localBoy();
+ setTxt('wpTitle',en?'Weapons':'Armas');
+ setTxt('wpHint',en?'Keys 1–4 · click or tap':'Teclas 1–4 · clic o toca');
+ box.querySelectorAll('.wp-row').forEach(row=>{
+  const i=+row.dataset.w,m=weaponMeta(i),on=i===weapon;
+  row.classList.toggle('sel',on);
+  row.setAttribute('aria-pressed',on?'true':'false');
+  const n=row.querySelector('.wp-txt b');if(n)n.textContent=m.n;
+  const d=row.querySelector('.wp-txt small');if(d)d.textContent=m.d;
+  const a=row.querySelector('.wp-ammo b');if(a)a.textContent=weaponAmmoOf(i,p);
+  const u=row.querySelector('.wp-ammo small');if(u)u.textContent=m.u;
+  row.title=(en?'Key ':'Tecla ')+(i+1)+' · '+m.n;
+ });
+}
+function setWeaponPick(v){
+ const box=$('weaponPick');if(!box)return;
+ if(v)refreshWeaponPick();
+ box.classList.toggle('on',!!v);
+ box.setAttribute('aria-hidden',v?'false':'true');
+ const b=$('hbWeapon');if(b)b.setAttribute('aria-expanded',v?'true':'false');
+}
+function pickWeapon(i){weapon=Math.max(0,Math.min(3,+i||0));setWeaponPick(false);hud()}
 function hud(){
  const p=localBoy();
  $('hp').style.width=Math.max(0,p.hp)/Math.max(1,p.maxhp||100)*100+'%';$('hu').style.width=p.hu+'%';
@@ -11875,22 +11993,25 @@ function hud(){
  }
  const sb=$('sneakBtn');if(sb){sb.classList.toggle('on',sneak);sb.setAttribute('aria-pressed',sneak?'true':'false');sb.disabled=!!p.dead}
  const rlb=$('rollBtn');if(rlb)rlb.disabled=!!p.dead||p.hu<8||(p.rollCd||0)>0;
- const wNames=['Palos','Pistola','Escopeta','Rifle'],wIcos=['🥢','🔫','💥','🎯'],hbW=$('hbWeapon');
+ const hbW=$('hbWeapon');
  const wIco=$('hbWIco'),wName=$('hbWName'),wAmmo=$('hbWAmmo');
- if(wIco)wIco.textContent=wIcos[weapon]||'🥢';
- if(wName)wName.textContent=wNames[weapon]||'Palos';
- if(wAmmo)wAmmo.textContent=weapon===0?sticks:weapon===1?(p.reloadT>0?'…':ammo):weapon===2?shells:rifleAmmo;
- if(hbW)hbW.title='Arma actual: '+(wNames[weapon]||'Palos')+' · clic para cambiar · teclas 1-4';
+ const wm=weaponMeta(weapon),wAmmoNow=weaponAmmoOf(weapon,p),wEn=lang==='en';
+ if(wIco)wIco.textContent=WEAPON_META[weapon].ico;
+ if(wName)wName.textContent=wm.n;
+ if(wAmmo)wAmmo.textContent=wAmmoNow;
+ if(hbW){hbW.title=(wEn?'Current weapon: ':'Arma actual: ')+wm.n+' · '+(wEn?'tap to open the selector · keys 1-4':'toca para abrir el selector · teclas 1-4');hbW.setAttribute('aria-label',(wEn?'Current weapon: ':'Arma actual: ')+wm.n+' · '+wAmmoNow)}
+ if(weaponPickOpen())refreshWeaponPick();
+ setTxt('nadeName',wEn?'Grenade':'Granada');setTxt('trapName',wEn?'Trap':'Trampa');setTxt('moloName','Molotov');setTxt('barrName',wEn?'Barrier':'Barrera');setTxt('turretName',wEn?'Turret':'Torreta');
  const nb=$('nadeBtn');
- if(nb){nb.disabled=nades<1||p.dead;nb.classList.toggle('poor',nades<1);$('nadeN').textContent=nades;nb.title='Granada (Q) · daño en área'+(nades<1?' · sin granadas':'')}
+ if(nb){nb.disabled=nades<1||p.dead;nb.classList.toggle('poor',nades<1);$('nadeN').textContent=nades;nb.title=(wEn?'Grenade (Q) · area damage':'Granada (Q) · daño en área')+(nades<1?(wEn?' · no grenades':' · sin granadas'):'')}
  const tb2=$('trapBtn');
- if(tb2){tb2.disabled=!!p.dead;tb2.classList.toggle('on',trapMode);tb2.classList.toggle('poor',wood<TRAP_COST);defenseSlotUI('trapBtn','trap','🪤','Trampa',TRAP_COST)}
+ if(tb2){tb2.disabled=!!p.dead;tb2.classList.toggle('on',trapMode);tb2.classList.toggle('poor',wood<TRAP_COST);defenseSlotUI('trapBtn','trap','🪤',wEn?'Trap':'Trampa',TRAP_COST)}
  const mb=$('moloBtn');
- if(mb){mb.disabled=molos<1||p.dead;mb.classList.toggle('poor',molos<1);$('moloN').textContent=molos;mb.title='Cóctel molotov (Y) · fuego persistente'+(molos<1?' · sin molotov':'')}
+ if(mb){mb.disabled=molos<1||p.dead;mb.classList.toggle('poor',molos<1);$('moloN').textContent=molos;mb.title=(wEn?'Molotov (Y) · persistent fire':'Cóctel molotov (Y) · fuego persistente')+(molos<1?(wEn?' · no molotovs':' · sin molotov'):'')}
  const bb2=$('barrBtn');
- if(bb2){bb2.disabled=!!p.dead;bb2.classList.toggle('on',barMode);bb2.classList.toggle('poor',wood<BARR_COST);defenseSlotUI('barrBtn','barricade','🛡️','Barricada',BARR_COST)}
+ if(bb2){bb2.disabled=!!p.dead;bb2.classList.toggle('on',barMode);bb2.classList.toggle('poor',wood<BARR_COST);defenseSlotUI('barrBtn','barricade','🛡️',wEn?'Barrier':'Barrera',BARR_COST)}
  const ub=$('turretBtn');
- if(ub){ub.disabled=!!p.dead;ub.classList.toggle('on',turretMode);ub.classList.toggle('poor',wood<TURRET_COST);defenseSlotUI('turretBtn','turret','🔫','Torreta',TURRET_COST)}
+ if(ub){ub.disabled=!!p.dead;ub.classList.toggle('on',turretMode);ub.classList.toggle('poor',wood<TURRET_COST);defenseSlotUI('turretBtn','turret','🔫',wEn?'Turret':'Torreta',TURRET_COST)}
  const f=$('feed');f.textContent='🍎 Dar de comer ×'+food;f.disabled=food<1||p.dead;f.className=food>0&&p.hu<45&&!p.dead?'go':'';
  const bb=$('bandageBtn');if(bb){const w=p.wounds|0;bb.classList.toggle('go',w>0&&bandages>0&&!p.dead);$('bandN').textContent=bandages;bb.disabled=!!p.dead||w<1||bandages<1;bb.title=(p.dead?'Has caído':(w<1?'Sin heridas abiertas':(bandages<1?'Sin vendas · saquea la clínica o el esqueleto de ballena':'Vendar una herida (K) · quedan '+bandages)))}
  const wc2=$('woundchip');if(wc2){const w=p.wounds|0;wc2.style.display=w?'':'none';$('woundN').textContent=w}
@@ -11926,6 +12047,7 @@ function hud(){
 function setHelp(v){
  const h=$('help'),b=$('helpBtn');
  if(!h||!b)return;
+ if(v)setWeaponPick(false);
  h.classList.toggle('open',!!v);
  b.classList.toggle('on',!!v);
  b.textContent=v?'×':'?';
@@ -11935,6 +12057,7 @@ function setPause(v){
  if(over)return;
  if(isGuest()){netToast('Solo el anfitrión puede pausar la partida');return}
  if(v&&lightMenuOpen)closeLightMenu();
+ if(v)setWeaponPick(false);
  paused=v;sfx(v?'pause':'resume');if(v){hideAim();setHelp(false);resetMovement()}
  document.body.classList.toggle('paused',!!v);
  if(!v&&upgPending&&!over){upgPending=0;setTimeout(openUpgradeChoice,350)}
@@ -12094,6 +12217,7 @@ function renderControls(){
  }
 }
 function openControls(){
+ setWeaponPick(false);
  updateHelpControls();
  renderControls();
  auUi();
@@ -13549,7 +13673,14 @@ function lobbySetCfg(ms,df){
 document.querySelectorAll('#lobbyMap button').forEach(b=>b.onclick=()=>lobbySetCfg(+b.dataset.lms,null));
 document.querySelectorAll('#lobbyDiff button').forEach(b=>b.onclick=()=>lobbySetCfg(null,+b.dataset.llv));
 $('mode').onclick=()=>{mode=(mode+1)%3;$('mode').textContent=['✏️ Trazo libre','📏 Línea recta','🥢 Lanzar donde toque'][mode]};
-$('hbWeapon').onclick=()=>{weapon=(weapon+1)%4;hud()};
+$('hbWeapon').onclick=e=>{e.stopPropagation();setWeaponPick(!weaponPickOpen())};
+document.querySelectorAll('#weaponPick .wp-row').forEach(b=>b.onclick=()=>pickWeapon(+b.dataset.w));
+document.addEventListener('pointerdown',e=>{
+ const box=$('weaponPick');
+ if(!box||!box.classList.contains('on'))return;
+ if(box.contains(e.target)||$('hbWeapon').contains(e.target))return;
+ setWeaponPick(false);
+});
 $('nadeBtn').onclick=throwNadeLocal;
 $('trapBtn').onclick=toggleTrapMode;
 $('moloBtn').onclick=throwMolotovLocal;
@@ -13797,6 +13928,7 @@ function typingField(e){
 }
 addEventListener('keydown',e=>{
  if(typingField(e))return;
+ if(e.code==='Escape'&&weaponPickOpen()){e.preventDefault();setWeaponPick(false);return}
  if(boatMenuOpen){
   if(e.code==='Escape'||e.code==='KeyO'){e.preventDefault();closeBoatMenu()}
   return;
@@ -13833,10 +13965,10 @@ addEventListener('keydown',e=>{
  else if(e.code===controls.keys.reload)requestReload();
  else if(e.code===controls.keys.pause)setPause(!paused);
  else if(e.code===controls.keys.view)setViewMode(!viewMode);
- else if(e.code==='Digit1'){weapon=0;hud()}
- else if(e.code==='Digit2'){weapon=1;hud()}
- else if(e.code==='Digit3'){weapon=2;hud()}
- else if(e.code==='Digit4'){weapon=3;hud()}
+ else if(e.code==='Digit1'){pickWeapon(0)}
+ else if(e.code==='Digit2'){pickWeapon(1)}
+ else if(e.code==='Digit3'){pickWeapon(2)}
+ else if(e.code==='Digit4'){pickWeapon(3)}
  else if(e.code==='Digit5'){throwNadeLocal()}
  else if(e.code==='Digit6'){toggleTrapMode()}
  else if(e.code==='Digit7'){throwMolotovLocal()}
