@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/hero.svg" alt="Muros y Ballenas: supervivencia isométrica 3D" width="100%">
+  <img src="docs/whales.jpg" alt="Muros y Ballenas: portada con el mar de las ballenas" width="100%">
   <h1>Muros y Ballenas</h1>
   <p><b>Supervivencia isométrica 3D.</b> Dibuja muros, defiende al chico y aguanta una horda que se adapta a tu ritmo.</p>
   <p>
@@ -93,7 +93,7 @@ Las imágenes son ilustraciones vectoriales basadas en la estética y en las mec
 | Objetivo de run | Explora cinco mundos (Valle, Ceniza, Escarcha, Cavernas y Abismo). Cada vela da una pequeña ventaja de mercado y el portal exige refugio y bajas. Al cerrar la cadena terrenal se abre la Etapa 2: el barco y el mar de las ballenas. |
 | Refugio | Casa desbloqueable a los 10 minutos por 300 de madera, con reparación y protección real. |
 | Audio procedural | Música y efectos generados con WebAudio; la música cambia de tono y ritmo en calma, Noche de horda y jefes. Rugidos al aparecer o enfurecerse, pasos pesados de El Muro y canto de La Ballena cuando rondan cerca. Volumen general, música y efectos, y silencio persistente. |
-| Cooperativo | Base P2P de hasta 4 jugadores con lobby, ping, chat, emotes, reanimación de compañeros caídos y reconexión de invitados con el puesto reservado 60 s y su estado restaurado. Se abre desde el botón **Cooperativo online** del menú principal (icono de red), que configura la sala; el lobby permite elegir mapa y dificultad antes de empezar. |
+| Cooperativo | Base P2P de hasta 4 jugadores con lobby, listo compartido, mapa y dificultad, chat, emotes, marcas de equipo en el mapa, ping de latencia, reanimación de compañeros, espectador, reconexión con el puesto reservado 60 s, revancha sin cerrar la sala y expulsión de invitados desde el lobby. Se abre desde el botón **Cooperativo online** del menú principal (icono de red). |
 | Mapas | Pequeño (7×7 chunks), Grande (9×9) y XL (12×12): terreno 4×4, 6×6 o 9×9 y mar en los 3 chunks del este y del sur. Todos los chunks de tierra se cargan de golpe, sin streaming. |
 | Monitor de rendimiento | Overlay opcional con FPS, milisegundos, draw calls, triángulos y chunks activos. |
 | Bitácora visual | Chip arriba a la derecha con la hora del día, la era actual, el progreso de los cinco mundos y el barco de la Etapa 2; se abre al pasar el cursor o tocar. |
@@ -384,10 +384,13 @@ stateDiagram-v2
 
 - **Tres niveles**: 🛶 Bote de remos (500 🪵, 2 plazas, radar 52 m, casco 60), ⛵ Velero (750 🪵 + 40 🥢, 4 plazas, radar 64 m, casco 90) y 🚢 Goleta (1100 🪵 + 80 🥢 + 3 datos de ballena, 4 plazas, radar 78 m, casco 130 y farol). El barco se desbloquea al abrir la Etapa 2, tras completar los cinco mundos; la casa (300 🪵) es siempre más barata.
 - El menú se abre con <kbd>O</kbd> o la tarjeta ⛵ de la consola, situada encima de la casa y con el mismo formato (icono, estado, coste y barra de progreso). En solitario, <kbd>V</kbd> cerca del muelle sube al barco y <kbd>WASD</kbd> navega; <kbd>E</kbd> o el botón «Saquear» recoge el botín de islas y restos flotantes. El botón de atraque solo funciona cerca del muelle; lejos, usa la baliza si el casco está crítico. En cooperativo, zarpar mantiene el final de run existente. La llegada a la costa avisa de que se conservan inventario, perro y jugadores.
-- **Tutorial de navegación**: cuatro pasos en el panel de objetivo del HUD (navegar, saquear, usar el cañón y volver al muelle) con pistas de teclas y avance automático. Se guarda por navegador y se reinicia desde «Consejos de inicio» en Ajustes.
+- **Tutorial de navegación**: cinco pasos en el panel de objetivo del HUD (navegar, saquear, usar el cañón, probar el arpón y volver al muelle) con pistas de teclas y avance automático. Se guarda por navegador y se reinicia desde «Consejos de inicio» en Ajustes.
 - **Astillero del muelle**: al abrir la Etapa 2 el cartel de hito cambia a «Astillero · Construye el barco · 500 de madera · Menú O». El casco aparece en el agua con andamio, sin velas, bandera ni cañones, bobeando en el muelle pero sin poder embarcarse hasta pagar su construcción; al terminarlo el cartel pasa a «Barco listo · Zarpa con V».
 - **Cambio de modo al embarcar**: el HUD de supervivencia se oculta y entra una interfaz náutica propia con casco, bodega, rumbo en grados, velocidad, radar circular con islas, ballenas, tiburones, balsas, jefes y barrido, lista de amenazas cercanas, objetivo dinámico y barra de jefe. Con el casco por debajo del 40 % el objetivo indica rumbo cardinal y distancia al puerto seguro. La primera zarpada de la partida tiene una cinemática corta de mar abierto.
 - **Cañón de cubierta**: <kbd>F</kbd> o el botón «Cañón» dispara al peligro más cercano en 34 m. Los tiburones y las balsas pueden hundirse y sueltan botín a la bodega; la ballena alterada y los jefes aguantan varios impactos.
+- **Arpón de cubierta**: <kbd>G</kbd> o el botón «Arpón» busca una presa en 20 m, lanza una línea visual y repele al objetivo: hiere tiburones y balsas, los aleja del casco y anula sus mordiscos o abordajes durante unos segundos. Recarga en 1,6 s y también golpea a jefes y a la ballena alterada.
+- **Red de abordaje**: <kbd>C</kbd> o el botón «Red» disponible desde el Velero (barco Nv.2). Despliega un anillo de red de 6 s que frena a los tiburones al 45 %, impide sus mordiscos y evita que las balsas salten a la cubierta; al desplegarla también suelta a la balsa que ya esté amarrada. Recarga en 16 s.
+- **Puesto de vigilancia**: exclusivo de la Goleta (barco Nv.3). Dibuja chevrones en el borde del radar para hasta tres amenazas que todavía están fuera de alcance, muestra «Vigía · …» en el evento marino cuando se acercan y dispara el arpón automáticamente a presas a menos de 13 m cada 3,6 s. La cubierta muestra un chip «Vigía» con la recarga del apoyo automático.
 - La tripulación, el perro y la cámara suben al barco; las islas tienen colisión, hay estela, balanceo con las olas, dos pequeños cañones en la cubierta y un farol en la goleta.
 - **Casco y averías**: chocar contra una isla resta vida al casco (las rocas hacen más daño). A 0 el barco se hunde y se pierde toda la bodega: si ya visitaste el puerto seguro reapareces a su lado con el casco al 45 % para volver a puerto; si no, vuelves al muelle. Se repara en el menú del barco con madera. Cada cierto tiempo de navegación puede entrar una **tormenta marina**: lluvia, 28 % menos de velocidad y 4 puntos de casco cada 6 s.
 - **Eventos marinos**: además de la tormenta, un **banco de niebla** reduce el alcance del radar un 38 % y cubre la vista; una **marea de restos** deja cuatro cajas flotantes por vela que se saquean con <kbd>E</kbd> y entran en la bodega.
@@ -400,7 +403,7 @@ stateDiagram-v2
 - **Bodega**: 30/45/60 unidades según nivel. El botín de islas y restos flotantes se guarda a bordo y se descarga automáticamente al atracar. Cada isla y cada resto se saquea una vez por vela y se regenera al cambiar la vela.
 - **Seis islas de cuatro tipos** con recompensas distintas: arena (madera, comida y palos), roca (madera, palos y munición), ruina (madera, vendas, munición y datos de ballena) y puerto (botín variado, descarga y reparación). Se marcan en el sonar y en el mapa del móvil.
 - **Tres manadas de ballenas** animadas con cola, aleta y surtidores. Si el barco las acosa, se sumergen y el índice baja; al cambiar la vela migran a nuevas aguas.
-- **App ballena.btc**: sonar con distancia y rumbo, dos escaneos por vela, +1 dato y +8 de índice por manada. El índice añade madera al cerrar la vela en verde; los datos son requisito de la goleta.
+- **App ballena.btc**: sonar con distancia y rumbo, dos escaneos por vela, +1 dato por manada y un índice decreciente al repetir la misma manada (+8, +6, +4 y +2 según cuántas veces se haya escaneado). El índice añade madera al cerrar la vela en verde; los datos son requisito de la goleta.
 - El barco, su nivel, el casco, los datos y el índice se guardan en la partida y se sincronizan en cooperativo; las islas y manadas se regeneran con la semilla del mundo.
 
 ### Casa refugio
@@ -419,8 +422,12 @@ stateDiagram-v2
 
 - Salas privadas con nombre y contraseña; hasta 4 jugadores.
 - Lobby con anfitrión, invitados y botón de inicio.
-- **Estado listo** por jugador en la sala de espera; el anfitrión ve cuántos están preparados antes de comenzar.
+- **Estado listo** por jugador en la sala de espera; el anfitrión ve cuántos están preparados antes de comenzar y el botón de inicio pulsa cuando todos están listos.
+- **Expulsar invitados**: el anfitrión puede quitar a un jugador ocupado desde el lobby con el botón ✕; el invitado vuelve al formulario de sala con el aviso.
 - El anfitrión elige **mapa y dificultad en el lobby**; la configuración se comparte con los invitados y se aplica al iniciar.
+- **Revancha**: al terminar la partida la sala sigue abierta; el anfitrión lanza otra run con los mismos jugadores desde la pantalla final y el invitado espera o sale de la sala.
+- **Marcas de equipo**: el botón de diana del chat marca un punto del terreno (anillo, columna y nombre durante 4,5 s) visible para toda la sala; límite de una marca cada 1,2 s y solo en tierra.
+- **Invitación**: el anfitrión puede reabrir los datos de sala y contraseña desde el botón ✉ de la barra online durante la partida.
 - El estado del perro, terreno, horda, muros, casa y suministros viaja por snapshots.
 - **Reanimar compañeros**: al acercarte a un jugador caído aparece el botón 🫀; mantén <kbd>E</kbd> (o el botón) 2,2 s para revivirlo con el 40 % de vida. El anfitrión valida distancia y estado para evitar reanimaciones a distancia.
 - **Espectador**: si caes y queda algún compañero vivo, la cámara le sigue; <kbd>Q</kbd>/<kbd>E</kbd> o el chip 👁️ cambian de compañero espectado, arrastrando se gira la cámara y el chip muestra el tiempo y las bajas de la run.
@@ -450,9 +457,10 @@ stateDiagram-v2
 | Dar de comer al chico | <kbd>F</kbd> | <kbd>F</kbd> |
 | Vendar una herida | <kbd>K</kbd> o botón 🩹 de la consola | Igual |
 | Revivir a un compañero | Mantener <kbd>E</kbd> junto al caído o botón 🫀 | Igual |
+| Marcar un punto (cooperativo) | Botón 🎯 de la barra de chat: marca el terreno bajo el cursor | Igual |
 | Abrir el móvil | <kbd>J</kbd> o botón 📱 | Igual |
 | Abrir la mochila | <kbd>I</kbd> o app Mochila del móvil | Igual |
-| Barco y navegación | <kbd>O</kbd> o tarjeta ⛵ de la consola (encima de la casa) menú del barco · junto al puerto seguro <kbd>O</kbd> abre el taller (reparar 8 s o mejorar 14 s) · <kbd>V</kbd> cerca del muelle sube/baja · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> navega · <kbd>E</kbd> saquear isla o restos flotantes · <kbd>R</kbd> reparar a bordo · <kbd>B</kbd> baliza de rescate | Igual (sin navegación libre) |
+| Barco y navegación | <kbd>O</kbd> o tarjeta ⛵ de la consola (encima de la casa) menú del barco · junto al puerto seguro <kbd>O</kbd> abre el taller (reparar 8 s o mejorar 14 s) · <kbd>V</kbd> cerca del muelle sube/baja · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> navega · <kbd>E</kbd> saquear isla o restos flotantes · <kbd>F</kbd> cañón · <kbd>G</kbd> arpón · <kbd>C</kbd> red de abordaje · <kbd>R</kbd> reparar a bordo · <kbd>B</kbd> baliza de rescate | Igual (sin navegación libre) |
 | Construir hoguera | Botón 🔥 de la consola (15 🪵) y clic en el suelo | Igual |
 | Dar de comer al perro | Botón del perro o clic sobre él | Igual |
 | Modo vista | <kbd>V</kbd> | <kbd>V</kbd> |
@@ -574,7 +582,8 @@ Pendiente de ejecución manual: requiere navegador y GPU reales; no se puede med
 ```text
 intento/
 ├─ README.md                    Esta guía
-├─ docs/                        Arte vectorial y esquemas del README
+├─ docs/                        Arte y esquemas del README
+│  ├─ whales.jpg                Portada del README
 │  ├─ hero.svg
 │  ├─ hud.svg
 │  ├─ terrain-schema.svg
@@ -672,8 +681,7 @@ La validación de frame rate final debe hacerse en el navegador con `?perf=1`, p
 ### Etapa 2 pendiente (mar)
 
 - [ ] POIs y peligros adicionales en islas; sectores de mar abierto con vuelta a puerto sin perder la run.
-- [ ] Defensas de cubierta: arpón, redes y puntos de vigilancia para repeler amenazas sin huir.
-- [ ] Economía marina cerrada: precios, escáner compartido en cooperativo y rendimiento decreciente por manada.
+- [ ] Economía marina cerrada: precios y escáner compartido en cooperativo.
 - [ ] **Cooperativo marítimo**: tripulación compartida, timón alterno y saqueo coordinado de islas.
 - [ ] Medir el mar contra la línea base terrenal con `?perf=1`.
 

@@ -663,10 +663,22 @@ body.menu-open #menuTools{display:flex}
 body.menu-open #hud,body.menu-open #resbar,body.menu-open #help,body.menu-open #helpBtn,body.menu-open #clock,body.menu-open #phoneBtn,body.menu-open #eraWrap,body.menu-open #console,body.menu-open #hotbar,body.menu-open #pause,body.menu-open #view{display:none}
 .lv{display:flex;gap:10px;justify-content:center;margin-top:18px}
 .lv button{border-radius:999px;padding:12px 22px;font-size:16px;background:var(--hu)}
+#coopEnd{display:none;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
+#coopEnd .lv{margin-top:0;flex-wrap:wrap;justify-content:center}
+#coopEnd button{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:11px 20px;font:800 14.5px/1 var(--font-ui);font-weight:800!important;cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s,box-shadow .18s}
+#coopEnd button .ui-ico{width:15px;height:15px}
+#coopAgainBtn{background:#4cc38a;border:1px solid #4cc38a;color:#072417;box-shadow:0 10px 26px rgba(76,195,138,.28)}
+#coopAgainBtn:hover{background:#6ee7a8;transform:translateY(-1px)}
+#coopEndLeave{background:rgba(247,243,233,.07);border:1px solid rgba(247,243,233,.24);color:#f7f3e9}
+#coopEndLeave:hover{background:rgba(229,72,77,.2);border-color:rgba(229,72,77,.45);color:#fff}
+#coopEndHint{margin:0;max-width:480px;text-align:center;font-size:12px;line-height:1.45;letter-spacing:.03em;color:rgba(247,243,233,.55)}
 #netbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 104px);left:50%;transform:translateX(-50%);display:none;gap:10px;align-items:center;background:var(--card);border-radius:999px;padding:8px 8px 8px 16px;backdrop-filter:blur(6px);z-index:5;font-size:12.5px;max-width:calc(100vw - 640px);white-space:nowrap}
 #netbar b{color:var(--hu)}
 #netbar button{border-radius:999px;padding:6px 12px;background:var(--hu);font-size:12px}
 #netbar #netWho{color:var(--ink);opacity:.72;overflow:hidden;text-overflow:ellipsis}
+#netbar #netInvite{display:none;width:27px;height:27px;padding:0;border-radius:50%;place-items:center;background:rgba(95,200,255,.16);border:1px solid rgba(95,200,255,.3);color:#9ddcff;flex:0 0 auto}
+#netbar #netInvite:hover{background:rgba(95,200,255,.32);border-color:rgba(95,200,255,.55);color:#fff}
+#netbar #netInvite .ui-ico{width:14px;height:14px}
 #netPing{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);font-size:10.5px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;flex:0 0 auto}
 #netPing .dot{width:6px;height:6px;border-radius:50%;background:#7f8c92;flex:0 0 auto;transition:background .25s,box-shadow .25s}
 #netPing em{font-style:normal;font-weight:800;min-width:22px;text-align:right;letter-spacing:.02em}
@@ -724,6 +736,10 @@ body.menu-open #netbar,body.menu-open #toast{display:none!important}
 .lslot span{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lslot em{font-style:normal;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#f2a134}
 .lslot.off{opacity:.45}
+.lslot .lslot-kick{flex:0 0 24px;width:24px;height:24px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(229,72,77,.35);background:rgba(229,72,77,.14);color:#ff9b9b;font:800 13px/1 var(--font-ui);font-weight:800!important;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.lslot .lslot-kick:hover{background:rgba(229,72,77,.34);border-color:#e5484d;color:#fff}
+#lobbyStart.allready{animation:lobbyAll 1.9s ease-in-out infinite;box-shadow:0 0 0 4px rgba(76,195,138,.2),0 10px 26px rgba(76,195,138,.32)}
+@keyframes lobbyAll{50%{box-shadow:0 0 0 10px rgba(76,195,138,.05),0 14px 34px rgba(76,195,138,.42)}}
 #lobby .nrow{display:flex;gap:8px}
 #lobby .nrow button{flex:1;border-radius:999px;padding:12px 10px;font-size:14px;background:rgba(247,243,233,.1);color:#f7f3e9;border:1px solid rgba(247,243,233,.2);cursor:pointer}
 #lobby .nrow button.primary{background:var(--hu);color:#2b1a00;border-color:var(--hu);font-weight:800}
@@ -874,6 +890,8 @@ body.menu-open #lightMenu,body.paused #lightMenu,body.cinematic #lightMenu,body.
 #sailCtl #sailHull,#sailCtl #sailCargo{white-space:nowrap;padding:0 2px;color:#8fe0b0}
 #sailCtl #sailHull.low{color:#ffb15a}#sailCtl #sailHull.crit{color:#ff6b6b}#sailCtl #sailStorm.danger{color:#ff6b6b}
 #sailCtl #sailStorm{color:#8bd3ff;font-weight:900}
+#sailCtl #sailWatch{color:#8fe0b0;white-space:nowrap}
+#sailCtl #sailWatch b{font-weight:900}
 #sailCtl #sailRepair{background:#ffb15a;color:#2a1a05}
 #sailCtl #sailBeacon{background:#ff6b6b;color:#2a0505}
 #sailCtl #sailRepair:disabled,#sailCtl #sailBeacon:disabled{opacity:.45;cursor:default}
@@ -888,6 +906,12 @@ body.menu-open #sailCtl,body.paused #sailCtl,body.phone-open #sailCtl,body.cinem
 #sailCtl #sailFire{background:#ffd166;color:#2a1a05}
 #sailCtl #sailFire.ready{box-shadow:0 0 0 3px rgba(255,209,102,.2),0 0 18px rgba(255,209,102,.32)}
 #sailCtl #sailFire:disabled{opacity:.5;box-shadow:none}
+#sailCtl #sailHarpoon{background:#8bd3ff;color:#06202b}
+#sailCtl #sailHarpoon.ready{box-shadow:0 0 0 3px rgba(139,211,255,.18),0 0 18px rgba(139,211,255,.3)}
+#sailCtl #sailHarpoon:disabled{opacity:.5;box-shadow:none}
+#sailCtl #sailNet{background:#6ee7a8;color:#06231a}
+#sailCtl #sailNet.act{box-shadow:0 0 0 3px rgba(110,231,168,.22),0 0 16px rgba(110,231,168,.35)}
+#sailCtl #sailNet:disabled{opacity:.5;box-shadow:none}
 @media(max-width:760px){#sailCtl{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px);border-radius:18px;row-gap:6px}#sailCtl>span:first-child{display:none}}
 body.sailing #console,body.sailing #hotbar{display:none!important}
 /* --- HUD de navegación: el juego cambia de piel al subir al barco --- */
@@ -900,6 +924,8 @@ body.sailing #sailCtl{background:linear-gradient(155deg,rgba(9,30,43,.94),rgba(4
 body.sailing #sailCtl button{color:#eaf9ff;background:rgba(95,200,255,.16)}
 body.sailing #sailCtl #sailAway{background:#5fc8ff;color:#06202b}
 body.sailing #sailCtl #sailFire{background:#ffd166;color:#2a1a05}
+body.sailing #sailCtl #sailHarpoon{background:#8bd3ff;color:#06202b}
+body.sailing #sailCtl #sailNet{background:#6ee7a8;color:#06231a}
 body.sailing #sailCtl #sailRepair{background:#ffb15a;color:#2a1a05}
 body.sailing #sailCtl #sailBeacon{background:#ff6b6b;color:#2a0505}
 #seaHud .sea-panel{position:absolute;box-sizing:border-box;background:var(--sea-panel);border:1px solid var(--sea-line);border-radius:18px;box-shadow:0 18px 42px rgba(0,0,0,.42);backdrop-filter:blur(10px)}
@@ -1305,6 +1331,8 @@ body.menu-open #topActions{display:none}
 <symbol id="ic-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.4" cy="8.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.6" cy="15.6" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.6" cy="8.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="8.4" cy="15.6" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
 <symbol id="ic-map" viewBox="0 0 24 24"><path d="M3 6l6-2.5 6 2.5 6-2.5v14.5L15 20l-6-2.5L3 20z"/><path d="M9 3.5v14M15 6.5V20"/></symbol>
 <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-harpoon" viewBox="0 0 24 24"><path d="M3.2 20.8L16.6 7.4"/><path d="M14.4 3.2l6.4 6.4-2.9.8-4.3-4.3z"/><path d="M9 10.6l4.4 4.4"/><path d="M3.2 20.8l2.4-.6-.9-.9z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-fishingnet" viewBox="0 0 24 24"><path d="M3.4 3.4h17.2v17.2H3.4z"/><path d="M3.4 9h17.2M3.4 15h17.2M9 3.4v17.2M15 3.4v17.2"/></symbol>
 <symbol id="ic-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M6.4 15.2l4-4.1 3 2.5 5.2-6.1"/><path d="M16 7.4h2.6V10"/></symbol>
 <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.4V12l3.6 2.1"/></symbol>
 <symbol id="ic-phone" viewBox="0 0 24 24"><rect x="6" y="2.4" width="12" height="19.2" rx="2.8"/><path d="M10 18.7h4"/></symbol>
@@ -1599,9 +1627,12 @@ body.menu-open #topActions{display:none}
  <span id="sailHull" title="Casco del barco"><svg class="ui-ico" aria-hidden="true"><use href="#ic-shield"></use></svg><b>100%</b></span>
  <span id="sailCargo" title="Bodega del barco"><svg class="ui-ico" aria-hidden="true"><use href="#ic-crate"></use></svg><b>0/30</b></span>
  <span id="sailStorm" title="Evento marino" hidden><svg class="ui-ico"><use id="sailStormUse" href="#ic-rain"></use></svg><b id="sailStormTxt"></b></span>
+ <span id="sailWatch" title="Puesto de vigilancia · Goleta · avisa de amenazas fuera del radar y apoya con el arpón" hidden><svg class="ui-ico" aria-hidden="true"><use href="#ic-eye"></use></svg><b>Vigía</b></span>
  <button id="sailRepair" type="button" hidden><svg class="ui-ico" aria-hidden="true"><use href="#ic-hammer"></use></svg>Reparar</button>
  <button id="sailBeacon" type="button" hidden><svg class="ui-ico" aria-hidden="true"><use href="#ic-sos"></use></svg>Baliza</button>
  <button id="sailFire" type="button" title="Cañón de la cubierta · tecla F · apunta al peligro más cercano"><svg class="ui-ico" aria-hidden="true"><use href="#ic-target"></use></svg>Cañón · F</button>
+ <button id="sailHarpoon" type="button" title="Arpón de cubierta · tecla G · presa a 20 m"><svg class="ui-ico" aria-hidden="true"><use href="#ic-harpoon"></use></svg>Arpón · G</button>
+ <button id="sailNet" type="button" title="Red de abordaje · tecla C · frena tiburones y balsas"><svg class="ui-ico" aria-hidden="true"><use href="#ic-fishingnet"></use></svg>Red · C</button>
  <button id="sailSalvage" type="button" disabled>Saquear</button>
  <button id="sailDock" type="button">Volver al muelle</button>
  <button id="sailAway" type="button">Zarpar al horizonte</button>
@@ -1778,6 +1809,13 @@ body.menu-open #topActions{display:none}
  </div>
 </div>
 <div id="runsummary" aria-live="polite"></div>
+<div id="coopEnd" aria-live="polite">
+ <p id="coopEndHint"></p>
+ <div class="lv">
+  <button id="coopAgainBtn" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ic-revive"></use></svg><span id="coopAgainTxt">Revancha</span></button>
+  <button id="coopEndLeave" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ic-close"></use></svg><span id="coopEndLeaveTxt">Salir de la sala</span></button>
+ </div>
+</div>
 <div class="lv" id="winActions"><button id="infBtn" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ic-infinity"></use></svg><span>Modo infinito</span></button></div>
 <div id="menuBody">
  <div class="menu-side l" aria-hidden="true"><span><svg class="ui-ico"><use href="#ic-desert"></use></svg></span><i></i><span><svg class="ui-ico"><use href="#ic-volcano"></use></svg></span><i></i><span><svg class="ui-ico"><use href="#ic-snow"></use></svg></span><i></i><span><svg class="ui-ico"><use href="#ic-cave"></use></svg></span><i></i><span><svg class="ui-ico"><use href="#ic-moon"></use></svg></span></div>
@@ -1844,10 +1882,11 @@ body.menu-open #topActions{display:none}
 </div>
 <p id="madeBy"><span data-i18n="madeBy">Hecho x</span> <a class="badge" href="https://carlosfr.es" target="_blank" rel="noopener noreferrer">Carlos Freire</a></p>
 </div></div>
-<div id="netbar"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-net"></use></svg><b id="netRoom">—</b></span><span id="netWho">Esperando jugador…</span><span id="netPing" data-q="idle" title="Latencia y estabilidad de la conexión"><span class="dot"></span><em id="netPingMs">--</em><span class="unit">ms</span><span class="state" id="netPingState">…</span></span><button id="netLeave">Salir</button></div>
+<div id="netbar"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-net"></use></svg><b id="netRoom">—</b></span><span id="netWho">Esperando jugador…</span><span id="netPing" data-q="idle" title="Latencia y estabilidad de la conexión"><span class="dot"></span><em id="netPingMs">--</em><span class="unit">ms</span><span class="state" id="netPingState">…</span></span><button id="netInvite" type="button" title="Ver datos de la sala" aria-label="Ver datos de la sala"><svg class="ui-ico" aria-hidden="true"><use href="#ic-send"></use></svg></button><button id="netLeave">Salir</button></div>
 <div id="chat" role="region" aria-label="Chat del equipo">
  <div id="chatlog" role="log" aria-live="polite"></div>
  <div id="chatbar">
+  <button type="button" data-mark="1" title="Marcar un punto para el equipo" aria-label="Marcar un punto para el equipo"><svg class="ui-ico" aria-hidden="true"><use href="#ic-target"></use></svg></button>
   <button type="button" data-emote="wave" title="Saludar (Z)"><svg class="ui-ico" aria-hidden="true"><use href="#ic-hand"></use></svg></button>
   <button type="button" data-emote="yes" title="Sí (X)"><svg class="ui-ico" aria-hidden="true"><use href="#ic-thumbup"></use></svg></button>
   <button type="button" data-emote="no" title="No (C)"><svg class="ui-ico" aria-hidden="true"><use href="#ic-thumbdown"></use></svg></button>
@@ -7487,14 +7526,16 @@ seaBoat.group.visible=false;S.add(seaBoat.group);S.add(seaBoat.jetty);
 let escaping=0,escT=0,boatTipShown=0,boatRichTold=0,boatCardKey='',sailing=0,boatMenuOpen=0,sailUiT=0,seaStormT=0,seaStormNext=0,seaStormTick=0,seaFogT=0,seaFogNext=0;
 let portJob=null,portShopNearTold=0;
 let seaHudT=0,seaHudKey='',seaThreatKey='',seaBossKey='',seaSailingT=0,boardCineDone=0,cannonCd=0;
+let harpoonCd=0,netCd=0,netT=0,netGroup=null,watchAutoCd=0;
 let shoreShark=null,shoreSharkT=0,shoreNearT=0;
 // Tutorial de navegación: pasos que se guardan por navegador y se muestran en el objetivo del HUD.
-let seaTut={sail:0,loot:0,cannon:0,dock:0};
-try{const s=STORE.prefs.seaTut;if(s&&typeof s==='object')seaTut={sail:+s.sail||0,loot:+s.loot||0,cannon:+s.cannon||0,dock:+s.dock||0}}catch(e){}
+let seaTut={sail:0,loot:0,cannon:0,harpoon:0,dock:0};
+try{const s=STORE.prefs.seaTut;if(s&&typeof s==='object')seaTut={sail:+s.sail||0,loot:+s.loot||0,cannon:+s.cannon||0,harpoon:+s.harpoon||0,dock:+s.dock||0}}catch(e){}
 const SEA_TUT_STEPS=[
  {id:'sail',t:'Navega mar adentro',s:'WASD para mover · radar a la derecha'},
  {id:'loot',t:'Saquea una isla o restos',s:'Acércate y pulsa E'},
  {id:'cannon',t:'Prueba el cañón',s:'Pulsa F contra el peligro más cercano'},
+ {id:'harpoon',t:'Prueba el arpón',s:'Pulsa G · repele tiburones y balsas'},
  {id:'dock',t:'Vuelve al muelle',s:'Pulsa V para atracar y descargar'}
 ];
 function seaTutSave(){STORE.savePrefs({seaTut})}
@@ -7506,7 +7547,7 @@ function seaTutMark(id,msg){
  if(!seaTutNext())setTimeout(()=>{if(!seaTutNext())netToast('Tutorial de navegación completado · buena travesía',3600)},2600);
  return true;
 }
-function seaTutReset(){seaTut={sail:0,loot:0,cannon:0,dock:0};seaTutSave()}
+function seaTutReset(){seaTut={sail:0,loot:0,cannon:0,harpoon:0,dock:0};seaTutSave()}
 function seaAllowed(){return world<3||!!seaOpen}
 function refreshSeaScene(){
  const vis=seaAllowed();
@@ -7730,6 +7771,24 @@ function drawSeaRadar(){
  for(const sh of sharks){const q=put(sh.x,sh.z);if(!q)continue;x.fillStyle='#ff6b6b';x.beginPath();x.moveTo(q[0],q[1]-3.6);x.lineTo(q[0]+2.7,q[1]+2.6);x.lineTo(q[0]-2.7,q[1]+2.6);x.closePath();x.fill()}
  if(corruptWhale){const q=put(corruptWhale.x,corruptWhale.z);if(q){x.fillStyle='#c084fc';x.beginPath();x.arc(q[0],q[1],3.2,0,6.2832);x.fill()}}
  if(seaBoss.active){const q=put(seaBoss.x,seaBoss.z);if(q){x.fillStyle='#ff3d6e';x.beginPath();x.moveTo(q[0],q[1]-5.2);x.lineTo(q[0]+5.2,q[1]);x.lineTo(q[0],q[1]+5.2);x.lineTo(q[0]-5.2,q[1]);x.closePath();x.fill()}}
+ if(boatTier()>=3){
+  const off=[];
+  const add=(wx,wz,col)=>{const dx=wx-seaBoat.x,dz=wz-seaBoat.z,d=Math.hypot(dx,dz);if(d>rng&&d<rng*1.9)off.push({dx,dz,d,col})};
+  for(const s of sharks)add(s.x,s.z,'#ff6b6b');
+  for(const r of rafts)add(r.x,r.z,'#ffb15a');
+  if(corruptWhale)add(corruptWhale.x,corruptWhale.z,'#c084fc');
+  if(seaBoss.active)add(seaBoss.x,seaBoss.z,'#ff3d6e');
+  off.sort((a,b)=>a.d-b.d);
+  for(const o of off.slice(0,3)){
+   x.save();
+   x.translate(cx+o.dx/o.d*(R-6),cy+o.dz/o.d*(R-6));
+   x.rotate(Math.atan2(o.dz,o.dx)+Math.PI/2);
+   x.fillStyle=o.col;x.globalAlpha=.9;
+   x.beginPath();x.moveTo(0,-4.6);x.lineTo(4.2,4.2);x.lineTo(-4.2,4.2);x.closePath();x.fill();
+   x.restore();
+  }
+  x.globalAlpha=1;
+ }
  x.restore();
  x.save();x.translate(cx,cy);x.rotate(seaBearingDeg()*Math.PI/180);
  x.fillStyle='#eaf9ff';x.beginPath();x.moveTo(0,-6.5);x.lineTo(4.2,5);x.lineTo(0,2.4);x.lineTo(-4.2,5);x.closePath();x.fill();
@@ -7762,6 +7821,10 @@ function updateSeaHud(force){
  else{
   const th=seaThreatNear();
   if(th){evIco=th.kind==='shark'?'alert':th.kind==='raft'?'zombie':th.kind==='boss'?'skull':'whale';evTxt=(th.kind==='shark'?'Tiburón':th.kind==='raft'?'Balsa':th.kind==='boss'?'Jefe marino':'Ballena')+' a '+Math.round(th.d)+' m';danger=th.d<12}
+  else if(boatTier()>=3){
+   const w=seaWatchThreat();
+   if(w){evIco='eye';evTxt='Vigía · '+w.name+' a '+Math.round(w.d)+' m';danger=w.d<whaleScanRange()*1.15}
+  }
  }
  const ev=$('seaEvent');
  if(ev)ev.classList.toggle('danger',danger);
@@ -7790,7 +7853,7 @@ function updateSeaHud(force){
   }
  }
  const objEl=$('seaObjective');if(objEl)objEl.style.visibility=seaBoss.active?'hidden':'';
- if(!seaTut.sail&&sailing&&Math.hypot(seaBoat.x-seaBoat.spotX,seaBoat.z-seaBoat.spotZ)>10)seaTutMark('sail','Tutorial 1/4 · navegación lista · acerca a una isla y pulsa E para saquear');
+ if(!seaTut.sail&&sailing&&Math.hypot(seaBoat.x-seaBoat.spotX,seaBoat.z-seaBoat.spotZ)>10)seaTutMark('sail','Tutorial 1/5 · navegación lista · acerca a una isla y pulsa E para saquear');
  const portBox=nearestSafePort();
  if(portBox&&portBox.d<=portBox.is.r+5.2){
   if(!portShopNearTold){portShopNearTold=1;netToast('🛠️ Taller de puerto · pulsa O para reparar el casco o mejorar el barco',4200)}
@@ -7880,6 +7943,28 @@ function updateSailUi(force){
   fire.innerHTML=svgIcon('target')+(cd>0?('Recarga '+cd.toFixed(1)+'s'):'Cañón · F');
   fire.title=cd>0?'El cañón está recargando':'Cañón de cubierta · F · '+(target?'objetivo a '+Math.round(target.d)+' m':'sin objetivo en 34 m');
  }
+ const hpn=$('sailHarpoon');
+ if(hpn){
+  const cd=Math.max(0,harpoonCd),target=cd>0?null:nearestSeaTarget(20);
+  hpn.disabled=down||cd>0;
+  hpn.classList.toggle('ready',!!target);
+  hpn.innerHTML=svgIcon('harpoon')+(cd>0?('Recarga '+cd.toFixed(1)+'s'):'Arpón · G');
+  hpn.title=cd>0?'El arpón está recargando':'Arpón de cubierta · G · '+(target?'presa a '+Math.round(target.d)+' m':'sin presa en 20 m');
+ }
+ const nt=$('sailNet');
+ if(nt){
+  const cd=Math.max(0,netCd),act=netT>0;
+  nt.hidden=boatTier()<2;
+  nt.disabled=down||cd>0;
+  nt.classList.toggle('act',act);
+  nt.innerHTML=svgIcon('fishingnet')+(act?('Red '+Math.ceil(netT)+'s'):cd>0?('Red '+Math.ceil(cd)+'s'):'Red · C');
+  nt.title=boatTier()<2?'La red se instala en el barco Nv.2':(act?'Red activa · tiburones y balsas frenados':'Red de abordaje · C · frena tiburones y evita que las balsas te aborden');
+ }
+ const sw=$('sailWatch');
+ if(sw){
+  sw.hidden=boatTier()<3;
+  if(!sw.hidden){const b=sw.querySelector('b');if(b)b.textContent=watchAutoCd>0?('Vigía · '+Math.ceil(watchAutoCd)+'s'):'Vigía'}
+ }
 }
 function resetBoat(){
  const z=((terrainSeed%13)-6)*.75,x=seaShoreX(z)+3.1;
@@ -7896,7 +7981,7 @@ function resetBoat(){
  sailing=0;boatMenuOpen=0;sailUiT=0;seaStormT=0;seaStormNext=0;seaStormTick=0;seaFogT=0;seaFogNext=0;
  const bm=$('boatMenu');if(bm){bm.classList.remove('on');bm.setAttribute('aria-hidden','true')}
  const tb=$('boatBtn');if(tb)tb.classList.remove('on');
- seaBoat.spdNow=0;seaBossNext=0;sharkRespawnT=0;cannonCd=0;
+ seaBoat.spdNow=0;seaBossNext=0;sharkRespawnT=0;cannonCd=0;harpoonCd=0;netCd=0;netT=0;watchAutoCd=0;if(netGroup)netGroup.visible=false;
  clearSeaBoss();while(cannonShots.length){const s=cannonShots.pop();if(s&&s.m)ThreatG.remove(s.m)}
  seaHudKey='';seaThreatKey='';seaBossKey='';
  const sh=$('seaHud');if(sh)sh.setAttribute('aria-hidden','true');
@@ -7954,6 +8039,8 @@ function updateSea(dt){
  seaT+=dt;
  if(seaMat)seaMat.uniforms.uTime.value=seaT;
  cannonCd=Math.max(0,cannonCd-dt);
+ updateNetDefense(dt);
+ updateWatch(dt);
  if(portJob){
   portJob.t-=dt;
   if(portJob.t<=0)finishPortJob();
@@ -8084,7 +8171,7 @@ function resetWhaleWorld(){
  while(ThreatG.children.length)ThreatG.remove(ThreatG.children[0]);
  whalePods.length=0;islands.length=0;flotsams.length=0;sharks.length=0;rafts.length=0;corruptWhale=null;
  shoreShark=null;shoreSharkT=30;shoreNearT=0;
- clearSeaBoss();cannonShots.length=0;seaBossNext=0;sharkRespawnT=0;
+ clearSeaBoss();cannonShots.length=0;seaBossNext=0;sharkRespawnT=0;netGroup=null;netT=0;netCd=0;harpoonCd=0;
  const vis=seaAllowed();WhaleG.visible=vis;IsleG.visible=vis;FlotsamG.visible=vis;ThreatG.visible=vis;
 }
 function mkIsland(x,z,r,type,seed){
@@ -8262,7 +8349,7 @@ function spawnWhales(){
   const a=rnd()*6.2832,rad=d.r+3+rnd()*3.2;
   const wz=z+Math.sin(a)*rad;
   const wx=Math.max(seaShoreX(wz)+4,Math.min(N*K/2-4,x+Math.cos(a)*rad));
-  whalePods.push({x:wx,z:wz,homeX:wx,homeZ:wz,seed:rnd()*6.28,phase:rnd()*6.28,spoutT:2+rnd()*4,diveT:0,scanCandle:-1,group:g});
+  whalePods.push({x:wx,z:wz,homeX:wx,homeZ:wz,seed:rnd()*6.28,phase:rnd()*6.28,spoutT:2+rnd()*4,diveT:0,scanCandle:-1,scans:0,group:g});
  }
  spawnFlotsam(btcCandle);
  spawnSeaThreats();
@@ -8521,7 +8608,7 @@ function fireCannon(){
  cannonShots.push({m,x:sx,y:sy,z:sz,tx:target.x,tz:target.z,t:0,dur:Math.max(.28,Math.hypot(target.x-sx,target.z-sz)/30),target});
  sfx('shot');camShake(.05,.18);
  burst(sx,sy,sz,0xffd166,5,1.4,.5,.08,-1);
- seaTutMark('cannon','Tutorial · cañón probado · vuelve al muelle y pulsa V para atracar');
+ seaTutMark('cannon','Tutorial · cañón probado · prueba el arpón con G contra tiburones y balsas');
  updateSailUi(1);
 }
 function applyCannonHit(t){
@@ -8566,6 +8653,140 @@ function applyCannonHit(t){
    netToast('La balsa se suelta de la cubierta',2000);
   }
  }
+}
+// --- defensas de cubierta: arpón y red de abordaje ---
+function fireHarpoon(auto){
+ if(!sailing||over||paused||cine||escaping||seaBoat.sinkT>0||harpoonCd>0)return;
+ const range=auto?13:20;
+ const target=nearestSeaTarget(range);
+ if(!target){
+  if(!auto){netToast('🪝 Arpón sin presa a 20 m · apunta a tiburones, balsas o jefes',2400);sfx('notify')}
+  return;
+ }
+ harpoonCd=1.6;
+ const a=seaBoat.heading||0,sx=seaBoat.x+Math.cos(a)*.2,sz=seaBoat.z-Math.sin(a)*.2,sy=SEA_LEVEL+.62;
+ tracer(sx,sy,sz,target.x,SEA_LEVEL+.25,target.z);
+ burst(target.x,SEA_LEVEL+.25,target.z,0xbfe8ff,10,2.2,.5,.08,2.2);
+ sfx('shot');camShake(.04,.15);
+ applyHarpoonHit(target);
+ if(!auto)seaTutMark('harpoon','Tutorial · arpón probado · la red de abordaje llega con el barco Nv.2');
+ updateSailUi(1);
+}
+function applyHarpoonHit(t){
+ if(!t)return;
+ if(t.kind==='boss'){const d=8+boatTier()*2;seaBossHit(d);netToast('🪝 El arpón clava al jefe · −'+d,2000);return}
+ if(t.kind==='leviathan'){
+  if(!corruptWhale)return;
+  corruptWhale.hp=(corruptWhale.hp||70)-16;
+  if(corruptWhale.hp<=0){
+   if(corruptWhale.group)ThreatG.remove(corruptWhale.group);
+   corruptWhale=null;whaleData++;whaleIndex=Math.min(100,whaleIndex+6);
+   addCargo('whale',1);addCargo('wood',6);
+   sfx('level');netToast('Ballena alterada abatida con el arpón · +1 dato y botín',4400);
+  }else netToast('La ballena alterada se sacude del arpón · −16',2000);
+  return;
+ }
+ if(t.kind==='shark'){
+  const s=t.ref;if(!s||!sharks.includes(s))return;
+  s.hp=(s.hp||24)-18;
+  if(s.hp<=0){
+   ThreatG.remove(s.group);sharks.splice(sharks.indexOf(s),1);
+   addCargo('food',2);sfx('zdie');
+   netToast('Tiburón ensartado · +2 de comida en la bodega',2800);
+  }else{
+   s.cool=Math.max(s.cool||0,6);
+   const a=Math.atan2(s.z-seaBoat.z,s.x-seaBoat.x);
+   s.x=seaBoat.x+Math.cos(a)*13;s.z=seaBoat.z+Math.sin(a)*13;
+   netToast('El arpón repele al tiburón · −18',2000);
+  }
+  return;
+ }
+ if(t.kind==='raft'){
+  const r=t.ref;if(!r||!rafts.includes(r))return;
+  r.hp=(r.hp||20)-18;
+  if(r.hp<=0){
+   ThreatG.remove(r.group);rafts.splice(rafts.indexOf(r),1);
+   addCargo('sticks',3);sfx('zdie');
+   netToast('Balsa desarbolada con el arpón · +3 de palos',2800);
+  }else{
+   r.boardT=0;r.cool=Math.max(r.cool||0,9);r.stolen=0;
+   const a=Math.atan2(r.z-seaBoat.z,r.x-seaBoat.x);
+   r.x=seaBoat.x+Math.cos(a)*15;r.z=seaBoat.z+Math.sin(a)*15;
+   netToast('El arpón suelta la balsa del casco',2200);
+  }
+ }
+}
+function netVisual(){
+ if(netGroup)return netGroup;
+ const g=new THREE.Group();
+ const ringMat=new THREE.MeshBasicMaterial({color:0x6ee7a8,transparent:true,opacity:.5,depthWrite:false});
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(6.2,.09,6,48),ringMat);
+ ring.rotation.x=Math.PI/2;g.add(ring);
+ const inner=new THREE.Mesh(new THREE.TorusGeometry(4.3,.06,6,42),ringMat);
+ inner.rotation.x=Math.PI/2;g.add(inner);
+ const barMat=new THREE.MeshBasicMaterial({color:0x9ff5c6,transparent:true,opacity:.3,depthWrite:false});
+ const barGeo=new THREE.CylinderGeometry(.035,.035,6.2,4);
+ for(let i=0;i<12;i++){
+  const a=i/12*Math.PI*2,bar=new THREE.Mesh(barGeo,barMat);
+  bar.rotation.set(0,-a,Math.PI/2);
+  bar.position.set(Math.cos(a)*3.1,0,Math.sin(a)*3.1);
+  g.add(bar);
+ }
+ g.userData={ringMat,barMat};
+ g.visible=false;ThreatG.add(g);netGroup=g;
+ return g;
+}
+function deployNet(){
+ if(!sailing||over||paused||cine||escaping||seaBoat.sinkT>0)return;
+ if(boatTier()<2){netToast('🕸️ La red de abordaje se instala en el Velero · mejora el barco en el puerto',3200);return}
+ if(netCd>0)return;
+ netCd=16;netT=6;
+ const g=netVisual();g.visible=true;
+ g.position.set(seaBoat.x,SEA_LEVEL+waveY(seaBoat.x,seaBoat.z,seaT)+.08,seaBoat.z);
+ for(const r of rafts)if(r.boardT>0&&Math.hypot(r.x-seaBoat.x,r.z-seaBoat.z)<9){
+  r.boardT=0;r.cool=10;r.stolen=0;
+  const a=Math.atan2(r.z-seaBoat.z,r.x-seaBoat.x);
+  r.x=seaBoat.x+Math.cos(a)*15;r.z=seaBoat.z+Math.sin(a)*15;
+ }
+ burst(seaBoat.x,SEA_LEVEL+.2,seaBoat.z,0x6ee7a8,18,3,.5,.1,1.8);
+ sfx('build');camShake(.04,.2);
+ netToast('🕸️ Red desplegada · 6 s sin abordajes y tiburones frenados',3400);
+ updateSailUi(1);
+}
+function updateNetDefense(dt){
+ harpoonCd=Math.max(0,harpoonCd-dt);
+ netCd=Math.max(0,netCd-dt);
+ if(netT>0){
+  netT=Math.max(0,netT-dt);
+  if(netGroup){
+   const g=netGroup;
+   g.position.set(seaBoat.x,SEA_LEVEL+waveY(seaBoat.x,seaBoat.z,seaT)+.08,seaBoat.z);
+   g.rotation.y=seaT*.12;
+   const p=.5+.16*Math.sin(seaT*5);
+   g.userData.ringMat.opacity=p*.9;
+   g.userData.barMat.opacity=p*.55;
+   g.visible=netT>0;
+  }
+ }
+ if(netT<=0&&netGroup)netGroup.visible=false;
+}
+function seaWatchThreat(){
+ const rng=whaleScanRange(),lim=rng*1.9;
+ let best=null,bd=lim;
+ const consider=(x,z,name)=>{const d=Math.hypot(x-seaBoat.x,z-seaBoat.z);if(d>rng&&d<bd){bd=d;best={name,d}}};
+ for(const s of sharks)consider(s.x,s.z,s.hunter?'Tiburón cazador':'Tiburón de arrecife');
+ for(const r of rafts)consider(r.x,r.z,'Balsa de zombis');
+ if(corruptWhale)consider(corruptWhale.x,corruptWhale.z,'Ballena alterada');
+ if(seaBoss.active)consider(seaBoss.x,seaBoss.z,seaBossName(seaBoss.kind));
+ return best;
+}
+function updateWatch(dt){
+ if(!sailing||boatTier()<3||over||paused||cine||escaping||seaBoat.sinkT>0)return;
+ watchAutoCd=Math.max(0,watchAutoCd-dt);
+ if(watchAutoCd>0||harpoonCd>0)return;
+ if(!nearestSeaTarget(13))return;
+ fireHarpoon(1);
+ watchAutoCd=3.6;
 }
 function updateCannonShots(dt){
  for(let i=cannonShots.length-1;i>=0;i--){
@@ -8685,6 +8906,7 @@ function updateSeaThreats(dt){
   const aggro=s.hunter?32:27,chase=s.hunter?2.7:2.2;
   let tx=s.homeX+Math.cos(s.phase)*5.5,tz=s.homeZ+Math.sin(s.phase*1.25)*4.5,spd=.85;
   if(live&&dist0<aggro){tx=bx;tz=bz;spd=chase}
+  if(netT>0&&dist0<7.6)spd*=.45;
   const dx=tx-s.x,dz=tz-s.z,dd=Math.hypot(dx,dz)||1;
   s.x+=dx/dd*spd*dt;s.z+=dz/dd*spd*dt;
   for(const is of islands){
@@ -8699,7 +8921,7 @@ function updateSeaThreats(dt){
   if(s.group.userData.tail)s.group.userData.tail.rotation.y=Math.sin(seaT*6+s.phase)*.35;
   s.cool=Math.max(0,s.cool-dt);
   if(live&&!sharkTold&&Math.hypot(bx-s.x,bz-s.z)<17){sharkTold=1;netToast('🦈 Tiburones avistados · esquívalos, acelera o dispara con F',3600);sfx('notify')}
-  if(live&&s.cool<=0&&Math.hypot(bx-s.x,bz-s.z)<(s.hunter?4.9:4.4)){
+  if(live&&s.cool<=0&&Math.hypot(bx-s.x,bz-s.z)<(s.hunter?4.9:4.4)&&!(netT>0&&Math.hypot(bx-s.x,bz-s.z)<7.6)){
    s.cool=s.hunter?5.5:7;
    const a=Math.atan2(s.z-bz,s.x-bx);
    s.x=bx+Math.cos(a)*11;s.z=bz+Math.sin(a)*11;
@@ -8756,7 +8978,7 @@ function updateSeaThreats(dt){
   r.group.rotation.set(Math.sin(seaT*.8+r.phase)*.05,Math.sin(r.phase*.4)*.5,Math.sin(seaT*.6+r.phase)*.06);
   r.cool=Math.max(0,r.cool-dt);
   if(live&&!raftTold&&Math.hypot(bx-r.x,bz-r.z)<18){raftTold=1;netToast('🧟 Zombis en una balsa · no dejes que se acerquen',3600);sfx('notify')}
-  if(live&&r.cool<=0&&Math.hypot(bx-r.x,bz-r.z)<3.6){
+  if(live&&r.cool<=0&&Math.hypot(bx-r.x,bz-r.z)<3.6&&!(netT>0&&Math.hypot(bx-r.x,bz-r.z)<7.6)){
    r.boardT=5.5;r.stealT=.9;r.stolen=0;
    netToast('🧟 ¡Los zombis saltan a la cubierta! Pulsa F para destruir la balsa',4400);
    sfx('notify');camShake(.08,.3);
@@ -8875,9 +9097,11 @@ function scanWhale(){
   else{whaleMsg('Esa manada ya está escaneada en esta vela.');netToast('🐋 Esa manada ya está escaneada en esta vela',2400)}
   return;
  }
- n.pod.scanCandle=btcCandle;whaleScans++;whaleData++;whaleIndex=Math.min(100,whaleIndex+8);
- whaleMsg('Manada escaneada · +1 dato · índice '+Math.round(whaleIndex));
- sfx('supply2');netToast('🐋 Manada escaneada · +1 dato · índice '+Math.round(whaleIndex),3000);
+ n.pod.scanCandle=btcCandle;n.pod.scans=(n.pod.scans||0)+1;
+ const gain=Math.max(2,8-2*(n.pod.scans-1));
+ whaleScans++;whaleData++;whaleIndex=Math.min(100,whaleIndex+gain);
+ whaleMsg('Manada escaneada · +1 dato · índice +'+gain+' ('+Math.round(whaleIndex)+')'+(n.pod.scans>1?' · manada ya conocida':''));
+ sfx('supply2');netToast('🐋 Manada escaneada · +1 dato · índice +'+gain+(n.pod.scans>1?' · manada ya conocida · índice reducido':''),3000);
  if(phoneOpen)renderPhone();
  if(boatMenuOpen)renderBoatMenu();
 }
@@ -9029,7 +9253,7 @@ function startSailing(){
  const sh=$('seaHud');if(sh)sh.setAttribute('aria-hidden','false');
  clearSeaBoss();
  while(cannonShots.length){const s=cannonShots.pop();if(s&&s.m)ThreatG.remove(s.m)}
- cannonCd=0;seaBossNext=seaT+24+Math.random()*14;seaBossWarned=0;sharkRespawnT=10;seaSailingT=0;
+ cannonCd=0;harpoonCd=0;netCd=0;netT=0;watchAutoCd=0;if(netGroup)netGroup.visible=false;seaBossNext=seaT+24+Math.random()*14;seaBossWarned=0;sharkRespawnT=10;seaSailingT=0;
  seaBoat.sailed=0;seaBoat.sinkT=0;seaBoat.bumpCool=seaT+1.2;seaBoat.repairCd=0;seaBoat.spdNow=0;seaBoat.x=seaBoat.spotX+2.6;seaBoat.z=seaBoat.spotZ;seaBoat.heading=0;seaBoat.group.visible=true;
  sharkTold=0;raftTold=0;leviathanTold=0;
  seaStormT=0;seaStormTick=0;seaStormNext=85+Math.random()*60;seaFogT=0;seaFogNext=60+Math.random()*55;document.body.classList.remove('foggy');
@@ -9039,7 +9263,7 @@ function startSailing(){
  seatPartyOnBoat(deck);
  camT.set(seaBoat.x,0,seaBoat.z);camZoom=.88;zoomGoal=.88;applyCamFrustum();updateZoomUi();updateCam();
  seaHudKey='';seaThreatKey='';seaBossKey='';
- netToast('⛵ Navegando · WASD mover · E saquear · F cañón · V atracar',5600);
+ netToast('⛵ Navegando · WASD mover · E saquear · F cañón · G arpón · C red',5600);
  sfx('level');hud();updateSailUi(1);updateSeaHud(1);
  const en=lang==='en';
  if(!boardCineDone&&!PREFS.motion&&!online()){
@@ -9058,7 +9282,7 @@ function endSailing(sank){
  const sh=$('seaHud');if(sh)sh.setAttribute('aria-hidden','true');
  clearSeaBoss();
  while(cannonShots.length){const s=cannonShots.pop();if(s&&s.m)ThreatG.remove(s.m)}
- seaBossNext=0;sharkRespawnT=0;cannonCd=0;
+ seaBossNext=0;sharkRespawnT=0;cannonCd=0;harpoonCd=0;netCd=0;netT=0;watchAutoCd=0;if(netGroup)netGroup.visible=false;
  seaHudKey='';seaThreatKey='';seaBossKey='';
  seaBoat.x=seaBoat.spotX;seaBoat.z=seaBoat.spotZ;seaBoat.heading=0;seaBoat.sailed=0;seaBoat.spdNow=0;
  seaBoat.sinkT=0;seaBoat.bumpCool=seaT+1;seaBoat.group.rotation.set(0,0,0);
@@ -11272,7 +11496,7 @@ function reset(l){
  g=new Uint8Array(N*N);whp=new Float32Array(N*N);wmat=new Uint8Array(N*N);objs=[];zs=[];fs=[];sk=[];pops=[];clearBushes();
  clearCampfires();
  clearPlacedLights();cancelLightPlace();closeLightMenu();
- wood=cfg.w+(parseFloat(new URLSearchParams(location.search).get('wood'))||0);food=1;bandages=1;sticks=6;kills=0;T=0;over=false;paused=false;trT=0;nt=0;drag=null;hT=0;ft=0;fl=1;cdT=0;weapon=0;ammo=10;shells=2;nades=0;rifleAmmo=0;molos=0;uid=1;dynCap=Math.min(cfg.mz,mapSize===2?XL_ZCAP:cfg.mz);perf=0;dynT=0;lastDmgT=0;btcPending=0;btcPendingExtra=0;houseReadyDone=0;runCandles=0;runWon=0;seaOpen=0;bossSpawned=0;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;tutArmed=true;waveN=0;waveT=8;waveLabel='Marea';zNoises.length=0;lightFearTold=0;clearBubbles();resetHouseVisuals();resetEffects();resetSky();defReady={trap:0,barricade:0,turret:0};cancelCampfirePlace();campfireGhost=null;trapMode=false;barMode=false;turretMode=false;hideTurretRange();craftBusy=0;craftT=0;craftDoneT=0;craftUiKey='';sneak=false;upgradeOpen=false;upgPending=0;infinite=0;dmgMul=1;closeUpgrade();clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();removeMerchant();applyFog();evtT=55;blackoutT=0;evtLast='';
+ wood=cfg.w+(parseFloat(new URLSearchParams(location.search).get('wood'))||0);food=1;bandages=1;sticks=6;kills=0;T=0;over=false;paused=false;trT=0;nt=0;drag=null;hT=0;ft=0;fl=1;cdT=0;weapon=0;ammo=10;shells=2;nades=0;rifleAmmo=0;molos=0;uid=1;dynCap=Math.min(cfg.mz,mapSize===2?XL_ZCAP:cfg.mz);perf=0;dynT=0;lastDmgT=0;btcPending=0;btcPendingExtra=0;houseReadyDone=0;runCandles=0;runWon=0;seaOpen=0;bossSpawned=0;hordePhase=0;hordeT=0;hordeLeft=0;hordeAnchors.length=0;tutArmed=true;waveN=0;waveT=8;waveLabel='Marea';zNoises.length=0;lightFearTold=0;clearBubbles();resetHouseVisuals();resetEffects();resetSky();defReady={trap:0,barricade:0,turret:0};cancelCampfirePlace();campfireGhost=null;trapMode=false;barMode=false;turretMode=false;hideTurretRange();craftBusy=0;craftT=0;craftDoneT=0;craftUiKey='';sneak=false;upgradeOpen=false;upgPending=0;infinite=0;dmgMul=1;closeUpgrade();clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();removeMerchant();applyFog();evtT=55;blackoutT=0;evtLast='';clearCoopMarks();
  flow=new Float32Array(N*N).fill(1e9);flow2=new Float32Array(N*N).fill(1e9);flow3=new Float32Array(N*N).fill(1e9);flow4=new Float32Array(N*N).fill(1e9);
  for(const p of boys)Object.assign(p,{x:HOME_X,z:HOME_Z,hp:100,maxhp:100,hu:100,spdT:0,mst:0,path:null,goal:-1,goal2:-1,work:0,rep:0,fl:0,hurt:0,bob:0,manual:0,falling:0,fallT:0,dead:0,active:false,shotCd:0,reloadT:0,reloadW:0,nadeCd:0,moloCd:0,rollT:0,rollCd:0,invT:0,rollDir:null,sneak:0,spdUp:0,wounds:0,bleedAmt:0,infection:0,bandT:0,tx:null,tz:null,shelter:null,take:null,dir:{x:0,z:0}});
  b.active=true;
@@ -14724,6 +14948,8 @@ function menu(t,r,bs,main,win,summary){
  captureShot();
  document.body.classList.add('menu-open');
  $('over').style.display='flex';
+ const mo=$('menuOnline');if(mo)mo.style.display=(online()&&net.started)?'none':'';
+ syncCoopEnd();
 }
 function winStatsLine(){
  const lb=localBoy(),d=dog;
@@ -15480,6 +15706,62 @@ function updateTags(){
   if(p&&p.active)b.sp.position.set(p.x,hAt(p.x,p.z)+2.35,p.z);
  }
 }
+// --- marcas del equipo en el mapa ---
+const coopMarks=[];
+const markRingGeo=new THREE.RingGeometry(.55,.92,40);
+const markBeamGeo=new THREE.CylinderGeometry(.05,.07,2.6,6,1,true);
+let markPingT=0;
+function showCoopMark(x,z,slot){
+ const c=Math.max(0,Math.min(3,(slot|0)-1)),color=BCOLORS[c];
+ const g=new THREE.Group();
+ const rm=new THREE.Mesh(markRingGeo,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.9,side:THREE.DoubleSide,depthWrite:false}));
+ rm.rotation.x=-Math.PI/2;g.add(rm);
+ const bm=new THREE.Mesh(markBeamGeo,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.3,depthWrite:false,blending:THREE.AdditiveBlending}));
+ bm.position.y=1.3;g.add(bm);
+ const tag=mkTag(net.names[c]||(c===0?(net.name||'Anfitrión'):('Jugador '+(c+1))),color);
+ tag.position.y=2.9;g.add(tag);
+ g.position.set(x,hAt(x,z)+.06,z);
+ S.add(g);
+ coopMarks.push({g,rm,bm,tag,t:0,dur:4.5});
+}
+function updateCoopMarks(dt){
+ for(let i=coopMarks.length-1;i>=0;i--){
+  const m=coopMarks[i];m.t+=dt;
+  const u=m.t/m.dur;
+  if(u>=1){
+   S.remove(m.g);
+   m.rm.material.dispose();m.bm.material.dispose();removeTag(m.tag);
+   coopMarks.splice(i,1);continue;
+  }
+  const fade=u>.7?Math.max(0,1-(u-.7)/.3):1;
+  m.rm.scale.setScalar(1+.16*Math.sin(m.t*7));
+  m.rm.material.opacity=.85*fade;
+  m.bm.material.opacity=.3*fade;
+  m.bm.scale.y=1+.06*Math.sin(m.t*5);
+ }
+}
+function clearCoopMarks(){
+ for(const m of coopMarks){S.remove(m.g);m.rm.material.dispose();m.bm.material.dispose();removeTag(m.tag)}
+ coopMarks.length=0;
+}
+function hostMark(slot,x,z){
+ const lim=Math.max(4,(H-.5)*K);
+ const cx=Math.max(-lim,Math.min(lim,Number.isFinite(+x)?+x:0)),cz=Math.max(-lim,Math.min(lim,Number.isFinite(+z)?+z:0));
+ const c2=ctr(ci(cx,cz));
+ showCoopMark(c2[0],c2[1],slot);
+ netSend({t:'mark',s:slot,x:+c2[0].toFixed(2),z:+c2[1].toFixed(2)});
+}
+function pingHere(){
+ if(!online()||!net.joined||!net.started||over||paused)return;
+ if(sailing){netToast(lang==='en'?'Team pings work on land':'Las marcas del equipo funcionan en tierra',2000);return}
+ const now=performance.now();
+ if(now-markPingT<1200)return;
+ markPingT=now;
+ const pt=pointerTerrainPoint(),lb=localBoy();
+ if(!pt&&!lb)return;
+ if(isGuest()){netSend({t:'mark',x:+((pt?pt.x:lb.x)).toFixed(2),z:+((pt?pt.z:lb.z)).toFixed(2)});return}
+ hostMark(1,pt?pt.x:lb.x,pt?pt.z:lb.z);
+}
 function clearNetMaps(){zMap.clear();fMap.clear();hMap.clear();ballMap.clear();skMap.clear()}
 function applySurvivor(p,d,instant){
  if(!d)return;
@@ -15818,6 +16100,8 @@ function updateNetWho(){
  const n=slotCount();
  if(net.isHost)$('netWho').textContent=n>1?(n+'/4 jugadores'):'Esperando jugadores… (1/4)';
  else $('netWho').textContent='Con '+(net.hostName||'Anfitrión')+' · '+n+'/4';
+ const inv=$('netInvite');
+ if(inv){inv.style.display=net.isHost?'grid':'none';inv.title=lang==='en'?'Show room details':'Ver datos de la sala'}
 }
 // --- indicador de latencia y estabilidad (modo online) ---
 function netPingReset(){
@@ -15895,13 +16179,15 @@ function renderLobby(){
  let html='';
  for(let s=1;s<=4;s++){
   const nm=net.names[s-1]||'',rd=!!ready[s-1];
-  html+='<div class="lslot'+(nm?'':' off')+'"><i style="background:'+BCOLORS[s-1]+'"></i><b>'+tr('lobbyPlayer',{n:s})+'</b><span>'+(nm?esc(nm):tr('lobbyFree'))+'</span>'+(nm?(s===1?'<em>'+tr('lobbyHost')+'</em>':(rd?'<em class="rd">LISTO</em>':'')):'')+'</div>';
+  const kick=net.isHost&&s>1&&nm?'<button class="lslot-kick" type="button" data-kick="'+s+'" title="'+(lang==='en'?'Kick player':'Expulsar jugador')+'" aria-label="'+(lang==='en'?'Kick player':'Expulsar jugador')+'">×</button>':'';
+  html+='<div class="lslot'+(nm?'':' off')+'"><i style="background:'+BCOLORS[s-1]+'"></i><b>'+tr('lobbyPlayer',{n:s})+'</b><span>'+(nm?esc(nm):tr('lobbyFree'))+'</span>'+(nm?(s===1?'<em>'+tr('lobbyHost')+'</em>':(rd?'<em class="rd">LISTO</em>':'')):'')+kick+'</div>';
  }
  box.innerHTML=html;
  const info=$('lobbyInfo');
  if(info)info.textContent=net.isHost?tr('lobbyInfoHost',{room:net.room,pass:net.pass,n:slotCount()}):tr('lobbyInfoGuest',{room:net.room,n:slotCount()});
  const st=$('lobbyStart'),hint=$('lobbyHint'),rb=$('lobbyReady');
- if(st)st.style.display=net.isHost?'block':'none';
+ const connSlots=Object.keys(net.slots).filter(s=>net.slots[s]&&net.slots[s].conn);
+ if(st){st.style.display=net.isHost?'block':'none';st.classList.toggle('allready',connSlots.length>0&&connSlots.every(s=>net.slots[s].ready))}
  if(rb){
   const row=rb.parentElement;
   if(row)row.style.display=net.isHost?'none':'flex';
@@ -15935,6 +16221,23 @@ function activateBoySlot(slot){
  const m=BMESH[slot-1];m.visible=true;m.position.set(p.x,hAt(p.x,p.z),p.z);m.rotation.set(0,0,0);
  fl=1;calcFlow();
 }
+function syncCoopEnd(){
+ const box=$('coopEnd');if(!box)return;
+ const on=!!(online()&&net.started&&net.joined&&over&&!menuMain);
+ box.style.display=on?'flex':'none';
+ if(!on)return;
+ const en=lang==='en',again=$('coopAgainBtn'),hint=$('coopEndHint');
+ if(again)again.style.display=net.isHost?'inline-flex':'none';
+ setTxt('coopAgainTxt',en?'Rematch':'Revancha');
+ setTxt('coopEndLeaveTxt',en?'Leave room':'Salir de la sala');
+ if(hint)hint.textContent=net.isHost?(en?'The room stays open · same players, new run':'La sala sigue abierta · mismos jugadores, nueva partida'):(en?'Waiting for the host to start a new run…':'Esperando a que el anfitrión inicie otra partida…');
+}
+function coopRematch(){
+ if(!online()||!net.isHost||!net.started||!net.joined||!over)return;
+ net.started=0;net.ended=false;
+ startGame();
+ syncCoopEnd();
+}
 function startGame(){
  if(!net.isHost||net.started)return;
  net.started=1;hideLobby();hideShareTip();
@@ -15942,15 +16245,16 @@ function startGame(){
  document.body.classList.remove('menu-open');
  hostRun();
  if(slotCount()>1){
-  for(const s in net.slots)activateBoySlot(+s);
+  for(const s in net.slots)if(net.slots[s]&&net.slots[s].conn)activateBoySlot(+s);
   placeBoy(b,0,true);
  }
  for(const p of partners()){const m=meshOf(p);m.position.set(p.x,hAt(p.x,p.z),p.z);m.rotation.set(0,0,p.dead?1.35:0)}
  fl=1;calcFlow();net.lastGrid=g.slice();net.treeSig='';net.acc=0;
  setNameTags();
  updateNetWho();
- for(const s in net.slots){const c=net.slots[s].conn;try{if(c&&c.open)c.send(buildInit())}catch(e){}}
+ for(const s in net.slots){if(net.slots[s])net.slots[s].saved=null;const c=net.slots[s].conn;try{if(c&&c.open)c.send(buildInit())}catch(e){}}
  hud();
+ syncCoopEnd();
 }
 function leaveNet(showMenu){
  net.leaving=true;hideShareTip();hideLobby();clearTimeout(guestRejoinT);
@@ -15965,7 +16269,9 @@ function leaveNet(showMenu){
  netPingReset();
  $('netbar').style.display='none';
  netButtons(false);
+ clearCoopMarks();
  if(showMenu){over=true;menu(tr('title'),tr('subtitle'),'',true)}
+ syncCoopEnd();
 }
 function hostRun(){
  over=false;paused=false;
@@ -16059,6 +16365,20 @@ function releaseGuestSlot(slot){
  removeBubble(slot-1);chatSet(net.joined);hostSys(nm+' no se ha reconectado · puesto liberado.');
  updateNetWho();setNameTags();broadcastLobby();if(net.started)hud();
 }
+function kickGuest(slot){
+ if(!net.isHost||!online()||net.started)return;
+ slot=+slot|0;if(slot<2||slot>4)return;
+ const sl=net.slots[slot];if(!sl)return;
+ const nm=net.names[slot-1]||('Jugador '+slot);
+ try{if(sl.conn&&sl.conn.open)sl.conn.send({t:'denied',msg:'El anfitrión te ha expulsado de la sala'})}catch(e){}
+ try{if(sl.conn)sl.conn.close()}catch(e){}
+ delete net.slots[slot];net.names[slot-1]='';net.ready[slot-1]=0;
+ net.joined=Object.keys(net.slots).length>0;
+ removeBubble(slot-1);
+ hostSys(nm+' ha sido expulsado de la sala.');
+ updateNetWho();setNameTags();broadcastLobby();
+ netToast(nm+' ha sido expulsado de la sala',3000);
+}
 function onHostData(d,c){
  if(!d||typeof d!=='object'||!c)return;
  if(d.t==='ping'){netSend({t:'pong',ts:d.ts},c);return}
@@ -16147,6 +16467,14 @@ function onHostData(d,c){
   if(now-(c._emoteT||0)<450)return;
   c._emoteT=now;
   hostEmote(slot,d.e);return;
+ }
+ if(d.t==='mark'){
+  const now=performance.now();
+  if(now-(c._markT||0)<1200)return;
+  c._markT=now;
+  const mx=+d.x,mz=+d.z;
+  if(Number.isFinite(mx)&&Number.isFinite(mz))hostMark(slot,mx,mz);
+  return;
  }
  if(d.t==='dir'){
   const dx=Math.max(-1,Math.min(1,+d.x||0)),dz=Math.max(-1,Math.min(1,+d.z||0));
@@ -16259,6 +16587,7 @@ function failGuest(msg){
  netPingReset();
  netButtons(false);
  $('online').style.display='flex';
+ syncCoopEnd();
 }
 function netLinkLost(){
  if(net.leaving||net.mode!=='guest')return;
@@ -16302,8 +16631,9 @@ function guestGone(){
  const clog=$('chatlog');if(clog)clog.innerHTML='';
  netPingReset();
  $('netbar').style.display='none';netButtons(false);
- if(!net.ended){over=true;menu(tr('disconnected'),tr('hostClosed'),'',false)}
+ over=true;menu(tr('disconnected'),tr('hostClosed'),'',true);
  netToast('El anfitrión ha cerrado la sala.');
+ syncCoopEnd();
 }
 function onGuestData(d){
  if(!d||typeof d!=='object')return;
@@ -16333,6 +16663,14 @@ function onGuestData(d){
  }
  if(d.t==='init'){clearTimeout(joinHost.to);clearTimeout(guestRejoinT);guestReconnectTries=0;net.reconnecting=false;applyInit(d);return}
  if(!net.joined)return;
+ if(d.t==='mark'){
+  const s=+d.s|0,mx=+d.x,mz=+d.z;
+  if(s>=1&&s<=4&&Number.isFinite(mx)&&Number.isFinite(mz)){
+   showCoopMark(mx,mz,s);
+   if(s!==localSlot())netToast((net.names[s-1]||('Jugador '+s))+(lang==='en'?' pinged a spot':' marca un punto'),1700);
+  }
+  return;
+ }
  if(d.t==='boss'){const k=+d.k===8?8:4;netToast(k===8?'🐋 ¡LA BALLENA sobrevuela el refugio! Sus bombas rompen muros':'💀 ¡EL MURO ha despertado! Rompe muros y aplasta el suelo',6500);const en=lang==='en';showPhaseBanner(en?'BOSS · PHASE 1':'JEFE · FASE 1',k===8?(en?'The Whale':'La Ballena'):(en?'The Wall':'El Muro'),en?'The final fight begins':'Empieza el combate final',5200,'danger');sfx('boss');sfx('bossRoar');return}
  if(d.t==='chat'){receiveChat(+d.s||0,d.m);return}
  if(d.t==='sys'){chatSys(d.m);return}
@@ -16365,7 +16703,7 @@ function applyInit(d,local){
  for(const G of [Wg,Zg,Fg,Sg,Hg,Cg])while(G.children.length)G.remove(G.children[0]);
  applyMapSize(d.ms==null?0:+d.ms);
  const z0=mapSize===0?1.12:1;zoomGoal=z0;camZoom=z0;applyCamFrustum();updateZoomUi();
- resetEffects();resetSky();resetHouseVisuals();resetPois();clearNetMaps();clearBushes();
+ resetEffects();resetSky();resetHouseVisuals();resetPois();clearNetMaps();clearCoopMarks();clearBushes();
  zs=[];fs=[];sk=[];pops=[];objs=[];selTree=-1;drag=null;viewDrag=null;clearTraps();clearNades();clearFires();clearMolotovs();clearBarricades();clearTurrets();closeUpgrade();defReady={trap:0,barricade:0,turret:0};cancelCampfirePlace();campfireGhost=null;trapMode=false;barMode=false;turretMode=false;hideTurretRange();craftBusy=0;craftT=0;craftDoneT=0;craftUiKey='';upgradeOpen=false;upgPending=0;escaping=0;boatTipShown=0;if(cine)endCine();closePhone(1);cineDone.zombie=0;cineDone.boss=0;bossScanT=0;introDone=0;document.body.classList.remove('escaping');
  cfg=LV[d.lv]||LV[1];lv=d.lv==null?1:d.lv;
  runMods=(d.mods&&typeof d.mods==='object')?{...d.mods}:{};
@@ -16432,6 +16770,7 @@ function applyInit(d,local){
  if(!local)netSend({t:'scheme',classic:isClassic()?1:0});
  last=performance.now();
  if(!local&&paused)netToast('La partida está pausada por el anfitrión');
+ syncCoopEnd();
 }
 function followCam(dt){
  if(mapSize===0&&!sailing&&!seaOpen){if(camT.x!==HOME_X||camT.z!==HOME_Z){camT.set(HOME_X,0,HOME_Z);updateCam()}return}
@@ -16456,7 +16795,7 @@ function updatePerf(raw){
  if(txt!==perfTxt){perfTxt=txt;perfEl.textContent=txt}
  perfFrames=0;perfTime=0;
 }
-function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;lastBreathT=Math.max(0,lastBreathT-dt);updateMarket(dt);updateSea(dt);updateWeather(dt);updateBoatUi();updateCandleClock();updateHouseHud();netPingTick(dt);auTick();if(isGuest()&&net.joined)syncGuestDirection();if(!over&&!paused&&!upgradeOpen&&!escaping&&!cine&&!cineSeq&&!phoneOpen&&!dying){if(isGuest())guestTick(dt);else{if(bulletDodge)updateDodgeReflex(dt);step(dt*(bulletDodge?.16:1))}}if(dying)deathTick(dt);updateChunks(dt);if(camShakeT>0){camShakeT=Math.max(0,camShakeT-dt);if(camShakeT<=0)camShakeAmp=0}if(cine)updateCine(dt);else if(!cineSeq)followCam(dt);if(!paused&&!phoneOpen)updateChars(dt);updateSunShadow();updateBlobs();updateTorch(dt);updatePlacedLights(dt);updateTags();zoomTick(dt);R.info.reset();renderFrame();updatePerf(raw)}
+function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;lastBreathT=Math.max(0,lastBreathT-dt);updateMarket(dt);updateSea(dt);updateWeather(dt);updateBoatUi();updateCandleClock();updateHouseHud();netPingTick(dt);auTick();if(isGuest()&&net.joined)syncGuestDirection();if(!over&&!paused&&!upgradeOpen&&!escaping&&!cine&&!cineSeq&&!phoneOpen&&!dying){if(isGuest())guestTick(dt);else{if(bulletDodge)updateDodgeReflex(dt);step(dt*(bulletDodge?.16:1))}}if(dying)deathTick(dt);updateChunks(dt);if(camShakeT>0){camShakeT=Math.max(0,camShakeT-dt);if(camShakeT<=0)camShakeAmp=0}if(cine)updateCine(dt);else if(!cineSeq)followCam(dt);if(!paused&&!phoneOpen)updateChars(dt);updateSunShadow();updateBlobs();updateTorch(dt);updatePlacedLights(dt);updateTags();updateCoopMarks(dt);zoomTick(dt);R.info.reset();renderFrame();updatePerf(raw)}
 // input
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),v3=new THREE.Vector3();
 function ndc(e){v2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1)}
@@ -17030,6 +17369,8 @@ $('bmEscape').onclick=()=>{
 };
 $('sailDock').onclick=()=>{if(sailing)endSailing()};
 $('sailFire').onclick=()=>{fireCannon();sfx('click')};
+$('sailHarpoon').onclick=()=>{fireHarpoon();sfx('click')};
+$('sailNet').onclick=()=>{deployNet();sfx('click')};
 $('sailSalvage').onclick=()=>{salvageIsland();sfx('click')};
 $('sailRepair').onclick=()=>{repairAtSea();sfx('click')};
 $('sailBeacon').onclick=()=>{rescueBeacon();sfx('click')};
@@ -17161,8 +17502,18 @@ $('netBack').onclick=()=>{leaveNet(false);$('online').style.display='none'};
 $('netLeave').onclick=()=>leaveNet(true);
 $('chatbar').addEventListener('click',e=>{
  const b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;
- if(b.dataset.emote)sendEmote(b.dataset.emote);
+ if(b.dataset.mark)pingHere();
+ else if(b.dataset.emote)sendEmote(b.dataset.emote);
  else if(b.dataset.quick)sendChat(b.dataset.quick);
+});
+$('netInvite').onclick=()=>{if(net.isHost)showShareTip()};
+$('coopAgainBtn').onclick=coopRematch;
+$('coopEndLeave').onclick=()=>leaveNet(true);
+$('lobbySlots').addEventListener('click',e=>{
+ const b=e.target&&e.target.closest?e.target.closest('[data-kick]'):null;
+ if(!b)return;
+ e.preventDefault();e.stopPropagation();
+ kickGuest(+b.dataset.kick||0);
 });
 $('chatForm').addEventListener('submit',e=>{
  e.preventDefault();
@@ -17244,9 +17595,11 @@ addEventListener('keydown',e=>{
   return;
  }
  if(e.code==='Enter'&&online()&&net.joined&&!over){e.preventDefault();focusChat();return}
- if(sailing&&!e.repeat&&e.code==='KeyR'){e.preventDefault();repairAtSea();return}
+  if(sailing&&!e.repeat&&e.code==='KeyR'){e.preventDefault();repairAtSea();return}
  if(sailing&&!e.repeat&&e.code==='KeyB'){e.preventDefault();rescueBeacon();return}
  if(sailing&&!e.repeat&&e.code==='KeyF'){e.preventDefault();fireCannon();return}
+ if(sailing&&!e.repeat&&e.code==='KeyG'){e.preventDefault();fireHarpoon();return}
+ if(sailing&&!e.repeat&&e.code==='KeyC'){e.preventDefault();deployNet();return}
  if(e.repeat)return;
  if(e.code===controls.keys.feed)feed();
  else if(e.code===controls.keys.reload)requestReload();
