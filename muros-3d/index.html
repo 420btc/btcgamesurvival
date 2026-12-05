@@ -968,8 +968,213 @@ body.dying #hud,body.dying #resbar,body.dying #console,body.dying #hotbar,body.d
 body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
 @media (max-width:760px){#phaseBanner{padding:11px 14px 12px}#phaseBanner .pb-title{font-size:18px!important}#phaseBanner .pb-sub{font-size:10.5px!important}#deathFx .df-title{font-size:clamp(26px,8vw,40px)!important}}
 @media (max-height:520px){#deathFx.on .df-bar{height:5vh}#phaseBanner{padding:9px 14px 10px}}
+/* --- Iconografía propia (sprite SVG) --- */
+#uiSprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.ui-ico{width:1em;height:1em;display:inline-block;vertical-align:-.13em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;overflow:visible}
+#menuTools .ui-ico{width:19px;height:19px}
+#menuCrest .ui-ico{width:54px;height:54px;stroke-width:1.3;color:#bff7ef;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5)),drop-shadow(0 0 18px rgba(94,234,212,.25))}
+.hero-chips .ui-ico{width:13px;height:13px;margin-right:5px;vertical-align:-.16em}
+.menu-side .ui-ico{width:16px;height:16px;opacity:.9}
+#eraChip:hover,#eraWrap.open #eraChip{color:#241700}
+.aside-journey .ui-ico{width:13px;height:13px}
+.aside-journey .aj-boat .ui-ico{width:14px;height:14px}
+.aside-feats .ui-ico{width:13px;height:13px;margin-right:4px;vertical-align:-.16em}
+#over #mods .ui-ico{width:16px;height:16px;stroke-width:1.8}
+#over #weather b .ui-ico{width:17px;height:17px;display:block}
+.mf-seed .ui-ico{width:19px;height:19px}
+.mf-x .ui-ico,.mf-ok .ui-ico{width:21px;height:21px;stroke-width:2.2}
+#pz .lv button,#winActions button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#pz .lv .ui-ico{width:17px;height:17px}
+#netbar .ui-ico{width:14px;height:14px;margin-right:2px;vertical-align:-.18em}
+#chatbar>button .ui-ico{width:16px;height:16px}
+#chatSend .ui-ico{width:15px;height:15px}
+#resbar .res .ri{color:#fff}
+#resbar .res .ri .ui-ico{width:19px;height:19px;stroke-width:1.85;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+#hud .row .ui-ico{width:16px;height:16px;vertical-align:-.18em}
+#hud .chips .ui-ico{width:13px;height:13px;margin-right:3px;vertical-align:-.16em;opacity:.9}
+#hud #powchip .ui-ico{width:14px;height:14px}
+#dogchips .ui-ico{width:13px;height:13px;margin-right:3px;vertical-align:-.16em}
+#goalrow .ui-ico{width:15px;height:15px;flex:0 0 auto}
+#clock .clock-top .ui-ico{width:13px;height:13px;margin-right:4px;vertical-align:-.18em}
+#clock .clock-time .ui-ico{width:15px;height:15px}
+#phoneBtn .ph-ico .ui-ico{width:40px;height:40px;stroke-width:1.45;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.help-card .hc-ico .ui-ico{width:19px;height:19px}
+.help-foot .ui-ico{width:13px;height:13px;vertical-align:-.16em}
+#console .con-title .ui-ico{width:13px;height:13px;margin-right:4px;vertical-align:-.18em}
+#console button .ui-ico{width:16px;height:16px;margin-right:4px;vertical-align:-.18em}
+#console #boatIco .ui-ico{width:38px;height:38px;stroke-width:1.35}
+#console #houseIco .ui-ico{width:28px;height:28px}
+#console #feed .ui-ico{width:18px;height:18px;margin-right:6px}
+#hotbar .hb-slot .ico .ui-ico{width:22px;height:22px;stroke-width:1.8}
+#weaponPick .wp-ico .ui-ico{width:21px;height:21px}
+.ach-ico .ui-ico{width:20px;height:20px}
+#upgOpts .uo-ico .ui-ico{width:40px;height:40px;stroke-width:1.4}
+.mf-profs b .ui-ico{width:23px;height:23px}
+#topActions button .ui-ico{width:14px;height:14px;vertical-align:-.18em}
+#mode .ui-ico{margin-right:0}
+#eraSun .ui-ico,#etSun .ui-ico{width:19px;height:19px}
+.et-era>span .ui-ico{width:20px;height:20px}
+.et-node .ui-ico{width:13px;height:13px}
+.et-boat .ui-ico{width:14px;height:14px;vertical-align:-.18em}
+#worldActions button .ui-ico{width:19px;height:19px}
+#sailCtl .ui-ico{width:13px;height:13px;margin-right:3px;vertical-align:-.18em}
+#sailStorm .ui-ico{width:15px;height:15px}
+#lightMenu .lm-head .ui-ico,#boatMenu .lm-head .ui-ico,#cloudTitle .ui-ico,#achTitle .ui-ico,#saveTitle .ui-ico{width:17px;height:17px;margin-right:5px;vertical-align:-.16em}
+.bm-ico .ui-ico{width:26px;height:26px;stroke-width:1.5}
+#cloud .cloud-avatar .ui-ico{width:26px;height:26px}
+#cloudMission .ui-ico{width:14px;height:14px;margin-right:4px}
+#lobbyReady .ui-ico,#lobbyStart .ui-ico{width:14px;height:14px;margin-right:6px;vertical-align:-.18em}
+#lobby h3 .ui-ico{width:17px;height:17px;margin-right:6px;vertical-align:-.16em}
+.lm-type .ui-ico{width:13px;height:13px}
+@media(max-width:600px){#menuCrest .ui-ico{width:40px;height:40px}.hero-chips .ui-ico{width:12px;height:12px;margin-right:4px}#resbar .res .ri .ui-ico{width:15px;height:15px}#phoneBtn .ph-ico .ui-ico{width:34px;height:34px}#console #boatIco .ui-ico{width:32px;height:32px}}
+.hero-chips b,.aside-feats b{font:inherit;font-weight:inherit;letter-spacing:inherit;text-transform:inherit}
+#dogstate,#mode,#sailHull,#sailCargo,#sailStorm{display:inline-flex;align-items:center;gap:3px}
+#mode{justify-content:center;gap:6px}
+#modeIcoWrap{display:inline-flex;align-items:center}
+#sailStorm b,#sailHull b,#sailCargo b{font:inherit;font-weight:800}
+#lobbyStart>span{display:inline-block;vertical-align:middle}
+#achTitle>span{display:inline-block;vertical-align:middle}
+#topActions #pause,#topActions #view{display:inline-flex;align-items:center;gap:5px}
+.ph-av .ui-ico{width:14px;height:14px}
+.ph-notes li .ui-ico{width:12px;height:12px;margin-right:2px;opacity:.8}
+.ph-dock .ui-ico{width:13px;height:13px}
+.ph-addr .ui-ico{width:11px;height:11px;margin-right:3px;vertical-align:-.15em}
+.ph-candle .ui-ico{width:12px;height:12px;margin-right:3px;vertical-align:-.15em}
+.ph-slot .si .ui-ico{width:24px;height:24px}
+.ph-slot .sc .ui-ico{width:11px;height:11px}
+#bmHull .ui-ico,#bmCargo .ui-ico{width:13px;height:13px;vertical-align:-.15em;margin-right:3px}
+#bmCargo b{font:inherit;font-weight:800}
+/* --- modo desarrollador --- */
+.dev-unlock{display:flex;gap:8px;align-items:center;margin:2px 0 4px}
+.dev-unlock[hidden]{display:none}
+.dev-unlock input{flex:1;min-width:0;padding:10px 12px;border-radius:11px;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.1);color:var(--ink);font:inherit;font-size:13px}
+.dev-unlock input:focus{outline:none;border-color:var(--hu);box-shadow:0 0 0 3px rgba(242,161,52,.16)}
+.dev-unlock button{border-radius:10px;padding:10px 14px;background:var(--hu);border:1px solid var(--hu);color:#241700;font:800 12px var(--font-ui);cursor:pointer}
+.dev-note{font-size:11px;line-height:1.4;color:var(--ink);opacity:.55;margin:0}
+#devPanel{position:fixed;inset:0;z-index:14;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(6,10,14,.74);backdrop-filter:blur(9px)}
+#devPanel.on{display:flex}
+.dev-card{width:min(640px,96vw);max-height:min(90vh,860px);overflow:auto;box-sizing:border-box;background:var(--bg);color:var(--ink);border:1px solid rgba(128,128,128,.35);border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.55);padding:18px;display:grid;gap:11px}
+.dev-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid rgba(128,128,128,.25)}
+.dev-head b{font-size:18px;letter-spacing:.07em;text-transform:uppercase;line-height:1.1}
+.dev-head small{display:block;margin-top:4px;font-size:11px;line-height:1.35;opacity:.55}
+.dev-x{width:36px;height:36px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:rgba(128,128,128,.1);border:1px solid rgba(128,128,128,.3);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;padding:0}
+.dev-x:hover{background:rgba(229,72,77,.16);border-color:rgba(229,72,77,.4);color:#ff9b9b}
+.dev-status{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.22)}
+#devStatus{font-size:12px;font-weight:800;line-height:1.35;letter-spacing:.02em}
+#devGod{border-radius:10px;padding:9px 12px;background:rgba(76,195,138,.14);border:1px solid rgba(76,195,138,.4);color:var(--ink);font:800 11.5px/1 var(--font-ui);white-space:nowrap;cursor:pointer}
+#devGod.on{background:#4cc38a;border-color:#4cc38a;color:#072417}
+#devGod:disabled{opacity:.38;cursor:default}
+.dev-actions,.dev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.dev-actions button,.dev-grid button{min-height:40px;border-radius:11px;padding:9px 7px;border:1px solid rgba(128,128,128,.28);background:rgba(128,128,128,.08);color:var(--ink);font:800 11.5px/1.2 var(--font-ui);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.dev-actions button:hover:not(:disabled),.dev-grid button:hover:not(:disabled){background:var(--hu);border-color:var(--hu);color:#241700}
+.dev-grid button.on{background:var(--hu);border-color:var(--hu);color:#241700}
+.dev-actions button:disabled,.dev-grid button:disabled{opacity:.38;cursor:default}
+.dev-label{margin:4px 0 -3px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--hu);opacity:.9}
+.dev-worlds{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dev-hint{margin:0;font-size:10.5px;line-height:1.45;opacity:.55}
+.dev-foot{display:flex;justify-content:flex-end;padding-top:9px;border-top:1px solid rgba(128,128,128,.22)}
+#devLock{border-radius:10px;padding:9px 12px;background:rgba(229,72,77,.1);border:1px solid rgba(229,72,77,.35);color:#ff9b9b;font:800 11px/1 var(--font-ui);cursor:pointer}
+@media(max-width:600px){#devPanel{padding:8px}.dev-card{width:97vw;max-height:94vh;padding:13px;border-radius:16px}.dev-actions,.dev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dev-worlds{grid-template-columns:repeat(5,minmax(0,1fr))}.dev-head b{font-size:16px}}
 </style></head><body>
 <div id="app"></div>
+<svg id="uiSprite" aria-hidden="true" focusable="false">
+<symbol id="ic-save" viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M8 4v6h7V4"/><path d="M8 20v-6h8v6"/></symbol>
+<symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8"/></symbol>
+<symbol id="ic-pad" viewBox="0 0 24 24"><path d="M7 8h10a4.6 4.6 0 0 1 4.3 6.3l-1 3a2.4 2.4 0 0 1-4.2.6L14.4 16h-4.8l-1.7 1.9a2.4 2.4 0 0 1-4.2-.6l-1-3A4.6 4.6 0 0 1 7 8Z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16.4" cy="11.7" r=".9" fill="currentColor" stroke="none"/><circle cx="18.4" cy="13.6" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4.6a4 4 0 0 1-8 0z"/><path d="M8 5.4H5.4v2a3.6 3.6 0 0 0 3.6 3.6M16 5.4h2.6v2a3.6 3.6 0 0 1-3.6 3.6"/><path d="M12 12.6V16M8.4 20.5h7.2M10 20.5V18h4v2.5"/></symbol>
+<symbol id="ic-cloud" viewBox="0 0 24 24"><path d="M7.5 18.5a4.2 4.2 0 0 1-.4-8.4A5.6 5.6 0 0 1 17.7 9a3.7 3.7 0 0 1 .4 9.5z"/><path d="M9.4 13.4l2 2 3.6-3.9"/></symbol>
+<symbol id="ic-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.2v2.5M12 19.3v2.5M2.2 12h2.5M19.3 12h2.5M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M18.9 5.1l-1.8 1.8M6.9 17.1l-1.8 1.8"/></symbol>
+<symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 0 1 5.3.7c0 1.8-2.5 2.2-2.5 4.1"/><circle cx="12" cy="17.3" r=".95" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-pause" viewBox="0 0 24 24"><path d="M8.5 4.5v15M15.5 4.5v15"/></symbol>
+<symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></symbol>
+<symbol id="ic-view" viewBox="0 0 24 24"><rect x="2.8" y="7" width="12.4" height="10" rx="2"/><path d="M15.2 10.2l6-3.2v10l-6-3.2"/></symbol>
+<symbol id="ic-light" viewBox="0 0 24 24"><path d="M9.2 18.4h5.6M10.4 21h3.2"/><path d="M12 2.8a6 6 0 0 1 3.6 10.8c-.6.4-1 1.1-1 1.8v1H9.4v-1c0-.7-.4-1.4-1-1.8A6 6 0 0 1 12 2.8Z"/></symbol>
+<symbol id="ic-net" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.4 9h17.2M3.4 15h17.2M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3Z"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 6.5"/></symbol>
+<symbol id="ic-send" viewBox="0 0 24 24"><path d="M3.4 11.3L21 3.6l-5.2 17-3.4-6.4z"/><path d="M12.4 14.2L21 3.6"/></symbol>
+<symbol id="ic-hand" viewBox="0 0 24 24"><path d="M7.4 12.2V6.8a1.4 1.4 0 0 1 2.8 0v4.3M10.2 10.8V4.5a1.4 1.4 0 0 1 2.8 0v6.3M13 10.8V5.4a1.4 1.4 0 0 1 2.8 0v6.4M15.8 11.6V7.4a1.4 1.4 0 0 1 2.8 0v7.2c0 3.8-2.6 6.4-6.2 6.4-2.2 0-3.7-.9-4.8-2.6l-3-4.6a1.5 1.5 0 0 1 2.5-1.6l1.3 2"/></symbol>
+<symbol id="ic-thumbup" viewBox="0 0 24 24"><path d="M7 10.4V21H3.6V10.4z"/><path d="M7 11l3.1-6.5c.3-.7 1-1.1 1.8-.9 1.2.3 2 1.5 1.8 2.8L13.4 9h4.5a2.5 2.5 0 0 1 2.4 3.2l-1.2 5.4A3 3 0 0 1 16.2 20H10a3 3 0 0 1-3-3"/></symbol>
+<symbol id="ic-thumbdown" viewBox="0 0 24 24"><g transform="rotate(180 12 12)"><path d="M7 10.4V21H3.6V10.4z"/><path d="M7 11l3.1-6.5c.3-.7 1-1.1 1.8-.9 1.2.3 2 1.5 1.8 2.8L13.4 9h4.5a2.5 2.5 0 0 1 2.4 3.2l-1.2 5.4A3 3 0 0 1 16.2 20H10a3 3 0 0 1-3-3"/></g></symbol>
+<symbol id="ic-fist" viewBox="0 0 24 24"><path d="M6 11.2V8.7a1.5 1.5 0 0 1 3 0V10M9 10V7a1.5 1.5 0 0 1 3 0v3M12 10V7.6a1.5 1.5 0 0 1 3 0V10M15 10V8.6a1.5 1.5 0 0 1 3 0v5.8c0 3.4-2.4 5.6-5.8 5.6H10c-2 0-3.3-.9-4.2-2.6L4 14.2a1.5 1.5 0 0 1 2.5-1.6l.9 1.4"/></symbol>
+<symbol id="ic-sos" viewBox="0 0 24 24"><path d="M12 2.4l8.3 4.8v9.6L12 21.6l-8.3-4.8V7.2z"/><path d="M12 7.4v5.6"/><circle cx="12" cy="16.7" r=".95" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 3.4L22 20.6H2z"/><path d="M12 9v5"/><circle cx="12" cy="17.5" r=".95" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.4l6.2-.9z"/></symbol>
+<symbol id="ic-infinity" viewBox="0 0 24 24"><path d="M4 12c0-2 1.5-3.5 3.4-3.5 2.3 0 3.6 2 4.6 3.5 1 1.5 2.3 3.5 4.6 3.5 1.9 0 3.4-1.5 3.4-3.5s-1.5-3.5-3.4-3.5c-2.3 0-3.6 2-4.6 3.5-1 1.5-2.3 3.5-4.6 3.5C5.5 15.5 4 14 4 12Z"/></symbol>
+<symbol id="ic-arrowleft" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+<symbol id="ic-whale" viewBox="0 0 24 24"><path fill="currentColor" opacity=".16" d="M2.6 14c2.2 0 3.7-.8 5.2-2.1 1.8-1.6 4.1-2.6 6.5-2.3 2.2.3 4 1.7 4.9 3.6.3.7.2 1.3-.3 1.7-.7.5-1.6.4-2.2-.2l-1-.9c-1 .9-2.3 1.5-3.7 1.6-1.2.1-2.4-.1-3.5-.6l-1.3 1.4c-.3.4-1 .2-1-.4v-1.6H2.6z"/><path d="M18.6 14.4c1.8-.1 3-1 3.6-2.6M20.2 8.2c.4-1.3.2-2.4-.5-3.3M20.4 4.9c-.9 0-1.6.4-2.1 1.1"/><circle cx="16.3" cy="12.2" r=".6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-wall" viewBox="0 0 24 24"><path d="M2.8 5h18.4v14H2.8z"/><path d="M2.8 9.7h18.4M2.8 14.3h18.4M8 5v4.7M16 5v4.7M5.4 9.7v4.6M12 9.7v4.6M18.6 9.7v4.6M8 14.3V19M16 14.3V19"/></symbol>
+<symbol id="ic-zombie" viewBox="0 0 24 24"><path d="M8 3.6h8a4.2 4.2 0 0 1 4.2 4.2v4.4A4.2 4.2 0 0 1 16 16.4h-1.2L13.6 20h-2.2v-3.6H8A4.2 4.2 0 0 1 3.8 12.2V7.8A4.2 4.2 0 0 1 8 3.6Z"/><circle cx="9.3" cy="8.9" r="1.15" fill="currentColor" stroke="none"/><circle cx="14.9" cy="8.9" r="1.15" fill="currentColor" stroke="none"/><path d="M9 13c.9.5 1.9.5 2.8 0M15.2 13h.1M4.9 10.9l-2 .7M19.1 10.9l2 .7"/></symbol>
+<symbol id="ic-horde2" viewBox="0 0 24 24"><path d="M3.6 12V9a3.6 3.6 0 0 1 7.2 0v3l-1 1.2V17H6.6v-2.1z"/><path d="M13.2 13V10a3.6 3.6 0 0 1 7.2 0v3l-1 1.2V18h-3.2v-2.1z"/><circle cx="6.3" cy="8.7" r=".8" fill="currentColor" stroke="none"/><circle cx="8.1" cy="8.7" r=".8" fill="currentColor" stroke="none"/><circle cx="15.9" cy="9.7" r=".8" fill="currentColor" stroke="none"/><circle cx="17.7" cy="9.7" r=".8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-candle" viewBox="0 0 24 24"><path d="M9 10h6v10.4H9z"/><path d="M12 10V8"/><path d="M12 2.6c1.9 2 2.9 3.6 2.9 4.9A2.9 2.9 0 0 1 12 10.4a2.9 2.9 0 0 1-2.9-2.9c0-1.3 1-2.9 2.9-4.9Z"/><path d="M6 20.4h12"/></symbol>
+<symbol id="ic-wave" viewBox="0 0 24 24"><path d="M2.5 10.2c1.9 0 2.9-1.5 4.8-1.5s2.9 1.5 4.8 1.5 2.9-1.5 4.8-1.5 2.9 1.5 4.8 1.5"/><path d="M2.5 15.2c1.9 0 2.9-1.5 4.8-1.5s2.9 1.5 4.8 1.5 2.9-1.5 4.8-1.5 2.9 1.5 4.8 1.5"/></symbol>
+<symbol id="ic-desert" viewBox="0 0 24 24"><circle cx="17.2" cy="6.6" r="2.6"/><path d="M2.4 19.4c2.4 0 3.3-4.4 6.1-4.4 2.4 0 3.1 4.4 5.5 4.4 1.7 0 2.5-2.1 4-2.1 1.2 0 2 .9 3.6.9"/><path d="M3 19.4h18.2"/></symbol>
+<symbol id="ic-volcano" viewBox="0 0 24 24"><path d="M2.6 20.4L8.4 9.8l2 1.6L14 4.6l7.4 15.8z"/><path d="M10.4 11.4l1.4 2 1.6-1"/><path d="M8.4 9.8c.2-1.5 1-2.6 2.2-3.3M14 4.6c-.4-2-.2-3.3.6-4.3M14.6.3c1.3.3 2.2 1 2.8 2.1"/></symbol>
+<symbol id="ic-snow" viewBox="0 0 24 24"><path d="M12 2.4v19.2M3.8 6.9l16.4 10.2M20.2 6.9L3.8 17.1"/><path d="M9.6 4.2L12 6.6l2.4-2.4M9.6 19.8L12 17.4l2.4 2.4M3.3 10.1l3.3-.9-.9-3.3M20.7 13.9l-3.3.9.9 3.3M3.3 13.9l3.3.9-.9 3.3M20.7 10.1l-3.3-.9.9-3.3"/></symbol>
+<symbol id="ic-cave" viewBox="0 0 24 24"><path d="M2.8 20.4V12a9.2 9.2 0 0 1 18.4 0v8.4"/><path d="M8 20.4v-7.2a4 4 0 0 1 8 0v7.2"/><path d="M2.8 20.4h18.4"/></symbol>
+<symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8 8.6 8.6 0 1 0 20.2 14.6Z"/></symbol>
+<symbol id="ic-boat" viewBox="0 0 24 24"><path d="M3.4 16.6h17.2l-2.2 3.6a2 2 0 0 1-1.7.9H7.3a2 2 0 0 1-1.7-.9z"/><path d="M12 16.4V2.8M12 4.6l7 8.2h-7M12 8.2L7 12.8h5"/></symbol>
+<symbol id="ic-canoe" viewBox="0 0 24 24"><path d="M2.6 11.4c2.2 4.6 5.2 6.8 9.4 6.8s7.2-2.2 9.4-6.8c-2.2.9-5.6 1.4-9.4 1.4s-7.2-.5-9.4-1.4Z"/><path d="M6.4 11.6L3.2 6.4M17.6 11.6l3.2-5.2M4.3 6.1l-1.6.6M19.7 6.1l1.6.6"/></symbol>
+<symbol id="ic-ship" viewBox="0 0 24 24"><path d="M2.6 12.6h18.8l-2.1 5.6a3.2 3.2 0 0 1-3 2H7.7a3.2 3.2 0 0 1-3-2z"/><path d="M5.6 12.6V8.8h12.8v3.8M9.2 8.8V4.6h5.6v4.2M12 4.6V2M5.6 16.2h12.8"/></symbol>
+<symbol id="ic-fire" viewBox="0 0 24 24"><path d="M12 2.4c.5 3.3 3.2 4.7 4.6 7a6.6 6.6 0 1 1-9.2 0C8.8 7.1 11.5 5.7 12 2.4Z"/><path d="M12 20.2a2.9 2.9 0 0 0 2.9-2.9c0-2.1-2.9-4.9-2.9-4.9s-2.9 2.8-2.9 4.9A2.9 2.9 0 0 0 12 20.2Z"/></symbol>
+<symbol id="ic-paw" viewBox="0 0 24 24"><circle cx="6.8" cy="8.2" r="1.9"/><circle cx="12" cy="6.4" r="1.9"/><circle cx="17.2" cy="8.2" r="1.9"/><path d="M12 10c-3 0-5.4 2.5-5.4 4.8 0 1.7 1.2 2.8 2.9 2.8 1 0 1.8-.4 2.5-.4s1.5.4 2.5.4c1.7 0 2.9-1.1 2.9-2.8C17.4 12.5 15 10 12 10Z"/></symbol>
+<symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.4 9h17.2M3.4 15h17.2M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3Z"/></symbol>
+<symbol id="ic-fog" viewBox="0 0 24 24"><path d="M3 7.4h11.5M6.5 11.6h15M3 15.8h11M17.4 7.4H21M3 20h7.5"/></symbol>
+<symbol id="ic-rain" viewBox="0 0 24 24"><path d="M7.4 13.6a3.8 3.8 0 0 1-.4-7.6A5.5 5.5 0 0 1 17.5 5.7a3.5 3.5 0 0 1 .4 7.9z"/><path d="M8 16.4l-1 3.2M12 16.4l-1 3.2M16 16.4l-1 3.2"/></symbol>
+<symbol id="ic-skull" viewBox="0 0 24 24"><path d="M12 2.4c-4.8 0-8.2 3.4-8.2 7.7 0 2.7 1.2 4.5 3.1 5.5v3.5h2v2.5h6.2v-2.5h2v-3.5c1.9-1 3.1-2.8 3.1-5.5 0-4.3-3.4-7.7-8.2-7.7Z"/><circle cx="8.9" cy="9.4" r="1.65" fill="currentColor" stroke="none"/><circle cx="15.1" cy="9.4" r="1.65" fill="currentColor" stroke="none"/><path d="M11 13.8h2M10.4 16.8h3.2"/></symbol>
+<symbol id="ic-nosupply" viewBox="0 0 24 24"><path d="M3 7.2h18v12.6H3zM7 7.2V4.2h10v3"/><path d="M3.4 7.6L20.6 19.4M20.6 7.6L3.4 19.4"/></symbol>
+<symbol id="ic-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.4" cy="8.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.6" cy="15.6" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.6" cy="8.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="8.4" cy="15.6" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-map" viewBox="0 0 24 24"><path d="M3 6l6-2.5 6 2.5 6-2.5v14.5L15 20l-6-2.5L3 20z"/><path d="M9 3.5v14M15 6.5V20"/></symbol>
+<symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M6.4 15.2l4-4.1 3 2.5 5.2-6.1"/><path d="M16 7.4h2.6V10"/></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.4V12l3.6 2.1"/></symbol>
+<symbol id="ic-phone" viewBox="0 0 24 24"><rect x="6" y="2.4" width="12" height="19.2" rx="2.8"/><path d="M10 18.7h4"/></symbol>
+<symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="ic-flask" viewBox="0 0 24 24"><path d="M9.4 2.8h5.2M10.4 2.8v5.7L5.1 17a2.2 2.2 0 0 0 1.9 3.5h10a2.2 2.2 0 0 0 1.9-3.5l-5.3-8.5V2.8"/><path d="M7.4 14.2h9.2"/></symbol>
+<symbol id="ic-sneak" viewBox="0 0 24 24"><circle cx="14" cy="10.6" r="3.6"/><path d="M3.4 17.2c3.6 0 5.1-2.5 8.2-2.5s4.6 2.5 8.2 2.5"/><path d="M4.4 4.8l15.2 13.4"/></symbol>
+<symbol id="ic-roll" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.4 5.7"/><path d="M3.6 13.4L4 18l4.4-.6"/></symbol>
+<symbol id="ic-pencil" viewBox="0 0 24 24"><path d="M4 20l1.2-5L16 4.2l3.8 3.8L9 18.8z"/><path d="M13.5 6.7l3.8 3.8M4 20l5-1.2"/></symbol>
+<symbol id="ic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.1 5.9L8 16l2.1-5.9z"/></symbol>
+<symbol id="ic-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.4" r="4.6"/><path d="M7.6 2.6h3L12 8.4M16.4 2.6h-3L12 8.4"/><path d="M12 12.3l.8 1.6 1.8.2-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.2z"/></symbol>
+<symbol id="ic-pan" viewBox="0 0 24 24"><circle cx="9.6" cy="14" r="6"/><path d="M15.4 11.4L21 5.8M17.8 3.8l3.2 3.2"/></symbol>
+<symbol id="ic-crate" viewBox="0 0 24 24"><path d="M3 6.5h18v13H3z"/><path d="M3 6.5l3.2-3h11.6l3.2 3M8.5 6.5v13M15.5 6.5v13"/></symbol>
+<symbol id="ic-bone" viewBox="0 0 24 24"><path d="M8.2 8.2l7.6 7.6"/><path d="M5.8 5.8a2.6 2.6 0 1 1 3.7 3.7M18.2 18.2a2.6 2.6 0 1 1-3.7-3.7M5.8 18.2a2.6 2.6 0 1 1 3.7-3.7M18.2 5.8a2.6 2.6 0 1 1-3.7 3.7"/></symbol>
+<symbol id="ic-sprout" viewBox="0 0 24 24"><path d="M12 21.4v-7.2"/><path d="M12 14.2c0-4.2 3.1-7.4 7.2-7.4 0 4.2-3.1 7.4-7.2 7.4Z"/><path d="M12 14.2c0-3.2-2.6-6.3-6.2-6.3 0 3.2 2.6 6.3 6.2 6.3Z"/></symbol>
+<symbol id="ic-mail" viewBox="0 0 24 24"><rect x="2.6" y="5" width="18.8" height="14" rx="2.5"/><path d="M3.4 6.4l8.6 7 8.6-7"/></symbol>
+<symbol id="ic-camera" viewBox="0 0 24 24"><path d="M3 8.5h4l1.5-2.5h7L17 8.5h4v11.5H3z"/><circle cx="12" cy="14.2" r="3.6"/></symbol>
+<symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></symbol>
+<symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20.4S3.4 15.2 3.4 9.3a4.9 4.9 0 0 1 8.6-3.2 4.9 4.9 0 0 1 8.6 3.2c0 5.9-8.6 11.1-8.6 11.1Z"/></symbol>
+<symbol id="ic-meat" viewBox="0 0 24 24"><path d="M14.4 3.4c3.1 0 5.6 2.3 5.6 5.3 0 2.3-1.3 4.2-3.3 5.1l-4.2 4.3a2 2 0 0 1-2.9 0l-4-4.1a2 2 0 0 1 0-2.9l4.2-4.2c1-2 2.9-3.4 4.6-3.5Z"/><circle cx="16" cy="8" r="1.7"/><path d="M9.4 14.6l-4.2 4.2"/></symbol>
+<symbol id="ic-apple" viewBox="0 0 24 24"><path d="M12 7.1c1.4-1.4 3.5-1.9 5.1-.9 2.2 1.3 2.6 4.2 1.3 7-1 2.4-2.8 4.9-4.7 4.9-.7 0-1.1-.4-1.7-.4s-1 .4-1.7.4c-1.9 0-3.7-2.5-4.7-4.9-1.3-2.8-.9-5.7 1.3-7 1.6-1 3.7-.5 5.1.9Z"/><path d="M12 6.9V4.4M12 4.4c.3-1.2 1.3-2 2.6-2.1"/></symbol>
+<symbol id="ic-log" viewBox="0 0 24 24"><g transform="rotate(-18 12 12)"><rect x="3" y="9" width="18" height="7" rx="3.5"/><ellipse cx="6" cy="12.5" rx="2" ry="2.6"/><circle cx="6" cy="12.5" r=".9" fill="currentColor" stroke="none"/><path d="M17.5 10l3-2.2"/></g></symbol>
+<symbol id="ic-sticks" viewBox="0 0 24 24"><path d="M4.4 20L18 4.4M7 3l14 15"/><path d="M15.2 6.2l2.4-2.4M18.4 3.6l1.4 2.4M4.6 17.4L7 20"/></symbol>
+<symbol id="ic-pistol" viewBox="0 0 24 24"><path d="M2.8 7h14l3.4 2.2v3.2h-5.4l-1 7.6H9.6l1-7.6H7l-1 4H2.8z"/><path d="M9.4 9.6h8.8"/></symbol>
+<symbol id="ic-shotgun" viewBox="0 0 24 24"><path d="M2.2 8h17.2l2.6 2v3.2h-8.4l-2 7.2H8.4l1-7.2H7l-2 3H2.2z"/><path d="M8 10.4h10.4"/></symbol>
+<symbol id="ic-rifle" viewBox="0 0 24 24"><path d="M2.2 9h15l3.2 1.6v2.6h-5.2l-1.2 7.2h-3.4l-1-7.2H8l-2 3H2.2z"/><path d="M12.4 9V6h4v3M4.6 11.6h5"/><circle cx="17.4" cy="11.2" r=".8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-ammo" viewBox="0 0 24 24"><path d="M9 20.4V9l3-5.4L15 9v11.4z"/><path d="M9 13h6M9 17h6"/></symbol>
+<symbol id="ic-shell" viewBox="0 0 24 24"><path d="M8.6 4.4h6.8v16H8.6z"/><path d="M8.6 8h6.8M8.6 17h6.8"/><path d="M8.6 4.4c0-1.3 1.5-2.1 3.4-2.1s3.4.8 3.4 2.1"/></symbol>
+<symbol id="ic-grenade" viewBox="0 0 24 24"><path d="M10 7.6h4l1.4 3.2a5.6 5.6 0 1 1-6.8 0z"/><path d="M12 7.6V5.2M10.4 5.2h3.2M12 2.4v2.8M14.1 8.1l2.5-1.6"/></symbol>
+<symbol id="ic-molotov" viewBox="0 0 24 24"><path d="M9.5 8.2h5v3l1.9 3.3A4.9 4.9 0 0 1 12 21.2a4.9 4.9 0 0 1-4.4-6.7L9.5 11z"/><path d="M10 8.2V4h4v4.2M12 2v2"/><path d="M12 12.2c.8 1 1.5 1.9 1.5 2.8a1.5 1.5 0 0 1-3 0c0-.9.7-1.8 1.5-2.8Z"/></symbol>
+<symbol id="ic-trap" viewBox="0 0 24 24"><path d="M2.6 19.2h18.8M4.6 19.2l2-6.2M8.6 19.2l2-6.2M12.6 19.2l2-6.2M16.6 19.2l2-6.2"/><path d="M3.4 13c2.8-4.1 5.2-4.1 8.3 0 3.1-4.1 5.5-4.1 8.3 0"/></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 2.4l8.1 3v6.1c0 4.6-3.2 8.3-8.1 10.1-4.9-1.8-8.1-5.5-8.1-10.1V5.4z"/><path d="M8.4 11.9l2.5 2.5 4.6-5"/></symbol>
+<symbol id="ic-turret" viewBox="0 0 24 24"><path d="M4 20.4h16M6 17.4h12M9.2 17.4v-3.2h5.6v3.2"/><path d="M12 14.2V9.4M7.8 9.4h8.4l3-2.2v4.4h-3"/><circle cx="12" cy="14.2" r="1.4"/></symbol>
+<symbol id="ic-hammer" viewBox="0 0 24 24"><path d="M14 4.2l5.8 5.8-3 3-5.8-5.8z"/><path d="M12.8 9L4 17.8l2.2 2.2L15 11.2"/></symbol>
+<symbol id="ic-house" viewBox="0 0 24 24"><path d="M3.4 11L12 3.4 20.6 11"/><path d="M5.4 9.4v11.2h13.2V9.4"/><path d="M10 20.6v-5.2h4v5.2"/></symbol>
+<symbol id="ic-bandage" viewBox="0 0 24 24"><g transform="rotate(-40 12 12)"><rect x="2.8" y="8.8" width="18.4" height="6.4" rx="3.2"/><path d="M8.4 9.4l6.2 5.2M10.6 8l1.4 1.4M12.2 10l1.4 1.4M7.4 10.8l1.4 1.4M9 12.8l1.4 1.4"/></g></symbol>
+<symbol id="ic-medkit" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2.6"/><path d="M9 6V4.6A1.6 1.6 0 0 1 10.6 3h2.8A1.6 1.6 0 0 1 15 4.6V6M12 10.2v5.6M9.2 13h5.6"/></symbol>
+<symbol id="ic-virus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2.4v3M12 18.6v3M2.4 12h3M18.6 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/><circle cx="10.2" cy="10.4" r=".7" fill="currentColor" stroke="none"/><circle cx="13.8" cy="13.6" r=".7" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13.4 2.4L5 13.4h5.5L10 21.6l8.6-11.2H13z"/></symbol>
+<symbol id="ic-blood" viewBox="0 0 24 24"><path d="M12 2.4s6.1 7.1 6.1 11.5a6.1 6.1 0 1 1-12.2 0C5.9 9.5 12 2.4 12 2.4Z"/></symbol>
+<symbol id="ic-fever" viewBox="0 0 24 24"><path d="M10 4.6a2 2 0 0 1 4 0v8.3a4.1 4.1 0 1 1-4 0z"/><path d="M12 7.2v7"/><circle cx="12" cy="17.6" r="1.7" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-revive" viewBox="0 0 24 24"><path d="M12 20.4S3.4 15.2 3.4 9.3a4.9 4.9 0 0 1 8.6-3.2 4.9 4.9 0 0 1 8.6 3.2c0 5.9-8.6 11.1-8.6 11.1Z"/><path d="M12 7.6v5.4M9.3 10.3h5.4"/></symbol>
+<symbol id="ic-sword" viewBox="0 0 24 24"><path d="M19.6 3.4L11 12.2l1.4 1.4L21 5z"/><path d="M8.4 12.4L4 17l3 3 4.6-4.6"/><path d="M13.6 16.6l4-4M6 18l2 2"/></symbol>
+<symbol id="ic-boot" viewBox="0 0 24 24"><path d="M7 3.4h5V10l5.2 2.6c2 .9 3 2.3 3 4.2V19H5.4l-1-4.6L7 12z"/><path d="M9 19v-3.6h7.4"/></symbol>
+<symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="7.8" r="4"/><path d="M4.4 21c0-4.1 3.4-6.6 7.6-6.6s7.6 2.5 7.6 6.6"/></symbol>
+<symbol id="ic-rock" viewBox="0 0 24 24"><path d="M3.4 16.8l3.2-7.4 4.6-3.4 5.4 2.2 4.4 8-4 4.2H7.8z"/><path d="M6.6 9.4l3.2 2.4 1.6-5.8M9.8 11.8l3.4 6.8M18.8 12.2l-5.6-.4"/></symbol>
+<symbol id="ic-line" viewBox="0 0 24 24"><path d="M4 19L20 5"/><circle cx="4" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="20" cy="5" r="1.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-sunset" viewBox="0 0 24 24"><path d="M2.6 18.4h18.8M6 18.4a6 6 0 0 1 12 0"/><path d="M12 3v2.6M4.2 6.4l1.8 1.8M19.8 6.4l-1.8 1.8M2 13.4h2.4M19.6 13.4H22"/><path d="M9.5 21.2l2.5-2 2.5 2"/></symbol>
+</svg>
 <div id="seaFog" aria-hidden="true"></div>
 <noscript><div style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:24px;background:#0f161d;color:#f7f3e9;font:600 16px/1.5 system-ui,-apple-system,sans-serif;text-align:center"><div style="max-width:580px"><h1 style="font-size:30px;margin:0 0 10px;letter-spacing:.04em">Muros y Ballenas</h1><p>Juego de supervivencia y defensa 3D en el navegador: dibuja muros, coloca trampas y sobrevive a oleadas de zombis en solitario o en cooperativo de hasta 4 jugadores. Explora cinco mundos, baja al subsuelo, cambia el clima y escapa por el mar en barco.</p><p>Activa JavaScript para jugar.</p></div></div></noscript>
 <div id="portalFx" aria-hidden="true"><div class="pf-swirl"></div><b id="portalLabel">Entrando en el mundo…</b></div>
@@ -993,34 +1198,34 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
  </div>
 </div>
 <div id="resbar" role="group" aria-label="Recursos">
- <span class="res r-wood" title="Madera · se consigue talando árboles y recogiendo leña"><i class="ri" aria-hidden="true">🪵</i><b id="wood">0</b><small>Madera</small></span>
- <span class="res r-food" title="Comida"><i class="ri" aria-hidden="true">🍎</i><b id="food">0</b><small>Comida</small></span>
- <span class="res r-stk" title="Palos · se fabrican con madera (tecla 0)"><i class="ri" aria-hidden="true">🥢</i><b id="stk">0</b><small>Palos</small></span>
- <span class="res r-ammo" title="Balas de pistola"><i class="ri" aria-hidden="true">🔫</i><b id="ammo">10</b><small>Pistola</small></span>
- <span class="res r-shell" title="Cartuchos de escopeta"><i class="ri" aria-hidden="true">💥</i><b id="shells">2</b><small>Escopeta</small></span>
- <span class="res r-rifle" title="Balas de rifle · se desbloquea en el Nivel 3"><i class="ri" aria-hidden="true">🎯</i><b id="rifle">0</b><small>Rifle</small></span>
- <span class="res r-nade" title="Granadas · se desbloquean en el Nivel 2"><i class="ri" aria-hidden="true">💣</i><b id="nades">0</b><small>Granadas</small></span>
- <span class="res r-molo" title="Cócteles molotov · se desbloquean en el Nivel 3"><i class="ri" aria-hidden="true">🔥</i><b id="molos">0</b><small>Molotov</small></span>
- <span class="res r-kill" title="Bajas de la partida"><i class="ri" aria-hidden="true">☠️</i><b id="kills">0</b><small>Bajas</small></span>
+ <span class="res r-wood" title="Madera · se consigue talando árboles y recogiendo leña"><i class="ri" aria-hidden="true"><svg class="ui-ico"><use href="#ic-log"></use></svg></i><b id="wood">0</b><small>Madera</small></span>
+ <span class="res r-food" title="Comida"><i class="ri" aria-hidden="true"><svg class="ui-ico"><use href="#ic-apple"></use></svg></i><b id="food">0</b><small>Comida</small></span>
+ <span class="res r-stk" title="Palos · se fabrican con madera (tecla 0)"><i class="ri" aria-hidden="true"><svg class="ui-ico"><use href="#ic-sticks"></use></svg></i><b id="stk">0</b><small>Palos</small></span>
+ <span class="res r-ammo" title="Balas de pistola"><i class="ri" aria-hidden="true"><svg class="ui-ico"><use href="#ic-pistol"></use></svg></i><b id="ammo">10</b><small>Pistola</small></span>
+ <span class="res r-shell" title="Cartuchos de escopeta"><i class="ri" aria-hidden="true"><svg class="ui-ico"><use href="#ic-shell"></use></svg></i><b id="shells">2</b><small>Escopeta</small></span>
+ <span class="res r-rifle" title="Balas de rifle · se desbloquea en el Nivel 3"><i class="ri" aria-hidden="true"><svg class="ui-ico"><use href="#ic-rifle"></use></svg></i><b id="rifle">0</b><small>Rifle</small></span>
+ <span class="res r-nade" title="Granadas · se desbloquean en el Nivel 2"><i class="ri" aria-hidden="true"><svg class="ui-ico"><use href="#ic-grenade"></use></svg></i><b id="nades">0</b><small>Granadas</small></span>
+ <span class="res r-molo" title="Cócteles molotov · se desbloquean en el Nivel 3"><i class="ri" aria-hidden="true"><svg class="ui-ico"><use href="#ic-molotov"></use></svg></i><b id="molos">0</b><small>Molotov</small></span>
+ <span class="res r-kill" title="Bajas de la partida"><i class="ri" aria-hidden="true"><svg class="ui-ico"><use href="#ic-skull"></use></svg></i><b id="kills">0</b><small>Bajas</small></span>
 </div>
 <div id="hud">
- <div class="hud-head"><span id="powchip" title="Cada 5, 10 y 15 min ganas +25 de vida máxima">💪 Nv. <em id="pow">1</em></span><button id="helpBtn" type="button" aria-label="Cómo jugar" aria-controls="help" aria-expanded="false">?</button></div>
- <div class="row"><span>❤️</span><i class="bar"><b id="hp"></b></i></div>
- <div class="row"><span>🍖</span><i class="bar"><b id="hu"></b></i></div>
- <div class="row" id="dogrow"><span>🐕</span><i class="bar"><b id="doghp"></b></i></div>
- <div id="dogchips"><button id="dogOrder" type="button" title="Orden del perro · pulsa para cambiar"><span id="dogstate">🐾 Sigue</span></button><span>🍖 <em id="doghu">100</em></span><button id="dogFeed" type="button" title="Dar de comer al perro">🦴</button></div>
+ <div class="hud-head"><span id="powchip" title="Cada 5, 10 y 15 min ganas +25 de vida máxima"><svg class="ui-ico" aria-hidden="true"><use href="#ic-star"></use></svg>Nv. <em id="pow">1</em></span><button id="helpBtn" type="button" aria-label="Cómo jugar" aria-controls="help" aria-expanded="false">?</button></div>
+ <div class="row"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-heart"></use></svg></span><i class="bar"><b id="hp"></b></i></div>
+ <div class="row"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-meat"></use></svg></span><i class="bar"><b id="hu"></b></i></div>
+ <div class="row" id="dogrow"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-paw"></use></svg></span><i class="bar"><b id="doghp"></b></i></div>
+ <div id="dogchips"><button id="dogOrder" type="button" title="Orden del perro · pulsa para cambiar"><span id="dogstate"><svg class="ui-ico" aria-hidden="true"><use href="#ic-paw"></use></svg>Sigue</span></button><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-meat"></use></svg><em id="doghu">100</em></span><button id="dogFeed" type="button" title="Dar de comer al perro"><svg class="ui-ico" aria-hidden="true"><use href="#ic-bone"></use></svg></button></div>
  <div id="moodles" aria-live="polite"></div>
  <div id="pros"></div>
- <div id="goalrow"><span>🎯</span><b id="goal">Mundo 1/5</b></div>
- <div class="chips"><span id="wavechip" title="Oleada actual y próxima"><span>🌊</span> <em id="wave">0</em></span><span id="zchip" title="La horda crece según tu rendimiento">🧟 <em id="zcount">0</em>/<em id="zcap">28</em></span><span id="spdchip" style="display:none" title="Velocidad extra por haber comido">⚡ <em id="spd">0</em></span><span id="modchip" style="display:none" title="Modificadores activos · el récord se multiplica">🧪 <em id="modMultChip">×1.00</em></span><span id="vischip" style="display:none" title="Sigilo: te mueves más lento y haces mucho menos ruido">🤫 Sigilo</span><span id="hchip" style="display:none" title="Salud de la casa · los zombis la golpean">🏠 <em id="hhp">0</em></span><span id="woundchip" style="display:none" title="Heridas abiertas: sangras y puedes infectarte. Pulsa K o 🩹 para vendar">🩸 <em id="woundN">0</em></span><span id="infectchip" style="display:none" title="Infección: fiebre, más hambre y daño lento">🤒 <em id="infectPct">0</em>%</span><span id="specchip" style="display:none" title="Espectando · Q/E cambia de compañero · arrastra para mirar">👁️ <em id="specName">—</em> <b id="specInfo"></b></span><span id="hordeChip" style="display:none" title="Fase de La Horda">🔥 <em id="hordePhaseN">1</em>/3</span></div>
+ <div id="goalrow"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-target"></use></svg></span><b id="goal">Mundo 1/5</b></div>
+ <div class="chips"><span id="wavechip" title="Oleada actual y próxima"><svg class="ui-ico" aria-hidden="true"><use href="#ic-wave"></use></svg><em id="wave">0</em></span><span id="zchip" title="La horda crece según tu rendimiento"><svg class="ui-ico" aria-hidden="true"><use href="#ic-zombie"></use></svg><em id="zcount">0</em>/<em id="zcap">28</em></span><span id="spdchip" style="display:none" title="Velocidad extra por haber comido"><svg class="ui-ico" aria-hidden="true"><use href="#ic-bolt"></use></svg><em id="spd">0</em></span><span id="modchip" style="display:none" title="Modificadores activos · el récord se multiplica"><svg class="ui-ico" aria-hidden="true"><use href="#ic-flask"></use></svg><em id="modMultChip">×1.00</em></span><span id="vischip" style="display:none" title="Sigilo: te mueves más lento y haces mucho menos ruido"><svg class="ui-ico" aria-hidden="true"><use href="#ic-sneak"></use></svg>Sigilo</span><span id="hchip" style="display:none" title="Salud de la casa · los zombis la golpean"><svg class="ui-ico" aria-hidden="true"><use href="#ic-house"></use></svg><em id="hhp">0</em></span><span id="woundchip" style="display:none" title="Heridas abiertas: sangras y puedes infectarte. Pulsa K para vendar"><svg class="ui-ico" aria-hidden="true"><use href="#ic-blood"></use></svg><em id="woundN">0</em></span><span id="infectchip" style="display:none" title="Infección: fiebre, más hambre y daño lento"><svg class="ui-ico" aria-hidden="true"><use href="#ic-fever"></use></svg><em id="infectPct">0</em>%</span><span id="specchip" style="display:none" title="Espectando · Q/E cambia de compañero · arrastra para mirar"><svg class="ui-ico" aria-hidden="true"><use href="#ic-eye"></use></svg><em id="specName">—</em> <b id="specInfo"></b></span><span id="hordeChip" style="display:none" title="Fase de La Horda"><svg class="ui-ico" aria-hidden="true"><use href="#ic-fire"></use></svg><em id="hordePhaseN">1</em>/3</span></div>
 </div>
-<div id="clock" role="status" aria-live="off" aria-hidden="true" title="Cada 5 min cierra la vela del mercado. Si sube: +20 🪵 y +1 🍎. Si baja: +1 💣 y +1 🔥. Abre el móvil (J) para ver el gráfico.">
- <div class="clock-top"><span>📈 Mercado</span><span class="clock-led" aria-hidden="true"></span></div>
+<div id="clock" role="status" aria-live="off" aria-hidden="true" title="Cada 5 min cierra la vela del mercado. Si sube: +20 de madera y +1 de comida. Si baja: +1 granada y +1 molotov. Abre el móvil (J) para ver el gráfico.">
+ <div class="clock-top"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-chart"></use></svg>Mercado</span><span class="clock-led" aria-hidden="true"></span></div>
  <b id="candle">—</b>
- <div class="clock-time"><span>⏱️</span><em id="time">0:00</em></div>
+ <div class="clock-time"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-clock"></use></svg></span><em id="time">0:00</em></div>
 </div>
 <button id="phoneBtn" type="button" aria-label="Abrir el móvil" title="Abrir el móvil · J">
- <span class="ph-ico" aria-hidden="true">📱</span>
+ <span class="ph-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-phone"></use></svg></span>
  <span id="phoneBadge" class="ph-badge" aria-hidden="true"></span>
 </button>
 <div id="help" role="dialog" aria-label="Cómo jugar">
@@ -1031,51 +1236,51 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
  <div class="help-body">
   <span id="helpControls" class="help-controls"></span>
   <div class="help-grid">
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">🎯</span><div><h4>Objetivo</h4><p>Sobrevive en los 5 mundos y llega al mar de las ballenas. Cada vela de 5 min cambia el mercado y te da una ventaja.</p></div></section>
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">🧱</span><div><h4>Muros</h4><p>Botón de muros o rueda. M cambia material: 🪵 madera 1/40 · 🪨 piedra 2/110 · ⚙️ metal 4/240. Mismo material repara; uno mejor mejora; 🧹 borra y devuelve el coste.</p></div></section>
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">⚔️</span><div><h4>Armas y objetos</h4><p>Empiezas con palos, pistola y escopeta. Granada (Nv.2), molotov y rifle (Nv.3) se desbloquean al subir de nivel. 1–4 cambia de arma · R recarga · 0 fabrica palos (2🪵 → 3🥢). T trampa 6🪵 · B barricada 8🪵 · L torreta 20🪵 (1 al principio, 2 desde Nv.2). N sigilo · Espacio esquiva (8🍖) · K venda.</p></div></section>
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">🏠</span><div><h4>Refugio y hoguera</h4><p>A los 10 min desbloqueas la casa (300🪵): arrástrala a suelo llano y libre. Dentro no te atacan y aguanta ~600 golpes; repara con 🔨 (5🪵 = +60). Hoguera: 15🪵, máximo 3. Cerca de una torreta o barricada dañada, 🔨 la repara (4🪵 = +35).</p></div></section>
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">🐕</span><div><h4>Perro</h4><p>Te sigue y muerde a los zombis. Pulsa 🐾 para seguir, quedarse, atacar o buscar suministros. Aliméntalo con 🦴 (1🍎); si recibe demasiados golpes, cae.</p></div></section>
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">📈</span><div><h4>Mercado y niveles</h4><p>Cada 5 min cierra la vela: verde +20🪵 +1🍎 +8❤️; rojo +1💣 +1🔥 (se guardan hasta desbloquear). Abre el móvil con J o la mochila con I. A los 5/10/15 min subes de nivel: +25 de vida máxima, curación completa y nuevos objetos.</p></div></section>
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">💀</span><div><h4>Enemigos</h4><p>Caminantes, corredores, brutos, soldados y variantes ácidas o blindadas. Cada 5 oleadas llega la Noche de horda: cae la oscuridad y La Horda ataca en 3 fases; los soldados disparan a tus torretas. En la última vela, El Muro o La Ballena. Si caes, el último aliento te da 1 oportunidad entre 10 de seguir con 15 ❤️; si no llega, empieza la fase final. En cooperativo, mantén <b>E</b> junto a un compañero caído para reanimarlo.</p></div></section>
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">🗺️</span><div><h4>Mundo y eventos</h4><p>Tala árboles y recoge leña. Cada partida reparte 2–3 puestos para saquear más el esqueleto de ballena. Eventos: suministros, manada, apagón y mercader. Las mordeduras abren heridas que sangran hasta vendar (K). La infección sube si las descuidas: fiebre y más hambre. El clima noche activa tu linterna.</p></div></section>
-   <section class="help-card"><span class="hc-ico" aria-hidden="true">⛵</span><div><h4>Etapa 2 · Mar</h4><p>Se desbloquea al completar la Etapa 1 (los 5 mundos) con la casa y 15 bajas: la próxima vela abre la costa. El barco no tiene temporizador propio. Pulsa <b>O</b> o la tarjeta ⛵ para el menú del barco: bote (500🪵), velero y goleta. En solitario, <b>V</b> cerca del muelle sube al barco y <b>WASD</b> navega; «Zarpar al horizonte» cierra la run. La app 🐋 Ballena del móvil escanea manadas (2 por vela) y da datos para la goleta. Cuidado con los tiburones, las balsas de zombis y la ballena alterada.</p></div></section>
-  </div>
-  <p class="help-foot">🌐 Online hasta 4 jugadores · Chat con Enter · Z/X/C/G saludos · 🔥 Fuego amigo · J móvil · I mochila · Teclas y audio en ⚙️ Controles.</p>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-target"></use></svg></span><div><h4>Objetivo</h4><p>Sobrevive en los 5 mundos y llega al mar de las ballenas. Cada vela de 5 min cambia el mercado y te da una ventaja.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-wall"></use></svg></span><div><h4>Muros</h4><p>Botón de muros o rueda. M cambia material: madera 1/40 · piedra 2/110 · metal 4/240. Mismo material repara; uno mejor mejora; borrar devuelve el coste.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-sword"></use></svg></span><div><h4>Armas y objetos</h4><p>Empiezas con palos, pistola y escopeta. Granada (Nv.2), molotov y rifle (Nv.3) se desbloquean al subir de nivel. 1–4 cambia de arma · R recarga · 0 fabrica palos (2 de madera → 3 palos). T trampa 6 de madera · B barricada 8 · L torreta 20 (1 al principio, 2 desde Nv.2). N sigilo · Espacio esquiva (8 de comida) · K venda.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-house"></use></svg></span><div><h4>Refugio y hoguera</h4><p>A los 10 min desbloqueas la casa (300 de madera): arrástrala a suelo llano y libre. Dentro no te atacan y aguanta ~600 golpes; repara con el martillo (5 de madera = +60). Hoguera: 15 de madera, máximo 3. Cerca de una torreta o barricada dañada, el martillo la repara (4 de madera = +35).</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-paw"></use></svg></span><div><h4>Perro</h4><p>Te sigue y muerde a los zombis. Pulsa la orden para seguir, quedarse, atacar o buscar suministros. Aliméntalo con hueso (1 de comida); si recibe demasiados golpes, cae.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-chart"></use></svg></span><div><h4>Mercado y niveles</h4><p>Cada 5 min cierra la vela: verde +20 de madera, +1 de comida y +8 de vida; rojo +1 granada y +1 molotov (se guardan hasta desbloquear). Abre el móvil con J o la mochila con I. A los 5/10/15 min subes de nivel: +25 de vida máxima, curación completa y nuevos objetos.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-skull"></use></svg></span><div><h4>Enemigos</h4><p>Caminantes, corredores, brutos, soldados y variantes ácidas o blindadas. Cada 5 oleadas llega la Noche de horda: cae la oscuridad y La Horda ataca en 3 fases; los soldados disparan a tus torretas. En la última vela, El Muro o La Ballena. Si caes, el último aliento te da 1 oportunidad entre 10 de seguir con 15 de vida; si no llega, empieza la fase final. En cooperativo, mantén <b>E</b> junto a un compañero caído para reanimarlo.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-map"></use></svg></span><div><h4>Mundo y eventos</h4><p>Tala árboles y recoge leña. Cada partida reparte 2–3 puestos para saquear más el esqueleto de ballena. Eventos: suministros, manada, apagón y mercader. Las mordeduras abren heridas que sangran hasta vendar (K). La infección sube si las descuidas: fiebre y más hambre. El clima noche activa tu linterna.</p></div></section>
+   <section class="help-card"><span class="hc-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ic-boat"></use></svg></span><div><h4>Etapa 2 · Mar</h4><p>Se desbloquea al completar la Etapa 1 (los 5 mundos) con la casa y 15 bajas: la próxima vela abre la costa. El barco no tiene temporizador propio. Pulsa <b>O</b> o la tarjeta del barco para el menú: bote (500 de madera), velero y goleta. En solitario, <b>V</b> cerca del muelle sube al barco y <b>WASD</b> navega; «Zarpar al horizonte» cierra la run. La app Ballena del móvil escanea manadas (2 por vela) y da datos para la goleta. Cuidado con los tiburones, las balsas de zombis y la ballena alterada.</p></div></section>
+ </div>
+ <p class="help-foot"><svg class="ui-ico" aria-hidden="true"><use href="#ic-net"></use></svg>Online hasta 4 jugadores · Chat con Enter · Z/X/C/G saludos · J móvil · I mochila · Teclas y audio en Controles.</p>
  </div>
 </div>
 <div id="console" role="group" aria-label="Consola de mandos">
- <div class="con-head"><span class="con-title">🕹️ Consola</span><span class="con-led" aria-hidden="true"></span></div>
- <button id="boatBtn" type="button" aria-haspopup="dialog" title="Barco y mar · se desbloquea al llegar a la Etapa 2"><span id="boatFill"></span><span id="boatIco">⛵</span><em id="boatCd">Al completar la Etapa 1</em><em id="boatTime">Etapa 2</em></button>
- <button id="houseBtn" type="button" title="Casa refugio · se desbloquea a los 10 min"><span id="houseFill"></span><span id="houseIco">🏠</span><em id="houseCd">Faltan 300 🪵</em><em id="houseTime">10:00</em></button>
- <button id="repairBtn" type="button" title="Reparar la casa"><span data-i18n="repair">🔨 Reparar</span> <em id="repairCost">5 🪵 = +60 ❤️</em></button>
- <button id="reviveBtn" type="button" title="Revivir a un compañero caído"><span id="reviveTxt">🫀 Revivir</span> <em id="reviveState">Mantén E</em></button>
- <button id="campfireBtn" type="button" title="Construir una hoguera a tu lado">🔥 Hoguera · <em id="campfireCost">15 🪵</em></button>
- <button id="mode" type="button">✏️ Trazo libre</button>
+ <div class="con-head"><span class="con-title"><svg class="ui-ico" aria-hidden="true"><use href="#ic-pad"></use></svg>Consola</span><span class="con-led" aria-hidden="true"></span></div>
+ <button id="boatBtn" type="button" aria-haspopup="dialog" title="Barco y mar · se desbloquea al llegar a la Etapa 2"><span id="boatFill"></span><span id="boatIco"><svg class="ui-ico"><use href="#ic-boat"></use></svg></span><em id="boatCd">Al completar la Etapa 1</em><em id="boatTime">Etapa 2</em></button>
+ <button id="houseBtn" type="button" title="Casa refugio · se desbloquea a los 10 min"><span id="houseFill"></span><span id="houseIco"><svg class="ui-ico"><use href="#ic-house"></use></svg></span><em id="houseCd">Faltan 300 de madera</em><em id="houseTime">10:00</em></button>
+ <button id="repairBtn" type="button" title="Reparar la casa"><svg class="ui-ico" aria-hidden="true"><use href="#ic-hammer"></use></svg><span data-i18n="repair">Reparar</span> <em id="repairCost">5 de madera = +60 de vida</em></button>
+ <button id="reviveBtn" type="button" title="Revivir a un compañero caído"><svg class="ui-ico" aria-hidden="true"><use href="#ic-revive"></use></svg><span id="reviveTxt">Revivir</span> <em id="reviveState">Mantén E</em></button>
+ <button id="campfireBtn" type="button" title="Construir una hoguera a tu lado"><svg class="ui-ico" aria-hidden="true"><use href="#ic-fire"></use></svg>Hoguera · <em id="campfireCost">15 de madera</em></button>
+ <button id="mode" type="button"><span id="modeIcoWrap"><svg class="ui-ico"><use href="#ic-pencil"></use></svg></span><span id="modeTxt">Trazo libre</span></button>
  <div class="con-grid">
-  <button id="sneakBtn" type="button" title="Sigilo (N) · más lento pero haces mucho menos ruido">🤫 Sigilo</button>
-  <button id="rollBtn" type="button" title="Esquivar (Espacio) · 8 🍖 · invulnerable un instante">🌀 Rodar</button>
+  <button id="sneakBtn" type="button" title="Sigilo (N) · más lento pero haces mucho menos ruido"><svg class="ui-ico" aria-hidden="true"><use href="#ic-sneak"></use></svg>Sigilo</button>
+  <button id="rollBtn" type="button" title="Esquivar (Espacio) · 8 de comida · invulnerable un instante"><svg class="ui-ico" aria-hidden="true"><use href="#ic-roll"></use></svg>Rodar</button>
  </div>
- <button id="wallMat" type="button" title="Material de muro (M)">🪵 Madera · 1 🪵</button>
- <button id="feed" type="button">🍎 Dar de comer</button>
- <button id="bandageBtn" type="button" title="Vendar una herida (K) · consume 1 venda">🩹 Vendas ×<em id="bandN">1</em></button>
+ <button id="wallMat" type="button" title="Material de muro (M)"><svg class="ui-ico" aria-hidden="true"><use href="#ic-log"></use></svg>Madera · 1 de madera</button>
+ <button id="feed" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ic-apple"></use></svg>Dar de comer</button>
+ <button id="bandageBtn" type="button" title="Vendar una herida (K) · consume 1 venda"><svg class="ui-ico" aria-hidden="true"><use href="#ic-bandage"></use></svg>Vendas ×<em id="bandN">1</em></button>
 </div>
 <div id="hotbar" role="toolbar" aria-label="Barra rápida de armas y objetos">
- <button id="hbWeapon" class="hb-slot sel" type="button" aria-haspopup="dialog" aria-expanded="false" title="Arma actual · abre el selector · teclas 1-4"><i class="key">1-4</i><span class="ico" id="hbWIco">🥢</span><small id="hbWName">Palos</small><em id="hbWAmmo">0</em></button>
- <button id="nadeBtn" class="hb-slot" type="button" title="Granada (Q) · se desbloquea en el Nivel 2"><i class="key">5</i><span class="ico">💣</span><small id="nadeName">Granada</small><em id="nadeN">0</em></button>
- <button id="trapBtn" class="hb-slot" type="button" title="Trampa de pinchos (T) · 6 🪵"><i class="key">6</i><span class="ico">🪤</span><small id="trapName">Trampa</small><em id="trapCost">6🪵</em></button>
- <button id="moloBtn" class="hb-slot" type="button" title="Cóctel molotov (Y) · se desbloquea en el Nivel 3"><i class="key">7</i><span class="ico">🔥</span><small id="moloName">Molotov</small><em id="moloN">0</em></button>
- <button id="barrBtn" class="hb-slot" type="button" title="Barricada (B) · 8 🪵 · frena a los infectados"><i class="key">8</i><span class="ico">🛡️</span><small id="barrName">Barrera</small><em id="barrCost">8🪵</em></button>
- <button id="turretBtn" class="hb-slot" type="button" title="Torreta (L) · 20 🪵 · dispara sola, cargador de 12 y se calienta"><i class="key">9</i><span class="ico">🔫</span><small id="turretName">Torreta</small><em id="turretCost">20🪵</em></button>
- <button id="craftStickBtn" class="hb-slot" type="button" title="Fabricar palos (0) · 2 🪵 → 3 🥢 · 3 s"><i class="key">0</i><span class="ico">🥢</span><small data-i18n="craftSticks">Fabricar</small><em id="craftStickCost">2🪵</em><span class="fill" id="craftStickFill"></span></button>
+ <button id="hbWeapon" class="hb-slot sel" type="button" aria-haspopup="dialog" aria-expanded="false" title="Arma actual · abre el selector · teclas 1-4"><i class="key">1-4</i><span class="ico" id="hbWIco"><svg class="ui-ico"><use href="#ic-sticks"></use></svg></span><small id="hbWName">Palos</small><em id="hbWAmmo">0</em></button>
+ <button id="nadeBtn" class="hb-slot" type="button" title="Granada (Q) · se desbloquea en el Nivel 2"><i class="key">5</i><span class="ico"><svg class="ui-ico"><use href="#ic-grenade"></use></svg></span><small id="nadeName">Granada</small><em id="nadeN">0</em></button>
+ <button id="trapBtn" class="hb-slot" type="button" title="Trampa de pinchos (T) · 6 de madera"><i class="key">6</i><span class="ico"><svg class="ui-ico"><use href="#ic-trap"></use></svg></span><small id="trapName">Trampa</small><em id="trapCost">6</em></button>
+ <button id="moloBtn" class="hb-slot" type="button" title="Cóctel molotov (Y) · se desbloquea en el Nivel 3"><i class="key">7</i><span class="ico"><svg class="ui-ico"><use href="#ic-molotov"></use></svg></span><small id="moloName">Molotov</small><em id="moloN">0</em></button>
+ <button id="barrBtn" class="hb-slot" type="button" title="Barricada (B) · 8 de madera · frena a los infectados"><i class="key">8</i><span class="ico"><svg class="ui-ico"><use href="#ic-shield"></use></svg></span><small id="barrName">Barrera</small><em id="barrCost">8</em></button>
+ <button id="turretBtn" class="hb-slot" type="button" title="Torreta (L) · 20 de madera · dispara sola, cargador de 12 y se calienta"><i class="key">9</i><span class="ico"><svg class="ui-ico"><use href="#ic-turret"></use></svg></span><small id="turretName">Torreta</small><em id="turretCost">20</em></button>
+ <button id="craftStickBtn" class="hb-slot" type="button" title="Fabricar palos (0) · 2 de madera → 3 palos · 3 s"><i class="key">0</i><span class="ico"><svg class="ui-ico"><use href="#ic-sticks"></use></svg></span><small data-i18n="craftSticks">Fabricar</small><em id="craftStickCost">2</em><span class="fill" id="craftStickFill"></span></button>
 </div>
 <div id="weaponPick" role="dialog" aria-label="Selector de armas" aria-hidden="true">
  <div class="wp-head"><b id="wpTitle">Armas</b><span id="wpHint">Teclas 1–4 · clic o toca</span></div>
  <div class="wp-list">
-  <button class="wp-row" type="button" data-w="0" aria-pressed="false" title="Tecla 1"><i class="wp-key">1</i><span class="wp-ico">🥢</span><span class="wp-txt"><b>Palos</b><small></small></span><em class="wp-ammo"><b>0</b><small>palos</small></em></button>
-  <button class="wp-row" type="button" data-w="1" aria-pressed="false" title="Tecla 2"><i class="wp-key">2</i><span class="wp-ico">🔫</span><span class="wp-txt"><b>Pistola</b><small></small></span><em class="wp-ammo"><b>0</b><small>balas</small></em></button>
-  <button class="wp-row" type="button" data-w="2" aria-pressed="false" title="Tecla 3"><i class="wp-key">3</i><span class="wp-ico">💥</span><span class="wp-txt"><b>Escopeta</b><small></small></span><em class="wp-ammo"><b>0</b><small>cartuchos</small></em></button>
-  <button class="wp-row" type="button" data-w="3" aria-pressed="false" title="Tecla 4"><i class="wp-key">4</i><span class="wp-ico">🎯</span><span class="wp-txt"><b>Rifle</b><small></small></span><em class="wp-ammo"><b>0</b><small>balas</small></em></button>
+  <button class="wp-row" type="button" data-w="0" aria-pressed="false" title="Tecla 1"><i class="wp-key">1</i><span class="wp-ico"><svg class="ui-ico"><use href="#ic-sticks"></use></svg></span><span class="wp-txt"><b>Palos</b><small></small></span><em class="wp-ammo"><b>0</b><small>palos</small></em></button>
+  <button class="wp-row" type="button" data-w="1" aria-pressed="false" title="Tecla 2"><i class="wp-key">2</i><span class="wp-ico"><svg class="ui-ico"><use href="#ic-pistol"></use></svg></span><span class="wp-txt"><b>Pistola</b><small></small></span><em class="wp-ammo"><b>0</b><small>balas</small></em></button>
+  <button class="wp-row" type="button" data-w="2" aria-pressed="false" title="Tecla 3"><i class="wp-key">3</i><span class="wp-ico"><svg class="ui-ico"><use href="#ic-shotgun"></use></svg></span><span class="wp-txt"><b>Escopeta</b><small></small></span><em class="wp-ammo"><b>0</b><small>cartuchos</small></em></button>
+  <button class="wp-row" type="button" data-w="3" aria-pressed="false" title="Tecla 4"><i class="wp-key">4</i><span class="wp-ico"><svg class="ui-ico"><use href="#ic-rifle"></use></svg></span><span class="wp-txt"><b>Rifle</b><small></small></span><em class="wp-ammo"><b>0</b><small>balas</small></em></button>
  </div>
 </div>
 <div id="phone" aria-hidden="true">
@@ -1103,20 +1308,20 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
        <button class="ph-app" type="button" data-app="inbox"><canvas data-ico="inbox" width="16" height="16"></canvas><span>Avisos</span><i class="ph-dot" id="phInboxDot"></i></button>
        <button class="ph-app" type="button" data-app="whale"><canvas data-ico="whale" width="16" height="16"></canvas><span>Ballena</span><i class="ph-dot" id="phWhaleDot"></i></button>
       </div>
-      <div class="ph-dock" aria-hidden="true"><span>📞</span><span>✉️</span><span>📷</span></div>
+      <div class="ph-dock" aria-hidden="true"><span><svg class="ui-ico"><use href="#ic-phone"></use></svg></span><span><svg class="ui-ico"><use href="#ic-mail"></use></svg></span><span><svg class="ui-ico"><use href="#ic-camera"></use></svg></span></div>
      </div>
     </section>
     <section class="ph-view" data-view="market">
      <div class="ph-browser">
-      <div class="ph-url"><button id="phUrlBack" type="button" aria-label="Atrás">◀</button><button id="phUrlReload" type="button" aria-label="Recargar">↻</button><span class="ph-addr">🔒 mercado.btc</span></div>
+      <div class="ph-url"><button id="phUrlBack" type="button" aria-label="Atrás">◀</button><button id="phUrlReload" type="button" aria-label="Recargar">↻</button><span class="ph-addr"><svg class="ui-ico"><use href="#ic-lock"></use></svg>mercado.btc</span></div>
       <div class="ph-page">
        <header><b>MERCADO BTC</b><span class="ph-live" id="phLive">● EN VIVO</span></header>
        <div class="ph-price"><small>BTC / USD</small><b id="phPrice">—</b><em id="phChg">—</em></div>
        <canvas id="phChart" width="140" height="56"></canvas>
-       <div class="ph-candle"><span>🕯️ Vela 5m</span><b id="phCandle">—</b><span id="phDir">—</span></div>
+       <div class="ph-candle"><span><svg class="ui-ico"><use href="#ic-candle"></use></svg>Vela 5m</span><b id="phCandle">—</b><span id="phDir">—</span></div>
        <div class="ph-benefits">
-        <div class="ph-b up"><b>SI CIERRA VERDE</b><span>+20 🪵 · +1 🍎 · +8 ❤️</span></div>
-        <div class="ph-b down"><b>SI CIERRA ROJO</b><span>+1 💣 · +1 🔥</span></div>
+        <div class="ph-b up"><b>SI CIERRA VERDE</b><span>+20 madera · +1 comida · +8 vida</span></div>
+<div class="ph-b down"><b>SI CIERRA ROJO</b><span>+1 granada · +1 molotov</span></div>
        </div>
        <p class="ph-foot" id="phFoot">Mercado de 5 min · sin objetos cayendo del cielo.</p>
       </div>
@@ -1125,9 +1330,9 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
     <section class="ph-view" data-view="messages">
      <div class="ph-apphead"><b>Mensajes</b><span class="ph-badge">3</span></div>
      <div class="ph-msgs">
-      <div class="ph-msg"><span class="ph-av">🐋</span><div><b>Ballena</b><p id="phMsg1">Te veo desde el mar. No mires atrás.</p></div></div>
-      <div class="ph-msg"><span class="ph-av">🏠</span><div><b>Sistema</b><p id="phMsg2">El portal solo abre con el refugio y 15 bajas en el mundo actual.</p></div></div>
-      <div class="ph-msg"><span class="ph-av">🕯️</span><div><b>Mercado</b><p id="phMsg3">Si la vela cierra verde dejo madera y comida. Si cierra roja, granadas y molotov.</p></div></div>
+      <div class="ph-msg"><span class="ph-av"><svg class="ui-ico"><use href="#ic-whale"></use></svg></span><div><b>Ballena</b><p id="phMsg1">Te veo desde el mar. No mires atrás.</p></div></div>
+      <div class="ph-msg"><span class="ph-av"><svg class="ui-ico"><use href="#ic-house"></use></svg></span><div><b>Sistema</b><p id="phMsg2">El portal solo abre con el refugio y 15 bajas en el mundo actual.</p></div></div>
+      <div class="ph-msg"><span class="ph-av"><svg class="ui-ico"><use href="#ic-candle"></use></svg></span><div><b>Mercado</b><p id="phMsg3">Si la vela cierra verde dejo madera y comida. Si cierra roja, granadas y molotov.</p></div></div>
      </div>
     </section>
     <section class="ph-view" data-view="camera">
@@ -1140,15 +1345,15 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
     <section class="ph-view" data-view="notes">
      <div class="ph-apphead"><b>Notas</b><span class="ph-badge">4</span></div>
      <ul class="ph-notes">
-      <li>🏠 <b>Refugio</b><span id="phNoteHouse">—</span></li>
-      <li>☠️ <b>Bajas del mundo</b><span id="phNoteKills">—</span></li>
-      <li>🌍 <b>Mundo</b><span id="phNoteWorld">—</span></li>
-      <li>🕯️ <b>Vela</b><span id="phNoteCandle">—</span></li>
-      <li>🌱 <b>Semilla</b><span id="phNoteSeed">—</span></li>
-      <li>🩸 <b>Heridas</b><span id="phNoteWounds">—</span></li>
-      <li>🩹 <b>Vendas</b><span id="phNoteBandages">—</span></li>
-      <li>🔓 <b>Desbloqueo</b><span id="phNoteUnlock">—</span></li>
-      <li>🐋 <b>Ballenas</b><span id="phNoteWhale">—</span></li>
+      <li><svg class="ui-ico"><use href="#ic-house"></use></svg><b>Refugio</b><span id="phNoteHouse">—</span></li>
+      <li><svg class="ui-ico"><use href="#ic-skull"></use></svg><b>Bajas del mundo</b><span id="phNoteKills">—</span></li>
+      <li><svg class="ui-ico"><use href="#ic-globe"></use></svg><b>Mundo</b><span id="phNoteWorld">—</span></li>
+      <li><svg class="ui-ico"><use href="#ic-candle"></use></svg><b>Vela</b><span id="phNoteCandle">—</span></li>
+      <li><svg class="ui-ico"><use href="#ic-sprout"></use></svg><b>Semilla</b><span id="phNoteSeed">—</span></li>
+      <li><svg class="ui-ico"><use href="#ic-blood"></use></svg><b>Heridas</b><span id="phNoteWounds">—</span></li>
+      <li><svg class="ui-ico"><use href="#ic-bandage"></use></svg><b>Vendas</b><span id="phNoteBandages">—</span></li>
+      <li><svg class="ui-ico"><use href="#ic-lock"></use></svg><b>Desbloqueo</b><span id="phNoteUnlock">—</span></li>
+      <li><svg class="ui-ico"><use href="#ic-whale"></use></svg><b>Ballenas</b><span id="phNoteWhale">—</span></li>
      </ul>
      <p class="ph-foot">El portal exige refugio construido y 15 bajas. La vela solo da una ventaja pequeña.</p>
     </section>
@@ -1164,7 +1369,7 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
     <section class="ph-view" data-view="inventory">
      <div class="ph-apphead"><b>Mochila</b><span class="ph-badge" id="phInvCount">0/12</span></div>
      <div class="ph-inv" id="phInvGrid"></div>
-     <div class="ph-inv-foot">Lo que llevas encima. Los objetos con 🔒 se desbloquean al subir de nivel: granada en el Nv.2, molotov y rifle en el Nv.3.</div>
+     <div class="ph-inv-foot">Lo que llevas encima. Los objetos con candado se desbloquean al subir de nivel: granada en el Nv.2, molotov y rifle en el Nv.3.</div>
     </section>
     <section class="ph-view" data-view="inbox">
      <div class="ph-apphead"><b>Avisos</b><button id="phInboxClear" type="button">Limpiar</button></div>
@@ -1189,22 +1394,22 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
  </div>
 </div>
 <div id="topActions" role="group" aria-label="Vista y pausa">
- <button id="pause" type="button">⏸ Pausa</button>
- <button id="view" type="button">🎥 Vista</button>
+ <button id="pause" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ic-pause"></use></svg>Pausa</button>
+ <button id="view" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ic-view"></use></svg>Vista</button>
  <div id="eraWrap">
   <button id="eraChip" type="button" aria-label="Hora, época y fases de la partida" aria-expanded="false" aria-controls="eraTip" title="Hora, época y fases">
-   <span id="eraSun" aria-hidden="true">☀️</span>
+   <span id="eraSun" aria-hidden="true"><svg class="ui-ico"><use href="#ic-theme"></use></svg></span>
   </button>
   <div id="eraTip" role="tooltip">
-   <div class="et-clock"><span id="etSun">☀️</span><b id="etTime">07:00</b><em id="etDay">Día 1</em></div>
-   <div class="et-era"><span id="etWorldIco">🏜️</span><div><b id="etWorld">Era de arena</b><small id="etLayer">Etapa 1 · Superficie</small></div></div>
+   <div class="et-clock"><span id="etSun"><svg class="ui-ico"><use href="#ic-theme"></use></svg></span><b id="etTime">07:00</b><em id="etDay">Día 1</em></div>
+   <div class="et-era"><span id="etWorldIco"><svg class="ui-ico"><use href="#ic-desert"></use></svg></span><div><b id="etWorld">Era de arena</b><small id="etLayer">Etapa 1 · Superficie</small></div></div>
    <div class="et-track" id="etTrack"></div>
-   <div class="et-legend"><span id="etPhase">Etapa 1 · Mundo 1/5</span><span class="et-boat">⛵ 🐋 <em id="etBoatLabel">Etapa 2 · Mar</em></span></div>
+   <div class="et-legend"><span id="etPhase">Etapa 1 · Mundo 1/5</span><span class="et-boat"><svg class="ui-ico"><use href="#ic-boat"></use></svg><svg class="ui-ico"><use href="#ic-whale"></use></svg><em id="etBoatLabel">Etapa 2 · Mar</em></span></div>
   </div>
  </div>
 </div>
 <div id="worldActions" role="group" aria-label="Luces">
- <button id="lightBtn" type="button" aria-label="Menú de luces" aria-haspopup="dialog" title="Luces del mapa · U">💡</button>
+ <button id="lightBtn" type="button" aria-label="Menú de luces" aria-haspopup="dialog" title="Luces del mapa · U"><svg class="ui-ico"><use href="#ic-light"></use></svg></button>
 </div>
 <div id="zoomCtl" role="group" aria-label="Zoom del mapa">
  <button id="zoomIn" type="button" aria-label="Acercar" title="Acercar · Ctrl + rueda · tecla +">+</button>
@@ -1212,12 +1417,12 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
  <button id="zoomOut" type="button" aria-label="Alejar" title="Alejar · Ctrl + rueda · tecla −">−</button>
 </div>
 <div id="sailCtl" role="group" aria-label="Navegación">
- <span>⛵ Navegando · WASD</span>
- <span id="sailHull" title="Casco del barco">🛡️ 100%</span>
- <span id="sailCargo" title="Bodega del barco">📦 0/30</span>
- <span id="sailStorm" title="Evento marino" hidden>⛈️</span>
- <button id="sailRepair" type="button" hidden>🛠️ Reparar</button>
- <button id="sailBeacon" type="button" hidden>🆘 Baliza</button>
+ <span><svg class="ui-ico" aria-hidden="true"><use href="#ic-boat"></use></svg>Navegando · WASD</span>
+ <span id="sailHull" title="Casco del barco"><svg class="ui-ico" aria-hidden="true"><use href="#ic-shield"></use></svg><b>100%</b></span>
+ <span id="sailCargo" title="Bodega del barco"><svg class="ui-ico" aria-hidden="true"><use href="#ic-crate"></use></svg><b>0/30</b></span>
+ <span id="sailStorm" title="Evento marino" hidden><svg class="ui-ico"><use id="sailStormUse" href="#ic-rain"></use></svg><b id="sailStormTxt"></b></span>
+ <button id="sailRepair" type="button" hidden><svg class="ui-ico" aria-hidden="true"><use href="#ic-hammer"></use></svg>Reparar</button>
+ <button id="sailBeacon" type="button" hidden><svg class="ui-ico" aria-hidden="true"><use href="#ic-sos"></use></svg>Baliza</button>
  <button id="sailSalvage" type="button" disabled>Saquear</button>
  <button id="sailDock" type="button">Volver al muelle</button>
  <button id="sailAway" type="button">Zarpar al horizonte</button>
@@ -1225,14 +1430,14 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
 <div id="lightMenu" role="dialog" aria-modal="true" aria-labelledby="lmTitle">
  <div class="lm-card">
   <div class="lm-head">
-   <div><b id="lmTitle">💡 Luces del mapa</b><small>Coloca luces fijas que se guardan con la partida y se comparten en cooperativo.</small></div>
+   <div><b id="lmTitle"><svg class="ui-ico" aria-hidden="true"><use href="#ic-light"></use></svg>Luces del mapa</b><small>Coloca luces fijas que se guardan con la partida y se comparten en cooperativo.</small></div>
    <button id="lmClose" class="lm-close" type="button" aria-label="Cerrar">×</button>
   </div>
   <div class="lm-body">
    <div id="lmTypes" class="lm-types"></div>
    <label class="lm-slider"><span>Intensidad <b id="lmIntVal">2.0</b></span><input id="lmInt" type="range" min="0.6" max="3" step="0.1" value="2"></label>
    <label class="lm-slider"><span>Alcance <b id="lmRangeVal">10</b></span><input id="lmRange" type="range" min="4" max="16" step="1" value="10"></label>
-   <div class="lm-actions"><button id="lmPlace" class="lm-primary" type="button">Colocar luz · 8 🪵</button><span id="lmCount">0/6</span></div>
+   <div class="lm-actions"><button id="lmPlace" class="lm-primary" type="button">Colocar luz · 8 de madera</button><span id="lmCount">0/6</span></div>
    <div id="lmList" class="lm-list"></div>
    <p id="lmErr" class="lm-err" role="alert"></p>
   </div>
@@ -1241,14 +1446,14 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
 <div id="boatMenu" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
  <div class="lm-card">
   <div class="lm-head">
-   <div><b id="bmTitle">⛵ Barco y mar</b><small>Construye y mejora el barco. Atraca para descargar la bodega y reparar el casco. En solitario puedes navegar; en cooperativo, zarpar cierra la run.</small></div>
+   <div><b id="bmTitle"><svg class="ui-ico" aria-hidden="true"><use href="#ic-boat"></use></svg>Barco y mar</b><small>Construye y mejora el barco. Atraca para descargar la bodega y reparar el casco. En solitario puedes navegar; en cooperativo, zarpar cierra la run.</small></div>
    <button id="bmClose" class="lm-close" type="button" aria-label="Cerrar">×</button>
   </div>
   <div class="lm-body">
    <div id="bmTiers" class="bm-tiers"></div>
    <div class="lm-actions"><button id="bmSail" class="lm-primary" type="button">Zarpar</button><button id="bmEscape" class="bm-ghost" type="button">Al horizonte</button></div>
-   <div id="bmHull" class="bm-hull"><span>🛡️ Casco</span><div class="bar"><i></i></div><b>0/0</b></div>
-   <div class="lm-actions"><button id="bmRepair" class="bm-ghost" type="button">Reparar casco</button><span id="bmCargo" class="bm-cargo">📦 0/0</span></div>
+   <div id="bmHull" class="bm-hull"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-shield"></use></svg>Casco</span><div class="bar"><i></i></div><b>0/0</b></div>
+   <div class="lm-actions"><button id="bmRepair" class="bm-ghost" type="button">Reparar casco</button><span id="bmCargo" class="bm-cargo"><svg class="ui-ico" aria-hidden="true"><use href="#ic-crate"></use></svg><b>0/0</b></span></div>
    <p id="bmData" class="lm-err" style="color:#5fc8ff"></p>
    <p id="bmErr" class="lm-err" role="alert"></p>
   </div>
@@ -1257,7 +1462,7 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
 <div id="cloud" role="dialog" aria-modal="true" aria-labelledby="cloudTitle">
  <div class="cloud-card">
   <div class="cloud-head">
-   <div><b id="cloudTitle">☁️ Muros Cloud</b><small id="cloudSub">Tu perfil y partidas guardadas</small></div>
+   <div><b id="cloudTitle"><svg class="ui-ico" aria-hidden="true"><use href="#ic-cloud"></use></svg>Muros Cloud</b><small id="cloudSub">Tu perfil y partidas guardadas</small></div>
    <button id="cloudClose" class="cloud-close" type="button" aria-label="Cerrar">×</button>
   </div>
   <div id="cloudAuth" class="cloud-body">
@@ -1272,15 +1477,15 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
   </div>
   <div id="cloudPanel" class="cloud-body" hidden>
    <div class="cloud-profile">
-    <div class="cloud-avatar">👤</div>
+    <div class="cloud-avatar"><svg class="ui-ico"><use href="#ic-user"></use></svg></div>
     <div class="cloud-who"><b id="cloudName">—</b><small id="cloudStats">—</small></div>
     <button id="cloudLogout" class="cloud-ghost" type="button">Salir</button>
    </div>
    <div class="cloud-actions">
-    <button id="cloudContinue" class="cloud-primary" type="button">▶ Continuar la última</button>
+    <button id="cloudContinue" class="cloud-primary" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ic-play"></use></svg>Continuar la última</button>
     <button id="cloudRefresh" class="cloud-ghost" type="button" aria-label="Actualizar partidas" title="Actualizar">↻</button>
    </div>
-   <div id="cloudMission" class="cloud-mission" hidden><span>🎯 Próxima meta</span><b id="cloudMissionText">—</b></div>
+   <div id="cloudMission" class="cloud-mission" hidden><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-target"></use></svg>Próxima meta</span><b id="cloudMissionText">—</b></div>
    <p id="cloudPErr" class="cloud-err" role="alert"></p>
    <div id="cloudSaves" class="cloud-saves"></div>
    <p class="cloud-hint">Máximo 10 partidas. Se guardan comprimidas con copia de seguridad; reutilizar un nombre la sobrescribe.</p>
@@ -1290,7 +1495,7 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
 <div id="ach" role="dialog" aria-modal="true" aria-labelledby="achTitle">
  <div class="cloud-card">
   <div class="cloud-head">
-   <div><b id="achTitle" data-i18n="achTitle">🏆 Logros</b><small id="achSub" data-i18n="achSub">Progreso permanente</small></div>
+   <div><b id="achTitle"><svg class="ui-ico" aria-hidden="true"><use href="#ic-trophy"></use></svg><span data-i18n="achTitle">Logros</span></b><small id="achSub" data-i18n="achSub">Progreso permanente</small></div>
    <button id="achClose" class="cloud-close" type="button" aria-label="Cerrar">×</button>
   </div>
   <div class="cloud-body">
@@ -1303,7 +1508,7 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
 <div id="saveDlg" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
  <div class="cloud-card">
   <div class="cloud-head">
-   <div><b id="saveTitle">💾 Guardar partida</b><small>Se guardará en tu cuenta</small></div>
+   <div><b id="saveTitle"><svg class="ui-ico" aria-hidden="true"><use href="#ic-save"></use></svg>Guardar partida</b><small>Se guardará en tu cuenta</small></div>
    <button id="saveClose" class="cloud-close" type="button" aria-label="Cerrar">×</button>
   </div>
   <div class="cloud-body">
@@ -1318,38 +1523,38 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
   </div>
  </div>
 </div>
-<div id="pz"><div><h2>Pausa</h2><div class="lv"><button id="resume">Continuar</button><button id="saveGameBtn">💾 Guardar partida</button><button id="ctrlPause">⚙️ Controles</button><button id="restart">Reiniciar</button></div></div></div>
+<div id="pz"><div><h2>Pausa</h2><div class="lv"><button id="resume">Continuar</button><button id="saveGameBtn"><svg class="ui-ico" aria-hidden="true"><use href="#ic-save"></use></svg>Guardar partida</button><button id="ctrlPause"><svg class="ui-ico" aria-hidden="true"><use href="#ic-pad"></use></svg>Controles</button><button id="restart">Reiniciar</button></div></div></div>
 <div id="over"><div id="shot"></div><div class="menu-inner main">
 <div id="menuTools" role="group" aria-label="Ajustes del menú">
- <button id="achBtn" type="button" aria-label="Logros" title="Logros">🏆</button>
- <button id="cloudBtn" type="button" aria-label="Cuenta y partidas en la nube" title="Cuenta y partidas guardadas">☁️</button>
- <button id="themeBtn" type="button" aria-label="Cambiar tema" title="Tema">🌓</button>
- <button id="ctrlBtn" type="button" aria-label="Ajustes">⚙️</button>
+ <button id="achBtn" type="button" aria-label="Logros" title="Logros"><svg class="ui-ico" aria-hidden="true"><use href="#ic-trophy"></use></svg></button>
+ <button id="cloudBtn" type="button" aria-label="Cuenta y partidas en la nube" title="Cuenta y partidas guardadas"><svg class="ui-ico" aria-hidden="true"><use href="#ic-cloud"></use></svg></button>
+ <button id="themeBtn" type="button" aria-label="Cambiar tema" title="Tema"><svg class="ui-ico" aria-hidden="true"><use href="#ic-theme"></use></svg></button>
+ <button id="ctrlBtn" type="button" aria-label="Ajustes"><svg class="ui-ico" aria-hidden="true"><use href="#ic-gear"></use></svg></button>
  <button id="langBtn" type="button" aria-label="Cambiar idioma">EN</button>
 </div>
 <div class="menu-hero">
- <div id="menuCrest" aria-hidden="true"><span>🐋</span></div>
+ <div id="menuCrest" aria-hidden="true"><span><svg class="ui-ico"><use href="#ic-whale"></use></svg></span></div>
  <p class="tag" data-i18n="tag">SUPERVIVENCIA 3D</p>
  <h2 id="ot" class="title-main">Muros y Ballenas</h2>
  <p id="res"></p>
  <p id="best"></p>
  <div class="hero-rule" aria-hidden="true"><span></span></div>
  <div class="hero-chips" aria-hidden="true">
-  <span data-i18n="chipWalls">🧱 Muros</span><span data-i18n="chipHorde">🧟 Horda</span><span data-i18n="chipWorlds">🕯️ 5 mundos</span><span data-i18n="chipSea">🌊 Etapa 2</span>
+  <span><svg class="ui-ico" aria-hidden="true"><use href="#ic-wall"></use></svg><b data-i18n="chipWalls">Muros</b></span><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-zombie"></use></svg><b data-i18n="chipHorde">Horda</b></span><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-candle"></use></svg><b data-i18n="chipWorlds">5 mundos</b></span><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-wave"></use></svg><b data-i18n="chipSea">Etapa 2</b></span>
  </div>
 </div>
 <div id="runsummary" aria-live="polite"></div>
-<div class="lv" id="winActions"><button id="infBtn" type="button">♾️ Modo infinito</button></div>
+<div class="lv" id="winActions"><button id="infBtn" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ic-infinity"></use></svg><span>Modo infinito</span></button></div>
 <div id="menuBody">
- <div class="menu-side l" aria-hidden="true"><span>🏜️</span><i></i><span>🌋</span><i></i><span>❄️</span><i></i><span>🕳️</span><i></i><span>🌑</span></div>
+ <div class="menu-side l" aria-hidden="true"><span><svg class="ui-ico"><use href="#ic-desert"></use></svg></span><i></i><span><svg class="ui-ico"><use href="#ic-volcano"></use></svg></span><i></i><span><svg class="ui-ico"><use href="#ic-snow"></use></svg></span><i></i><span><svg class="ui-ico"><use href="#ic-cave"></use></svg></span><i></i><span><svg class="ui-ico"><use href="#ic-moon"></use></svg></span></div>
  <aside id="menuAside">
   <div class="aside-card">
    <p class="aside-kicker" data-i18n="asideKicker">EL ÚLTIMO REFUGIO</p>
    <h3><span data-i18n="asideTitleA">Construye. Resiste.</span><br><span data-i18n="asideTitleB">Llega al mar.</span></h3>
    <p class="aside-lore" data-i18n="asideLore">Cinco tierras se apagan. Dibuja muros, enciende hogueras y cruza los portales hasta el mar de las ballenas.</p>
-   <div class="aside-journey" aria-hidden="true"><i>🏜️</i><b></b><i>🌋</i><b></b><i>❄️</i><b></b><i>🕳️</i><b></b><i>🌑</i><b></b><i class="aj-boat">⛵</i></div>
+   <div class="aside-journey" aria-hidden="true"><i><svg class="ui-ico"><use href="#ic-desert"></use></svg></i><b></b><i><svg class="ui-ico"><use href="#ic-volcano"></use></svg></i><b></b><i><svg class="ui-ico"><use href="#ic-snow"></use></svg></i><b></b><i><svg class="ui-ico"><use href="#ic-cave"></use></svg></i><b></b><i><svg class="ui-ico"><use href="#ic-moon"></use></svg></i><b></b><i class="aj-boat"><svg class="ui-ico"><use href="#ic-boat"></use></svg></i></div>
    <div class="aside-feats">
-    <span data-i18n="featWalls">🧱 Muros</span><span data-i18n="featFires">🔥 Hogueras</span><span data-i18n="featDog">🐕 Perro</span><span data-i18n="featWorlds">🌍 5 mundos</span><span data-i18n="featSea">🐋 Etapa 2</span>
+    <span><svg class="ui-ico" aria-hidden="true"><use href="#ic-wall"></use></svg><b data-i18n="featWalls">Muros</b></span><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-fire"></use></svg><b data-i18n="featFires">Hogueras</b></span><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-paw"></use></svg><b data-i18n="featDog">Perro</b></span><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-globe"></use></svg><b data-i18n="featWorlds">5 mundos</b></span><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-whale"></use></svg><b data-i18n="featSea">Etapa 2</b></span>
    </div>
   </div>
  </aside>
@@ -1374,42 +1579,42 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
    </div>
    <div class="mf-step" id="mfStepExtras">
     <p class="mf-label" data-i18n="modLabel">Modificadores</p>
-    <div class="lv maps" id="mods"><button type="button" data-mod="horde" data-i18n="modHorde">👥 Horda doble</button><button type="button" data-mod="nosupply" data-i18n="modNoSupply">🚫 Sin suministros</button><button type="button" data-mod="earlyboss" data-i18n="modEarly">💀 Jefe temprano</button></div>
+    <div class="lv maps" id="mods"><button type="button" data-mod="horde"><svg class="ui-ico" aria-hidden="true"><use href="#ic-horde2"></use></svg><span data-i18n="modHorde">Horda doble</span></button><button type="button" data-mod="nosupply"><svg class="ui-ico" aria-hidden="true"><use href="#ic-nosupply"></use></svg><span data-i18n="modNoSupply">Sin suministros</span></button><button type="button" data-mod="earlyboss"><svg class="ui-ico" aria-hidden="true"><use href="#ic-skull"></use></svg><span data-i18n="modEarly">Jefe temprano</span></button></div>
     <p id="modMult"></p>
     <p class="mf-label wx-label" data-i18n="wxLabel">Clima</p>
-    <div class="lv wx" id="weather" role="group" aria-label="Clima"><button type="button" data-wx="0" title="Niebla"><b>🌫️</b><span>Niebla</span></button><button type="button" data-wx="1" title="Lluvia"><b>🌧️</b><span>Lluvia</span></button><button type="button" data-wx="2" title="Noche · linterna automática"><b>🌙</b><span>Noche</span></button></div>
+    <div class="lv wx" id="weather" role="group" aria-label="Clima"><button type="button" data-wx="0" title="Niebla"><b><svg class="ui-ico" aria-hidden="true"><use href="#ic-fog"></use></svg></b><span>Niebla</span></button><button type="button" data-wx="1" title="Lluvia"><b><svg class="ui-ico" aria-hidden="true"><use href="#ic-rain"></use></svg></b><span>Lluvia</span></button><button type="button" data-wx="2" title="Noche · linterna automática"><b><svg class="ui-ico" aria-hidden="true"><use href="#ic-moon"></use></svg></b><span>Noche</span></button></div>
     <p class="mf-label wx-label" data-i18n="profLabel">Profesión</p>
     <div class="mf-profs" id="mfProfs" role="group" aria-label="Profesión"></div>
     <p class="mf-profdesc" id="profDesc" aria-live="polite"></p>
     <p class="mf-label wx-label" data-i18n="seedLabel">Semilla del mundo</p>
     <div class="mf-seed">
      <input id="seedInput" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Aleatoria" data-i18n-ph="seedPh" aria-label="Semilla del mundo">
-     <button id="seedDice" type="button" title="Semilla aleatoria" aria-label="Semilla aleatoria">🎲</button>
+     <button id="seedDice" type="button" title="Semilla aleatoria" aria-label="Semilla aleatoria"><svg class="ui-ico" aria-hidden="true"><use href="#ic-dice"></use></svg></button>
     </div>
    </div>
-   <p class="mf-tip" id="mfTip">Elige una opción y confirma con ✓</p>
+   <p class="mf-tip" id="mfTip">Elige una opción y confirma con el botón verde</p>
    <div class="mf-foot">
-    <button id="mfX" class="mf-x" type="button" aria-label="Atrás" title="Atrás">✕</button>
+    <button id="mfX" class="mf-x" type="button" aria-label="Atrás" title="Atrás"><svg class="ui-ico" aria-hidden="true"><use href="#ic-close"></use></svg></button>
     <div class="mf-dots" id="mfDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-    <button id="mfOk" class="mf-ok" type="button" aria-label="Confirmar" title="Confirmar">✓</button>
+    <button id="mfOk" class="mf-ok" type="button" aria-label="Confirmar" title="Confirmar"><svg class="ui-ico" aria-hidden="true"><use href="#ic-check"></use></svg></button>
    </div>
   </div>
  </div>
- <div class="menu-side r" aria-hidden="true"><span>🌊</span><i></i><span>⛵</span><i></i><span>🐋</span></div>
+ <div class="menu-side r" aria-hidden="true"><span><svg class="ui-ico"><use href="#ic-wave"></use></svg></span><i></i><span><svg class="ui-ico"><use href="#ic-boat"></use></svg></span><i></i><span><svg class="ui-ico"><use href="#ic-whale"></use></svg></span></div>
 </div>
 <p id="madeBy"><span data-i18n="madeBy">Hecho x</span> <a class="badge" href="https://carlosfr.es" target="_blank" rel="noopener noreferrer">Carlos Freire</a></p>
 </div></div>
-<div id="netbar"><span>🌐 <b id="netRoom">—</b></span><span id="netWho">Esperando jugador…</span><span id="netPing" data-q="idle" title="Latencia y estabilidad de la conexión"><span class="dot"></span><em id="netPingMs">--</em><span class="unit">ms</span><span class="state" id="netPingState">…</span></span><button id="netLeave">Salir</button></div>
+<div id="netbar"><span><svg class="ui-ico" aria-hidden="true"><use href="#ic-net"></use></svg><b id="netRoom">—</b></span><span id="netWho">Esperando jugador…</span><span id="netPing" data-q="idle" title="Latencia y estabilidad de la conexión"><span class="dot"></span><em id="netPingMs">--</em><span class="unit">ms</span><span class="state" id="netPingState">…</span></span><button id="netLeave">Salir</button></div>
 <div id="chat" role="region" aria-label="Chat del equipo">
  <div id="chatlog" role="log" aria-live="polite"></div>
  <div id="chatbar">
-  <button type="button" data-emote="wave" title="Saludar (Z)">👋</button>
-  <button type="button" data-emote="yes" title="Sí (X)">👍</button>
-  <button type="button" data-emote="no" title="No (C)">👎</button>
-  <button type="button" data-emote="charge" title="¡Vamos! (G)">💪</button>
-  <button type="button" data-quick="🆘 ¡Ayuda!" title="Pedir ayuda (H)">🆘</button>
-  <button type="button" data-quick="🧟 ¡Zombis!" title="Avisar de zombis">🧟</button>
-  <form id="chatForm" autocomplete="off"><input id="chatInput" maxlength="80" placeholder="Mensaje al equipo…" aria-label="Mensaje de chat"><button id="chatSend" type="submit" title="Enviar">➤</button></form>
+  <button type="button" data-emote="wave" title="Saludar (Z)"><svg class="ui-ico" aria-hidden="true"><use href="#ic-hand"></use></svg></button>
+  <button type="button" data-emote="yes" title="Sí (X)"><svg class="ui-ico" aria-hidden="true"><use href="#ic-thumbup"></use></svg></button>
+  <button type="button" data-emote="no" title="No (C)"><svg class="ui-ico" aria-hidden="true"><use href="#ic-thumbdown"></use></svg></button>
+  <button type="button" data-emote="charge" title="¡Vamos! (G)"><svg class="ui-ico" aria-hidden="true"><use href="#ic-fist"></use></svg></button>
+  <button type="button" data-quick="¡Ayuda!" title="Pedir ayuda (H)"><svg class="ui-ico" aria-hidden="true"><use href="#ic-sos"></use></svg></button>
+  <button type="button" data-quick="¡Zombis!" title="Avisar de zombis"><svg class="ui-ico" aria-hidden="true"><use href="#ic-zombie"></use></svg></button>
+  <form id="chatForm" autocomplete="off"><input id="chatInput" maxlength="80" placeholder="Mensaje al equipo…" aria-label="Mensaje de chat"><button id="chatSend" type="submit" title="Enviar"><svg class="ui-ico" aria-hidden="true"><use href="#ic-send"></use></svg></button></form>
  </div>
 </div>
 <div id="shareTip" role="status" aria-live="polite">
@@ -1418,6 +1623,48 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
 <div class="sr"><span data-i18n="sharePassLabel">Contraseña</span><code id="sharePass">—</code><button id="copyPass" type="button" data-i18n="copy">Copiar</button></div>
 <button id="copyAll" class="all" type="button" data-i18n="copyAll">Copiar todo</button>
 <em id="shareCd" class="cd"></em>
+</div>
+<div id="devPanel" role="dialog" aria-modal="true" aria-labelledby="devTitle" aria-hidden="true">
+ <div class="dev-card">
+  <div class="dev-head">
+   <div><b id="devTitle">Modo desarrollador</b><small>Fases, barco, navegación y pruebas de continuidad. Solo en partidas locales.</small></div>
+   <button id="devPanelClose" class="dev-x" type="button" aria-label="Cerrar panel">×</button>
+  </div>
+  <div class="dev-status"><span id="devStatus">Dios desactivado · sin partida</span><button id="devGod" class="dev-act" type="button">Activar dios</button></div>
+  <div class="dev-actions">
+   <button id="devHeal" class="dev-act" type="button">Curar todo</button>
+   <button id="devRes" class="dev-act" type="button">Dar recursos</button>
+   <button id="devUnlockAll" class="dev-act" type="button">Nivel y objetos</button>
+  </div>
+  <p class="dev-label">Progresión</p>
+  <div class="dev-grid">
+   <button data-dev-mst="1" class="dev-act" type="button">Nivel 2</button>
+   <button data-dev-mst="2" class="dev-act" type="button">Nivel 3</button>
+   <button data-dev-mst="3" class="dev-act" type="button">Nivel 4</button>
+   <button id="devCandle" class="dev-act" type="button">Avanzar vela</button>
+   <button id="devUpgrade" class="dev-act" type="button">Mejora de vela</button>
+   <button id="devNextWorld" class="dev-act" type="button">Siguiente mundo</button>
+   <button id="devHouse" class="dev-act" type="button">Casa lista</button>
+  </div>
+  <p class="dev-label">Mundos</p>
+  <div class="dev-grid dev-worlds" id="devWorlds"></div>
+  <p class="dev-label">Etapa 2 · Mar</p>
+  <div class="dev-grid">
+   <button id="devSea" class="dev-act" type="button">Abrir costa</button>
+   <button id="devBoat" class="dev-act" type="button">Barco Nv.3</button>
+   <button id="devSail" class="dev-act" type="button">Zarpar</button>
+   <button id="devDock" class="dev-act" type="button">Atracar</button>
+  </div>
+  <p class="dev-label">Partida</p>
+  <div class="dev-grid">
+   <button id="devHorde" class="dev-act" type="button">Lanzar horda</button>
+   <button id="devBoss" class="dev-act" type="button">Invocar jefe</button>
+   <button id="devPause" class="dev-act" type="button">Pausar</button>
+   <button id="devRevive" class="dev-act" type="button">Revivir equipo</button>
+  </div>
+  <p class="dev-hint" id="devHint">Los botones de mundo, barco y navegación cierran el panel y reanudan la partida. El modo dios repone vida, hambre, munición y recursos básicos. La contraseña queda guardada en este navegador.</p>
+  <div class="dev-foot"><button id="devLock" type="button">Salir del modo desarrollador</button></div>
+ </div>
 </div>
 <div id="toast"></div>
 <div id="upgrade" role="dialog" aria-modal="true" aria-labelledby="upgTitle">
@@ -1440,7 +1687,7 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
 <button id="netBack" data-i18n="backMenu">← Volver al menú</button>
 </div></div>
 <div id="lobby"><div class="card">
-<h3 data-i18n="lobbyTitle">🕹️ Sala de espera</h3>
+<h3><svg class="ui-ico" aria-hidden="true"><use href="#ic-pad"></use></svg><span data-i18n="lobbyTitle">Sala de espera</span></h3>
 <p id="lobbyInfo">Hasta 4 jugadores.</p>
 <div id="lobbySlots"></div>
 <div id="lobbyCfg">
@@ -1448,8 +1695,8 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
  <div class="lc-row"><span>Dificultad</span><div class="lc-btns" id="lobbyDiff"><button type="button" data-llv="0">Fácil</button><button type="button" data-llv="1">Medio</button><button type="button" data-llv="2">Difícil</button></div></div>
  <p id="lobbyCfgInfo">Mapa Grande · Medio</p>
 </div>
-<div class="nrow"><button id="lobbyReady" type="button">☐ Estoy listo</button></div>
-<div class="nrow"><button id="lobbyStart" class="primary" data-i18n="lobbyStart">▶ Comenzar partida</button><button id="lobbyBack" data-i18n="lobbyBack">Salir</button></div>
+<div class="nrow"><button id="lobbyReady" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ic-check"></use></svg><span id="lobbyReadyTxt">Estoy listo</span></button></div>
+<div class="nrow"><button id="lobbyStart" class="primary"><svg class="ui-ico" aria-hidden="true"><use href="#ic-play"></use></svg><span data-i18n="lobbyStart">Comenzar partida</span></button><button id="lobbyBack" data-i18n="lobbyBack">Salir</button></div>
 <p id="lobbyHint">Esperando al anfitrión…</p>
 </div></div>
 <div id="controls"><div class="card">
@@ -1474,6 +1721,13 @@ body.menu-open #deathFx,body.phone-open #deathFx{display:none!important}
 <div class="row"><span>Escala de interfaz</span><div class="seg" id="uiScale"><button type="button" data-ui="1" class="on">100%</button><button type="button" data-ui="1.15">115%</button><button type="button" data-ui="1.3">130%</button></div></div>
 <div class="row"><span>Reducir movimiento</span><button type="button" id="prefMotion" class="bind">No</button></div>
 <div class="row"><span>Alto contraste</span><button type="button" id="prefContrast" class="bind">No</button></div>
+<div class="group-title">Desarrollador</div>
+<div class="row"><span>Modo de pruebas</span><button type="button" id="devToggle" class="bind">Desbloquear</button></div>
+<div class="dev-unlock" id="devUnlockBox" hidden>
+ <input id="devPass" type="password" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Contraseña de desarrollo" aria-label="Contraseña de desarrollo">
+ <button type="button" id="devEnter">Entrar</button>
+</div>
+<p class="dev-note" id="devErr"></p>
 <p class="note">Nuevo: WASD para mover, clic izquierdo para atacar/interactuar, clic derecho para la cámara y la rueda (clic o scroll) para muros. Clásico: los controles originales. Personalizado: tus cambios.</p>
 <div class="nrow"><button type="button" id="ctrlReset">Restablecer nuevo</button><button type="button" id="ctrlClose" class="primary">Cerrar</button></div>
 </div></div>
@@ -5629,8 +5883,8 @@ let N=7*CH_CELLS,H=N/2;
 // El terreno crece por bloques (4x4, 6x6 y 9x9); el mar ocupa 3 chunks al este y al sur.
 const MAPS=[
  {n:7*CH_CELLS,terrain:4,trees:60,bush:32},
- {n:9*CH_CELLS,terrain:6,trees:56,bush:30},
- {n:12*CH_CELLS,terrain:9,trees:88,bush:46}
+ {n:9*CH_CELLS,terrain:6,trees:128,bush:64},
+ {n:12*CH_CELLS,terrain:9,trees:200,bush:96}
 ];
 let SHORE_X=0,SHORE_Z=0,HOME_X=-12,HOME_Z=-12,TERRAIN_W=CH_W*3;
 // --- almacén unificado: preferencias (muros-prefs v2) y progreso (muros-progress) ---
@@ -5859,7 +6113,7 @@ function applyPrefs(){
  document.querySelectorAll('#uiScale [data-ui]').forEach(b=>b.classList.toggle('on',Math.abs((+b.dataset.ui)-PREFS.ui)<.01));
  document.querySelectorAll('#themeSeg [data-theme-opt]').forEach(b=>b.classList.toggle('on',b.dataset.themeOpt===PREFS.theme));
  const tb=$('themeBtn');
- if(tb){tb.textContent=PREFS.theme==='light'?'☀️':PREFS.theme==='dark'?'🌙':'🌓';tb.title=PREFS.theme==='light'?'Tema: claro':PREFS.theme==='dark'?'Tema: oscuro':'Tema: automático'}
+ if(tb){tb.innerHTML=svgIcon(PREFS.theme==='dark'?'moon':'theme');tb.title=PREFS.theme==='light'?'Tema: claro':PREFS.theme==='dark'?'Tema: oscuro':'Tema: automático'}
  const mb=$('prefMotion'),cb=$('prefContrast');
  if(mb){mb.textContent=PREFS.motion?'Sí':'No';mb.classList.toggle('on',!!PREFS.motion)}
  if(cb){cb.textContent=PREFS.contrast?'Sí':'No';cb.classList.toggle('on',!!PREFS.contrast)}
@@ -5872,13 +6126,309 @@ function prefsBind(){
  applyPrefs();
 }
 prefsBind();
+// --- modo desarrollador: desbloqueo local, modo dios y salto de fases ---
+const DEV_PASS='freire420';
+const DEV={active:!!STORE.prefs.dev,god:false,pausedByPanel:false};
+function devSave(){STORE.savePrefs({dev:!!DEV.active})}
+function devUi(){
+ const t=$('devToggle'),box=$('devUnlockBox'),err=$('devErr');
+ if(t)t.textContent=DEV.active?'Abrir panel':'Desbloquear';
+ if(box)box.hidden=true;
+ if(err)err.textContent=DEV.active?'Sesión de desarrollo activa en este navegador.':'';
+}
+function devUnlock(){
+ if(DEV.active){devOpenPanel();return}
+ const inp=$('devPass'),err=$('devErr');
+ const val=inp?String(inp.value||'').trim():'';
+ if(val!==DEV_PASS){if(err)err.textContent='Contraseña incorrecta.';if(inp){inp.value='';inp.focus()}return}
+ DEV.active=true;devSave();if(inp)inp.value='';
+ devUi();netToast('Modo desarrollador activo',2200);devOpenPanel();
+}
+function devLock(){
+ DEV.active=false;DEV.god=false;devSave();devUi();devClosePanel();
+ netToast('Modo desarrollador desactivado',2200);
+}
+function devOpenPanel(){
+ if(!DEV.active)return;
+ const el=$('devPanel');if(!el)return;
+ const c=$('controls');if(c&&c.style.display!=='none')closeControls();
+ el.classList.add('on');el.setAttribute('aria-hidden','false');
+ if(!over&&!paused&&!dying&&!online()&&!isGuest()){setPause(true);DEV.pausedByPanel=true}
+ devRefresh();
+}
+function devClosePanel(){
+ const el=$('devPanel');if(!el)return;
+ el.classList.remove('on');el.setAttribute('aria-hidden','true');
+ const resume=DEV.pausedByPanel;DEV.pausedByPanel=false;
+ if(resume&&paused&&!over&&!dying&&!online())setPause(false);
+}
+function devRefresh(){
+ if(!DEV.active)return;
+ const playable=!over&&!online();
+ document.querySelectorAll('#devPanel .dev-act').forEach(b=>{b.disabled=!playable});
+ const g=$('devGod');
+ if(g){g.classList.toggle('on',!!DEV.god);g.textContent=DEV.god?'Desactivar dios':'Activar dios';g.disabled=!playable}
+ const st=$('devStatus');
+ if(st){
+  const bits=[DEV.god?'Dios activo':'Dios desactivado'];
+  bits.push(over?'sin partida':(paused?'en pausa':'en marcha'));
+  bits.push('M'+Math.min(WORLDS.length,Math.max(1,world+1))+'/'+WORLDS.length);
+  bits.push(seaOpen?'Etapa 2':'Etapa 1');
+  if(sailing)bits.push('navegando');
+  st.textContent=bits.join(' · ');
+ }
+ const wb=$('devWorlds');
+ if(wb){
+  wb.innerHTML='';
+  for(let i=0;i<WORLDS.length;i++){
+   const b=document.createElement('button');b.type='button';
+   b.textContent='M'+(i+1);b.title=(WORLDS[i]&&WORLDS[i].name)||'';
+   b.className=i===world?'on':'';b.disabled=!playable||!!sailing;
+   b.onclick=()=>devJumpWorld(i);
+   wb.appendChild(b);
+  }
+ }
+ const dis=(id,v)=>{const b=$(id);if(b)b.disabled=!!v};
+ dis('devNextWorld',!playable||world>=WORLDS.length-1||!!sailing);
+ dis('devSea',!playable||!!seaOpen);
+ dis('devBoat',!playable||world>=3||!!sailing);
+ dis('devSail',!playable||world>=3||!seaOpen||!seaBoat.built||!!sailing);
+ dis('devDock',!playable||!sailing);
+ const pb=$('devPause');if(pb){pb.disabled=!playable||!!dying;pb.textContent=paused?'Reanudar':'Pausar'}
+ const rv=$('devRevive');if(rv)rv.disabled=!playable;
+ const hint=$('devHint');
+ if(hint)hint.textContent=online()?'Panel visible, pero las acciones de juego se desactivan en cooperativo.':(over?'Inicia una partida para probar fases, barco y navegación.':'Los botones de mundo, barco y navegación cierran el panel y reanudan la partida.');
+}
+function devTick(){
+ if(!DEV.active||!DEV.god||over||online()||!b.active)return;
+ for(const p of partners())if(p.active&&!p.dead){
+  if(p.hp<(p.maxhp||100))p.hp=p.maxhp||100;
+  if(p.hu<100)p.hu=100;
+  if(p.infection)p.infection=0;
+  if(p.wounds)p.wounds=0;
+  if(p.bleedAmt)p.bleedAmt=0;
+  p.invT=Math.max(p.invT||0,1.5);
+ }
+ if(dog&&!dog.dead){if(dog.hp<dog.maxhp)dog.hp=dog.maxhp;if(dog.hunger<100)dog.hunger=100}
+ if(house&&!house.dead&&house.hp<house.maxhp)house.hp=house.maxhp;
+ if(wood<300)wood=999;
+ if(food<3)food=99;
+ if(sticks<10)sticks=99;
+ if(ammo<10)ammo=99;
+ if(shells<3)shells=24;
+ if(rifleAmmo<3)rifleAmmo=RIFLE_MAG;
+ if(nades<2)nades=9;
+ if(molos<2)molos=9;
+ if(bandages<2)bandages=9;
+}
+function devGodKit(){
+ for(const p of partners())if(p.active&&!p.dead){p.hp=p.maxhp||100;p.hu=100;p.invT=Math.max(p.invT||0,6);p.infection=0;p.wounds=0;p.bleedAmt=0}
+ if(dog&&!dog.dead){dog.hp=dog.maxhp;dog.hunger=100}
+ if(house&&!house.dead)house.hp=house.maxhp;
+ wood=Math.max(wood,999);food=Math.max(food,99);sticks=Math.max(sticks,99);
+ ammo=Math.max(ammo,99);shells=Math.max(shells,24);rifleAmmo=Math.max(rifleAmmo,RIFLE_MAG);nades=Math.max(nades,9);molos=Math.max(molos,9);bandages=Math.max(bandages,9);
+ hud();
+}
+function devToggleGod(){
+ if(!DEV.active||over||online())return;
+ DEV.god=!DEV.god;
+ if(DEV.god)devGodKit();
+ devRefresh();netToast(DEV.god?'Modo dios activado':'Modo dios desactivado',2200);
+}
+function devHeal(){
+ if(!DEV.active||over||online())return;
+ for(const p of partners())if(p.active&&!p.dead){p.hp=p.maxhp||100;p.hu=100;p.infection=0;p.wounds=0;p.bleedAmt=0;p.invT=Math.max(p.invT||0,3)}
+ if(dog&&!dog.dead){dog.hp=dog.maxhp;dog.hunger=100}
+ if(house&&!house.dead)house.hp=house.maxhp;
+ hud();netToast('Equipo curado',1800);
+}
+function devResources(){
+ if(!DEV.active||over||online())return;
+ wood=Math.max(wood,999);food=Math.max(food,99);sticks=Math.max(sticks,99);
+ ammo=Math.max(ammo,99);shells=Math.max(shells,24);rifleAmmo=Math.max(rifleAmmo,RIFLE_MAG);nades=Math.max(nades,9);molos=Math.max(molos,9);bandages=Math.max(bandages,9);
+ whaleData=Math.max(whaleData,60);whaleIndex=Math.max(whaleIndex,80);
+ hud();netToast('Recursos de desarrollo',1800);
+}
+function devLevel(n){
+ if(!DEV.active||over||online())return;
+ const mst=Math.max(0,Math.min(9,+n||0));
+ for(const p of partners())if(p.active&&!p.dead){p.mst=mst;p.maxhp=100+25*mst;p.hp=p.maxhp}
+ hud();netToast('Nivel '+(mst+1)+' de desarrollo',1800);
+}
+function devUnlockAll(){
+ if(!DEV.active||over||online())return;
+ devLevel(2);devResources();
+ whaleData=Math.max(whaleData,60);bandages=Math.max(bandages,9);
+ hud();netToast('Progreso y objetos desbloqueados',2400);
+}
+function devRun(fn){
+ if(!DEV.active)return;
+ if(over){netToast('Inicia una partida para probar esta acción',2400);return}
+ if(online()){netToast('El modo desarrollador es para partidas locales',2800);return}
+ if(traveling||escaping){netToast('Espera a que termine la transición',2200);return}
+ if(dying){netToast('Revive al equipo antes de continuar',2400);return}
+ devClosePanel();
+ if(paused)setPause(false);
+ setTimeout(()=>{try{fn()}catch(e){console.warn('dev',e);netToast('Acción no disponible ahora',2200)}},120);
+}
+function devJumpWorld(n){
+ if(!DEV.active)return;
+ if(over){netToast('Inicia una partida para cambiar de mundo',2400);return}
+ if(online()){netToast('El modo desarrollador es para partidas locales',2800);return}
+ if(traveling||escaping||dying){netToast('Espera a que termine la transición',2200);return}
+ if(sailing){netToast('Atraca antes de cambiar de mundo',2400);return}
+ const target=Math.max(0,Math.min(WORLDS.length-1,+n||0));
+ if(target===world){netToast('Ya estás en el Mundo '+(target+1),1800);return}
+ devClosePanel();
+ if(paused)setPause(false);
+ traveling=1;
+ showPortalOverlay((target>=3?'Descendiendo · ':'Mundo '+(target+1)+' · ')+((WORLDS[target]&&WORLDS[target].name)||''));
+ const fb=focusBoy();if(fb)mkPortal(fb.x,fb.z,target);
+ for(const p of partners())if(p.active&&!p.dead)p.invT=Math.max(p.invT||0,2.4);
+ sfx('level');
+ setTimeout(()=>{
+  if(over){traveling=0;hidePortalOverlay();clearPortal();return}
+  travelWorld(target);
+ },1500);
+}
+function devEnterSea(){
+ if(!DEV.active||over||online())return;
+ if(world>=3){netToast('Cambia a un mundo de superficie para abrir la costa',3000);return}
+ if(seaOpen){netToast('La Etapa 2 ya está abierta',1800);return}
+ enterStage2();
+}
+function devHouse(){
+ if(!DEV.active||over||online())return;
+ if(house&&!house.dead){netToast('Ya hay una casa en la partida',1800);return}
+ const fb=focusBoy();if(!fb)return;
+ let hx=null,hz=null;
+ for(let r=3;r<=14&&hx==null;r+=1.5)for(let a=0;a<20;a++){
+  const ang=a/20*Math.PI*2,x=fb.x+Math.cos(ang)*r,z=fb.z+Math.sin(ang)*r;
+  if(houseSpotValid(x,z)){hx=x;hz=z;break}
+ }
+ if(hx==null){netToast('No hay sitio libre para la casa',2400);return}
+ const hpmax=Math.round(480+Math.random()*300);
+ houseUsed=1;
+ house={x:hx,z:hz,hp:hpmax,maxhp:hpmax,built:1,building:0,buildT:3.2,dead:0,deadt:0,flash:0,wasBuilt:1};
+ mkHouseView();
+ netToast('Casa de desarrollo construida',2400);hud();
+}
+function devGiveBoat(){
+ if(!DEV.active||over||online())return;
+ if(world>=3){netToast('El barco solo existe en la superficie',2600);return}
+ if(!seaOpen)enterStage2();
+ seaBoat.built=1;seaBoat.tier=3;seaBoat.hull=boatMaxHull();seaBoat.sinkT=0;
+ seaBoat.cool=seaT+1.4;applyBoatTier(3);seaBoat.group.visible=world<3;
+ syncBoatView();hud();if(boatMenuOpen)renderBoatMenu();updateSailUi(1);
+ netToast('Barco Nv.3 de desarrollo listo',2400);
+}
+function devSail(){
+ if(!DEV.active||over||online())return;
+ if(world>=3){netToast('Cambia a un mundo de superficie para navegar',3000);return}
+ if(sailing){netToast('Ya estás navegando',1800);return}
+ if(!seaOpen)enterStage2();
+ if(!seaBoat.built)devGiveBoat();
+ if(seaBoat.hull<=0){seaBoat.hull=boatMaxHull();applyBoatHull(seaBoat.hull)}
+ if(upgradeOpen)closeUpgrade();
+ startSailing();
+}
+function devDock(){
+ if(!DEV.active||over||online())return;
+ if(sailing)endSailing();
+}
+function devAdvanceCandle(){
+ if(!DEV.active||over||online())return;
+ onCandleChange(1);
+}
+function devUpgrade(){
+ if(!DEV.active||over||online())return;
+ openUpgradeChoice();
+}
+function devHorde(){
+ if(!DEV.active||over||online())return;
+ const fb=focusBoy();if(!fb)return;
+ const alive=zs.filter(z=>!z.dead).length;
+ const count=Math.max(0,Math.min(18,dynCap-alive));
+ if(count<=0){netToast('El límite de zombis está lleno',2200);return}
+ const anchors=[];
+ for(let i=0;i<4;i++){const a=i*1.571+Math.random()*.3;anchors.push([fb.x+Math.cos(a)*17,fb.z+Math.sin(a)*17])}
+ waveN=Math.max(waveN,5);
+ hordePhase=1;hordeT=7.5;hordeLeft=count;hordeAnchors=anchors;hordeNightT=34;waveLabel='La Horda';
+ spawnHordePhase(1);hordePhaseBanner(1);sfx('wave');hud();
+}
+function devBoss(){
+ if(!DEV.active||over||online())return;
+ bossSpawned=0;
+ spawnBoss(world>=3?4:8);
+ if(!bossSpawned)netToast('No hay espacio para invocar al jefe',2200);
+ else netToast('Jefe invocado',1800);
+}
+function devPause(){
+ if(!DEV.active||over||dying)return;
+ setPause(!paused);
+ devRefresh();
+}
+function devReviveTeam(){
+ if(!DEV.active||over||online())return;
+ let any=false;
+ for(const p of partners()){
+  if(!p.active||!p.dead)continue;
+  any=true;
+  p.dead=0;p.deadT=0;p.fallT=0;p.falling=0;p.hp=Math.max(1,Math.round((p.maxhp||100)*.6));p.invT=3;p.bob=0;
+  const m=meshOf(p);if(m)m.rotation.z=0;
+ }
+ if(dog&&dog.dead){any=true;dog.dead=0;dog.deadT=0;dog.hp=dog.maxhp;dog.hunger=100;dog.state='follow';if(dog.mesh)dog.mesh.rotation.z=0}
+ dying=0;dyingT=0;dyingRemote=0;lastBreathT=0;
+ document.body.classList.remove('dying');
+ const dfx=$('deathFx');if(dfx){dfx.classList.remove('on');dfx.setAttribute('aria-hidden','true')}
+ hud();netToast(any?'Equipo reanimado':'No hay nadie caído',2200);
+}
+(function(){
+ const t=$('devToggle');
+ if(t)t.onclick=()=>{
+  if(DEV.active){devOpenPanel();return}
+  const box=$('devUnlockBox');if(!box)return;
+  box.hidden=false;
+  const i=$('devPass');if(i){i.value='';i.focus()}
+ };
+ const en=$('devEnter');if(en)en.onclick=devUnlock;
+ const pass=$('devPass');
+ if(pass)pass.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();devUnlock()}});
+ const c=$('devPanelClose');if(c)c.onclick=devClosePanel;
+ const panel=$('devPanel');
+ if(panel)panel.addEventListener('click',e=>{if(e.target===panel)devClosePanel()});
+ const god=$('devGod');if(god)god.onclick=devToggleGod;
+ const heal=$('devHeal');if(heal)heal.onclick=devHeal;
+ const res=$('devRes');if(res)res.onclick=devResources;
+ const ua=$('devUnlockAll');if(ua)ua.onclick=devUnlockAll;
+ document.querySelectorAll('#devPanel [data-dev-mst]').forEach(b=>b.onclick=()=>devLevel(+b.dataset.mst));
+ const candle=$('devCandle');if(candle)candle.onclick=()=>devRun(devAdvanceCandle);
+ const upg=$('devUpgrade');if(upg)upg.onclick=()=>devRun(devUpgrade);
+ const next=$('devNextWorld');if(next)next.onclick=()=>devJumpWorld(world+1);
+ const houseBtn=$('devHouse');if(houseBtn)houseBtn.onclick=()=>devRun(devHouse);
+ const sea=$('devSea');if(sea)sea.onclick=()=>devRun(devEnterSea);
+ const boat=$('devBoat');if(boat)boat.onclick=()=>devRun(devGiveBoat);
+ const sail=$('devSail');if(sail)sail.onclick=()=>devRun(devSail);
+ const dock=$('devDock');if(dock)dock.onclick=()=>devRun(devDock);
+ const horde=$('devHorde');if(horde)horde.onclick=()=>devRun(devHorde);
+ const boss=$('devBoss');if(boss)boss.onclick=()=>devRun(devBoss);
+ const pause=$('devPause');if(pause)pause.onclick=devPause;
+ const revive=$('devRevive');if(revive)revive.onclick=devReviveTeam;
+ const lock=$('devLock');if(lock)lock.onclick=devLock;
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&DEV.active&&$('devPanel')&&$('devPanel').classList.contains('on')){
+   e.preventDefault();e.stopPropagation();devClosePanel();
+  }
+ },true);
+ devUi();
+})();
 const LV=[{s0:5,rp:.010,mi:1.8,v:.7,mz:16,hg:.6,dm:8,hp:2,w:110,hs:.8,maxz:32,capGrow:.04,minz:12,adapt:.22,mode:'Marea lenta'},{s0:3.6,rp:.016,mi:1.1,v:.85,mz:28,hg:.85,dm:12,hp:2,w:90,hs:.55,maxz:48,capGrow:.06,minz:18,adapt:.32,mode:'Presión adaptativa'},{s0:2.6,rp:.024,mi:.6,v:1,mz:45,hg:1,dm:14,hp:3,w:70,hs:.35,maxz:65,capGrow:.09,minz:28,adapt:.42,mode:'Asedio creciente'}];
 const PROFS=[
- {id:'survivor',ico:'🧭',n:'Superviviente',ne:'Survivor',d:'Equilibrado: +20 🪵 · +1 🍎 · +4 🥢 · +1 🩹',de:'Balanced: +20 🪵 · +1 🍎 · +4 🥢 · +1 🩹'},
- {id:'carpenter',ico:'🪚',n:'Carpintero',ne:'Carpenter',d:'+60 🪵 iniciales y reparas muros un 50 % más',de:'+60 starting 🪵 and wall repairs 50% stronger'},
- {id:'vet',ico:'🩺',n:'Veterinario',ne:'Vet',d:'+3 🩹 y la infección sube un 30 % menos',de:'+3 🩹 and infection rises 30% slower'},
- {id:'soldier',ico:'🎖️',n:'Exmilitar',ne:'Ex-soldier',d:'+12 🔫 · +2 💥 · +1 🩹',de:'+12 🔫 · +2 💥 · +1 🩹'},
- {id:'cook',ico:'🍳',n:'Cocinero',ne:'Cook',d:'+3 🍎 y la comida sacia y cura más',de:'+3 🍎 and food restores more'}
+ {id:'survivor',ico:'compass',n:'Superviviente',ne:'Survivor',d:'Equilibrado: +20 madera · +1 comida · +4 palos · +1 venda',de:'Balanced: +20 wood · +1 food · +4 sticks · +1 bandage'},
+ {id:'carpenter',ico:'hammer',n:'Carpintero',ne:'Carpenter',d:'+60 de madera inicial y reparas muros un 50 % más',de:'+60 starting wood and wall repairs 50% stronger'},
+ {id:'vet',ico:'medkit',n:'Veterinario',ne:'Vet',d:'+3 vendas y la infección sube un 30 % menos',de:'+3 bandages and infection rises 30% slower'},
+ {id:'soldier',ico:'medal',n:'Exmilitar',ne:'Ex-soldier',d:'+12 balas · +2 cartuchos · +1 venda',de:'+12 rounds · +2 shells · +1 bandage'},
+ {id:'cook',ico:'pan',n:'Cocinero',ne:'Cook',d:'+3 de comida y la comida sacia y cura más',de:'+3 food and food restores more'}
 ];
 let profSel=(STORE.prefs&&PROFS.some(p=>p.id===STORE.prefs.prof))?STORE.prefs.prof:'survivor';
 let seedOverride=0;
@@ -5892,16 +6442,16 @@ function applyProfessionStart(){
  else{wood+=20;food+=1;sticks+=4;bandages+=1}
 }
 const ACHS=[
- {id:'wall',ico:'🧱',n:'Primer muro',ne:'First wall',d:'Construye tu primer muro.',de:'Build your first wall.'},
- {id:'fire',ico:'🔥',n:'Luz en la noche',ne:'Light in the night',d:'Enciende una hoguera.',de:'Light a campfire.'},
- {id:'kill25',ico:'⚔️',n:'Mano firme',ne:'Steady hand',d:'Abate 25 zombis en una partida.',de:'Take down 25 zombies in one run.'},
- {id:'survive5',ico:'⏱️',n:'Cinco minutos',ne:'Five minutes',d:'Sobrevive 5 minutos en una partida.',de:'Survive 5 minutes in one run.'},
- {id:'candle3',ico:'🕯️',n:'Tres velas',ne:'Three candles',d:'Cierra 3 velas del mercado en una partida.',de:'Close 3 market candles in one run.'},
- {id:'world5',ico:'🌑',n:'Al final del mundo',ne:'End of the world',d:'Alcanza el quinto mundo.',de:'Reach the fifth world.'},
- {id:'dogfight',ico:'🐕',n:'Buena pareja',ne:'Good team',d:'Ordena al perro atacar.',de:'Order the dog to attack.'},
- {id:'win',ico:'🏆',n:'Victoria',ne:'Victory',d:'Gana una partida.',de:'Win a run.'},
- {id:'sea',ico:'⛵',n:'Rumbo al mar',ne:'Out to sea',d:'Escapa por el mar.',de:'Escape by sea.'},
- {id:'inf5',ico:'∞',n:'Sin techo',ne:'No ceiling',d:'Aguanta 5 velas en modo infinito.',de:'Hold 5 candles in infinite mode.'}
+ {id:'wall',ico:'wall',n:'Primer muro',ne:'First wall',d:'Construye tu primer muro.',de:'Build your first wall.'},
+ {id:'fire',ico:'fire',n:'Luz en la noche',ne:'Light in the night',d:'Enciende una hoguera.',de:'Light a campfire.'},
+ {id:'kill25',ico:'sword',n:'Mano firme',ne:'Steady hand',d:'Abate 25 zombis en una partida.',de:'Take down 25 zombies in one run.'},
+ {id:'survive5',ico:'clock',n:'Cinco minutos',ne:'Five minutes',d:'Sobrevive 5 minutos en una partida.',de:'Survive 5 minutes in one run.'},
+ {id:'candle3',ico:'candle',n:'Tres velas',ne:'Three candles',d:'Cierra 3 velas del mercado en una partida.',de:'Close 3 market candles in one run.'},
+ {id:'world5',ico:'moon',n:'Al final del mundo',ne:'End of the world',d:'Alcanza el quinto mundo.',de:'Reach the fifth world.'},
+ {id:'dogfight',ico:'paw',n:'Buena pareja',ne:'Good team',d:'Ordena al perro atacar.',de:'Order the dog to attack.'},
+ {id:'win',ico:'trophy',n:'Victoria',ne:'Victory',d:'Gana una partida.',de:'Win a run.'},
+ {id:'sea',ico:'boat',n:'Rumbo al mar',ne:'Out to sea',d:'Escapa por el mar.',de:'Escape by sea.'},
+ {id:'inf5',ico:'infinity',n:'Sin techo',ne:'No ceiling',d:'Aguanta 5 velas en modo infinito.',de:'Hold 5 candles in infinite mode.'}
 ];
 function achName(a){return lang==='en'?a.ne:a.n}
 function achDesc(a){return lang==='en'?a.de:a.d}
@@ -6607,9 +7157,9 @@ function mkJettyView(){
 }
 const seaBoat={group:mkBoatView(),jetty:mkJettyView(),spotX:0,spotZ:0,x:0,z:0,built:0,tier:0,heading:0,phase:Math.random()*6,sailed:0,cool:0,hull:0,sinkT:0,bumpCool:0,hullMsgT:0,repairCd:0,cargo:{wood:0,food:0,sticks:0,ammo:0,bandage:0,whale:0}};
 const BOAT_TIERS=[
- {n:'Bote de remos',ico:'🛶',speed:3.4,seats:2,scan:52,desc:'Ligero y barato. Te lleva por la costa.',cost:{wood:500}},
- {n:'Velero',ico:'⛵',speed:5.2,seats:4,scan:64,desc:'Segundo mástil y más sitio para el equipo.',cost:{wood:750,sticks:40}},
- {n:'Goleta',ico:'🚢',speed:6.6,seats:4,scan:78,desc:'Casco reforzado, cabina y farol. Mar abierto.',cost:{wood:1100,sticks:80,data:3}}
+ {n:'Bote de remos',ico:'canoe',speed:3.4,seats:2,scan:52,desc:'Ligero y barato. Te lleva por la costa.',cost:{wood:500}},
+ {n:'Velero',ico:'boat',speed:5.2,seats:4,scan:64,desc:'Segundo mástil y más sitio para el equipo.',cost:{wood:750,sticks:40}},
+ {n:'Goleta',ico:'ship',speed:6.6,seats:4,scan:78,desc:'Casco reforzado, cabina y farol. Mar abierto.',cost:{wood:1100,sticks:80,data:3}}
 ];
 const BOAT_HULL=[0,60,90,130],BOAT_CARGO=[0,30,45,60];
 const ISLAND_LOOT=[{wood:18,food:8,sticks:3},{wood:10,sticks:12,ammo:8},{wood:8,bandage:2,ammo:6,whale:1},{wood:14,food:6,bandage:2,whale:1}];
@@ -6649,11 +7199,11 @@ function renderBoatHull(){
   if(bar)bar.style.width=Math.round(pct*100)+'%';
   if(num)num.textContent=h+'/'+max;
  }
- const cg=$('bmCargo');if(cg)cg.textContent='📦 '+cargoUnits()+'/'+cargoCap();
+ const cg=$('bmCargo');if(cg)cg.innerHTML=svgIcon('crate')+'<b>'+cargoUnits()+'/'+cargoCap()+'</b>';
  const rp=$('bmRepair');
  if(rp){
   const c=repairCost(),broken=seaBoat.built&&seaBoat.hull<max;
-  rp.textContent=broken?('Reparar · '+c+' 🪵'+(wood<c?' · faltan '+(c-wood):'')):'Casco intacto';
+  rp.textContent=broken?('Reparar · '+c+' de madera'+(wood<c?' · faltan '+(c-wood):'')):'Casco intacto';
   rp.disabled=!broken||!!sailing||seaBoat.sinkT>0||wood<c;
  }
 }
@@ -6772,19 +7322,20 @@ function updateSailUi(force){
  const max=boatMaxHull(),pct=max?Math.round(Math.max(0,seaBoat.hull)/max*100):0;
  const hull=$('sailHull');
  if(hull){
-  hull.textContent='🛡️ '+pct+'%';
+  const b=hull.querySelector('b');if(b)b.textContent=pct+'%';
   hull.classList.toggle('low',pct>20&&pct<=45);
   hull.classList.toggle('crit',pct<=20);
  }
- const cg=$('sailCargo');if(cg)cg.textContent='📦 '+cargoUnits()+'/'+cargoCap();
+ const cg=$('sailCargo');if(cg){const b=cg.querySelector('b');if(b)b.textContent=cargoUnits()+'/'+cargoCap();}
  const storm=$('sailStorm'),evT=seaStormT>0?seaStormT:seaFogT,threat=seaThreatNear();
+ const setStorm=(icon,txt)=>{const su=$('sailStormUse'),st=$('sailStormTxt');if(su)su.setAttribute('href','#ic-'+icon);if(st)st.textContent=txt};
  if(storm){
   if(evT>0){
    storm.hidden=false;storm.classList.remove('danger');
-   storm.textContent=(seaStormT>0?'⛈️ ':'🌫️ ')+Math.ceil(evT)+'s';
+   setStorm(seaStormT>0?'rain':'fog',Math.ceil(evT)+'s');
   }else if(threat){
    storm.hidden=false;storm.classList.add('danger');
-   storm.textContent=(threat.kind==='shark'?'🦈 ':threat.kind==='raft'?'🧟 ':'🐋 ')+Math.round(threat.d)+'m';
+   setStorm(threat.kind==='shark'?'alert':threat.kind==='raft'?'zombie':'whale',Math.round(threat.d)+'m');
   }else{storm.hidden=true;storm.classList.remove('danger')}
  }
  const down=seaBoat.sinkT>0;
@@ -6804,8 +7355,8 @@ function updateSailUi(force){
   const maxH=boatMaxHull(),needH=maxH-Math.round(seaBoat.hull),woodC=seaBoat.cargo.wood||0,cd=Math.max(0,Math.ceil((seaBoat.repairCd||0)-seaT));
   rep.hidden=needH<=0||down;
   rep.disabled=woodC<4||cd>0;
-  rep.textContent=cd>0?('🛠️ '+cd+'s'):'🛠️ Reparar · 4 🪵';
-  rep.title='Reparación de emergencia · +20 casco · −4 🪵 de la bodega'+(woodC<4?' · faltan '+(4-woodC):'');
+  rep.innerHTML=svgIcon('hammer')+(cd>0?(cd+'s'):'Reparar · 4 de madera');
+   rep.title='Reparación de emergencia · +20 casco · −4 de madera de la bodega'+(woodC<4?' · faltan '+(4-woodC):'');
  }
  const bcn=$('sailBeacon');
  if(bcn){
@@ -7673,7 +8224,7 @@ function renderBoatMenu(){
   BOAT_TIERS.forEach((t,i)=>{
    const n=i+1,owned=boatTier()>=n,current=boatTier()===n;
    const row=document.createElement('div');row.className='bm-tier'+(current?' on':'')+(owned?'':' locked');
-   row.innerHTML='<span class="bm-ico">'+t.ico+'</span><div><b>'+t.n+'</b><small>'+t.desc+' · '+t.speed+' vel · '+t.seats+' plazas · radar '+t.scan+' m · casco '+BOAT_HULL[n]+'</small><em>'+(owned?'En uso':'Coste '+boatCostText(t.cost))+'</em></div>';
+   row.innerHTML='<span class="bm-ico">'+svgIcon(t.ico)+'</span><div><b>'+t.n+'</b><small>'+t.desc+' · '+t.speed+' vel · '+t.seats+' plazas · radar '+t.scan+' m · casco '+BOAT_HULL[n]+'</small><em>'+(owned?'En uso':'Coste '+boatCostText(t.cost))+'</em></div>';
    const btn=document.createElement('button');btn.type='button';
    if(owned){btn.textContent='Listo';btn.disabled=true}
    else if(n===1){btn.textContent=seaOpen?'Construir':'Etapa 2';btn.disabled=!seaOpen||!boatCanPay(t.cost)}
@@ -7688,7 +8239,7 @@ function renderBoatMenu(){
   sail.textContent=!seaBoat.built?'Construye el barco':(seaBoat.hull<=0?'Casco roto':(sailing?'Atracar':'Zarpar'));
  }
  const esc=$('bmEscape');if(esc)esc.disabled=!seaBoat.built||seaBoat.hull<=0;
- const dat=$('bmData');if(dat)dat.textContent='🐋 Datos de ballena: '+whaleData+' · índice '+Math.round(whaleIndex)+' · barco Nv.'+boatTier();
+ const dat=$('bmData');if(dat)dat.textContent='Datos de ballena: '+whaleData+' · índice '+Math.round(whaleIndex)+' · barco Nv.'+boatTier();
  renderBoatHull();
 }
 function repairBoat(){
@@ -7699,7 +8250,7 @@ function repairBoat(){
  if(sailing||seaBoat.sinkT>0){if(er)er.textContent='Atraca en el muelle para reparar el casco.';return}
  if(seaBoat.hull>=max){if(er)er.textContent='El casco está intacto.';return}
  const cost=repairCost();
- if(wood<cost){if(er)er.textContent='Faltan '+cost+' 🪵 para reparar (tienes '+wood+').';return}
+ if(wood<cost){if(er)er.textContent='Faltan '+cost+' de madera para reparar (tienes '+wood+').';return}
  if(er)er.textContent='';
  wood-=cost;seaBoat.hull=max;seaBoat.sinkT=0;
  burst(seaBoat.spotX,SEA_LEVEL+.5,seaBoat.spotZ,P.dust,16,2.2,.8,.1,8);
@@ -7803,8 +8354,8 @@ function startCine(kind,spec){
  camZoom=z0;zoomGoal=z0;applyCamFrustum();
  cine={kind,t:0,x:+spec.x,z:+spec.z,fx:camT.x,fz:camT.z,zoom:Math.max(1.05,Math.min(2,+spec.zoom||1.2)),fromZoom:z0,dur:Math.max(4,Math.min(9,+spec.dur||4.2)),az0:camAz,el0:camEl,orbit:Math.max(-.5,Math.min(.5,+spec.orbit||0)),elDrop:Math.max(0,Math.min(.18,+spec.elDrop||0)),title:spec.title||'',sub:spec.sub||''};
  $('cineTag').textContent=tr('cineTag');
- $('cineTitle').textContent=cine.title;
- $('cineSub').textContent=cine.sub;
+ $('cineTitle').textContent=noEmoji(cine.title);
+ $('cineSub').textContent=noEmoji(cine.sub);
  $('cineSkip').textContent=tr('cineSkip');
  $('cine').classList.add('on');
  document.body.classList.add('cinematic');
@@ -8185,7 +8736,7 @@ function refreshLightMenu(){
  const place=$('lmPlace');
  if(place){
   place.disabled=placedLights.length>=LIGHT_MAX||wood<LIGHT_COST;
-  place.textContent=placedLights.length>=LIGHT_MAX?('Máximo '+LIGHT_MAX):('Colocar luz · '+LIGHT_COST+' 🪵');
+  place.textContent=placedLights.length>=LIGHT_MAX?('Máximo '+LIGHT_MAX):('Colocar luz · '+LIGHT_COST+' de madera');
  }
 }
 function removeLightFromMenu(i){
@@ -8964,7 +9515,7 @@ function renderPhoneInbox(){
  if(!phoneInbox.length){box.innerHTML='<p class="ph-empty">Sin avisos todavía.<br>Los eventos, oleadas y heridas aparecerán aquí.</p>';return}
  box.innerHTML=phoneInbox.map(e=>{
   const d=new Date(e.at),hh=('0'+d.getHours()).slice(-2),mm=('0'+d.getMinutes()).slice(-2);
-  return '<div class="ph-msg" style="opacity:'+(e.read?'.72':'1')+'"><span class="ph-av">'+(e.read?'📭':'📬')+'</span><div><b>'+hh+':'+mm+(e.read?'':' · NUEVO')+'</b><p>'+esc(e.t)+'</p></div></div>';
+  return '<div class="ph-msg" style="opacity:'+(e.read?'.72':'1')+'"><span class="ph-av">'+svgIcon('mail')+'</span><div><b>'+hh+':'+mm+(e.read?'':' · NUEVO')+'</b><p>'+esc(e.t)+'</p></div></div>';
  }).join('');
 }
 function markInboxRead(){
@@ -9055,15 +9606,15 @@ const INV_CAP=12;
 function invSlots(){
  const en=lang==='en';
  return [
-  {ico:'🪵',n:en?'Wood':'Madera',c:wood},
-  {ico:'🥢',n:en?'Sticks':'Palos',c:sticks},
-  {ico:'🔫',n:en?'Pistol ammo':'Balas',c:ammo},
-  {ico:'💥',n:en?'Shells':'Cartuchos',c:shells},
-  {ico:'🎯',n:en?'Rifle ammo':'Balas rifle',c:rifleAmmo,lock:'rifle'},
-  {ico:'💣',n:en?'Grenades':'Granadas',c:nades,lock:'nade'},
-  {ico:'🔥',n:'Molotov',c:molos,lock:'molo'},
-  {ico:'🍎',n:en?'Food':'Comida',c:food},
-  {ico:'🩹',n:en?'Bandages':'Vendas',c:bandages}
+  {ico:'log',n:en?'Wood':'Madera',c:wood},
+  {ico:'sticks',n:en?'Sticks':'Palos',c:sticks},
+  {ico:'ammo',n:en?'Pistol ammo':'Balas',c:ammo},
+  {ico:'shell',n:en?'Shells':'Cartuchos',c:shells},
+  {ico:'rifle',n:en?'Rifle ammo':'Balas rifle',c:rifleAmmo,lock:'rifle'},
+  {ico:'grenade',n:en?'Grenades':'Granadas',c:nades,lock:'nade'},
+  {ico:'molotov',n:'Molotov',c:molos,lock:'molo'},
+  {ico:'apple',n:en?'Food':'Comida',c:food},
+  {ico:'bandage',n:en?'Bandages':'Vendas',c:bandages}
  ];
 }
 function renderInventory(){
@@ -9074,8 +9625,8 @@ function renderInventory(){
   const s=slots[k];
   if(!s){html+='<div class="ph-slot empty"><span class="si">·</span><span class="sn">'+(en?'Empty':'Vacío')+'</span></div>';continue}
   const locked=!!s.lock&&!itemUnlocked(s.lock,p);
-  if(locked)html+='<div class="ph-slot locked" title="🔒 '+s.n+' · '+unlockText(s.lock)+'"><span class="sc">🔒</span><span class="si">'+s.ico+'</span><span class="sn">'+s.n+' · Nv.'+(unlockStage(s.lock)+1)+'</span></div>';
-  else html+='<div class="ph-slot" title="'+s.n+' ×'+s.c+'"><span class="sc">×'+s.c+'</span><span class="si">'+s.ico+'</span><span class="sn">'+s.n+'</span></div>';
+  if(locked)html+='<div class="ph-slot locked" title="'+s.n+' · '+unlockText(s.lock)+'"><span class="sc">'+svgIcon('lock')+'</span><span class="si">'+svgIcon(s.ico)+'</span><span class="sn">'+s.n+' · Nv.'+(unlockStage(s.lock)+1)+'</span></div>';
+  else html+='<div class="ph-slot" title="'+s.n+' ×'+s.c+'"><span class="sc">×'+s.c+'</span><span class="si">'+svgIcon(s.ico)+'</span><span class="sn">'+s.n+'</span></div>';
  }
  grid.innerHTML=html;
  const cnt=$('phInvCount');if(cnt)cnt.textContent=slots.filter(s=>s.c>0).length+'/'+INV_CAP;
@@ -9098,7 +9649,7 @@ function renderPhone(){
  if(phoneApp==='map')drawPhoneMap();
  if(phoneApp==='whale')renderWhaleApp();
  if(phoneApp==='inventory')renderInventory();
- const nh=$('phNoteHouse');if(nh)nh.textContent=houseUsed?'Construido':(T<HOUSE_TIME?'En '+tf(HOUSE_TIME-T):'Pendiente · '+HOUSE_COST+' 🪵');
+ const nh=$('phNoteHouse');if(nh)nh.textContent=houseUsed?'Construido':(T<HOUSE_TIME?'En '+tf(HOUSE_TIME-T):'Pendiente · '+HOUSE_COST+' de madera');
  const nk=$('phNoteKills');if(nk)nk.textContent=worldKills+'/'+PORTAL_KILLS;
  const nw=$('phNoteWorld');if(nw)nw.textContent=(world+1)+'/'+WORLDS.length;
  const nc=$('phNoteCandle');if(nc)nc.textContent=(left>0?cd+' · ':'')+(has?(up?'verde':'rojo'):'—');
@@ -9106,7 +9657,7 @@ function renderPhone(){
  const nw2=$('phNoteWounds');if(nw2)nw2.textContent=(p=>((p.wounds||0)?((p.wounds|0)+' · sangrado '+Math.round((p.bleedAmt||0)*100)+'%'):'Sin heridas'))(localBoy()||{});
  const nb2=$('phNoteBandages');if(nb2)nb2.textContent='×'+bandages;
  const nu=$('phNoteUnlock');
- if(nu){const st=(localBoy()||{}).mst||0;nu.textContent=st>=2?'Todo desbloqueado':st>=1?'Nv.3 · 🔥 Molotov · 🎯 Rifle':'Nv.2 · 💣 Granada · 2.ª 🔫'}
+ if(nu){const st=(localBoy()||{}).mst||0;nu.textContent=st>=2?'Todo desbloqueado':st>=1?'Nv.3 · Molotov y rifle':'Nv.2 · Granada y 2.ª torreta'}
  const nwh=$('phNoteWhale');if(nwh)nwh.textContent=whaleData+' datos · índice '+Math.round(whaleIndex);
  const wdot=$('phWhaleDot');if(wdot){const wn=scannableWhalePod();wdot.textContent='';wdot.classList.toggle('on',!!(wn&&whaleScansLeft()>0))}
  const m1=$('phMsg1'),m2=$('phMsg2'),m3=$('phMsg3');
@@ -9140,7 +9691,7 @@ function updatePhoneBadge(){
  const b=$('phoneBtn');if(!b)return;
  const ico=b.querySelector('.ph-ico'),badge=$('phoneBadge');
  b.classList.toggle('notify',phoneNotif>0);
- if(ico)ico.textContent=phoneNotif>0?'📳':'📱';
+ if(ico)ico.innerHTML=svgIcon('phone');
  if(badge){badge.textContent=phoneNotif>1?String(Math.min(9,phoneNotif)):'';badge.classList.toggle('on',phoneNotif>0)}
  b.title=phoneNotif>0?('Abrir el móvil · '+phoneNotif+' aviso'+(phoneNotif>1?'s':'')):'Abrir el móvil · J';
  b.setAttribute('aria-label',phoneNotif>0?('Abrir el móvil, '+phoneNotif+' notificaciones'):'Abrir el móvil');
@@ -9349,7 +9900,7 @@ function onCandleChange(dir){
  setTimeout(()=>{
   if(over||paused||runWon||upgradeOpen)return;
   openUpgradeChoice();
-  const sub=$('upgSub');if(sub)sub.textContent=(lastWorld?'🌊 Costa sellada · falta ':'🕯️ Portal sellado · falta ')+gate.join(' · ')+' · elige una ventaja mientras tanto';
+  const sub=$('upgSub');if(sub)sub.textContent=(lastWorld?'Costa sellada · falta ':'Portal sellado · falta ')+gate.join(' · ')+' · elige una ventaja mientras tanto';
  },1900);
 }
 function updateCandleClock(){
@@ -9581,6 +10132,9 @@ let shells=2,nades=0,traps=[],nadesFlying=[],trapMode=false,upgradeOpen=false,up
 let rifleAmmo=0,molos=0,molosFlying=[],fires=[],barricades=[],turrets=[],barMode=false,turretMode=false,sneak=false;
 const SHOT_RANGE=9.5,SHOT_CONE=Math.PI/7,SHOT_PELLETS=7,NADE_MAX=20,TRAP_COST=6,TRAP_MAX=12,TRAP_CAP=6,TRAP_CD=7;
 const RIFLE_MAG=8,RIFLE_RANGE=24,RIFLE_PIERCE=3,MOLO_FIRE_R=2.4,MOLO_FIRE_T=9,BARR_COST=8,BARR_HP=90,BARR_CAP=4,BARR_CD=12,TURRET_COST=20,TURRET_HP=60,TURRET_RANGE=9.5,TURRET_CAP=2,TURRET_CD=22,TURRET_MAG=12,TURRET_RELOAD=2.8,TURRET_HEAT=.075,TURRET_VENT=2.2;
+// El alcance crece con el tamaño del mapa: Pequeño 9.5, Grande 12 y XL 14.5.
+const TURRET_RANGE_BY_MAP=[9.5,12,14.5];
+function turretRange(){return TURRET_RANGE_BY_MAP[mapSize]||TURRET_RANGE}
 const DEF_CD={trap:TRAP_CD,barricade:BARR_CD,turret:TURRET_CD};
 let defReady={trap:0,barricade:0,turret:0};
 // Progresión ofensiva: al empezar solo hay palos, pistola y escopeta. Granada,
@@ -9615,10 +10169,10 @@ function defenseSlotUI(id,kind,icon,name,cost){
  el.classList.toggle('cooling',left>0);
  el.classList.toggle('full',n>=cap);
  const em=el.querySelector('em');
- if(em)em.textContent=left>0?('⏳'+left):(n+'/'+cap);
+ if(em)em.textContent=left>0?(left+' s'):(n+'/'+cap);
  el.style.setProperty('--cd',(left>0?Math.max(0,1-left/DEF_CD[kind]):1)*100+'%');
  const en=lang==='en';
- el.title=icon+' '+name+' · '+cost+' 🪵 · '+n+'/'+cap+(left>0?(en?' · recharging '+left+' s':' · recarga '+left+' s'):(wood<cost?(en?' · need '+(cost-wood)+' 🪵':' · faltan '+(cost-wood)+' 🪵'):''));
+ el.title=name+' · '+cost+' de madera · '+n+'/'+cap+(left>0?(en?' · recharging '+left+' s':' · recarga '+left+' s'):(wood<cost?(en?' · need '+(cost-wood):' · faltan '+(cost-wood)):''));
 }
 let waveN=0,waveT=8,waveLabel='Marea',hordeNightT=0;
 let runMods={},evtT=55,blackoutT=0,merchant=null,evtLast='';
@@ -9725,7 +10279,7 @@ function addBushPatch(){
 }
 function addTree(){
  const hx=cl(HOME_X),hy=cl(HOME_Z),R=Math.max(4,Math.floor(TERRAIN_W/K/2)-1);
- for(let k=0;k<70;k++){const x=hx-R+((Math.random()*R*2)|0),y=hy-R+((Math.random()*R*2)|0),i=x+y*N;
+ for(let k=0;k<100;k++){const x=hx-R+((Math.random()*R*2)|0),y=hy-R+((Math.random()*R*2)|0),i=x+y*N;
   if(x<0||y<0||x>=N||y>=N)continue;
   if(g[i]||Math.abs(x-hx)<4&&Math.abs(y-hy)<4)continue;
   if(seaAtCell(i))continue;
@@ -10882,7 +11436,7 @@ function feed(){
 }
 // --- Perro compañero: asset voxel propio, IA autónoma, hambre y vida --------
 const DOG_CFG={maxhp:60,followMin:1.8,followMax:3.3,leash:6.5,aggro:5.5,speed:3.4,run:4.3,bite:2,biteCd:.7,hurt:8,hurtCd:.85,hungerRate:.5};
-const DOG_ORDERS=[{id:'follow',label:'🐾 Sigue'},{id:'stay',label:'🛑 Quieto'},{id:'attack',label:'⚔️ Ataca'},{id:'seek',label:'🔍 Busca'}];
+const DOG_ORDERS=[{id:'follow',label:'Sigue'},{id:'stay',label:'Quieto'},{id:'attack',label:'Ataca'},{id:'seek',label:'Busca'}];
 let dogOrder='follow';
 const dogBodyMat=new THREE.MeshLambertMaterial({color:0x9a6a43});
 const dogDarkMat=new THREE.MeshLambertMaterial({color:0x4a3326});
@@ -10930,10 +11484,10 @@ function resetDog(){
 }
 function dogStateLabel(d){
  if(!d)return '—';
- if(d.dead)return '☠️ Cayó';
+ if(d.dead)return 'Cayó';
  const o=DOG_ORDERS.find(q=>q.id===dogOrder)||DOG_ORDERS[0];
- if(d.hp<d.maxhp*.3)return o.label+' · 🩹';
- if(d.hunger<25)return o.label+' · 🍖';
+ if(d.hp<d.maxhp*.3)return o.label+' · herido';
+ if(d.hunger<25)return o.label+' · hambriento';
  return o.label;
 }
 function dogState(){return dog?[+dog.x.toFixed(2),+dog.z.toFixed(2),Math.max(0,+dog.hp.toFixed(1)),Math.max(0,+dog.hunger.toFixed(1)),dog.dead?1:0,dog.state==='attack'?1:(dog.dead?2:0),dog.hurt>0?1:0,dog.lunge>0?1:0,+dog.mesh.rotation.y.toFixed(2),Math.max(1,+dog.maxhp||100),Math.max(0,DOG_ORDERS.findIndex(q=>q.id===dogOrder))]:null}
@@ -10960,7 +11514,7 @@ function updateDogHud(){
  if(hu)hu.textContent=String(Math.round(dog.hunger));
  if(st)st.textContent=dogStateLabel(dog);
  if(ob){ob.disabled=!!dog.dead;ob.title='Orden del perro · '+dogStateLabel(dog)+' · pulsa para cambiar'}
- if(btn){btn.disabled=food<1||dog.dead||(dog.hunger>97&&dog.hp>=dog.maxhp-.5);btn.title=dog.dead?'El perro ha muerto':((dog.hunger>97&&dog.hp>=dog.maxhp-.5)?'Ya está saciado':'Dar de comer al perro · 1 🍎')}
+ if(btn){btn.disabled=food<1||dog.dead||(dog.hunger>97&&dog.hp>=dog.maxhp-.5);btn.title=dog.dead?'El perro ha muerto':((dog.hunger>97&&dog.hp>=dog.maxhp-.5)?'Ya está saciado':'Dar de comer al perro · 1 de comida')}
 }
 function setDogOrder(o){
  if(!DOG_ORDERS.some(q=>q.id===o))return;
@@ -11371,7 +11925,7 @@ function updateReviveHud(t){
  if(!show)return;
  const nm=nameOf(t)||(lang==='en'?'teammate':'compañero');
  const en=lang==='en';
- const tx=$('reviveTxt');if(tx)tx.textContent='🫀 '+(en?'Revive ':'Revivir a ')+nm;
+ const tx=$('reviveTxt');if(tx)tx.textContent=(en?'Revive ':'Revivir a ')+nm;
  const pct=Math.max(0,Math.min(100,reviveT/REVIVE_TIME*100));
  rb.style.setProperty('--rv',pct.toFixed(1)+'%');
  const st=$('reviveState');if(st)st.textContent=pct>0?(Math.round(pct)+'%'):(en?'Hold E':'Mantén E');
@@ -11454,11 +12008,11 @@ function updateHouseHud(){
   const cd=$('houseCd');
   if(cd){
    if(hidden)cd.textContent='';
-   else if(missing>0)cd.textContent='Faltan '+missing+' 🪵';
-   else if(!unlocked)cd.textContent='🪵 ✓';
+   else if(missing>0)cd.textContent='Faltan '+missing+' de madera';
+   else if(!unlocked)cd.textContent='Madera lista';
    else cd.textContent='Arrastra';
   }
-  hb.title=hidden?'Casa refugio':(unlocked?(missing>0?('Faltan '+missing+' 🪵 para construirla · coste '+HOUSE_COST):('Arrastra el símbolo 🏠 al mapa')):('Casa disponible en '+tf(HOUSE_TIME-T)+' · faltan '+missing+' 🪵 de '+HOUSE_COST));
+  hb.title=hidden?'Casa refugio':(unlocked?(missing>0?('Faltan '+missing+' de madera para construirla · coste '+HOUSE_COST):('Arrastra la casa al mapa')):('Casa disponible en '+tf(HOUSE_TIME-T)+' · faltan '+missing+' de madera de '+HOUSE_COST));
  }
  const rb=$('repairBtn');
  if(rb){
@@ -11474,9 +12028,9 @@ function updateHouseHud(){
   if(show){
    rb.disabled=wood<cost;
    const rc=$('repairCost');
-   if(rc)rc.textContent=wood>=cost?(cost+' 🪵 = +'+gain):('🪵 '+wood+'/'+cost);
+   if(rc)rc.textContent=wood>=cost?(cost+' de madera = +'+gain+' de vida'):(wood+'/'+cost+' de madera');
    const what=kind==='house'?(en?'shelter':'casa refugio'):kind==='turret'?(en?'turret':'torreta'):(en?'barrier':'barricada');
-   rb.title=(en?'Repair ':'Reparar ')+what+' · '+cost+' 🪵 = +'+gain+' ❤️';
+   rb.title=(en?'Repair ':'Reparar ')+what+' · '+cost+' de madera = +'+gain+' de vida';
   }
  }
  const cfb=$('campfireBtn');
@@ -11485,8 +12039,8 @@ function updateHouseHud(){
   cfb.disabled=!(campfireMode||(lb2&&!lb2.dead&&!over&&!paused&&!full&&wood>=CAMPFIRE_COST));
   cfb.classList.toggle('on',campfireMode);
   const cc=$('campfireCost');
-  if(cc)cc.textContent=campfireMode?'Elige sitio':(full?('Máx. '+CAMPFIRE_MAX):(CAMPFIRE_COST+' 🪵'));
-  cfb.title=campfireMode?'Haz clic en el suelo para colocar · Esc para cancelar':(full?'Máximo de hogueras alcanzado':(wood<CAMPFIRE_COST?'Faltan '+(CAMPFIRE_COST-wood)+' 🪵 para la hoguera':'Construir hoguera · '+CAMPFIRE_COST+' 🪵 · elige el sitio'));
+  if(cc)cc.textContent=campfireMode?'Elige sitio':(full?('Máx. '+CAMPFIRE_MAX):(CAMPFIRE_COST+' de madera'));
+  cfb.title=campfireMode?'Haz clic en el suelo para colocar · Esc para cancelar':(full?'Máximo de hogueras alcanzado':(wood<CAMPFIRE_COST?'Faltan '+(CAMPFIRE_COST-wood)+' de madera para la hoguera':'Construir hoguera · '+CAMPFIRE_COST+' de madera · elige el sitio'));
  }
  const hc=$('hchip');
  if(hc){
@@ -11726,14 +12280,14 @@ function updateTraps(dt){
 // --- Indicador de rango al colocar una torreta ---
 const turretRangeCue=(()=>{
  const g=new THREE.Group();
- const fill=new THREE.Mesh(new THREE.CircleGeometry(TURRET_RANGE,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xe5484d,transparent:true,opacity:.16,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
+ const fill=new THREE.Mesh(new THREE.CircleGeometry(1,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xe5484d,transparent:true,opacity:.16,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
  fill.renderOrder=990;
- const edge=new THREE.Mesh(new THREE.RingGeometry(TURRET_RANGE-.18,TURRET_RANGE+.02,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff7b7b,transparent:true,opacity:.7,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
+ const edge=new THREE.Mesh(new THREE.RingGeometry(.98,1.005,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff7b7b,transparent:true,opacity:.7,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
  edge.position.y=.01;edge.renderOrder=991;
  g.add(fill,edge);g.visible=false;S.add(g);
  return g;
 })();
-function showTurretRange(x,z){turretRangeCue.position.set(x,hAt(x,z)+.06,z);turretRangeCue.visible=true}
+function showTurretRange(x,z){turretRangeCue.scale.setScalar(turretRange());turretRangeCue.position.set(x,hAt(x,z)+.06,z);turretRangeCue.visible=true}
 function hideTurretRange(){turretRangeCue.visible=false}
 function clearPlaceModes(){
  trapMode=false;barMode=false;turretMode=false;cancelLightPlace();hideTurretRange();
@@ -11762,7 +12316,7 @@ function toggleTurretMode(){
  const b=$('turretBtn');if(b)b.classList.toggle('on',turretMode);
  if(turretMode){
   if(lastPointer.x>=0&&lastPointer.y>=0){const q=terr({clientX:lastPointer.x,clientY:lastPointer.y});if(q)showTurretRange(q.x,q.z)}
-  netToast('🔫 Toca el suelo para colocar una torreta · '+TURRET_COST+' 🪵 · rango '+TURRET_RANGE+' · '+turrets.length+'/'+defenseCapOf('turret')+' · L para salir',4200);
+  netToast('🔫 Toca el suelo para colocar una torreta · '+TURRET_COST+' 🪵 · rango '+turretRange()+' · '+turrets.length+'/'+defenseCapOf('turret')+' · L para salir',4200);
  }else netToast('🔫 Modo torreta desactivado',1400);
 }
 function trapState(){return traps.map(t=>[t.id,+t.x.toFixed(2),+t.z.toFixed(2),t.hp])}
@@ -12019,7 +12573,7 @@ function updateTurrets(dt){
   if(t.vent>0){t.vent-=dt;t.heat=Math.max(0,t.heat-dt*1.1);if(t.vent<=0)t.vent=0}
   else t.heat=Math.max(0,t.heat-dt*.06);
   if(t.vent>0&&Math.random()<dt*7)burst(t.x,hAt(t.x,t.z)+(t.m.userData.fireY||.95)+.1,t.z,0xd7dee2,2,1.1,.5,.05,4);
-  let target=null,td=TURRET_RANGE;
+  let target=null,td=turretRange();
   for(const z of zs){
    if(z.dead)continue;
    const d=Math.hypot(z.x-t.x,z.z-t.z);
@@ -12217,7 +12771,7 @@ function mkPortal(x,z,toWorld){
 }
 function showPortalOverlay(text){
  const fx=$('portalFx'),lb=$('portalLabel');
- if(lb&&text)lb.textContent=text;
+ if(lb&&text)lb.textContent=noEmoji(text);
  if(fx)fx.classList.add('on');
 }
 function hidePortalOverlay(){const fx=$('portalFx');if(fx)fx.classList.remove('on')}
@@ -12235,10 +12789,11 @@ function beginWorldTravel(){
   travelWorld();
  },1500);
 }
-function travelWorld(){
+function travelWorld(targetWorld){
  if(over){traveling=0;hidePortalOverlay();clearPortal();return}
+ const target=targetWorld!=null?Math.max(0,Math.min(WORLDS.length-1,targetWorld|0)):Math.min(WORLDS.length-1,world+1);
  const save={
-  nextWorld:Math.min(WORLDS.length-1,world+1),
+  nextWorld:target,
   T,wood,food,bandages,sticks,kills,weapon,ammo,shells,nades,rifleAmmo,molos,
   runCandles,waveN,waveLabel,perf,dmgMul,infinite,
   boatTier:seaBoat.built?boatTier():0,whaleData,whaleIndex,boatHull:seaBoat.hull,
@@ -12616,8 +13171,8 @@ function captureShot(){
  try{renderFrame();$('shot').style.backgroundImage='url("'+R.domElement.toDataURL('image/jpeg',.82)+'")'}catch(e){}
 }
 const I18N={
- es:{tag:'SUPERVIVENCIA 3D',title:'Muros y Ballenas',subtitle:'Dibuja muros. Defiende al chico. Sobrevive.',easy:'Fácil',medium:'Medio',hard:'Difícil',online:'🌐 Cooperativo online',hint:'DIBUJA MUROS · ATACA · SOBREVIVE',madeBy:'Hecho x',cineTag:'ESCENA',cineSkip:'Pulsa para saltar',cineIntroT:'☀️ Otro amanecer',cineIntroS:'La horda también madruga.',cineZombieT:'☠️ Primer contacto',cineZombieS:'Venía a quejarse del ruido.',cineBossWT:'💀 El Muro',cineBossWS:'Le encanta el ruido de muros cayendo.',cineBossBT:'🐋 La Ballena',cineBossBS:'Bombardea desde arriba. Muy elegante.',choose:'Elige dificultad:',bothFell:'Habéis caído todos',boyFell:'Han podido con él',survived:'Sobrevivisteis {time} · {kills} zombis abatidos',bestLevel:'Mejor marca en este nivel: {time}',disconnected:'Desconectado',hostClosed:'El anfitrión ha cerrado la sala.',onlineTitle:'Cooperativo online',onlineDesc:'El anfitrión crea la sala automáticamente. Caben hasta 4 jugadores con el nombre de la sala y la contraseña.',nameLabel:'Tu nombre',namePh:'Ej. Choco',roomLabel:'Nombre de la sala',roomPh:'Ej. refugio',passLabel:'Contraseña de la sala',passPh:'Secreta',createRoom:'Crear sala',joinRoom:'Unirse',backMenu:'← Volver al menú',shareTitle:'Sala creada · comparte estos datos',shareRoomLabel:'Sala',sharePassLabel:'Contraseña',copy:'Copiar',copyAll:'Copiar todo',shareHide:'Se oculta en {s}s · copia ahora',shareAllText:'Sala: {room}\nContraseña: {pass}',lobbyTitle:'🕹️ Sala de espera',lobbyPlayer:'Jugador {n}',lobbyFree:'Libre',lobbyHost:'Anfitrión',lobbyStart:'▶ Comenzar partida',lobbyBack:'Salir',lobbyInfoHost:'Sala "{room}" · Contraseña "{pass}" · {n}/4 jugadores',lobbyInfoGuest:'Sala "{room}" · {n}/4 jugadores',lobbyWaitHost:'Esperando a que el anfitrión empiece…',lobbyHintHost:'Comparte el nombre y la contraseña. Puedes empezar con 1–4 jugadores.',mapLabel:'Tamaño del mapa',mapSmall:'Pequeño',mapLarge:'Grande',mapXL:'XL',diffLabel:'Dificultad',profLabel:'Profesión',seedLabel:'Semilla del mundo',seedPh:'Aleatoria',seedDiceT:'Semilla aleatoria',rsProf:'Profesión',achTitle:'🏆 Logros',achSub:'Progreso permanente',achHint:'Los logros se guardan en este navegador.',play:'▶ Jugar',back:'← Atrás',themeLabel:'Tema de interfaz',themeAuto:'Auto',themeLight:'Claro',themeDark:'Oscuro',chipWalls:'🧱 Muros',chipHorde:'🧟 Horda',chipWorlds:'🕯️ 5 mundos',chipSea:'🌊 Etapa 2',asideKicker:'EL ÚLTIMO REFUGIO',asideTitleA:'Construye. Resiste.',asideTitleB:'Llega al mar.',asideLore:'Cinco tierras se apagan. Dibuja muros, enciende hogueras y cruza los portales hasta el mar de las ballenas.',featWalls:'🧱 Muros',featFires:'🔥 Hogueras',featDog:'🐕 Perro',featWorlds:'🌍 5 mundos',featSea:'🐋 Etapa 2',playKicker:'NUEVA PARTIDA',playSub:'Configura tu run',wmWood:'Madera',wmStone:'Piedra',wmMetal:'Metal',wmErase:'Borrar',wmatTitle:'Material de muro (M)',repair:'🔨 Reparar',victory:'¡Victoria!',victorySub:'Exploraste 5 mundos · {time} · {kills} zombis abatidos',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Nv.{level} · {dog}',dogAlive:'🐕 a tu lado',dogDead:'🐕 cayó',goal:'Mundo {n}/{max}',tutWood:'🌲 Consigue madera: ataca un árbol o recoge leña 🪵 del suelo.',tutWall:'🧱 Dibuja muros con la rueda o el botón de muros para frenar a los zombis.',tutGoal:'🎯 Objetivo: explora 5 mundos, incluido el subsuelo. La vela 🕯️ da mejoras y el portal solo abre con refugio y bajas.',tutReset:'♻️ Consejos reactivados',rsTime:'Tiempo',rsCandles:'Velas',rsWaves:'Oleadas',rsKills:'Zombis',rsLevel:'Nivel',rsWood:'Madera',rsFood:'Comida',rsDog:'Perro',rsInf:'Récord infinito',rsInfUnit:'velas',infOver:'♾️ Modo infinito terminado',rsDiff:'Dificultad',rsMap:'Mapa',craftSticks:'Fabricar',rsRecord:'🏆 ¡Nuevo récord personal!',rsBest:'Mejor: {time} · {wins} victorias',modLabel:'Modificadores',modHorde:'👥 Horda doble',modNoSupply:'🚫 Sin suministros',modEarly:'💀 Jefe temprano',wxLabel:'Clima',wxFog:'Niebla',wxRain:'Lluvia',wxNight:'Noche',modMult:'Multiplicador de récord ×{m}',modNone:'Sin modificadores · récord ×1.00',rsScore:'Puntuación',rsScoreBest:'Récord de puntuación',boatLocked:'⛵ Barco · listo en {t}',boatNeed:'⛵ Barco · faltan {n} 🪵',boatBuild:'⛵ Construir barco · {n} 🪵',boatSail:'⛵ Zarpar · escapar al mar',boatTip:'🌊 Has llegado al mar. Reúne {n} 🪵 y construye un barco en el embarcadero para escapar sin zombis.',boatRich:'⛵ Ya tienes {n} 🪵. El embarcadero está en la costa este: construye el barco y escapa sin zombis.',boatBuiltToast:'⛵ ¡Barco listo! Vuelve a pulsar para zarpar.',boatNeedToast:'⛵ Necesitas {n} 🪵 para el barco (tienes {w}).',boatLockToast:'⛵ El barco estará listo en {t}.',seaStart:'⛵ ¡Rumbo al mar! Nadie puede seguirte…',seaWin:'⛵ ¡Escapaste por el mar!',seaWinSub:'Mar abierto · {time} · {kills} zombis abatidos',seaWinStats:'La horda se quedó en la orilla. Final alternativo alcanzado.',seaBusy:'♾️ En modo infinito no puedes escapar: sigue batiendo el récord.',seaGuest:'⛵ Pidiendo zarpar al anfitrión…',docTitle:'Muros y Ballenas · Juego de zombis 3D online gratis'},
- en:{tag:'3D SURVIVAL',title:'Walls & Whales',subtitle:'Draw walls. Defend the boy. Survive.',easy:'Easy',medium:'Medium',hard:'Hard',online:'🌐 Online co-op',hint:'DRAW WALLS · ATTACK · SURVIVE',madeBy:'Made by',cineTag:'SCENE',cineSkip:'Click to skip',cineIntroT:'☀️ Another sunrise',cineIntroS:'The horde gets up early too.',cineZombieT:'☠️ First contact',cineZombieS:'He came to complain about the noise.',cineBossWT:'💀 The Wall',cineBossWS:'He loves the sound of falling walls.',cineBossBT:'🐋 The Whale',cineBossBS:'Bombs from above. Very classy.',choose:'Choose difficulty:',bothFell:'You all fell',boyFell:'They got him',survived:'You survived {time} · {kills} zombies defeated',bestLevel:'Best on this level: {time}',disconnected:'Disconnected',hostClosed:'The host closed the room.',onlineTitle:'Online co-op',onlineDesc:'The host creates the room automatically. Up to 4 players can join with the room name and password.',nameLabel:'Your name',namePh:'e.g. Choco',roomLabel:'Room name',roomPh:'e.g. shelter',passLabel:'Room password',passPh:'Secret',createRoom:'Create room',joinRoom:'Join',backMenu:'← Back to menu',shareTitle:'Room created · share these details',shareRoomLabel:'Room',sharePassLabel:'Pass',copy:'Copy',copyAll:'Copy all',shareHide:'Hides in {s}s · copy now',shareAllText:'Room: {room}\nPassword: {pass}',lobbyTitle:'🕹️ Waiting room',lobbyPlayer:'Player {n}',lobbyFree:'Free',lobbyHost:'Host',lobbyStart:'▶ Start game',lobbyBack:'Leave',lobbyInfoHost:'Room "{room}" · Password "{pass}" · {n}/4 players',lobbyInfoGuest:'Room "{room}" · {n}/4 players',lobbyWaitHost:'Waiting for the host to start…',lobbyHintHost:'Share the room name and password. You can start with 1–4 players.',mapLabel:'Map size',mapSmall:'Small',mapLarge:'Large',mapXL:'XL',diffLabel:'Difficulty',profLabel:'Profession',seedLabel:'World seed',seedPh:'Random',seedDiceT:'Random seed',rsProf:'Profession',achTitle:'🏆 Achievements',achSub:'Permanent progress',achHint:'Achievements are saved in this browser.',play:'▶ Play',back:'← Back',themeLabel:'Interface theme',themeAuto:'Auto',themeLight:'Light',themeDark:'Dark',chipWalls:'🧱 Walls',chipHorde:'🧟 Horde',chipWorlds:'🕯️ 5 worlds',chipSea:'🌊 Stage 2',asideKicker:'THE LAST SHELTER',asideTitleA:'Build. Hold.',asideTitleB:'Reach the sea.',asideLore:'Five lands are fading. Draw walls, light campfires and cross the portals to the whale sea.',featWalls:'🧱 Walls',featFires:'🔥 Campfires',featDog:'🐕 Dog',featWorlds:'🌍 5 worlds',featSea:'🐋 Stage 2',playKicker:'NEW RUN',playSub:'Set up your run',wmWood:'Wood',wmStone:'Stone',wmMetal:'Metal',wmErase:'Erase',wmatTitle:'Wall material (M)',repair:'🔨 Repair',victory:'Victory!',victorySub:'You explored 5 worlds · {time} · {kills} zombies defeated',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Lv.{level} · {dog}',dogAlive:'🐕 by your side',dogDead:'🐕 fell',goal:'World {n}/{max}',tutWood:'🌲 Get wood: hit a tree or pick up firewood 🪵 from the ground.',tutWall:'🧱 Draw walls with the wheel or the walls button to stop zombies.',tutGoal:'🎯 Goal: explore 5 worlds, including the underground. The 🕯️ candle gives upgrades and the portal only opens with a shelter and kills.',tutReset:'♻️ Tips re-enabled',rsTime:'Time',rsCandles:'Candles',rsWaves:'Waves',rsKills:'Zombies',rsLevel:'Level',rsWood:'Wood',rsFood:'Food',rsDog:'Dog',rsInf:'Infinite record',rsInfUnit:'candles',infOver:'♾️ Infinite run over',rsDiff:'Difficulty',rsMap:'Map',craftSticks:'Craft',rsRecord:'🏆 New personal best!',rsBest:'Best: {time} · {wins} wins',modLabel:'Modifiers',modHorde:'👥 Double horde',modNoSupply:'🚫 No supplies',modEarly:'💀 Early boss',wxLabel:'Weather',wxFog:'Fog',wxRain:'Rain',wxNight:'Night',modMult:'Record multiplier ×{m}',modNone:'No modifiers · record ×1.00',rsScore:'Score',rsScoreBest:'Best score',boatLocked:'⛵ Boat · unlocks in {t}',boatNeed:'⛵ Boat · {n} 🪵 missing',boatBuild:'⛵ Build boat · {n} 🪵',boatSail:'⛵ Set sail · escape to sea',boatTip:'🌊 You reached the sea. Gather {n} 🪵 and build a boat at the dock to escape without zombies.',boatRich:'⛵ You have {n} 🪵. The dock is on the east coast: build the boat and escape without zombies.',boatBuiltToast:'⛵ Boat ready! Press again to set sail.',boatNeedToast:'⛵ You need {n} 🪵 for the boat (you have {w}).',boatLockToast:'⛵ The boat will be ready in {t}.',seaStart:'⛵ Heading out to sea! Nothing can follow you…',seaWin:'⛵ You escaped by sea!',seaWinSub:'Open sea · {time} · {kills} zombies defeated',seaWinStats:'The horde stayed on the shore. Alternate ending reached.',seaBusy:'♾️ You cannot escape in infinite mode: keep beating the record.',seaGuest:'⛵ Asking the host to set sail…',docTitle:'Walls & Whales · Free 3D zombie survival game online'}
+ es:{tag:'SUPERVIVENCIA 3D',title:'Muros y Ballenas',subtitle:'Dibuja muros. Defiende al chico. Sobrevive.',easy:'Fácil',medium:'Medio',hard:'Difícil',online:'Cooperativo online',hint:'DIBUJA MUROS · ATACA · SOBREVIVE',madeBy:'Hecho x',cineTag:'ESCENA',cineSkip:'Pulsa para saltar',cineIntroT:'☀️ Otro amanecer',cineIntroS:'La horda también madruga.',cineZombieT:'☠️ Primer contacto',cineZombieS:'Venía a quejarse del ruido.',cineBossWT:'💀 El Muro',cineBossWS:'Le encanta el ruido de muros cayendo.',cineBossBT:'🐋 La Ballena',cineBossBS:'Bombardea desde arriba. Muy elegante.',choose:'Elige dificultad:',bothFell:'Habéis caído todos',boyFell:'Han podido con él',survived:'Sobrevivisteis {time} · {kills} zombis abatidos',bestLevel:'Mejor marca en este nivel: {time}',disconnected:'Desconectado',hostClosed:'El anfitrión ha cerrado la sala.',onlineTitle:'Cooperativo online',onlineDesc:'El anfitrión crea la sala automáticamente. Caben hasta 4 jugadores con el nombre de la sala y la contraseña.',nameLabel:'Tu nombre',namePh:'Ej. Choco',roomLabel:'Nombre de la sala',roomPh:'Ej. refugio',passLabel:'Contraseña de la sala',passPh:'Secreta',createRoom:'Crear sala',joinRoom:'Unirse',backMenu:'← Volver al menú',shareTitle:'Sala creada · comparte estos datos',shareRoomLabel:'Sala',sharePassLabel:'Contraseña',copy:'Copiar',copyAll:'Copiar todo',shareHide:'Se oculta en {s}s · copia ahora',shareAllText:'Sala: {room}\nContraseña: {pass}',lobbyTitle:'Sala de espera',lobbyPlayer:'Jugador {n}',lobbyFree:'Libre',lobbyHost:'Anfitrión',lobbyStart:'Comenzar partida',lobbyBack:'Salir',lobbyInfoHost:'Sala "{room}" · Contraseña "{pass}" · {n}/4 jugadores',lobbyInfoGuest:'Sala "{room}" · {n}/4 jugadores',lobbyWaitHost:'Esperando a que el anfitrión empiece…',lobbyHintHost:'Comparte el nombre y la contraseña. Puedes empezar con 1–4 jugadores.',mapLabel:'Tamaño del mapa',mapSmall:'Pequeño',mapLarge:'Grande',mapXL:'XL',diffLabel:'Dificultad',profLabel:'Profesión',seedLabel:'Semilla del mundo',seedPh:'Aleatoria',seedDiceT:'Semilla aleatoria',rsProf:'Profesión',achTitle:'Logros',achSub:'Progreso permanente',achHint:'Los logros se guardan en este navegador.',play:'▶ Jugar',back:'← Atrás',themeLabel:'Tema de interfaz',themeAuto:'Auto',themeLight:'Claro',themeDark:'Oscuro',chipWalls:'Muros',chipHorde:'Horda',chipWorlds:'5 mundos',chipSea:'Etapa 2',asideKicker:'EL ÚLTIMO REFUGIO',asideTitleA:'Construye. Resiste.',asideTitleB:'Llega al mar.',asideLore:'Cinco tierras se apagan. Dibuja muros, enciende hogueras y cruza los portales hasta el mar de las ballenas.',featWalls:'Muros',featFires:'Hogueras',featDog:'Perro',featWorlds:'5 mundos',featSea:'Etapa 2',playKicker:'NUEVA PARTIDA',playSub:'Configura tu run',wmWood:'Madera',wmStone:'Piedra',wmMetal:'Metal',wmErase:'Borrar',wmatTitle:'Material de muro (M)',repair:'🔨 Reparar',victory:'¡Victoria!',victorySub:'Exploraste 5 mundos · {time} · {kills} zombis abatidos',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Nv.{level} · {dog}',dogAlive:'🐕 a tu lado',dogDead:'🐕 cayó',goal:'Mundo {n}/{max}',tutWood:'🌲 Consigue madera: ataca un árbol o recoge leña 🪵 del suelo.',tutWall:'🧱 Dibuja muros con la rueda o el botón de muros para frenar a los zombis.',tutGoal:'🎯 Objetivo: explora 5 mundos, incluido el subsuelo. La vela 🕯️ da mejoras y el portal solo abre con refugio y bajas.',tutReset:'♻️ Consejos reactivados',rsTime:'Tiempo',rsCandles:'Velas',rsWaves:'Oleadas',rsKills:'Zombis',rsLevel:'Nivel',rsWood:'Madera',rsFood:'Comida',rsDog:'Perro',rsInf:'Récord infinito',rsInfUnit:'velas',infOver:'♾️ Modo infinito terminado',rsDiff:'Dificultad',rsMap:'Mapa',craftSticks:'Fabricar',rsRecord:'🏆 ¡Nuevo récord personal!',rsBest:'Mejor: {time} · {wins} victorias',modLabel:'Modificadores',modHorde:'Horda doble',modNoSupply:'Sin suministros',modEarly:'Jefe temprano',wxLabel:'Clima',wxFog:'Niebla',wxRain:'Lluvia',wxNight:'Noche',modMult:'Multiplicador de récord ×{m}',modNone:'Sin modificadores · récord ×1.00',rsScore:'Puntuación',rsScoreBest:'Récord de puntuación',boatLocked:'⛵ Barco · listo en {t}',boatNeed:'⛵ Barco · faltan {n} 🪵',boatBuild:'⛵ Construir barco · {n} 🪵',boatSail:'⛵ Zarpar · escapar al mar',boatTip:'🌊 Has llegado al mar. Reúne {n} 🪵 y construye un barco en el embarcadero para escapar sin zombis.',boatRich:'⛵ Ya tienes {n} 🪵. El embarcadero está en la costa este: construye el barco y escapa sin zombis.',boatBuiltToast:'⛵ ¡Barco listo! Vuelve a pulsar para zarpar.',boatNeedToast:'⛵ Necesitas {n} 🪵 para el barco (tienes {w}).',boatLockToast:'⛵ El barco estará listo en {t}.',seaStart:'⛵ ¡Rumbo al mar! Nadie puede seguirte…',seaWin:'⛵ ¡Escapaste por el mar!',seaWinSub:'Mar abierto · {time} · {kills} zombis abatidos',seaWinStats:'La horda se quedó en la orilla. Final alternativo alcanzado.',seaBusy:'♾️ En modo infinito no puedes escapar: sigue batiendo el récord.',seaGuest:'⛵ Pidiendo zarpar al anfitrión…',docTitle:'Muros y Ballenas · Juego de zombis 3D online gratis'},
+ en:{tag:'3D SURVIVAL',title:'Walls & Whales',subtitle:'Draw walls. Defend the boy. Survive.',easy:'Easy',medium:'Medium',hard:'Hard',online:'Online co-op',hint:'DRAW WALLS · ATTACK · SURVIVE',madeBy:'Made by',cineTag:'SCENE',cineSkip:'Click to skip',cineIntroT:'☀️ Another sunrise',cineIntroS:'The horde gets up early too.',cineZombieT:'☠️ First contact',cineZombieS:'He came to complain about the noise.',cineBossWT:'💀 The Wall',cineBossWS:'He loves the sound of falling walls.',cineBossBT:'🐋 The Whale',cineBossBS:'Bombs from above. Very classy.',choose:'Choose difficulty:',bothFell:'You all fell',boyFell:'They got him',survived:'You survived {time} · {kills} zombies defeated',bestLevel:'Best on this level: {time}',disconnected:'Disconnected',hostClosed:'The host closed the room.',onlineTitle:'Online co-op',onlineDesc:'The host creates the room automatically. Up to 4 players can join with the room name and password.',nameLabel:'Your name',namePh:'e.g. Choco',roomLabel:'Room name',roomPh:'e.g. shelter',passLabel:'Room password',passPh:'Secret',createRoom:'Create room',joinRoom:'Join',backMenu:'← Back to menu',shareTitle:'Room created · share these details',shareRoomLabel:'Room',sharePassLabel:'Pass',copy:'Copy',copyAll:'Copy all',shareHide:'Hides in {s}s · copy now',shareAllText:'Room: {room}\nPassword: {pass}',lobbyTitle:'Waiting room',lobbyPlayer:'Player {n}',lobbyFree:'Free',lobbyHost:'Host',lobbyStart:'Start game',lobbyBack:'Leave',lobbyInfoHost:'Room "{room}" · Password "{pass}" · {n}/4 players',lobbyInfoGuest:'Room "{room}" · {n}/4 players',lobbyWaitHost:'Waiting for the host to start…',lobbyHintHost:'Share the room name and password. You can start with 1–4 players.',mapLabel:'Map size',mapSmall:'Small',mapLarge:'Large',mapXL:'XL',diffLabel:'Difficulty',profLabel:'Profession',seedLabel:'World seed',seedPh:'Random',seedDiceT:'Random seed',rsProf:'Profession',achTitle:'Achievements',achSub:'Permanent progress',achHint:'Achievements are saved in this browser.',play:'▶ Play',back:'← Back',themeLabel:'Interface theme',themeAuto:'Auto',themeLight:'Light',themeDark:'Dark',chipWalls:'Walls',chipHorde:'Horde',chipWorlds:'5 worlds',chipSea:'Stage 2',asideKicker:'THE LAST SHELTER',asideTitleA:'Build. Hold.',asideTitleB:'Reach the sea.',asideLore:'Five lands are fading. Draw walls, light campfires and cross the portals to the whale sea.',featWalls:'Walls',featFires:'Campfires',featDog:'Dog',featWorlds:'5 worlds',featSea:'Stage 2',playKicker:'NEW RUN',playSub:'Set up your run',wmWood:'Wood',wmStone:'Stone',wmMetal:'Metal',wmErase:'Erase',wmatTitle:'Wall material (M)',repair:'🔨 Repair',victory:'Victory!',victorySub:'You explored 5 worlds · {time} · {kills} zombies defeated',victoryStats:'🪵 {wood} · 🍎 {food} · 💪 Lv.{level} · {dog}',dogAlive:'🐕 by your side',dogDead:'🐕 fell',goal:'World {n}/{max}',tutWood:'🌲 Get wood: hit a tree or pick up firewood 🪵 from the ground.',tutWall:'🧱 Draw walls with the wheel or the walls button to stop zombies.',tutGoal:'🎯 Goal: explore 5 worlds, including the underground. The 🕯️ candle gives upgrades and the portal only opens with a shelter and kills.',tutReset:'♻️ Tips re-enabled',rsTime:'Time',rsCandles:'Candles',rsWaves:'Waves',rsKills:'Zombies',rsLevel:'Level',rsWood:'Wood',rsFood:'Food',rsDog:'Dog',rsInf:'Infinite record',rsInfUnit:'candles',infOver:'♾️ Infinite run over',rsDiff:'Difficulty',rsMap:'Map',craftSticks:'Craft',rsRecord:'🏆 New personal best!',rsBest:'Best: {time} · {wins} wins',modLabel:'Modifiers',modHorde:'Double horde',modNoSupply:'No supplies',modEarly:'Early boss',wxLabel:'Weather',wxFog:'Fog',wxRain:'Rain',wxNight:'Night',modMult:'Record multiplier ×{m}',modNone:'No modifiers · record ×1.00',rsScore:'Score',rsScoreBest:'Best score',boatLocked:'⛵ Boat · unlocks in {t}',boatNeed:'⛵ Boat · {n} 🪵 missing',boatBuild:'⛵ Build boat · {n} 🪵',boatSail:'⛵ Set sail · escape to sea',boatTip:'🌊 You reached the sea. Gather {n} 🪵 and build a boat at the dock to escape without zombies.',boatRich:'⛵ You have {n} 🪵. The dock is on the east coast: build the boat and escape without zombies.',boatBuiltToast:'⛵ Boat ready! Press again to set sail.',boatNeedToast:'⛵ You need {n} 🪵 for the boat (you have {w}).',boatLockToast:'⛵ The boat will be ready in {t}.',seaStart:'⛵ Heading out to sea! Nothing can follow you…',seaWin:'⛵ You escaped by sea!',seaWinSub:'Open sea · {time} · {kills} zombies defeated',seaWinStats:'The horde stayed on the shore. Alternate ending reached.',seaBusy:'♾️ You cannot escape in infinite mode: keep beating the record.',seaGuest:'⛵ Asking the host to set sail…',docTitle:'Walls & Whales · Free 3D zombie survival game online'}
 };
 let lang=STORE.prefs.lang;
 let tutSeen={wood:0,wall:0,goal:0};
@@ -12625,20 +13180,21 @@ let tutArmed=true;
 try{const s=STORE.prefs.tut;if(s&&typeof s==='object')tutSeen={wood:+s.wood||0,wall:+s.wall||0,goal:+s.goal||0}}catch(e){}
 function tutDone(){return !!(tutSeen.wood&&tutSeen.wall&&tutSeen.goal)}
 function tutSave(){STORE.savePrefs({tut:{wood:tutSeen.wood,wall:tutSeen.wall,goal:tutSeen.goal}})}
+function noEmoji(s){return String(s).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}\u{1F1E6}-\u{1F1FF}]/gu,'').replace(/[ \t]{2,}/g,' ').replace(/[ \t]+([,.;:!?·%])/g,'$1').trim()}
 function tr(k,vars){
  let s=(I18N[lang]&&I18N[lang][k])||I18N.es[k]||k;
  if(vars)for(const key in vars)s=s.split('{'+key+'}').join(vars[key]);
- return s;
+ return noEmoji(s);
 }
 // --- mejoras al cambiar de vela (1 de 3) ---
 const UPGRADES=[
- {id:'hp',ico:'❤️',n:'Corazón de hierro',ne:'Iron heart',d:'+25 vida máxima y curación completa.',de:'+25 max health and a full heal.'},
- {id:'ammo',ico:'🔫',n:'Caja de munición',ne:'Ammo crate',d:'+24 balas de pistola y +6 cartuchos de escopeta.',de:'+24 pistol rounds and +6 shotgun shells.'},
- {id:'wood',ico:'🪵',n:'Carga de madera',ne:'Wood stash',d:'+40 madera para muros y trampas.',de:'+40 wood for walls and traps.'},
- {id:'nade',ico:'💣',n:'Más explosivos',ne:'More explosives',d:'+2 granadas para romper la horda.',de:'+2 grenades to break the horde.'},
- {id:'dog',ico:'🐕',n:'El perro se crece',ne:'Good boy',d:'Cura al perro y le da +30 vida máxima.',de:'Heals the dog and gives +30 max health.'},
- {id:'dmg',ico:'🗡️',n:'Filo afilado',ne:'Sharp edge',d:'+15% daño con todas tus armas.',de:'+15% damage with all weapons.'},
- {id:'spd',ico:'👟',n:'Botas ligeras',ne:'Light boots',d:'+8% velocidad de movimiento.',de:'+8% movement speed.'}
+ {id:'hp',ico:'heart',n:'Corazón de hierro',ne:'Iron heart',d:'+25 vida máxima y curación completa.',de:'+25 max health and a full heal.'},
+ {id:'ammo',ico:'ammo',n:'Caja de munición',ne:'Ammo crate',d:'+24 balas de pistola y +6 cartuchos de escopeta.',de:'+24 pistol rounds and +6 shotgun shells.'},
+ {id:'wood',ico:'log',n:'Carga de madera',ne:'Wood stash',d:'+40 madera para muros y trampas.',de:'+40 wood for walls and traps.'},
+ {id:'nade',ico:'grenade',n:'Más explosivos',ne:'More explosives',d:'+2 granadas para romper la horda.',de:'+2 grenades to break the horde.'},
+ {id:'dog',ico:'paw',n:'El perro se crece',ne:'Good boy',d:'Cura al perro y le da +30 vida máxima.',de:'Heals the dog and gives +30 max health.'},
+ {id:'dmg',ico:'sword',n:'Filo afilado',ne:'Sharp edge',d:'+15% daño con todas tus armas.',de:'+15% damage with all weapons.'},
+ {id:'spd',ico:'boot',n:'Botas ligeras',ne:'Light boots',d:'+8% velocidad de movimiento.',de:'+8% movement speed.'}
 ];
 let upgOpts=[];
 function upgPool(){return UPGRADES.filter(u=>u.id!=='dog'||(dog&&!dog.dead))}
@@ -12655,7 +13211,7 @@ function renderUpgradeOptions(ids){
   const u=UPGRADES.find(q=>q.id===id);if(!u)continue;
   const lb=upgradeLabel(u),b=document.createElement('button');
   b.type='button';
-  b.innerHTML='<span class="uo-ico">'+u.ico+'</span><span class="uo-n">'+esc(lb.n)+'</span><span class="uo-d">'+esc(lb.d)+'</span>';
+  b.innerHTML='<span class="uo-ico">'+svgIcon(u.ico)+'</span><span class="uo-n">'+esc(lb.n)+'</span><span class="uo-d">'+esc(lb.d)+'</span>';
   b.onclick=()=>pickUpgrade(id);
   box.appendChild(b);
  }
@@ -12711,8 +13267,8 @@ function pickUpgrade(id){
 let menuMain=false;
 function wallMatUI(){
  const el=$('wallMat');if(!el)return;
- const ico=['🪵','🪨','⚙️','🧹'],names=[tr('wmWood'),tr('wmStone'),tr('wmMetal'),tr('wmErase')];
- el.textContent=ico[wmatSel]+' '+names[wmatSel]+(wmatSel<3?' · '+WMAT[wmatSel].cost+' 🪵':'');
+ const ico=['log','rock','gear','close'],names=[tr('wmWood'),tr('wmStone'),tr('wmMetal'),tr('wmErase')];
+ el.innerHTML=svgIcon(ico[wmatSel])+names[wmatSel]+(wmatSel<3?' · '+WMAT[wmatSel].cost+' de madera':'');
  el.title=tr('wmatTitle');
 }
 function cycleWallMat(){
@@ -12776,7 +13332,7 @@ function renderRunSummary(s){
  const el=$('runsummary');if(!el)return;
  if(!s){el.classList.remove('on');el.innerHTML='';return}
  let html='<div class="rs-grid">';
- for(const r of s.rows)html+='<div class="rs-item"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>';
+ for(const r of s.rows)html+='<div class="rs-item"><span>'+esc(noEmoji(r[0]))+'</span><b>'+esc(noEmoji(r[1]))+'</b></div>';
  html+='</div>';
  if(s.rec)html+='<div class="rs-rec">'+esc(tr('rsRecord'))+'</div>';
  html+='<div class="rs-sub">'+esc(tr('rsBest',{time:tf(s.best),wins:s.wins}))+'</div>';
@@ -12887,14 +13443,14 @@ function winRun(){
  if(over||runWon)return;
  if(!partners().some(p=>p.active&&!p.dead))return;
  runWon=1;runCandles=GOAL_CANDLES;over=true;paused=false;net.ended=true;
- $('pz').style.display='none';$('pause').textContent='⏸ Pausa';
+ $('pz').style.display='none';$('pause').innerHTML=svgIcon('pause')+'Pausa';
  hideAim();setHelp(false);resetMovement();
  STORE.setBest(lv,T,mapSize);STORE.addWin(lv,mapSize);STORE.setScore(lv,runScore(),mapSize);
  sfx('win');winMenu();
  if(online()&&net.isHost)netSend({t:'over',win:1,time:+T.toFixed(1),kills,both:partners().length>1?1:0});
 }
 let eraTrackBuilt=0,eraKey='';
-const ERA_ICONS=['🏜️','🌋','❄️','🕳️','🌑'];
+const ERA_ICONS=['desert','volcano','snow','cave','moon'];
 const ERA_ES=['Era de arena','Era de ceniza','Era de escarcha','Era subterránea','Era del abismo'];
 const ERA_EN=['Sand era','Ash era','Frost era','Underground era','Abyss era'];
 function buildEraTrack(){
@@ -12902,10 +13458,10 @@ function buildEraTrack(){
  eraTrackBuilt=1;
  for(let i=0;i<WORLDS.length;i++){
   if(i){const l=document.createElement('span');l.className='et-link';tr.appendChild(l)}
-  const n=document.createElement('i');n.className='et-node';n.dataset.w=i;n.textContent=ERA_ICONS[i]||'•';tr.appendChild(n);
+  const n=document.createElement('i');n.className='et-node';n.dataset.w=i;n.innerHTML=svgIcon(ERA_ICONS[i]||'globe');tr.appendChild(n);
  }
  const l=document.createElement('span');l.className='et-link';tr.appendChild(l);
- const b=document.createElement('i');b.className='et-node et-boat-node';b.textContent='⛵';tr.appendChild(b);
+ const b=document.createElement('i');b.className='et-node et-boat-node';b.innerHTML=svgIcon('boat');tr.appendChild(b);
 }
 function updateEraChip(){
  const wrap=$('eraWrap');if(!wrap)return;
@@ -12913,17 +13469,17 @@ function updateEraChip(){
  const total=7*60+Math.max(0,Math.floor(T));
  const day=Math.floor(total/1440)+1,rem=total%1440,hh=Math.floor(rem/60),mi=rem%60;
  const time=(hh<10?'0':'')+hh+':'+(mi<10?'0':'')+mi;
- const sun=hh>=6&&hh<19?'☀️':(hh>=19&&hh<21?'🌇':'🌙');
+ const sun=hh>=6&&hh<19?'theme':(hh>=19&&hh<21?'sunset':'moon');
  const wi=Math.max(0,Math.min(WORLDS.length-1,world));
  const key=time+'|'+day+'|'+wi+'|'+(runWon?1:0)+'|'+(infinite?1:0)+'|'+(seaOpen?1:0)+'|'+lang;
  if(key===eraKey)return;
  eraKey=key;
  const en=lang==='en';
- $('eraSun').textContent=sun;
- $('etSun').textContent=sun;
+ $('eraSun').innerHTML=svgIcon(sun);
+ $('etSun').innerHTML=svgIcon(sun);
  $('etTime').textContent=time;
  $('etDay').textContent=(en?'Day ':'Día ')+day;
- $('etWorldIco').textContent=ERA_ICONS[wi];
+ $('etWorldIco').innerHTML=svgIcon(ERA_ICONS[wi]);
  $('etWorld').textContent=(en?ERA_EN:ERA_ES)[wi];
  $('etLayer').textContent=seaOpen?(en?'Stage 2 · Coast':'Etapa 2 · Costa'):wi>=3?(en?'Stage 1 · Underground':'Etapa 1 · Subsuelo'):(en?'Stage 1 · Surface':'Etapa 1 · Superficie');
  $('etPhase').textContent=seaOpen?(en?'Stage 2 · Sea':'Etapa 2 · Mar'):(en?'Stage 1 · World ':'Etapa 1 · Mundo ')+(wi+1)+'/'+WORLDS.length;
@@ -12939,11 +13495,12 @@ function updateEraChip(){
  const boat=document.querySelector('#etTrack .et-boat-node');
  if(boat){boat.classList.toggle('next',wi>=WORLDS.length-1||!!runWon);boat.title=en?'Stage 2 · Whale sea':'Etapa 2 · Mar de las ballenas'}
 }
+function svgIcon(name,cls){return '<svg class="ui-ico'+(cls?' '+cls:'')+'" aria-hidden="true"><use href="#ic-'+name+'"></use></svg>'}
 const WEAPON_META=[
- {ico:'🥢',es:{n:'Palos',d:'Se lanzan · se fabrican con madera',u:'palos'},en:{n:'Sticks',d:'Throwable · craft them from wood',u:'sticks'}},
- {ico:'🔫',es:{n:'Pistola',d:'Disparo preciso · recarga con R',u:'balas'},en:{n:'Pistol',d:'Precise shot · reload with R',u:'rounds'}},
- {ico:'💥',es:{n:'Escopeta',d:'Cono de perdigones · ideal de cerca',u:'cartuchos'},en:{n:'Shotgun',d:'Pellet spread · best up close',u:'shells'}},
- {ico:'🎯',es:{n:'Rifle',d:'Precisión a larga distancia',u:'balas'},en:{n:'Rifle',d:'Long-range precision',u:'rounds'}}
+ {ico:'sticks',es:{n:'Palos',d:'Se lanzan · se fabrican con madera',u:'palos'},en:{n:'Sticks',d:'Throwable · craft them from wood',u:'sticks'}},
+ {ico:'pistol',es:{n:'Pistola',d:'Disparo preciso · recarga con R',u:'balas'},en:{n:'Pistol',d:'Precise shot · reload with R',u:'rounds'}},
+ {ico:'shotgun',es:{n:'Escopeta',d:'Cono de perdigones · ideal de cerca',u:'cartuchos'},en:{n:'Shotgun',d:'Pellet spread · best up close',u:'shells'}},
+ {ico:'rifle',es:{n:'Rifle',d:'Precisión a larga distancia',u:'balas'},en:{n:'Rifle',d:'Long-range precision',u:'rounds'}}
 ];
 function weaponMeta(i){const m=WEAPON_META[i]||WEAPON_META[0];return lang==='en'?m.en:m.es}
 function weaponAmmoOf(i,p){
@@ -12955,6 +13512,7 @@ function weaponAmmoOf(i,p){
 function setTxt(id,txt){const el=$(id);if(el&&el.textContent!==txt)el.textContent=txt}
 function showPhaseBanner(tag,title,sub,dur=3200,kind=''){
  const el=$('phaseBanner');if(!el)return;
+ tag=noEmoji(tag);title=noEmoji(title);sub=noEmoji(sub||'');
  setTxt('pbTag',tag);setTxt('pbTitle',title);setTxt('pbSub',sub||'');
  el.classList.remove('on','save','danger');
  if(kind)el.classList.add(kind);
@@ -12991,9 +13549,9 @@ function refreshWeaponPick(){
   row.setAttribute('aria-disabled',locked?'true':'false');
   const n=row.querySelector('.wp-txt b');if(n)n.textContent=m.n;
   const d=row.querySelector('.wp-txt small');if(d)d.textContent=locked?(en?'Locked · unlocks at level '+(unlockStage('rifle')+1):'Bloqueado · se desbloquea en el Nivel '+(unlockStage('rifle')+1)):m.d;
-  const a=row.querySelector('.wp-ammo b');if(a)a.textContent=locked?'🔒':weaponAmmoOf(i,p);
+  const a=row.querySelector('.wp-ammo b');if(a)a.textContent=locked?'—':weaponAmmoOf(i,p);
   const u=row.querySelector('.wp-ammo small');if(u)u.textContent=locked?(en?'locked':'bloqueado'):m.u;
-  row.title=locked?('🔒 '+m.n+' · '+unlockText('rifle')):((en?'Key ':'Tecla ')+(i+1)+' · '+m.n);
+  row.title=locked?(m.n+' · '+unlockText('rifle')):((en?'Key ':'Tecla ')+(i+1)+' · '+m.n);
  });
 }
 function setWeaponPick(v){
@@ -13005,7 +13563,7 @@ function setWeaponPick(v){
 }
 function pickWeapon(i){
  i=Math.max(0,Math.min(3,+i||0));
- if(i===3&&!itemUnlocked('rifle')){netToast('🔒 🎯 Rifle · '+unlockText('rifle'),2600);return}
+ if(i===3&&!itemUnlocked('rifle')){netToast('Rifle · '+unlockText('rifle'),2600);return}
  weapon=i;setWeaponPick(false);hud()
 }
 function setResText(id,v){
@@ -13017,11 +13575,12 @@ function setResText(id,v){
  if(box&&box.classList){box.classList.remove('bump');void box.offsetWidth;box.classList.add('bump')}
 }
 function hud(){
+ devTick();
  const p=localBoy();
  if(weapon===3&&!itemUnlocked('rifle',p))weapon=1;
  const rifleUnlocked=itemUnlocked('rifle',p),nadeUnlocked=itemUnlocked('nade',p),moloUnlocked=itemUnlocked('molo',p);
  $('hp').style.width=Math.max(0,p.hp)/Math.max(1,p.maxhp||100)*100+'%';$('hu').style.width=p.hu+'%';
- setResText('wood',wood);setResText('food',food);setResText('stk',sticks);setResText('ammo',p.reloadT>0?'…':ammo);setResText('shells',shells);setResText('rifle',rifleUnlocked?rifleAmmo:'🔒');setResText('nades',nadeUnlocked?nades:'🔒');setResText('molos',moloUnlocked?molos:'🔒');setResText('kills',kills);$('time').textContent=tf(T);updateEraChip();
+ setResText('wood',wood);setResText('food',food);setResText('stk',sticks);setResText('ammo',p.reloadT>0?'…':ammo);setResText('shells',shells);setResText('rifle',rifleUnlocked?rifleAmmo:'—');setResText('nades',nadeUnlocked?nades:'—');setResText('molos',moloUnlocked?molos:'—');setResText('kills',kills);$('time').textContent=tf(T);updateEraChip();
  $('zcount').textContent=zs.length;$('zcap').textContent=dynCap;
  const wv=$('wave');if(wv)wv.textContent=waveN;
  const wc=$('wavechip');if(wc)wc.title=(waveLabel||'Marea')+' · próxima oleada en '+Math.max(0,Math.ceil(waveT))+'s';
@@ -13029,7 +13588,7 @@ function hud(){
  const zc=$('zchip');if(zc)zc.title=cfg.mode+' · la horda sube si vas bien y se relaja si vas justo.';
  const glow=$('goal'),gr=$('goalrow');
  if(glow){
-  glow.textContent=infinite?(lang==='en'?'∞ Infinite mode · '+runCandles+' candles':'♾️ Modo infinito · '+runCandles+' velas'):seaOpen?'⛵ Etapa 2 · Mar':tr('goal',{n:Math.min(world+1,WORLDS.length),max:WORLDS.length});
+  glow.textContent=infinite?(lang==='en'?'∞ Infinite mode · '+runCandles+' candles':'Modo infinito · '+runCandles+' velas'):seaOpen?'Etapa 2 · Mar':tr('goal',{n:Math.min(world+1,WORLDS.length),max:WORLDS.length});
   const gate=(over||runWon||infinite||seaOpen||(online()&&!net.isHost))?[]:portalGateMissing();
   glow.title=seaOpen?'Construye el barco en el muelle y explora el archipiélago':world>=WORLDS.length-1?(gate.length?('Costa sellada · falta '+gate.join(' · ')):'Costa lista en el próximo cambio de vela'):(gate.length?('Portal sellado · falta '+gate.join(' · ')):'Portal listo en el próximo cambio de vela');
   if(gr)gr.classList.toggle('done',!!runWon);
@@ -13044,7 +13603,7 @@ function hud(){
    const q=focusBoy(),qn=nameOf(q)||('Jugador '+(boys.indexOf(q)+1));
    spc.style.display='';
    const sn=$('specName');if(sn)sn.textContent=qn;
-   const si=$('specInfo');if(si)si.textContent=tf(T)+' · ☠️'+kills;
+   const si=$('specInfo');if(si)si.textContent=tf(T)+' · '+kills+' bajas';
    spc.title=(lang==='en'?'Spectating ':'Espectando a ')+qn+(alive.length>1?' · Q/E':'')+(lang==='en'?' · drag to look':' · arrastra para mirar');
   }else spc.style.display='none';
  }
@@ -13059,39 +13618,39 @@ function hud(){
  const hbW=$('hbWeapon');
  const wIco=$('hbWIco'),wName=$('hbWName'),wAmmo=$('hbWAmmo');
  const wm=weaponMeta(weapon),wAmmoNow=weaponAmmoOf(weapon,p),wEn=lang==='en';
- if(wIco)wIco.textContent=WEAPON_META[weapon].ico;
+ if(wIco)wIco.innerHTML=svgIcon(WEAPON_META[weapon].ico);
  if(wName)wName.textContent=wm.n;
  if(wAmmo)wAmmo.textContent=wAmmoNow;
  if(hbW){hbW.title=(wEn?'Current weapon: ':'Arma actual: ')+wm.n+' · '+(wEn?'tap to open the selector · keys 1-4':'toca para abrir el selector · teclas 1-4');hbW.setAttribute('aria-label',(wEn?'Current weapon: ':'Arma actual: ')+wm.n+' · '+wAmmoNow)}
  if(weaponPickOpen())refreshWeaponPick();
  setTxt('nadeName',wEn?'Grenade':'Granada');setTxt('trapName',wEn?'Trap':'Trampa');setTxt('moloName','Molotov');setTxt('barrName',wEn?'Barrier':'Barrera');setTxt('turretName',wEn?'Turret':'Torreta');
  const nb=$('nadeBtn');
- if(nb){nb.disabled=!nadeUnlocked||nades<1||p.dead;nb.classList.toggle('locked',!nadeUnlocked);nb.classList.toggle('poor',nadeUnlocked&&nades<1);$('nadeN').textContent=nadeUnlocked?nades:'🔒';nb.title=nadeUnlocked?((wEn?'Grenade (Q) · area damage':'Granada (Q) · daño en área')+(nades<1?(wEn?' · no grenades':' · sin granadas'):'')):('🔒 💣 '+(wEn?'Grenade':'Granada')+' · '+unlockText('nade'))}
+ if(nb){nb.disabled=!nadeUnlocked||nades<1||p.dead;nb.classList.toggle('locked',!nadeUnlocked);nb.classList.toggle('poor',nadeUnlocked&&nades<1);$('nadeN').textContent=nadeUnlocked?nades:'—';nb.title=nadeUnlocked?((wEn?'Grenade (Q) · area damage':'Granada (Q) · daño en área')+(nades<1?(wEn?' · no grenades':' · sin granadas'):'')):(wEn?'Grenade':'Granada')+' · '+unlockText('nade')}
  const tb2=$('trapBtn');
- if(tb2){tb2.disabled=!!p.dead;tb2.classList.toggle('on',trapMode);tb2.classList.toggle('poor',wood<TRAP_COST);defenseSlotUI('trapBtn','trap','🪤',wEn?'Trap':'Trampa',TRAP_COST)}
+ if(tb2){tb2.disabled=!!p.dead;tb2.classList.toggle('on',trapMode);tb2.classList.toggle('poor',wood<TRAP_COST);defenseSlotUI('trapBtn','trap','trap',wEn?'Trap':'Trampa',TRAP_COST)}
  const mb=$('moloBtn');
- if(mb){mb.disabled=!moloUnlocked||molos<1||p.dead;mb.classList.toggle('locked',!moloUnlocked);mb.classList.toggle('poor',moloUnlocked&&molos<1);$('moloN').textContent=moloUnlocked?molos:'🔒';mb.title=moloUnlocked?((wEn?'Molotov (Y) · persistent fire':'Cóctel molotov (Y) · fuego persistente')+(molos<1?(wEn?' · no molotovs':' · sin molotov'):'')):('🔒 🔥 Molotov · '+unlockText('molo'))}
+ if(mb){mb.disabled=!moloUnlocked||molos<1||p.dead;mb.classList.toggle('locked',!moloUnlocked);mb.classList.toggle('poor',moloUnlocked&&molos<1);$('moloN').textContent=moloUnlocked?molos:'—';mb.title=moloUnlocked?((wEn?'Molotov (Y) · persistent fire':'Cóctel molotov (Y) · fuego persistente')+(molos<1?(wEn?' · no molotovs':' · sin molotov'):'')):('Molotov · '+unlockText('molo'))}
  const bb2=$('barrBtn');
- if(bb2){bb2.disabled=!!p.dead;bb2.classList.toggle('on',barMode);bb2.classList.toggle('poor',wood<BARR_COST);defenseSlotUI('barrBtn','barricade','🛡️',wEn?'Barrier':'Barrera',BARR_COST)}
+ if(bb2){bb2.disabled=!!p.dead;bb2.classList.toggle('on',barMode);bb2.classList.toggle('poor',wood<BARR_COST);defenseSlotUI('barrBtn','barricade','shield',wEn?'Barrier':'Barrera',BARR_COST)}
  const ub=$('turretBtn');
- if(ub){ub.disabled=!!p.dead;ub.classList.toggle('on',turretMode);ub.classList.toggle('poor',wood<TURRET_COST);defenseSlotUI('turretBtn','turret','🔫',wEn?'Turret':'Torreta',TURRET_COST);
+ if(ub){ub.disabled=!!p.dead;ub.classList.toggle('on',turretMode);ub.classList.toggle('poor',wood<TURRET_COST);defenseSlotUI('turretBtn','turret','turret',wEn?'Turret':'Torreta',TURRET_COST);
   let hot=0,rel=0;for(const t of turrets){if(t.vent>0)hot++;else if(t.reload>0)rel++}
   ub.title+=(hot||rel)?(' · '+(hot?(wEn?hot+' venting':hot+' ventilando'):'')+(hot&&rel?' · ':'')+(rel?(wEn?rel+' reloading':rel+' recargando'):'')):(' · '+(wEn?'magazine ':'cargador ')+TURRET_MAG+(wEn?' · heats up when firing':' · se calienta al disparar'))}
- const f=$('feed');f.textContent='🍎 Dar de comer ×'+food;f.disabled=food<1||p.dead;f.className=food>0&&p.hu<45&&!p.dead?'go':'';
+ const f=$('feed');f.innerHTML=svgIcon('apple')+'Dar de comer ×'+food;f.disabled=food<1||p.dead;f.className=food>0&&p.hu<45&&!p.dead?'go':'';
  const bb=$('bandageBtn');if(bb){const w=p.wounds|0;bb.classList.toggle('go',w>0&&bandages>0&&!p.dead);$('bandN').textContent=bandages;bb.disabled=!!p.dead||w<1||bandages<1;bb.title=(p.dead?'Has caído':(w<1?'Sin heridas abiertas':(bandages<1?'Sin vendas · saquea la clínica o el esqueleto de ballena':'Vendar una herida (K) · quedan '+bandages)))}
  const wc2=$('woundchip');if(wc2){const w=p.wounds|0;wc2.style.display=w?'':'none';$('woundN').textContent=w}
  const ic2=$('infectchip');if(ic2){const iv=Math.round((p.infection||0)*100);ic2.style.display=iv>0?'':'none';$('infectPct').textContent=String(iv);ic2.title='Infección '+iv+'%'+(iv>55?' · fiebre: más hambre y daño lento':'')}
  const mo=$('moodles');
  if(mo){
   const en=lang==='en',M=[],hpPct=Math.max(0,p.hp)/Math.max(1,p.maxhp||100);
-  if(p.hu<=0)M.push(['💀',en?'Starving':'Inanición','bad',en?'Eat now or you will lose health':'Come ya o perderás vida']);
-  else if(p.hu<35)M.push(['🍖',en?'Hungry':'Hambre','warn',en?'Eat 🍎 to recover hunger':'Come 🍎 para recuperar hambre']);
-  if((p.wounds|0)>0||(p.bleedAmt||0)>.05)M.push(['🩸',en?'Bleeding':'Sangrando',(p.bleedAmt||0)>.45?'bad':'warn',en?'Bandage (K) to stop the bleeding':'Venda (K) para cortar el sangrado']);
-  if((p.infection||0)>0)M.push(['🤒',en?'Infection':'Infección',(p.infection||0)>.6?'bad':'warn',en?'Infection rises while wounded. Bandage soon':'La infección sube con heridas abiertas. Venda pronto']);
-  if(hpPct<.5)M.push(['💔',en?'Pain':'Dolor',hpPct<.25?'bad':'warn',en?'Low health: avoid hits and eat to heal':'Vida baja: evita golpes y come para curarte']);
-  if(p.spdT>0)M.push(['⚡',en?'Sugar rush':'Subidón','good',en?'Temporary speed boost':'Velocidad extra temporal']);
-  if(lastBreathT>0)M.push(['🫀',en?'Last breath':'Último aliento','good',en?'1 in 10 · brief invulnerability':'1 de cada 10 · invulnerable un instante']);
-  mo.innerHTML=M.map(m=>'<span class="mood '+m[2]+'" title="'+esc(m[3])+'">'+m[0]+' '+esc(m[1])+'</span>').join('');
+  if(p.hu<=0)M.push(['skull',en?'Starving':'Inanición','bad',en?'Eat now or you will lose health':'Come ya o perderás vida']);
+  else if(p.hu<35)M.push(['meat',en?'Hungry':'Hambre','warn',en?'Eat something to recover hunger':'Come algo para recuperar hambre']);
+  if((p.wounds|0)>0||(p.bleedAmt||0)>.05)M.push(['blood',en?'Bleeding':'Sangrando',(p.bleedAmt||0)>.45?'bad':'warn',en?'Bandage (K) to stop the bleeding':'Venda (K) para cortar el sangrado']);
+  if((p.infection||0)>0)M.push(['fever',en?'Infection':'Infección',(p.infection||0)>.6?'bad':'warn',en?'Infection rises while wounded. Bandage soon':'La infección sube con heridas abiertas. Venda pronto']);
+  if(hpPct<.5)M.push(['heart',en?'Pain':'Dolor',hpPct<.25?'bad':'warn',en?'Low health: avoid hits and eat to heal':'Vida baja: evita golpes y come para curarte']);
+  if(p.spdT>0)M.push(['bolt',en?'Sugar rush':'Subidón','good',en?'Temporary speed boost':'Velocidad extra temporal']);
+  if(lastBreathT>0)M.push(['revive',en?'Last breath':'Último aliento','good',en?'1 in 10 · brief invulnerability':'1 de cada 10 · invulnerable un instante']);
+  mo.innerHTML=M.map(m=>'<span class="mood '+m[2]+'" title="'+esc(m[3])+'">'+svgIcon(m[0])+' '+esc(m[1])+'</span>').join('');
  }
  checkAch();
  updateDogHud();
@@ -13102,8 +13661,8 @@ function hud(){
    for(const q of partners()){
     if(q===p)continue;
     const i=boys.indexOf(q);
-    ph+='<div class="row" style="margin-top:4px"><span>'+(q.dead?'☠️':'❤️')+'</span><i class="bar"><b style="background:'+BCOLORS[i]+';width:'+(Math.max(0,q.hp)/Math.max(1,q.maxhp||100)*100)+'%"></b></i></div>';
-    ph+='<div class="chips" style="margin-bottom:2px"><span>'+esc(nameOf(q)||('Jugador '+(i+1)))+' · 🍖 '+Math.round(q.hu)+'</span></div>';
+    ph+='<div class="row" style="margin-top:4px"><span>'+svgIcon(q.dead?'skull':'heart')+'</span><i class="bar"><b style="background:'+BCOLORS[i]+';width:'+(Math.max(0,q.hp)/Math.max(1,q.maxhp||100)*100)+'%"></b></i></div>';
+    ph+='<div class="chips" style="margin-bottom:2px"><span>'+esc(nameOf(q)||('Jugador '+(i+1)))+'</span></div>';
    }
    prosEl.innerHTML=ph;
   }else prosEl.innerHTML='';
@@ -13127,7 +13686,7 @@ function setPause(v){
  paused=v;sfx(v?'pause':'resume');if(v){hideAim();setHelp(false);resetMovement()}
  document.body.classList.toggle('paused',!!v);
  if(!v&&upgPending&&!over){upgPending=0;setTimeout(openUpgradeChoice,350)}
- $('pz').style.display=v?'flex':'none';$('pause').textContent=v?'▶ Seguir':'⏸ Pausa';
+ $('pz').style.display=v?'flex':'none';$('pause').innerHTML=v?(svgIcon('play')+'Seguir'):(svgIcon('pause')+'Pausa');
  if(online()&&net.isHost)netSend({t:'pause',v});
 }
 function setViewMode(v){
@@ -13135,7 +13694,7 @@ function setViewMode(v){
  if(v)hideAim();
  const vb=$('view');
  vb.classList.toggle('on',v);
- vb.textContent=v?'🎥 Vista ON':'🎥 Vista';
+ vb.innerHTML=svgIcon('view')+(v?'Vista ON':'Vista');
  document.body.classList.toggle('view-mode',v);
 }
 // --- controles configurables ---
@@ -13288,10 +13847,15 @@ function openControls(){
  updateHelpControls();
  renderControls();
  auUi();
+ const de=$('devErr');
+ if(de)de.textContent=DEV.active?'Sesión de desarrollo activa en este navegador.':'';
+ const db=$('devUnlockBox');if(db)db.hidden=true;
  $('controls').style.display='flex';
 }
 function closeControls(){
  if(listeningCleanup)listeningCleanup();
+ const db=$('devUnlockBox'),dp=$('devPass');
+ if(db)db.hidden=true;if(dp)dp.value='';
  $('controls').style.display='none';
 }
 loadControls();
@@ -13307,6 +13871,7 @@ function peerIdFor(room,pass){
  return 'm3d-'+(h>>>0).toString(36);
 }
 function netToast(msg,ms){
+ msg=noEmoji(msg);
  const t=$('toast');if(!t)return;
  const raw=ms||2600,dur=Math.max(1400,Math.min(raw,4200));
  t.textContent=msg;t.style.display='block';t.classList.remove('out');
@@ -13421,15 +13986,16 @@ function removeTag(sp){
 function clearTags(){for(let i=0;i<4;i++){removeTag(tags[i]);tags[i]=null}}
 const bubbles=[null,null,null,null];
 const EMOTES={
- wave:{clip:'work',text:'👋 ¡Hola!'},
- yes:{clip:'jump',text:'👍 ¡Sí!',gesture:'yes'},
- no:{text:'👎 No',gesture:'no'},
- charge:{clip:'punch',text:'💪 ¡Vamos!'}
+ wave:{clip:'work',text:'¡Hola!'},
+ yes:{clip:'jump',text:'¡Sí!',gesture:'yes'},
+ no:{text:'No',gesture:'no'},
+ charge:{clip:'punch',text:'¡Vamos!'}
 };
 function hasEmote(k){return typeof k==='string'&&Object.prototype.hasOwnProperty.call(EMOTES,k)}
 function cleanChat(v){return String(v==null?'':v).replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,80)}
 function chatAdd(name,color,text,sys){
  const log=$('chatlog');if(!log)return;
+ text=noEmoji(text);name=noEmoji(name||'');
  const row=document.createElement('div');row.className='cm'+(sys?' sys':'');
  if(sys)row.textContent=text;
  else{
@@ -13976,7 +14542,7 @@ function renderLobby(){
   if(row)row.style.display=net.isHost?'none':'flex';
   rb.style.display=net.isHost?'none':'block';
   rb.classList.toggle('on',!!net.readySelf);
-  rb.textContent=net.readySelf?'✅ Listo':'☐ Estoy listo';
+  setTxt('lobbyReadyTxt',net.readySelf?'Listo':'Estoy listo');
  }
  const readyN=ready.reduce((n,v,i)=>n+(v&&net.names[i]?1:0),0);
  if(hint)hint.textContent=(net.isHost?tr('lobbyHintHost'):tr('lobbyWaitHost'))+' · '+readyN+'/'+slotCount()+' listos';
@@ -14411,7 +14977,7 @@ function onGuestData(d){
   net.ended=true;over=true;paused=false;
   document.body.classList.remove('phase-on');const pbo=$('phaseBanner');if(pbo){pbo.classList.remove('on');pbo.setAttribute('aria-hidden','true')}
   if(dying){dying=0;dyingT=0;dyingRemote=0;document.body.classList.remove('dying');const dfx=$('deathFx');if(dfx){dfx.classList.remove('on');dfx.setAttribute('aria-hidden','true')}}
-  $('pz').style.display='none';$('pause').textContent='⏸ Pausa';
+  $('pz').style.display='none';$('pause').innerHTML=svgIcon('pause')+'Pausa';
   if(d.time!=null)T=+d.time||T;
   if(d.kills!=null)kills=+d.kills||kills;
   if(d.win){runWon=1;if(!d.sea)runCandles=GOAL_CANDLES;escaping=0;document.body.classList.remove('escaping');if(d.sea)seaMenu();else winMenu();sfx('win')}
@@ -14642,7 +15208,7 @@ function updateCrafting(dt){
 function updateCraftUi(){
  const btn=$('craftStickBtn'),cost=$('craftStickCost'),fill=$('craftStickFill');
  if(!btn||!cost)return;
- const busy=!!craftBusy,txt=busy?(Math.max(0,Math.ceil(craftT))+'s'):(craftDoneT>0?('+'+CRAFT_STICK_GAIN):(CRAFT_STICK_WOOD+'🪵'));
+ const busy=!!craftBusy,txt=busy?(Math.max(0,Math.ceil(craftT))+'s'):(craftDoneT>0?('+'+CRAFT_STICK_GAIN):(String(CRAFT_STICK_WOOD)));
  const pct=busy?Math.round(Math.max(0,Math.min(1,1-craftT/craftMax))*100):0;
  const poor=!busy&&craftDoneT<=0&&wood<CRAFT_STICK_WOOD;
  const key=txt+'|'+pct+'|'+(busy?1:0)+'|'+(poor?1:0)+'|'+(over?1:0);
@@ -14914,7 +15480,7 @@ function lobbySetCfg(ms,df){
 }
 document.querySelectorAll('#lobbyMap button').forEach(b=>b.onclick=()=>lobbySetCfg(+b.dataset.lms,null));
 document.querySelectorAll('#lobbyDiff button').forEach(b=>b.onclick=()=>lobbySetCfg(null,+b.dataset.llv));
-$('mode').onclick=()=>{mode=(mode+1)%3;$('mode').textContent=['✏️ Trazo libre','📏 Línea recta','🥢 Lanzar donde toque'][mode]};
+$('mode').onclick=()=>{mode=(mode+1)%3;$('modeIcoWrap').innerHTML=svgIcon(['pencil','line','target'][mode]);$('modeTxt').textContent=['Trazo libre','Línea recta','Lanzar donde toque'][mode]};
 $('hbWeapon').onclick=e=>{e.stopPropagation();setWeaponPick(!weaponPickOpen())};
 document.querySelectorAll('#weaponPick .wp-row').forEach(b=>b.onclick=()=>pickWeapon(+b.dataset.w));
 document.addEventListener('pointerdown',e=>{
@@ -14966,7 +15532,7 @@ $('lmRange').oninput=()=>{
 $('lmPlace').onclick=()=>{
  const err=$('lmErr');
  if(placedLights.length>=LIGHT_MAX){if(err)err.textContent='Máximo de '+LIGHT_MAX+' luces.';return}
- if(wood<LIGHT_COST){if(err)err.textContent='Necesitas '+LIGHT_COST+' 🪵 (tienes '+wood+').';return}
+ if(wood<LIGHT_COST){if(err)err.textContent='Necesitas '+LIGHT_COST+' de madera (tienes '+wood+').';return}
  if(err)err.textContent='';
  closeLightMenu();
  toggleLightPlace();
@@ -15019,7 +15585,7 @@ $('phShutter').onclick=()=>{
  sfx('shot');
 };
 $('phone').addEventListener('pointerdown',e=>{if(e.target===$('phone'))closePhone()});
-$('restart').onclick=()=>{leaveNet(false);paused=false;$('pz').style.display='none';$('pause').textContent='⏸ Pausa';over=true;menu(tr('title'),tr('subtitle'),'',true)};
+$('restart').onclick=()=>{leaveNet(false);paused=false;$('pz').style.display='none';$('pause').innerHTML=svgIcon('pause')+'Pausa';over=true;menu(tr('title'),tr('subtitle'),'',true)};
 document.querySelectorAll('#mfDiffTrack .mf-slide').forEach(b=>b.onclick=()=>{mfDiffSel=+b.dataset.mfL||0;lv=mfDiffSel;STORE.savePrefs({diff:mfDiffSel});mfLayout()});
 function applyMapChoice(){document.querySelectorAll('#mapSize button').forEach(b=>b.classList.toggle('on',(+b.dataset.ms)===mapSize))}
 function renderMods(){
@@ -15033,10 +15599,10 @@ function renderMods(){
  }
 }
 function renderWeather(){
- const names=[tr('wxFog'),tr('wxRain'),tr('wxNight')],icons=['🌫️','🌧️','🌙'];
+ const names=[tr('wxFog'),tr('wxRain'),tr('wxNight')],icons=['fog','rain','moon'];
  document.querySelectorAll('#weather button').forEach(b=>{
   const i=Math.max(0,Math.min(2,+b.dataset.wx||0)),on=i===weather;
-  b.innerHTML='<b>'+icons[i]+'</b><span>'+names[i]+'</span>';
+  b.innerHTML='<b>'+svgIcon(icons[i])+'</b><span>'+names[i]+'</span>';
   b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
   b.title=names[i]||'';b.setAttribute('aria-label',names[i]||'Clima');
  });
@@ -15044,7 +15610,7 @@ function renderWeather(){
 function renderProfs(){
  const row=$('mfProfs');if(!row)return;
  const en=lang==='en',cur=profDef();
- row.innerHTML=PROFS.map(p=>'<button type="button" data-prof="'+p.id+'" class="'+(p.id===profSel?'on':'')+'" aria-pressed="'+(p.id===profSel?'true':'false')+'" title="'+esc(en?p.ne:p.n)+'"><b>'+p.ico+'</b><em>'+esc(en?p.ne:p.n)+'</em></button>').join('');
+ row.innerHTML=PROFS.map(p=>'<button type="button" data-prof="'+p.id+'" class="'+(p.id===profSel?'on':'')+'" aria-pressed="'+(p.id===profSel?'true':'false')+'" title="'+esc(en?p.ne:p.n)+'"><b>'+svgIcon(p.ico)+'</b><em>'+esc(en?p.ne:p.n)+'</em></button>').join('');
  const d=$('profDesc');
  if(d)d.innerHTML='<b>'+esc(en?cur.ne:cur.n)+'</b> · '+esc(en?cur.de:cur.d);
  const dice=$('seedDice');
@@ -15081,7 +15647,7 @@ function renderAch(){
  const list=$('achList');if(!list)return;
  list.innerHTML=ACHS.map(a=>{
   const on=STORE.hasAch(a.id);
-  return '<div class="ach-row'+(on?' on':'')+'"><span class="ach-ico">'+(on?a.ico:'🔒')+'</span><span class="ach-txt"><b>'+esc(achName(a))+'</b><small>'+esc(achDesc(a))+'</small></span></div>';
+  return '<div class="ach-row'+(on?' on':'')+'"><span class="ach-ico">'+svgIcon(on?a.ico:'lock')+'</span><span class="ach-txt"><b>'+esc(achName(a))+'</b><small>'+esc(achDesc(a))+'</small></span></div>';
  }).join('');
  const c=$('achCount');if(c)c.textContent=ACHS.filter(a=>STORE.hasAch(a.id)).length+' / '+ACHS.length;
 }
@@ -15107,7 +15673,7 @@ $('mfOk').onclick=()=>{if(mfStep<2)mfShow(mfStep+1);else startSelectedRun()};
 function startSelectedRun(){
  const si=$('seedInput'),raw=si?String(si.value||'').replace(/\D/g,''):'',n=parseInt(raw,10);
  seedOverride=(n>0&&isFinite(n))?Math.min(n,2147483646):0;
- lv=mfDiffSel;leaveNet(false);reset(lv);$('pause').textContent='⏸ Pausa';maybeIntroCine();
+ lv=mfDiffSel;leaveNet(false);reset(lv);$('pause').innerHTML=svgIcon('pause')+'Pausa';maybeIntroCine();
  netToast((lang==='en'?'🌱 World seed ':'🌱 Semilla del mundo ')+terrainSeed,2600);
 }
 document.querySelectorAll('#mods button').forEach(b=>b.onclick=()=>{const id=b.dataset.mod;mods[id]=mods[id]?0:1;STORE.savePrefs({mods});renderMods()});
@@ -15617,7 +16183,7 @@ function cloudMissionFor(meta){
 function cloudRenderSaves(){
  const box=$('cloudSaves');if(!box)return;
  const saves=CLOUD.saves;
- if(!saves.length){box.innerHTML='<div class="cloud-empty">Todavía no hay partidas.<br>Pausa el juego y pulsa 💾 Guardar partida.</div>'}
+ if(!saves.length){box.innerHTML='<div class="cloud-empty">Todavía no hay partidas.<br>Pausa el juego y pulsa Guardar partida.</div>'}
  else{
   box.innerHTML=saves.map(s=>{
    const date=s.ts?new Date(s.ts).toLocaleString():'';
@@ -15633,12 +16199,12 @@ function cloudRenderSaves(){
    if(+s.horde>0)bits.push('🧟 Horda');
    if(s.inf)bits.push('♾️');
    if(s.size)bits.push('💾 '+Math.max(1,Math.round(+s.size/1024))+' KB');
-   return '<div class="cloud-save"><div class="cloud-save-top"><b>'+cloudEsc(s.name||'Partida')+'</b><time>'+cloudEsc(date)+'</time></div><p>'+cloudEsc(bits.join(' · '))+'</p><div class="cs-actions"><button class="cs-load" type="button" data-act="load" data-save="'+cloudEsc(s.id)+'">▶ Cargar</button><button class="cs-del" type="button" data-act="del" data-save="'+cloudEsc(s.id)+'">Borrar</button></div></div>';
+   return '<div class="cloud-save"><div class="cloud-save-top"><b>'+cloudEsc(s.name||'Partida')+'</b><time>'+cloudEsc(date)+'</time></div><p>'+cloudEsc(noEmoji(bits.join(' · ')))+'</p><div class="cs-actions"><button class="cs-load" type="button" data-act="load" data-save="'+cloudEsc(s.id)+'">Cargar</button><button class="cs-del" type="button" data-act="del" data-save="'+cloudEsc(s.id)+'">Borrar</button></div></div>';
   }).join('');
  }
  const latest=saves[0];
  $('cloudMission').hidden=!latest;
- if(latest)$('cloudMissionText').textContent=cloudMissionFor(latest);
+ if(latest)$('cloudMissionText').textContent=noEmoji(cloudMissionFor(latest));
  $('cloudContinue').disabled=!latest;
 }
 async function cloudDelete(id){
@@ -15683,13 +16249,13 @@ function cloudOpenSave(){
  $('saveDlg').classList.add('on');
  $('cloud').classList.remove('on');
  $('saveErr').textContent='';
- $('saveSummary').innerHTML='<div class="ss-title">🌍 '+(WORLDS[world]||WORLDS[0]).name+' · Mundo '+(world+1)+'/5</div>'+
+ $('saveSummary').innerHTML=noEmoji('<div class="ss-title">'+(WORLDS[world]||WORLDS[0]).name+' · Mundo '+(world+1)+'/5</div>'+
   '<div class="ss-row"><span>Dificultad / mapa</span><b>'+['Fácil','Medio','Difícil'][lv]+' · '+['Pequeño','Grande','XL'][mapSize]+'</b></div>'+
-  '<div class="ss-row"><span>Progreso</span><b>Vela '+(runCandles+1)+' · '+tf(T)+' · ☠️ '+kills+'</b></div>'+
-  '<div class="ss-row"><span>Recursos</span><b>🪵 '+wood+' · 🍎 '+food+'</b></div>'+
-  '<div class="ss-row"><span>Refugio / perro / barco</span><b>'+(house?'🏠':'—')+' · '+(dog&&!dog.dead?'🐕':'—')+' · '+(seaBoat.built?'⛵':'—')+'</b></div>'+
+  '<div class="ss-row"><span>Progreso</span><b>Vela '+(runCandles+1)+' · '+tf(T)+' · '+kills+' bajas</b></div>'+
+  '<div class="ss-row"><span>Recursos</span><b>'+wood+' madera · '+food+' comida</b></div>'+
+  '<div class="ss-row"><span>Refugio / perro / barco</span><b>'+(house?'Sí':'—')+' · '+(dog&&!dog.dead?'Sí':'—')+' · '+(seaBoat.built?'Sí':'—')+'</b></div>'+
   '<div class="ss-row"><span>Horda</span><b>'+(hordePhase?('Fase '+hordePhase+' · '+hordeLeft+' zombis'):'Sin horda activa')+' · evento en '+Math.max(0,Math.ceil(evtT))+'s</b></div>'+
-  '<div class="ss-row"><span>Defensas / hogueras</span><b>🪤 '+traps.length+' · 🛡️ '+barricades.length+' · 🔫 '+turrets.length+' · 🔥 '+campfires.length+'</b></div>';
+  '<div class="ss-row"><span>Defensas / hogueras</span><b>'+traps.length+' trampas · '+barricades.length+' barricadas · '+turrets.length+' torretas · '+campfires.length+' hogueras</b></div>');
  $('saveName').value=cloudDefaultName();
  setTimeout(()=>{$('saveName').focus();$('saveName').select()},60);
 }
@@ -15827,7 +16393,7 @@ function loadCloudSnapshot(sv,recovered){
  }
  if(meta.house===1&&!house)houseUsed=Math.max(houseUsed,1);
  setViewMode(false);
- const pb=$('pause');if(pb)pb.textContent='⏸ Pausa';
+ const pb=$('pause');if(pb)pb.innerHTML=svgIcon('pause')+'Pausa';
  hud();prev();updateHouseHud();
  netToast('☁️ Partida cargada · '+(sv.name||'Partida')+(recovered?' · 🛟 copia de seguridad':''),4800);
 }

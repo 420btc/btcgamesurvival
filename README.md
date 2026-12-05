@@ -252,7 +252,7 @@ sequenceDiagram
 
 - Cada **cinco oleadas** llega la Noche de horda: la luz baja, el mapa se oscurece con una viñeta azul y un banner anuncia la fase 1 de 3. Las fases 2 y 3 mantienen la oscuridad y suman brutos, escupidores y blindados.
 - Al terminar la tercera fase **amanece**: la horda se retira y deja +12 🪵, +6 🔫 y +1 🩹. El aviso se replica en cooperativo.
-- **Torreta**: 20 🪵, recarga de colocación 22 s. En el Nivel 1 solo se permite una; desde el Nivel 2 se desbloquea la segunda. Cargador de 12 balas, cadencia de 0,7 s, 2 de daño por disparo y munición común del equipo.
+- **Torreta**: 20 🪵, recarga de colocación 22 s. En el Nivel 1 solo se permite una; desde el Nivel 2 se desbloquea la segunda. Cargador de 12 balas, cadencia de 0,7 s, 2 de daño por disparo y munición común del equipo. **Alcance según mapa**: 9,5 en Pequeño, 12 en Grande y 14,5 en XL; el círculo rojo de colocación muestra ese radio.
 - La torreta **se calienta** al disparar seguido: al llegar al 100 % se ventila 2,2 s y echa vapor. Al vaciar el cargador recarga 2,8 s.
 - Contrapesos: los **soldados** eligen la torreta como objetivo y le disparan (7 de daño por impacto); cualquier zombi pegado a menos de 1,3 m la golpea. Las barricadas siguen frenando y recibiendo daño.
 - **Mantenimiento**: cerca de una torreta o barricada dañada aparece 🔨 Reparar en la consola (4 🪵 = +35 ❤️). La casa mantiene su reparación de 5 🪵 = +60 ❤️. En cooperativo, el anfitrión valida la reparación usando la posición del jugador que pulsa.
@@ -467,7 +467,9 @@ Los controles, el audio y la accesibilidad se pueden ajustar desde el engranaje 
 | --- | ---: | --- |
 | Pequeño | 112 × 112 (7×7 chunks) | Terreno 4×4 y mar en los 3 chunks del este y del sur; 16 chunks de tierra cargados de golpe. |
 | Grande | 144 × 144 (9×9 chunks) | Terreno 6×6 y mar en L; 36 chunks de tierra de golpe y cámara que sigue al jugador. |
-| XL | 192 × 192 (12×12 chunks) | Terreno 9×9 y mar en L; 81 chunks de golpe, LOD 16/12/8, menos árboles y objetos. |
+| XL | 192 × 192 (12×12 chunks) | Terreno 9×9 y mar en L; 81 chunks de golpe, LOD 16/12/8 y densidad de árboles y objetos ajustada para rendimiento. |
+
+> Árboles por partida: **60 en Pequeño, 128 en Grande y 200 en XL**, repartidos por los claros y bosques del campo de vegetación.
 
 ### Optimizaciones aplicadas
 
