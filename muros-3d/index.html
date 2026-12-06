@@ -678,6 +678,9 @@ body.menu-open #menuTools{display:flex}
 .menu-inner:not(.main) #menuBody{grid-template-columns:1fr;max-width:840px;margin-top:14px}
 .menu-inner:not(.main) #menuPlay{grid-row:1}
 .menu-inner:not(.main) .menu-hero{margin-top:0}
+/* Muerte/victoria: el selector va sobre la captura, sin tarjeta oscura ni borde visible */
+.menu-inner:not(.main) .mf-step{background:none;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.menu-inner:not(.main) .mf-label,.menu-inner:not(.main) .mf-slide,.menu-inner:not(.main) .mf-tip{text-shadow:0 2px 12px rgba(0,0,0,.6)}
 @media(max-width:1020px){#menuBody{grid-template-columns:minmax(0,1fr);max-width:680px;row-gap:14px}.menu-side{display:none}#menuAside{grid-column:1;grid-row:1}#menuPlay{grid-column:1;grid-row:2}.menu-inner:not(.main) #menuBody{max-width:640px}}
 @media(max-width:600px){#menuCrest{width:64px;height:64px;font-size:34px;margin-bottom:8px}.hero-chips{gap:5px}.hero-chips span{font-size:9px;padding:5px 9px}.play-head{padding:0 2px}#menuBody{max-width:100%;margin-top:14px}.aside-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px}.aside-lore{display:none}.aside-journey{display:none}}
 @media(prefers-reduced-motion:reduce){#menuCrest{animation:none}}
@@ -973,6 +976,8 @@ body.menu-open #sailCtl,body.paused #sailCtl,body.phone-open #sailCtl,body.cinem
 #sailCtl #sailHarpoon.ready{box-shadow:0 0 0 3px rgba(139,211,255,.18),0 0 18px rgba(139,211,255,.3)}
 #sailCtl #sailHarpoon:disabled{opacity:.5;box-shadow:none}
 #sailCtl #sailNet{background:#6ee7a8;color:#06231a}
+#sailCtl #sailDeck{background:rgba(139,211,255,.18);color:var(--ink)}
+#sailCtl #sailDeck.act{background:#8bd3ff;color:#06202b;box-shadow:0 0 0 3px rgba(139,211,255,.2),0 0 16px rgba(139,211,255,.32)}
 #sailCtl #sailNet.act{box-shadow:0 0 0 3px rgba(110,231,168,.22),0 0 16px rgba(110,231,168,.35)}
 #sailCtl #sailNet:disabled{opacity:.5;box-shadow:none}
 @media(max-width:760px){#sailCtl{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px);border-radius:18px;row-gap:6px}#sailCtl>span:first-child{display:none}}
@@ -989,6 +994,8 @@ body.sailing #sailCtl #sailAway{background:#5fc8ff;color:#06202b}
 body.sailing #sailCtl #sailFire{background:#ffd166;color:#2a1a05}
 body.sailing #sailCtl #sailHarpoon{background:#8bd3ff;color:#06202b}
 body.sailing #sailCtl #sailNet{background:#6ee7a8;color:#06231a}
+body.sailing #sailCtl #sailDeck{background:rgba(95,200,255,.16);color:#bfe6ff}
+body.sailing #sailCtl #sailDeck.act{background:#8bd3ff;color:#06202b}
 body.sailing #sailCtl #sailRepair{background:#ffb15a;color:#2a1a05}
 body.sailing #sailCtl #sailBeacon{background:#ff6b6b;color:#2a0505}
 #seaHud .sea-panel{position:absolute;box-sizing:border-box;background:var(--sea-panel);border:1px solid var(--sea-line);border-radius:18px;box-shadow:0 18px 42px rgba(0,0,0,.42);backdrop-filter:blur(10px)}
@@ -2566,6 +2573,7 @@ body.cinematic #playerHud,body.escaping #playerHud,body.dying #playerHud{opacity
  <button id="sailFire" type="button" title="Cañón de la cubierta · tecla F · apunta al peligro más cercano"><svg class="ui-ico" aria-hidden="true"><use href="#ic-target"></use></svg>Cañón · F</button>
  <button id="sailHarpoon" type="button" title="Arpón de cubierta · tecla G · presa a 20 m"><svg class="ui-ico" aria-hidden="true"><use href="#ic-harpoon"></use></svg>Arpón · G</button>
  <button id="sailNet" type="button" title="Red de abordaje · tecla C · frena tiburones y balsas"><svg class="ui-ico" aria-hidden="true"><use href="#ic-fishingnet"></use></svg>Red · C</button>
+ <button id="sailDeck" type="button" title="Caminar por la cubierta · Shift · frena el barco para moverte por él sin caer al agua"><svg class="ui-ico" aria-hidden="true"><use href="#ic-boat"></use></svg>Cubierta · Shift</button>
  <button id="sailSalvage" type="button" disabled>Saquear</button>
  <button id="sailDock" type="button">Volver al muelle</button>
  <button id="sailAway" type="button">Zarpar al horizonte</button>
@@ -2889,7 +2897,7 @@ body.cinematic #playerHud,body.escaping #playerHud,body.dying #playerHud{opacity
    <button id="devPause" class="dev-act" type="button">Pausar</button>
    <button id="devRevive" class="dev-act" type="button">Revivir equipo</button>
   </div>
-  <p class="dev-hint" id="devHint">Los botones de mundo, barco, navegación y colocación cierran el panel y reanudan la partida. Colocación manual deja el fantasma sobre el mapa: mueve el cursor y haz clic para confirmar, Esc para cancelar. El modo dios repone vida, hambre, munición y recursos básicos. La contraseña queda guardada en este navegador.</p>
+  <p class="dev-hint" id="devHint">Los botones de mundo, barco y navegación cierran el panel y reanudan la partida. «Barco Nv.3» abre la costa si hace falta y te embarca al instante; «Zarpar» prepara barco, casco y mar abierto. Colocación manual deja el fantasma sobre el mapa: mueve el cursor y haz clic para confirmar, Esc para cancelar. El modo dios repone vida, hambre, munición y recursos básicos. La contraseña queda guardada en este navegador.</p>
   <div class="dev-foot"><button id="devLock" type="button">Salir del modo desarrollador</button></div>
  </div>
 </div>
@@ -7429,8 +7437,8 @@ function devRefresh(){
  const dis=(id,v)=>{const b=$(id);if(b)b.disabled=!!v};
  dis('devNextWorld',!playable||world>=WORLDS.length-1||!!sailing);
  dis('devSea',!playable||!!seaOpen);
- dis('devBoat',!playable||(world>=3&&!seaOpen)||!!sailing);
- dis('devSail',!playable||(world>=3&&!seaOpen)||!seaOpen||!seaBoat.built||!!sailing);
+ dis('devBoat',!playable||!!sailing);
+ dis('devSail',!playable||!!sailing);
  dis('devDock',!playable||!sailing);
  dis('devSeaBoss',!playable||!sailing);
  dis('devHouse',!playable||!!sailing);
@@ -7536,6 +7544,7 @@ function devJumpWorld(n){
 }
 function devEnterSea(){
  if(!DEV.active||over||online())return;
+ if(world>=3){netToast('Cambia a un mundo de superficie (M1–M3) para abrir la costa',2800);return}
  if(seaOpen){netToast('La Etapa 2 ya está abierta',1800);return}
  enterStage2();
 }
@@ -7576,21 +7585,24 @@ function devHouseAt(x,z){
 }
 function devGiveBoat(){
  if(!DEV.active||over||online())return;
- if(sailing){netToast('Atraca antes de cambiar el barco',2400);return}
- if(world>=3&&!seaOpen){netToast('Abre primero la costa o cambia a un mundo de superficie',2600);return}
+ if(world>=3){netToast('Cambia a un mundo de superficie (M1–M3) para zarpar',2800);return}
  if(!seaOpen)enterStage2();
  seaBoat.built=1;seaBoat.tier=3;seaBoat.hull=boatMaxHull();seaBoat.sinkT=0;
  seaBoat.cool=seaT+1.4;applyBoatTier(3);seaBoat.group.visible=seaAllowed();
  syncBoatView();hud();if(boatMenuOpen)renderBoatMenu();updateSailUi(1);
- netToast('Barco Nv.3 de desarrollo listo',2400);
+ if(upgradeOpen)closeUpgrade();
+ if(!sailing){
+  startSailing();
+  netToast('Barco Nv.3 listo · ya estás a bordo',2800);
+ }else netToast('Barco Nv.3 rearmado en alta mar',2400);
 }
 function devSail(){
  if(!DEV.active||over||online())return;
- if(world>=3&&!seaOpen){netToast('Abre primero la costa o cambia a un mundo de superficie',3000);return}
+ if(world>=3){netToast('Cambia a un mundo de superficie (M1–M3) para zarpar',3000);return}
  if(sailing){netToast('Ya estás navegando',1800);return}
  if(!seaOpen)enterStage2();
- if(!seaBoat.built)devGiveBoat();
- if(seaBoat.hull<=0){seaBoat.hull=boatMaxHull();applyBoatHull(seaBoat.hull)}
+ if(!seaBoat.built||seaBoat.tier<3){seaBoat.built=1;seaBoat.tier=3;applyBoatTier(3)}
+ seaBoat.hull=boatMaxHull();applyBoatHull(seaBoat.hull);seaBoat.sinkT=0;seaBoat.group.visible=seaAllowed();
  if(upgradeOpen)closeUpgrade();
  startSailing();
 }
@@ -8367,7 +8379,7 @@ const seaMat=new THREE.ShaderMaterial({
    gl_FragColor=vec4(col,1.0);
   }`
 });
-const seaMesh=new THREE.Mesh(seaGeo,seaMat);seaMesh.frustumCulled=false;S.add(seaMesh);
+const seaMesh=new THREE.Mesh(seaGeo,seaMat);seaMesh.frustumCulled=false;seaMesh.visible=false;S.add(seaMesh);
 let seaT=0,wakeT=0;
 function waveY(x,z,t){return Math.sin(x*.55+t*1.1)*.1+Math.sin(z*.75+t*.8)*.08+Math.sin((x+z)*.28-t*.55)*.16}
 function layoutSea(){
@@ -8381,6 +8393,32 @@ function layoutSea(){
  seaMat.uniforms.uPh2.value=-p*1.7;
  seaMat.uniforms.uPhZ1.value=-p*2.1;
  seaMat.uniforms.uPhZ2.value=p*1.5;
+}
+// --- Mar por chunks: solo se dibuja el agua alrededor de la barca ---
+const SEA_TILE=180,SEA_TILE_SEG=32;
+const seaTileGeo=new THREE.PlaneGeometry(SEA_TILE,SEA_TILE,SEA_TILE_SEG,SEA_TILE_SEG);seaTileGeo.rotateX(-Math.PI/2);
+const seaTileGroup=new THREE.Group();S.add(seaTileGroup);
+const seaTiles=new Map();let seaTileKey='';
+function updateSeaTiles(force){
+ seaTileGroup.visible=seaAllowed();
+ if(!seaTileGroup.visible)return;
+ const cx=Math.floor((seaBoat.x||0)/SEA_TILE),cz=Math.floor((seaBoat.z||0)/SEA_TILE);
+ const key=cx+','+cz;
+ if(!force&&key===seaTileKey)return;
+ seaTileKey=key;
+ const want=new Set();
+ for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++){
+  const k=(cx+dx)+','+(cz+dz);want.add(k);
+  if(seaTiles.has(k))continue;
+  const m=new THREE.Mesh(seaTileGeo,seaMat);
+  m.frustumCulled=false;
+  m.position.set((cx+dx)*SEA_TILE,SEA_LEVEL,(cz+dz)*SEA_TILE);
+  seaTiles.set(k,m);seaTileGroup.add(m);
+ }
+ for(const [k,m] of seaTiles){
+  if(want.has(k))continue;
+  seaTileGroup.remove(m);seaTiles.delete(k);
+ }
 }
 function seaTheme(){
  const th=SEA_THEMES[world]||SEA_THEMES[0],wc=new THREE.Color((WEATHERS[weather]||WEATHERS[0]).tint);
@@ -8396,6 +8434,10 @@ function mkBoatView(){
  const wood=M(0x8a5a32),wood2=M(0x6d4525),cloth=new THREE.MeshLambertMaterial({color:0xf2ead6,side:THREE.DoubleSide});
  const hull=new THREE.Mesh(new THREE.CylinderGeometry(1.12,.58,.62,10,1,false),wood);
  hull.scale.set(1.5,1,.78);hull.position.y=.06;gr.add(hull);
+ // Cubierta: superficie propia donde se camina, como el suelo de la casa.
+ const deckFloor=new THREE.Mesh(bx,M(0x7b5030));deckFloor.scale.set(2.5,.09,1.12);deckFloor.position.set(.06,.46,0);gr.add(deckFloor);
+ const deckTrim=new THREE.Mesh(new THREE.TorusGeometry(1.02,.035,4,16),M(0x9a6a3e));
+ deckTrim.rotation.x=-Math.PI/2;deckTrim.scale.set(1.42,1,.72);deckTrim.position.y=.47;gr.add(deckTrim);
  const rim=new THREE.Mesh(new THREE.TorusGeometry(1.09,.06,6,16),wood2);
  rim.rotation.x=-Math.PI/2;rim.scale.set(1.5,1,.78);rim.position.y=.37;gr.add(rim);
  const mast=new THREE.Mesh(new THREE.CylinderGeometry(.05,.07,2.1,6),wood2);
@@ -8547,11 +8589,11 @@ function mkJettyView(){
  gr.add(jettySign);
  return gr;
 }
-const seaBoat={group:mkBoatView(),jetty:mkJettyView(),spotX:0,spotZ:0,x:0,z:0,built:0,tier:0,heading:0,phase:Math.random()*6,sailed:0,cool:0,hull:0,sinkT:0,bumpCool:0,hullMsgT:0,repairCd:0,spdNow:0,lastPort:null,cargo:{wood:0,food:0,sticks:0,ammo:0,bandage:0,whale:0}};
+const seaBoat={group:mkBoatView(),jetty:mkJettyView(),spotX:0,spotZ:0,x:0,z:0,vx:0,vz:0,built:0,tier:0,heading:0,phase:Math.random()*6,sailed:0,cool:0,hull:0,sinkT:0,bumpCool:0,hullMsgT:0,repairCd:0,spdNow:0,lastPort:null,cargo:{wood:0,food:0,sticks:0,ammo:0,bandage:0,whale:0}};
 const BOAT_TIERS=[
- {n:'Bote de remos',ico:'canoe',speed:3.4,seats:2,scan:52,desc:'Ligero y barato. Te lleva por la costa.',cost:{wood:500}},
- {n:'Velero',ico:'boat',speed:5.2,seats:4,scan:64,desc:'Segundo mástil y más sitio para el equipo.',cost:{wood:750,sticks:40}},
- {n:'Goleta',ico:'ship',speed:6.6,seats:4,scan:78,desc:'Casco reforzado, cabina y farol. Mar abierto.',cost:{wood:1100,sticks:80,data:3}}
+ {n:'Bote de remos',ico:'canoe',speed:4.2,seats:2,scan:64,desc:'Ligero y barato. Te lleva por la costa.',cost:{wood:500}},
+ {n:'Velero',ico:'boat',speed:6.2,seats:4,scan:82,desc:'Segundo mástil y más sitio para el equipo.',cost:{wood:750,sticks:40}},
+ {n:'Goleta',ico:'ship',speed:8.6,seats:4,scan:104,desc:'Casco reforzado, cabina y farol. Mar abierto.',cost:{wood:1100,sticks:80,data:3}}
 ];
 const BOAT_HULL=[0,60,90,130],BOAT_CARGO=[0,30,45,60];
 const ISLAND_LOOT=[{wood:18,food:8,sticks:3},{wood:10,sticks:12,ammo:8},{wood:8,bandage:2,ammo:6,whale:1},{wood:14,food:6,bandage:2,whale:1}];
@@ -8564,6 +8606,8 @@ const ISLAND_NAME_POOL=[
 ];
 seaBoat.group.visible=false;S.add(seaBoat.group);S.add(seaBoat.jetty);
 let escaping=0,escT=0,boatTipShown=0,boatRichTold=0,boatCardKey='',sailing=0,boatMenuOpen=0,sailUiT=0,seaStormT=0,seaStormNext=0,seaStormTick=0,seaFogT=0,seaFogNext=0;
+const seaDeck={on:0,lx:.85,lz:0,face:0,zoom:0};
+let seaOpenTold=0;
 let portJob=null,portShopNearTold=0;
 let seaHudT=0,seaHudKey='',seaThreatKey='',seaBossKey='',seaSailingT=0,boardCineDone=0,cannonCd=0;
 let harpoonCd=0,netCd=0,netT=0,netGroup=null,watchAutoCd=0;
@@ -8572,7 +8616,7 @@ let shoreShark=null,shoreSharkT=0,shoreNearT=0;
 let seaTut={sail:0,loot:0,cannon:0,harpoon:0,dock:0};
 try{const s=STORE.prefs.seaTut;if(s&&typeof s==='object')seaTut={sail:+s.sail||0,loot:+s.loot||0,cannon:+s.cannon||0,harpoon:+s.harpoon||0,dock:+s.dock||0}}catch(e){}
 const SEA_TUT_STEPS=[
- {id:'sail',t:'Navega mar adentro',s:'WASD para mover · radar a la derecha'},
+ {id:'sail',t:'Navega mar adentro',s:'WASD para mover · Shift para caminar por la cubierta'},
  {id:'loot',t:'Saquea una isla o restos',s:'Acércate y pulsa E'},
  {id:'cannon',t:'Prueba el cañón',s:'Pulsa F contra el peligro más cercano'},
  {id:'harpoon',t:'Prueba el arpón',s:'Pulsa G · repele tiburones y balsas'},
@@ -8677,6 +8721,7 @@ function sinkBoat(){
  const b=seaBoat;
  if(b.sinkT>0)return;
  cancelPortJob();
+ seaDeck.on=0;seaDeck.zoom=0;
  b.sinkT=2.9;b.hull=0;
  b.cargo.wood=b.cargo.food=b.cargo.sticks=b.cargo.ammo=b.cargo.bandage=b.cargo.whale=0;
  netToast('🌊 El casco ha cedido · la bodega se ha perdido',4200);
@@ -8692,12 +8737,12 @@ function nearestSalvage(){
  for(const f of flotsams){
   if(f.lootCandle===btcCandle)continue;
   const d=Math.hypot(seaBoat.x-f.x,seaBoat.z-f.z);
-  if(d<=2.9&&d<bd){bd=d;best=f}
+  if(d<=4.2&&d<bd){bd=d;best=f}
  }
  for(const is of islands){
   if(is.lootCandle===btcCandle)continue;
   const d=Math.hypot(seaBoat.x-is.x,seaBoat.z-is.z);
-  if(d<=is.r+3.8&&d<bd){bd=d;best=is}
+  if(d<=is.r+5.2&&d<bd){bd=d;best=is}
  }
  return best;
 }
@@ -8724,6 +8769,7 @@ function salvageIsland(){
   }
   is.lootCandle=btcCandle;
   if(is.crate)is.crate.visible=false;
+  markMarineLoot(is);
   seaBoat.lastPort={x:is.x,z:is.z,r:is.r,name:is.name||ISLAND_NAMES[3]};
   const repaired=is.portCandle!==btcCandle;
   if(repaired){is.portCandle=btcCandle;seaBoat.hull=boatMaxHull()}
@@ -8741,6 +8787,7 @@ function salvageIsland(){
  for(const k in loot){const n=addCargo(k,loot[k]);if(n>0)got.push(n+' '+icos[k])}
  is.lootCandle=btcCandle;
  if(is.crate)is.crate.visible=false;
+ markMarineLoot(is);
  burst(is.x,is.kind==='float'?SEA_LEVEL+.4:SEA_LEVEL+1.1,is.z,0xffe6a8,22,2.2,.9,.09,8);
  sfx('supply2');
  netToast((is.kind==='float'?'🌊 ':'🗺️ ')+salvageName(is)+': '+got.join(' · '),4200);
@@ -8898,7 +8945,8 @@ function updateSeaHud(force){
  if(portBox&&portBox.d<=portBox.is.r+5.2){
   if(!portShopNearTold){portShopNearTold=1;netToast('🛠️ Taller de puerto · pulsa O para reparar el casco o mejorar el barco',4200)}
  }else if(portShopNearTold)portShopNearTold=0;
- let objT='Explora el archipiélago',objS='Saquea islas y vuelve al muelle';
+ const farSea=sailing&&Math.hypot(seaBoat.x-seaBoat.spotX,seaBoat.z-seaBoat.spotZ)>120;
+ let objT=farSea?'Explora el mar abierto':'Explora el archipiélago',objS=farSea?'Sigue el rumbo y saquea islas y restos con E':'Saquea islas y vuelve al muelle';
  const salNear=nearestSalvage(),tutStep=seaTutNext();
  if(seaBoss.active){objT='Derríbalo con el cañón';objS='Pulsa F para disparar al jefe'}
  else if(rafts.some(r=>r.boardT>0)){objT='¡Balsa en la cubierta!';objS='Pulsa F para destruirla con el cañón'}
@@ -8970,26 +9018,26 @@ function updateSailUi(force){
  const dock=$('sailDock'),away=$('sailAway');
  const atDock=Math.hypot(seaBoat.x-seaBoat.spotX,seaBoat.z-seaBoat.spotZ)<14;
  if(dock){
-  dock.disabled=down||!atDock;
+  dock.disabled=down;
   dock.textContent=atDock?'Atracar':'Volver al muelle';
-  dock.title=atDock?'Atracar en el muelle':'Acércate al muelle o usa la baliza con el casco crítico';
+  dock.title=atDock?'Atracar en el muelle':'Vuelve al muelle al instante · la bodega se conserva';
  }
  if(away)away.disabled=down;
  const fire=$('sailFire');
  if(fire){
-  const cd=Math.max(0,cannonCd),target=cd>0?null:nearestSeaTarget(34);
+  const cr=cannonRange(),cd=Math.max(0,cannonCd),target=cd>0?null:nearestSeaTarget(cr);
   fire.disabled=down||cd>0;
   fire.classList.toggle('ready',!!target);
   fire.innerHTML=svgIcon('target')+(cd>0?('Recarga '+cd.toFixed(1)+'s'):'Cañón · F');
-  fire.title=cd>0?'El cañón está recargando':'Cañón de cubierta · F · '+(target?'objetivo a '+Math.round(target.d)+' m':'sin objetivo en 34 m');
+  fire.title=cd>0?'El cañón está recargando':'Cañón de cubierta · F · '+(target?'objetivo a '+Math.round(target.d)+' m':'sin objetivo en '+cr+' m');
  }
  const hpn=$('sailHarpoon');
  if(hpn){
-  const cd=Math.max(0,harpoonCd),target=cd>0?null:nearestSeaTarget(20);
+  const hr=harpoonRange(),cd=Math.max(0,harpoonCd),target=cd>0?null:nearestSeaTarget(hr);
   hpn.disabled=down||cd>0;
   hpn.classList.toggle('ready',!!target);
   hpn.innerHTML=svgIcon('harpoon')+(cd>0?('Recarga '+cd.toFixed(1)+'s'):'Arpón · G');
-  hpn.title=cd>0?'El arpón está recargando':'Arpón de cubierta · G · '+(target?'presa a '+Math.round(target.d)+' m':'sin presa en 20 m');
+  hpn.title=cd>0?'El arpón está recargando':'Arpón de cubierta · G · '+(target?'presa a '+Math.round(target.d)+' m':'sin presa en '+hr+' m');
  }
  const nt=$('sailNet');
  if(nt){
@@ -8999,6 +9047,12 @@ function updateSailUi(force){
   nt.classList.toggle('act',act);
   nt.innerHTML=svgIcon('fishingnet')+(act?('Red '+Math.ceil(netT)+'s'):cd>0?('Red '+Math.ceil(cd)+'s'):'Red · C');
   nt.title=boatTier()<2?'La red se instala en el barco Nv.2':(act?'Red activa · tiburones y balsas frenados':'Red de abordaje · C · frena tiburones y evita que las balsas te aborden');
+ }
+ const dk=$('sailDeck');
+ if(dk){
+  dk.classList.toggle('act',!!seaDeck.on);
+  dk.innerHTML=svgIcon('boat')+(seaDeck.on?'Timón · Shift':'Cubierta · Shift');
+  dk.title=seaDeck.on?'Caminando por la cubierta · Shift vuelve al timón':'Frena el barco y pulsa Shift para caminar por la cubierta sin caer al agua';
  }
  const sw=$('sailWatch');
  if(sw){
@@ -9021,7 +9075,8 @@ function resetBoat(){
  sailing=0;boatMenuOpen=0;sailUiT=0;seaStormT=0;seaStormNext=0;seaStormTick=0;seaFogT=0;seaFogNext=0;
  const bm=$('boatMenu');if(bm){bm.classList.remove('on');bm.setAttribute('aria-hidden','true')}
  const tb=$('boatBtn');if(tb)tb.classList.remove('on');
- seaBoat.spdNow=0;seaBossNext=0;sharkRespawnT=0;cannonCd=0;harpoonCd=0;netCd=0;netT=0;watchAutoCd=0;if(netGroup)netGroup.visible=false;
+ seaBoat.spdNow=0;seaBoat.vx=0;seaBoat.vz=0;seaBossNext=0;sharkRespawnT=0;cannonCd=0;harpoonCd=0;netCd=0;netT=0;watchAutoCd=0;if(netGroup)netGroup.visible=false;
+ seaDeck.on=0;seaDeck.zoom=0;seaOpenTold=0;
  clearSeaBoss();while(cannonShots.length){const s=cannonShots.pop();if(s&&s.m)ThreatG.remove(s.m)}
  seaHudKey='';seaThreatKey='';seaBossKey='';
  const sh=$('seaHud');if(sh)sh.setAttribute('aria-hidden','true');
@@ -9059,25 +9114,44 @@ function sailMoveDir(){
  return {x:dx/L,z:dz/L};
 }
 function seatPartyOnBoat(deck){
- const th=seaBoat.heading||0,cs=Math.cos(th),sn=Math.sin(th);
+ const th=seaBoat.heading||0,cs=Math.cos(th),sn=Math.sin(th),lb=localBoy();
  for(const p of partners()){
   if(!p.active||p.dead)continue;
   const s=SEA_SEATS[boys.indexOf(p)]||SEA_SEATS[0];
-  const lx=s[0]*.95,lz=s[1]*.95;
+  let lx=s[0]*.95,lz=s[1]*.95;
+  if(seaDeck.on&&p===lb){lx=seaDeck.lx;lz=seaDeck.lz}
   p.x=seaBoat.x+lx*cs+lz*sn;p.z=seaBoat.z-lx*sn+lz*cs;p.bob=0;
   const m=meshOf(p);
   m.position.set(p.x,deck+.02,p.z);
-  m.rotation.set(0,th+Math.PI/2,0);
+  m.rotation.set(0,th+Math.PI/2+(seaDeck.on&&p===lb?seaDeck.face:0),0);
  }
  if(dog&&!dog.dead&&dog.mesh){
-  dog.x=seaBoat.x-.9*cs+.2*sn;dog.z=seaBoat.z+.9*sn+.2*cs;
+  const dlx=-.8,dlz=.34;
+  dog.x=seaBoat.x+dlx*cs+dlz*sn;dog.z=seaBoat.z-dlx*sn+dlz*cs;
   dog.mesh.position.set(dog.x,deck+.02,dog.z);
   dog.mesh.rotation.y=th+Math.PI/2;
  }
 }
+function toggleDeckWalk(){
+ if(!sailing||seaBoat.sinkT>0||over||paused||cine||escaping||phoneOpen||upgradeOpen||boatMenuOpen)return;
+ if(seaDeck.on){
+  seaDeck.on=0;seaDeck.face=0;
+  if(seaDeck.zoom){seaDeck.zoom=0;zoomGoal=.88}
+  netToast('⛵ De vuelta al timón · WASD para navegar',2400);sfx('click');
+  return;
+ }
+ const spd=Math.hypot(seaBoat.vx||0,seaBoat.vz||0);
+ if(spd>.55){netToast('⚓ Frena el barco para caminar por la cubierta',2400);return}
+ seaDeck.on=1;seaDeck.zoom=1;seaDeck.lx=.85;seaDeck.lz=0;
+ zoomGoal=1.38;
+ netToast('🚶 Cubierta · WASD para moverte por el barco · Shift vuelve al timón',3400);sfx('click');
+}
 function updateSea(dt){
  seaT+=dt;
  if(seaMat)seaMat.uniforms.uTime.value=seaT;
+ updateSeaTiles();
+ updateMarineChunks();
+ FarG.visible=seaAllowed()&&!sailing;
  cannonCd=Math.max(0,cannonCd-dt);
  updateNetDefense(dt);
  updateWatch(dt);
@@ -9093,6 +9167,7 @@ function updateSea(dt){
  updateFlotsam();
  if(!isGuest()&&islandsCandle!==btcCandle){
   islandsCandle=btcCandle;
+  resetMarineChunks();
   for(const is of islands){is.lootCandle=-1;if(is.crate)is.crate.visible=true}
   spawnFlotsam(btcCandle);
   migrateWhales();
@@ -9160,28 +9235,52 @@ function updateSea(dt){
     }
    }
   }
+  seaSailingT+=dt;
+  if(!seaOpenTold&&Math.hypot(b.x-b.spotX,b.z-b.spotZ)>120){seaOpenTold=1;netToast('🌊 Mar abierto · islas y restos se generan por delante · pulsa E para saquear',5400);sfx('notify')}
   const mv=sailMoveDir(),tier=BOAT_TIERS[Math.max(0,boatTier()-1)]||BOAT_TIERS[0],spd=tier.speed*(seaStormT>0?.72:1);
-  b.spdNow=0;
-  if(mv.x||mv.z){
+  const walking=!!seaDeck.on;
+  if(walking){
+   // La cubierta es una zona de suelo propia: se camina por ella y no se cae al agua.
+   const L=Math.hypot(mv.x,mv.z);
+   if(L>0){
+    const dx=mv.x/L,dz=mv.z/L,th=b.heading||0,cs=Math.cos(th),sn=Math.sin(th);
+    const lx=dx*cs-dz*sn,lz=dx*sn+dz*cs;
+    seaDeck.lx=Math.max(-1.18,Math.min(1.18,seaDeck.lx+lx*1.5*dt));
+    seaDeck.lz=Math.max(-.58,Math.min(.58,seaDeck.lz+lz*1.5*dt));
+    seaDeck.face=Math.atan2(-lz,lx)*.5;
+   }
+  }
+  // Inercia: acelerar y frenar suave, sin cambios bruscos de rumbo.
+  if(!walking&&(mv.x||mv.z)){
    const L=Math.hypot(mv.x,mv.z)||1,dx=mv.x/L,dz=mv.z/L;
-   b.spdNow=spd;
-   const nz=Math.max(-N*K/2+3,Math.min(N*K/2-3,b.z+dz*spd*dt));
-   const minX=seaShoreX(nz)+1.1,maxX=Math.min(minX+54,N*K/2-3);
-   b.z=nz;
-   b.x=Math.max(minX,Math.min(maxX,b.x+dx*spd*dt));
+   const k=1-Math.exp(-2.8*dt);
+   b.vx+=(dx*spd-b.vx)*k;b.vz+=(dz*spd-b.vz)*k;
+  }else{
+   const damp=Math.exp(-2.3*dt);
+   b.vx*=damp;b.vz*=damp;
+   if(Math.abs(b.vx)<.02)b.vx=0;
+   if(Math.abs(b.vz)<.02)b.vz=0;
+  }
+  const speed=Math.hypot(b.vx,b.vz);
+  b.spdNow=speed;
+  if(speed>.05){
+   b.x+=b.vx*dt;b.z+=b.vz*dt;
+   b.x=Math.max(seaShoreX(b.z)+1.1,b.x);
    for(const is of islands){
     const idx=b.x-is.x,idz=b.z-is.z,id=Math.hypot(idx,idz),ir=is.r+1.7;
     if(id<ir&&id>.001){
      b.x=is.x+idx/id*ir;b.z=is.z+idz/id*ir;
      if(seaT>=b.bumpCool){
       b.bumpCool=seaT+.9;
-      damageHull(Math.round((is.type===1?12:7)+tier.speed*1.4));
+      damageHull(Math.round((is.type===1?7:4)+speed*.8));
      }
     }
    }
-   b.heading=Math.atan2(-dz,dx);
+   const target=Math.atan2(-b.vz,b.vx);
+   let diff=((target-b.heading+Math.PI)%6.2832+6.2832)%6.2832-Math.PI;
+   b.heading+=diff*Math.min(1,6*dt);
    wakeT-=dt;
-   if(wakeT<=0){wakeT=.16;burst(b.x-Math.cos(b.heading)*1.35,SEA_LEVEL+.05,b.z+Math.sin(b.heading)*1.35,0xeafcff,2,1.0,.55,.07,-1.2)}
+   if(wakeT<=0&&speed>.6){wakeT=.16;burst(b.x-Math.cos(b.heading)*1.35,SEA_LEVEL+.05,b.z+Math.sin(b.heading)*1.35,0xeafcff,2,1.0,.55,.07,-1.2)}
   }
   syncBoatView();
   seatPartyOnBoat(SEA_LEVEL+waveY(b.x,b.z,seaT)+.5);
@@ -9201,7 +9300,7 @@ const whalePods=[],islands=[],flotsams=[],sharks=[],rafts=[],cannonShots=[];
 const seaBoss={active:0,kind:'mega',x:0,z:0,homeX:0,homeZ:0,hp:0,maxhp:0,phase:0,cool:0,group:null};
 const cannonBallGeo=new THREE.SphereGeometry(.16,6,5),cannonBallMat=M(0x2a2d33);
 let whaleData=0,whaleIndex=0,whaleScans=0,whaleScanCandle=-1,whaleNoticeT=0,islandsCandle=-1,flotsamCandle=-1,sharkTold=0,raftTold=0,corruptWhale=null,leviathanTold=0;
-let seaBossNext=0,sharkRespawnT=0,seaBossWarned=0;
+let seaBossNext=0,sharkRespawnT=0,seaBossWarned=0,seaCalmUntil=0,seaRaftNext=0;
 const FLOTSAM_LOOT=[{wood:12,food:4},{sticks:6,ammo:5},{wood:8,bandage:1}];
 const FLOTSAM_NAMES=['Restos de carga','Restos de cubierta','Caja de suministros'];
 function resetWhaleWorld(){
@@ -9675,6 +9774,7 @@ function spawnFarLands(){
 }
 function spawnWhales(){
  resetWhaleWorld();
+ resetMarineChunks();
  spawnFarLands();
  islandsCandle=btcCandle;
  if(!seaAllowed())return;
@@ -9748,7 +9848,7 @@ function updateWhales(dt){
    p.diveT-=dt;p.group.visible=false;
    if(p.diveT<=0){
     p.z=p.homeZ+Math.sin(p.seed+seaT*.2)*6;
-    p.x=Math.max(seaShoreX(p.z)+4,Math.min(N*K/2-4,p.homeX+Math.cos(p.seed)*6));
+    p.x=Math.max(seaShoreX(p.z)+4,p.homeX+Math.cos(p.seed)*6);
     whaleClearOfIslands(p);
     p.group.visible=true;
    }
@@ -9757,8 +9857,7 @@ function updateWhales(dt){
   p.group.visible=true;
   p.z+=Math.sin(p.phase*.25+p.seed)*.22*dt;
   p.x+=Math.cos(p.phase*.18+p.seed)*.16*dt;
-  p.x=Math.max(seaShoreX(p.z)+4,Math.min(N*K/2-4,p.x));
-  p.z=Math.max(-N*K/2+4,Math.min(N*K/2-4,p.z));
+  p.x=Math.max(seaShoreX(p.z)+4,p.x);
   whaleClearOfIslands(p);
   const y=SEA_LEVEL-.5+Math.sin(p.phase*1.1+p.seed)*.07;
   p.group.position.set(p.x,y,p.z);
@@ -9907,8 +10006,7 @@ function spawnSeaBoss(kind,forced){
  for(let i=0;i<30;i++){
   const a=Math.random()*6.2832,rad=26+Math.random()*10;
   z=seaBoat.z+Math.sin(a)*rad;
-  z=Math.max(-N*K/2+5,Math.min(N*K/2-5,z));
-  x=Math.max(seaShoreX(z)+5,Math.min(N*K/2-5,seaBoat.x+Math.cos(a)*rad));
+  x=Math.max(seaShoreX(z)+5,seaBoat.x+Math.cos(a)*rad);
   ok=true;
   for(const is of islands)if(Math.hypot(x-is.x,z-is.z)<is.r+4){ok=false;break}
   if(ok)break;
@@ -9950,8 +10048,7 @@ function spawnSharkNearBoat(){
  for(let i=0;i<22;i++){
   const a=Math.random()*6.2832,rad=24+Math.random()*10;
   z=seaBoat.z+Math.sin(a)*rad;
-  z=Math.max(-N*K/2+4,Math.min(N*K/2-4,z));
-  x=Math.max(seaShoreX(z)+2,Math.min(N*K/2-2,seaBoat.x+Math.cos(a)*rad));
+  x=Math.max(seaShoreX(z)+2,seaBoat.x+Math.cos(a)*rad);
   ok=true;
   for(const is of islands)if(Math.hypot(x-is.x,z-is.z)<is.r+3){ok=false;break}
   if(ok)break;
@@ -9962,6 +10059,24 @@ function spawnSharkNearBoat(){
  const sh={x,z,homeX:x,homeZ:z,phase:Math.random()*6.28,cool:0,group:gr,hp:hunter?34:24,maxhp:hunter?34:24,hunter};
  sharks.push(sh);return sh;
 }
+function spawnRaftNearBoat(){
+ let x=0,z=0,ok=false;
+ for(let i=0;i<22;i++){
+  const a=Math.random()*6.2832,rad=26+Math.random()*12;
+  z=seaBoat.z+Math.sin(a)*rad;
+  x=Math.max(seaShoreX(z)+3,seaBoat.x+Math.cos(a)*rad);
+  ok=true;
+  for(const is of islands)if(Math.hypot(x-is.x,z-is.z)<is.r+4){ok=false;break}
+  if(ok)break;
+ }
+ if(!ok)return null;
+ const gr=mkRaft();
+ gr.position.set(x,SEA_LEVEL,z);
+ const r={x,z,phase:Math.random()*6.28,cool:0,boardT:0,stealT:0,stolen:0,group:gr,hp:20,maxhp:20};
+ rafts.push(r);return r;
+}
+function cannonRange(){return 30+boatTier()*4}
+function harpoonRange(){return 16+boatTier()*4}
 function nearestSeaTarget(range){
  if(!sailing||seaBoat.sinkT>0)return null;
  let best=null,bd=Math.max(6,+range||34);
@@ -9973,8 +10088,8 @@ function nearestSeaTarget(range){
 }
 function fireCannon(){
  if(!sailing||over||paused||cine||escaping||seaBoat.sinkT>0||cannonCd>0)return;
- const target=nearestSeaTarget(34);
- if(!target){netToast('Sin objetivos en 34 m · acércate a un tiburón, una balsa o un jefe',2400);sfx('notify');return}
+ const range=cannonRange(),target=nearestSeaTarget(range);
+ if(!target){netToast('Sin objetivos en '+range+' m · acércate a un tiburón, una balsa o un jefe',2400);sfx('notify');return}
  cannonCd=2.2;
  const a=seaBoat.heading||0;
  const sx=seaBoat.x+Math.cos(a)*.2,sz=seaBoat.z-Math.sin(a)*.2,sy=SEA_LEVEL+.62;
@@ -10032,10 +10147,10 @@ function applyCannonHit(t){
 // --- defensas de cubierta: arpón y red de abordaje ---
 function fireHarpoon(auto){
  if(!sailing||over||paused||cine||escaping||seaBoat.sinkT>0||harpoonCd>0)return;
- const range=auto?13:20;
+ const range=auto?13:harpoonRange();
  const target=nearestSeaTarget(range);
  if(!target){
-  if(!auto){netToast('🪝 Arpón sin presa a 20 m · apunta a tiburones, balsas o jefes',2400);sfx('notify')}
+  if(!auto){netToast('🪝 Arpón sin presa a '+range+' m · apunta a tiburones, balsas o jefes',2400);sfx('notify')}
   return;
  }
  harpoonCd=1.6;
@@ -10183,35 +10298,156 @@ function spawnSeaThreats(){
  const rnd=mulberry32(((terrainSeed^0x7a3f19)>>>0)||1);
  const reefs=islands.filter(i=>i.type===1);
  const anchors=reefs.length?reefs:islands;
- for(let i=0;i<5;i++){
+ // Arranque tranquilo: un solo tiburón lejos del muelle y del archipiélago cercano.
+ for(let i=0;i<1;i++){
   const is=anchors[(rnd()*anchors.length)|0];
   if(!is)continue;
-  const a=rnd()*6.2832,rad=is.r+6+rnd()*5;
+  const a=rnd()*6.2832,rad=is.r+14+rnd()*8;
   const x=is.x+Math.cos(a)*rad,z=is.z+Math.sin(a)*rad;
-  const hunter=i%2?1:0,gr=mkShark(hunter);
+  if(Math.hypot(x-seaBoat.spotX,z-seaBoat.spotZ)<42){continue}
+  const hunter=0,gr=mkShark(hunter);
   gr.position.set(x,SEA_LEVEL+.06,z);
-  sharks.push({x,z,homeX:x,homeZ:z,phase:rnd()*6.28,cool:0,group:gr,hp:hunter?34:24,maxhp:hunter?34:24,hunter});
- }
- for(let i=0;i<2;i++){
-  let x=0,z=0;
-  for(let t=0;t<24;t++){
-   z=(rnd()*2-1)*(N*K/2-9);
-   const seaW=Math.max(8,N*K/2-SHORE_X-4);
-   x=seaShoreX(z)+12+rnd()*(seaW-14);
-   if(Math.hypot(x-seaBoat.spotX,z-seaBoat.spotZ)<18)continue;
-   let ok=true;
-   for(const is of islands)if(Math.hypot(x-is.x,z-is.z)<is.r+5){ok=false;break}
-   if(ok)break;
-  }
-  const gr=mkRaft();
-  gr.position.set(x,SEA_LEVEL,z);
-  rafts.push({x,z,phase:rnd()*6.28,cool:0,boardT:0,stealT:0,stolen:0,group:gr,hp:20,maxhp:20});
+  sharks.push({x,z,homeX:x,homeZ:z,phase:rnd()*6.28,cool:0,group:gr,hp:24,maxhp:24,hunter});
  }
  const cz=(rnd()*2-1)*(N*K*.22);
- const cx=Math.min(seaShoreX(cz)+26+rnd()*8,N*K/2-6);
+ const cx=Math.min(seaShoreX(cz)+30+rnd()*8,N*K/2-6);
  const cg=mkWhalePod(1);
  cg.position.set(cx,SEA_LEVEL-.5,cz);
  corruptWhale={x:cx,z:cz,homeX:cx,homeZ:cz,phase:rnd()*6.28,cool:0,group:cg,hp:72,maxhp:72};
+}
+// --- Mar abierto por chunks: islas, restos y ballenas se generan alrededor de la barca ---
+const MARINE_CHUNK=96,MARINE_R=2,MARINE_HOME=110;
+const marineChunks=new Map();
+const seaLooted=new Set(),seaPortUsed=new Set();
+let marineKey='',marineQueue=[],marineNextT=0;
+function marineChunkKey(cx,cz){return cx+','+cz}
+function marineSeed(cx,cz){return (((Math.imul(cx,73856093)^Math.imul(cz,19349663)^terrainSeed)>>>0)||1)}
+function markMarineLoot(is){
+ if(!is||!is.chunkKey)return;
+ const tag=is.kind==='float'?'#f':'#i';
+ seaLooted.add(is.chunkKey+tag+is.chunkIx);
+ if(is.type===3&&is.kind!=='float')seaPortUsed.add(is.chunkKey+tag+is.chunkIx);
+}
+function clearMarineChunk(key){
+ const st=marineChunks.get(key);if(!st)return;
+ for(const is of st.islands){
+  const i=islands.indexOf(is);if(i>=0)islands.splice(i,1);
+  if(is.group)IsleG.remove(is.group);
+ }
+ for(const f of st.flotsams){
+  const i=flotsams.indexOf(f);if(i>=0)flotsams.splice(i,1);
+  if(f.group)FlotsamG.remove(f.group);
+ }
+ for(const p of st.pods){
+  const i=whalePods.indexOf(p);if(i>=0)whalePods.splice(i,1);
+  if(p.group)WhaleG.remove(p.group);
+ }
+ marineChunks.delete(key);
+}
+function resetMarineChunks(){
+ for(const k of [...marineChunks.keys()])clearMarineChunk(k);
+ marineChunks.clear();seaLooted.clear();seaPortUsed.clear();marineKey='';marineQueue.length=0;
+}
+function generateMarineChunk(key,cx,cz){
+ const st={key,islands:[],flotsams:[],pods:[]};
+ marineChunks.set(key,st);
+ const ccx=cx*MARINE_CHUNK+MARINE_CHUNK*.5,ccz=cz*MARINE_CHUNK+MARINE_CHUNK*.5;
+ if(Math.hypot(ccx,ccz)<MARINE_HOME)return st;
+ const rnd=mulberry32(marineSeed(cx,cz));
+ const clearOf=(x,z,r)=>{
+  for(const is of islands)if(Math.hypot(x-is.x,z-is.z)<is.r+r+3.2)return false;
+  for(const f of flotsams)if(Math.hypot(x-f.x,z-f.z)<r+2.5)return false;
+  return true;
+ };
+ const nIsl=(rnd()<.34?1:0)+(rnd()<.08?1:0);
+ for(let i=0;i<nIsl;i++){
+  const roll=rnd();
+  const type=roll<.38?0:roll<.62?1:roll<.8?2:(roll<.86?3:0);
+  const r=type===3?1.9+rnd()*.35:1.25+rnd()*1.1;
+  let x=0,z=0,ok=false;
+  for(let t=0;t<16&&!ok;t++){
+   const span=MARINE_CHUNK-r*2-14;
+   x=ccx+(rnd()-.5)*span;z=ccz+(rnd()-.5)*span;
+   if(x<seaShoreX(z)+5)continue;
+   if(Math.hypot(x-seaBoat.x,z-seaBoat.z)<14)continue;
+   if(!clearOf(x,z,r))continue;
+   ok=true;
+  }
+  if(!ok)continue;
+  const before=islands.length;
+  mkIsland(x,z,r,type,rnd()*6.2832);
+  const is=islands[islands.length-1];
+  if(!is||islands.length===before)continue;
+  is.chunkKey=key;is.chunkIx=i;
+  const lootKey=key+'#i'+i;
+  if(seaLooted.has(lootKey)){
+   is.lootCandle=btcCandle;
+   if(is.crate)is.crate.visible=false;
+  }
+  if(seaPortUsed.has(lootKey))is.portCandle=btcCandle;
+  st.islands.push(is);
+ }
+ const nF=(rnd()<.45?1:0)+(rnd()<.08?1:0);
+ for(let i=0;i<nF;i++){
+  let x=0,z=0,ok=false;
+  for(let t=0;t<12&&!ok;t++){
+   const span=MARINE_CHUNK-12;
+   x=ccx+(rnd()-.5)*span;z=ccz+(rnd()-.5)*span;
+   if(x<seaShoreX(z)+3)continue;
+   if(Math.hypot(x-seaBoat.x,z-seaBoat.z)<8)continue;
+   if(!clearOf(x,z,.6))continue;
+   ok=true;
+  }
+  if(!ok)continue;
+  const gr=mkFlotsam();
+  const type=(rnd()*FLOTSAM_LOOT.length)|0;
+  gr.position.set(x,SEA_LEVEL,z);gr.rotation.y=rnd()*6.2832;gr.scale.setScalar(.85+rnd()*.3);
+  FlotsamG.add(gr);
+  const f={kind:'float',x,z,r:.6,type,group:gr,crate:gr,phase:rnd()*6.2832,lootCandle:-1,chunkKey:key,chunkIx:i};
+  if(seaLooted.has(key+'#f'+i)){f.lootCandle=btcCandle;gr.visible=false}
+  flotsams.push(f);st.flotsams.push(f);
+ }
+ if(rnd()<.12){
+  const a=rnd()*6.2832,rad=18+rnd()*18;
+  let x=ccx+Math.cos(a)*rad,z=ccz+Math.sin(a)*rad;
+  x=Math.max(seaShoreX(z)+5,x);
+  let ok=clearOf(x,z,2);
+  if(ok){
+   const g=mkWhalePod();
+   g.position.set(x,SEA_LEVEL-.5,z);
+   const pod={x,z,homeX:x,homeZ:z,seed:rnd()*6.28,phase:rnd()*6.28,spoutT:2+rnd()*4,diveT:0,scanCandle:-1,scans:0,group:g,chunkKey:key};
+   whalePods.push(pod);st.pods.push(pod);
+  }
+ }
+ return st;
+}
+function updateMarineChunks(force){
+ const bcx=Math.floor(seaBoat.x/MARINE_CHUNK),bcz=Math.floor(seaBoat.z/MARINE_CHUNK);
+ const key=marineChunkKey(bcx,bcz);
+ if(!seaAllowed()||!sailing){
+  if(marineChunks.size)for(const k of [...marineChunks.keys()])clearMarineChunk(k);
+  marineKey='';marineQueue.length=0;
+  return;
+ }
+ if(force||key!==marineKey){
+  marineKey=key;
+  const want=new Set();
+  for(let dx=-MARINE_R;dx<=MARINE_R;dx++)for(let dz=-MARINE_R;dz<=MARINE_R;dz++){
+   const cx=bcx+dx,cz=bcz+dz,k=marineChunkKey(cx,cz);
+   const wx=cx*MARINE_CHUNK+MARINE_CHUNK*.5,wz=cz*MARINE_CHUNK+MARINE_CHUNK*.5;
+   if(Math.hypot(wx,wz)<MARINE_HOME)continue;
+   want.add(k);
+   if(!marineChunks.has(k)&&!marineQueue.includes(k))marineQueue.push(k);
+  }
+  for(const k of [...marineChunks.keys()])if(!want.has(k))clearMarineChunk(k);
+ }
+ // Generación incremental: un chunk cada ~0,12 s para no congelar el mar.
+ if(marineQueue.length&&seaT>=marineNextT){
+  const k=marineQueue.shift();
+  const parts=k.split(','),cx=+parts[0],cz=+parts[1];
+  if(Math.abs(cx-bcx)<=MARINE_R&&Math.abs(cz-bcz)<=MARINE_R&&!marineChunks.has(k))generateMarineChunk(k,cx,cz);
+  marineNextT=seaT+.12;
+ }
 }
 // Tiburones de orilla: acechan a quien camina demasiado cerca del agua.
 function updateShoreShark(dt){
@@ -10269,18 +10505,34 @@ function updateSeaThreats(dt){
  if(!ThreatG.visible)return;
  const live=!!sailing&&seaBoat.sinkT<=0;
  const bx=seaBoat.x,bz=seaBoat.z;
+ const sailed=Math.hypot(bx-seaBoat.spotX,bz-seaBoat.spotZ);
+ // La costa es una zona tranquila: las amenazas llegan poco a poco mar adentro.
+ const calm=seaT<seaCalmUntil||sailed<55;
  if(live){
-  sharkRespawnT-=dt;
-  if(sharkRespawnT<=0){if(sharks.length<6)spawnSharkNearBoat();sharkRespawnT=17+Math.random()*10}
-  if(!seaBoss.active&&seaBossNext>0&&!seaBossWarned&&seaT>=seaBossNext-5){seaBossWarned=1;netToast('El agua se agita bajo el casco · algo grande se acerca',3200);sfx('notify');camShake(.05,.3)}
-  if(!seaBoss.active&&seaBossNext>0&&seaT>=seaBossNext){if(!spawnSeaBoss(Math.random()<.55?'mega':'kraken')){seaBossNext=seaT+25;seaBossWarned=0}}
+  if(!calm){
+   sharkRespawnT-=dt;
+   const cap=1+Math.min(2,Math.floor(Math.max(0,sailed-80)/220))+Math.min(1,Math.floor(Math.max(0,seaSailingT-360)/300));
+   if(sharkRespawnT<=0){
+    if(sharks.length<cap)spawnSharkNearBoat();
+    sharkRespawnT=48+Math.random()*24;
+   }
+   if(seaRaftNext>0&&seaT>=seaRaftNext&&rafts.length<1&&sailed>150){
+    spawnRaftNearBoat();
+    seaRaftNext=seaT+150+Math.random()*90;
+   }
+  }
+  if(!calm&&!seaBoss.active&&seaBossNext>0&&!seaBossWarned&&seaT>=seaBossNext-5){seaBossWarned=1;netToast('El agua se agita bajo el casco · algo grande se acerca',3200);sfx('notify');camShake(.05,.3)}
+  if(!seaBoss.active&&seaBossNext>0&&seaT>=seaBossNext){
+   if(sailed<90||seaT<seaCalmUntil)seaBossNext=seaT+40;
+   else if(!spawnSeaBoss(Math.random()<.55?'mega':'kraken')){seaBossNext=seaT+35;seaBossWarned=0}
+  }
  }
  for(const s of sharks){
   s.phase+=dt*.4;
   const dist0=Math.hypot(bx-s.x,bz-s.z);
-  const aggro=s.hunter?32:27,chase=s.hunter?2.7:2.2;
+  const aggro=s.hunter?20:16,chase=s.hunter?2.7:2.2;
   let tx=s.homeX+Math.cos(s.phase)*5.5,tz=s.homeZ+Math.sin(s.phase*1.25)*4.5,spd=.85;
-  if(live&&dist0<aggro){tx=bx;tz=bz;spd=chase}
+  if(live&&!calm&&dist0<aggro){tx=bx;tz=bz;spd=chase}
   if(netT>0&&dist0<7.6)spd*=.45;
   const dx=tx-s.x,dz=tz-s.z,dd=Math.hypot(dx,dz)||1;
   s.x+=dx/dd*spd*dt;s.z+=dz/dd*spd*dt;
@@ -10288,19 +10540,18 @@ function updateSeaThreats(dt){
    const ix=s.x-is.x,iz=s.z-is.z,id=Math.hypot(ix,iz),ir=is.r+.9;
    if(id<ir&&id>.001){s.x=is.x+ix/id*ir;s.z=is.z+iz/id*ir}
   }
-  s.x=Math.max(seaShoreX(s.z)+1.6,Math.min(N*K/2-2,s.x));
-  s.z=Math.max(-N*K/2+2,Math.min(N*K/2-2,s.z));
+  s.x=Math.max(seaShoreX(s.z)+1.6,s.x);
   const y=SEA_LEVEL+waveY(s.x,s.z,seaT)+.02;
   s.group.position.set(s.x,y,s.z);
   s.group.rotation.y=Math.atan2(-dz,dx);
   if(s.group.userData.tail)s.group.userData.tail.rotation.y=Math.sin(seaT*6+s.phase)*.35;
   s.cool=Math.max(0,s.cool-dt);
-  if(live&&!sharkTold&&Math.hypot(bx-s.x,bz-s.z)<17){sharkTold=1;netToast('🦈 Tiburones avistados · esquívalos, acelera o dispara con F',3600);sfx('notify')}
-  if(live&&s.cool<=0&&Math.hypot(bx-s.x,bz-s.z)<(s.hunter?4.9:4.4)&&!(netT>0&&Math.hypot(bx-s.x,bz-s.z)<7.6)){
-   s.cool=s.hunter?5.5:7;
+  if(live&&!calm&&!sharkTold&&Math.hypot(bx-s.x,bz-s.z)<17){sharkTold=1;netToast('🦈 Tiburones avistados · esquívalos, acelera o dispara con F',3600);sfx('notify')}
+  if(live&&!calm&&s.cool<=0&&Math.hypot(bx-s.x,bz-s.z)<(s.hunter?4.9:4.4)&&!(netT>0&&Math.hypot(bx-s.x,bz-s.z)<7.6)){
+   s.cool=s.hunter?6.5:8;
    const a=Math.atan2(s.z-bz,s.x-bx);
-   s.x=bx+Math.cos(a)*11;s.z=bz+Math.sin(a)*11;
-   const dmg=s.hunter?9:7;
+   s.x=bx+Math.cos(a)*13;s.z=bz+Math.sin(a)*13;
+   const dmg=s.hunter?8:6;
    damageHull(dmg);
    if(seaBoat.hull>0)netToast((s.hunter?'🦈 Un tiburón cazador':'🦈 Un tiburón')+' muerde el casco · −'+dmg,3000);
   }
@@ -10340,20 +10591,19 @@ function updateSeaThreats(dt){
   }
   const dist0=Math.hypot(bx-r.x,bz-r.z);
   let tx=r.x+Math.cos(r.phase*.7)*1.6,tz=r.z+Math.sin(r.phase*.55)*1.6,spd=.28;
-  if(live&&dist0<24){tx=bx;tz=bz;spd=.95}
+  if(live&&!calm&&dist0<24){tx=bx;tz=bz;spd=.95}
   const dx=tx-r.x,dz=tz-r.z,dd=Math.hypot(dx,dz)||1;
   r.x+=dx/dd*spd*dt;r.z+=dz/dd*spd*dt;
   for(const is of islands){
    const ix=r.x-is.x,iz=r.z-is.z,id=Math.hypot(ix,iz),ir=is.r+1.1;
    if(id<ir&&id>.001){r.x=is.x+ix/id*ir;r.z=is.z+iz/id*ir}
   }
-  r.x=Math.max(seaShoreX(r.z)+2.2,Math.min(N*K/2-2,r.x));
-  r.z=Math.max(-N*K/2+2,Math.min(N*K/2-2,r.z));
+  r.x=Math.max(seaShoreX(r.z)+2.2,r.x);
   r.group.position.set(r.x,SEA_LEVEL+waveY(r.x,r.z,seaT)+.04,r.z);
   r.group.rotation.set(Math.sin(seaT*.8+r.phase)*.05,Math.sin(r.phase*.4)*.5,Math.sin(seaT*.6+r.phase)*.06);
   r.cool=Math.max(0,r.cool-dt);
-  if(live&&!raftTold&&Math.hypot(bx-r.x,bz-r.z)<18){raftTold=1;netToast('🧟 Zombis en una balsa · no dejes que se acerquen',3600);sfx('notify')}
-  if(live&&r.cool<=0&&Math.hypot(bx-r.x,bz-r.z)<3.6&&!(netT>0&&Math.hypot(bx-r.x,bz-r.z)<7.6)){
+  if(live&&!calm&&!raftTold&&Math.hypot(bx-r.x,bz-r.z)<18){raftTold=1;netToast('🧟 Zombis en una balsa · no dejes que se acerquen',3600);sfx('notify')}
+  if(live&&!calm&&r.cool<=0&&Math.hypot(bx-r.x,bz-r.z)<3.6&&!(netT>0&&Math.hypot(bx-r.x,bz-r.z)<7.6)){
    r.boardT=5.5;r.stealT=.9;r.stolen=0;
    netToast('🧟 ¡Los zombis saltan a la cubierta! Pulsa F para destruir la balsa',4400);
    sfx('notify');camShake(.08,.3);
@@ -10364,21 +10614,20 @@ function updateSeaThreats(dt){
   cw.phase+=dt*.24;
   const d0=Math.hypot(bx-cw.x,bz-cw.z);
   let tx=cw.homeX+Math.cos(cw.phase)*8,tz=cw.homeZ+Math.sin(cw.phase*1.15)*6,spd=.9;
-  if(live&&d0<32){tx=bx;tz=bz;spd=2.5}
+  if(live&&!calm&&d0<22){tx=bx;tz=bz;spd=2.5}
   const dx=tx-cw.x,dz=tz-cw.z,dd=Math.hypot(dx,dz)||1;
   cw.x+=dx/dd*spd*dt;cw.z+=dz/dd*spd*dt;
   for(const is of islands){
    const ix=cw.x-is.x,iz=cw.z-is.z,id=Math.hypot(ix,iz),ir=is.r+2.8;
    if(id<ir&&id>.001){cw.x=is.x+ix/id*ir;cw.z=is.z+iz/id*ir}
   }
-  cw.x=Math.max(seaShoreX(cw.z)+4,Math.min(N*K/2-4,cw.x));
-  cw.z=Math.max(-N*K/2+4,Math.min(N*K/2-4,cw.z));
+  cw.x=Math.max(seaShoreX(cw.z)+4,cw.x);
   cw.group.position.set(cw.x,SEA_LEVEL-.5+Math.sin(seaT*1.1+cw.phase)*.06,cw.z);
   cw.group.rotation.y=Math.atan2(-dz,dx);
   if(cw.group.userData.tail)cw.group.userData.tail.rotation.y=Math.sin(seaT*1.7+cw.phase)*.35;
   cw.cool=Math.max(0,cw.cool-dt);
-  if(live&&!leviathanTold&&d0<22){leviathanTold=1;netToast('🐋 Una ballena alterada ronda estas aguas · no dejes que embista',4200);sfx('notify')}
-  if(live&&cw.cool<=0&&Math.hypot(bx-cw.x,bz-cw.z)<6.8){
+  if(live&&!calm&&!leviathanTold&&d0<22){leviathanTold=1;netToast('🐋 Una ballena alterada ronda estas aguas · no dejes que embista',4200);sfx('notify')}
+  if(live&&!calm&&cw.cool<=0&&Math.hypot(bx-cw.x,bz-cw.z)<6.8){
    cw.cool=12;
    const a=Math.atan2(cw.z-bz,cw.x-bx);
    cw.x=bx+Math.cos(a)*20;cw.z=bz+Math.sin(a)*20;
@@ -10399,8 +10648,7 @@ function updateSeaThreats(dt){
    const ix=sb.x-is.x,iz=sb.z-is.z,id=Math.hypot(ix,iz),ir=is.r+3.2;
    if(id<ir&&id>.001){sb.x=is.x+ix/id*ir;sb.z=is.z+iz/id*ir}
   }
-  sb.x=Math.max(seaShoreX(sb.z)+4,Math.min(N*K/2-4,sb.x));
-  sb.z=Math.max(-N*K/2+4,Math.min(N*K/2-4,sb.z));
+  sb.x=Math.max(seaShoreX(sb.z)+4,sb.x);
   const sy=SEA_LEVEL+(sb.kind==='kraken'?-.08:-.26)+Math.sin(seaT*1.15+sb.phase)*.07;
   sb.group.position.set(sb.x,sy,sb.z);
   sb.group.rotation.y=Math.atan2(-dz,dx);
@@ -10628,8 +10876,9 @@ function startSailing(){
  const sh=$('seaHud');if(sh)sh.setAttribute('aria-hidden','false');
  clearSeaBoss();
  while(cannonShots.length){const s=cannonShots.pop();if(s&&s.m)ThreatG.remove(s.m)}
- cannonCd=0;harpoonCd=0;netCd=0;netT=0;watchAutoCd=0;if(netGroup)netGroup.visible=false;seaBossNext=seaT+24+Math.random()*14;seaBossWarned=0;sharkRespawnT=10;seaSailingT=0;
- seaBoat.sailed=0;seaBoat.sinkT=0;seaBoat.bumpCool=seaT+1.2;seaBoat.repairCd=0;seaBoat.spdNow=0;seaBoat.x=seaBoat.spotX+2.6;seaBoat.z=seaBoat.spotZ;seaBoat.heading=0;seaBoat.group.visible=true;
+ cannonCd=0;harpoonCd=0;netCd=0;netT=0;watchAutoCd=0;if(netGroup)netGroup.visible=false;seaBossNext=seaT+300+Math.random()*150;seaBossWarned=0;sharkRespawnT=70+Math.random()*25;seaSailingT=0;seaCalmUntil=seaT+80;seaRaftNext=seaT+240+Math.random()*90;
+ seaBoat.sailed=0;seaBoat.sinkT=0;seaBoat.bumpCool=seaT+1.2;seaBoat.repairCd=0;seaBoat.spdNow=0;seaBoat.vx=0;seaBoat.vz=0;seaBoat.x=seaBoat.spotX+2.6;seaBoat.z=seaBoat.spotZ;seaBoat.heading=0;seaBoat.group.visible=true;
+ seaDeck.on=0;seaDeck.zoom=0;seaOpenTold=0;
  sharkTold=0;raftTold=0;leviathanTold=0;
  seaStormT=0;seaStormTick=0;seaStormNext=85+Math.random()*60;seaFogT=0;seaFogNext=60+Math.random()*55;document.body.classList.remove('foggy');
  portShopNearTold=0;
@@ -10638,7 +10887,7 @@ function startSailing(){
  seatPartyOnBoat(deck);
  camT.set(seaBoat.x,0,seaBoat.z);camZoom=.88;zoomGoal=.88;applyCamFrustum();updateZoomUi();updateCam();
  seaHudKey='';seaThreatKey='';seaBossKey='';
- netToast('⛵ Navegando · WASD mover · E saquear · F cañón · G arpón · C red',5600);
+ netToast('⛵ Navegando · WASD mover · Shift cubierta · E saquear · F cañón · G arpón · C red',6000);
  sfx('level');hud();updateSailUi(1);updateSeaHud(1);
  const en=lang==='en';
  if(!boardCineDone&&!PREFS.motion&&!online()){
@@ -10659,7 +10908,8 @@ function endSailing(sank){
  while(cannonShots.length){const s=cannonShots.pop();if(s&&s.m)ThreatG.remove(s.m)}
  seaBossNext=0;sharkRespawnT=0;cannonCd=0;harpoonCd=0;netCd=0;netT=0;watchAutoCd=0;if(netGroup)netGroup.visible=false;
  seaHudKey='';seaThreatKey='';seaBossKey='';
- seaBoat.x=seaBoat.spotX;seaBoat.z=seaBoat.spotZ;seaBoat.heading=0;seaBoat.sailed=0;seaBoat.spdNow=0;
+ seaBoat.x=seaBoat.spotX;seaBoat.z=seaBoat.spotZ;seaBoat.heading=0;seaBoat.sailed=0;seaBoat.spdNow=0;seaBoat.vx=0;seaBoat.vz=0;
+ seaDeck.on=0;seaDeck.zoom=0;
  seaBoat.sinkT=0;seaBoat.bumpCool=seaT+1;seaBoat.group.rotation.set(0,0,0);
  seaStormT=0;seaStormTick=0;seaStormNext=0;seaFogT=0;seaFogNext=0;document.body.classList.remove('foggy');
  camZoom=1;zoomGoal=1;applyCamFrustum();updateZoomUi();
@@ -10730,12 +10980,13 @@ function respawnAtLastPort(){
  const lp=seaBoat.lastPort;if(!lp)return false;
  const b=seaBoat;
  b.sinkT=0;b.hull=Math.max(1,Math.round(boatMaxHull()*.45));
- b.x=lp.x+lp.r+4.6;b.z=lp.z;b.heading=0;b.spdNow=0;b.sailed=0;
+ b.x=lp.x+lp.r+4.6;b.z=lp.z;b.heading=0;b.spdNow=0;b.sailed=0;b.vx=0;b.vz=0;
+ seaDeck.on=0;seaDeck.zoom=0;
  b.bumpCool=seaT+1.6;b.hullMsgT=0;b.repairCd=0;
  b.group.rotation.set(0,0,0);
  clearSeaBoss();
  while(cannonShots.length){const s=cannonShots.pop();if(s&&s.m)ThreatG.remove(s.m)}
- cannonCd=0;sharkRespawnT=14;seaBossNext=seaT+45+Math.random()*20;seaBossWarned=0;
+ cannonCd=0;sharkRespawnT=55;seaBossNext=seaT+180+Math.random()*60;seaBossWarned=0;seaCalmUntil=seaT+45;seaRaftNext=seaT+150;
  seaStormT=0;seaStormTick=0;seaStormNext=90+Math.random()*50;seaFogT=0;seaFogNext=70+Math.random()*40;
  document.body.classList.remove('foggy');
  for(const p of partners())if(p.active&&!p.dead)p.invT=Math.max(p.invT||0,5);
@@ -10893,7 +11144,8 @@ function startSeaEscape(){
  if(!seaBoat.built)return;
  if(seaBoat.hull<=0){netToast('🛠️ Repara el casco antes de zarpar al horizonte',3000);return}
  sailing=0;document.body.classList.remove('sailing','foggy');closeBoatMenu();
- seaBoat.heading=0;seaBoat.sinkT=0;seaFogT=0;seaStormT=0;
+ seaBoat.heading=0;seaBoat.sinkT=0;seaFogT=0;seaStormT=0;seaBoat.vx=0;seaBoat.vz=0;
+ seaDeck.on=0;seaDeck.zoom=0;
  escaping=1;escT=0;wakeT=0;
  hideAim();clearSel();setHelp(false);closeUpgrade();resetMovement();
  document.body.classList.add('escaping');
@@ -19556,6 +19808,7 @@ $('sailDock').onclick=()=>{if(sailing)endSailing()};
 $('sailFire').onclick=()=>{fireCannon();sfx('click')};
 $('sailHarpoon').onclick=()=>{fireHarpoon();sfx('click')};
 $('sailNet').onclick=()=>{deployNet();sfx('click')};
+$('sailDeck').onclick=()=>{toggleDeckWalk();sfx('click')};
 $('sailSalvage').onclick=()=>{salvageIsland();sfx('click')};
 $('sailRepair').onclick=()=>{repairAtSea();sfx('click')};
 $('sailBeacon').onclick=()=>{rescueBeacon();sfx('click')};
@@ -19795,6 +20048,7 @@ addEventListener('keydown',e=>{
  if(sailing&&!e.repeat&&e.code==='KeyF'){e.preventDefault();fireCannon();return}
  if(sailing&&!e.repeat&&e.code==='KeyG'){e.preventDefault();fireHarpoon();return}
  if(sailing&&!e.repeat&&e.code==='KeyC'){e.preventDefault();deployNet();return}
+ if(sailing&&!e.repeat&&(e.code==='ShiftLeft'||e.code==='ShiftRight')){e.preventDefault();toggleDeckWalk();return}
  if(e.repeat)return;
  if(e.code===controls.keys.feed)feed();
  else if(e.code===controls.keys.reload)requestReload();
