@@ -11305,7 +11305,11 @@ function maybeIntroCine(){
 function firstZombieCine(z){
  if(cineDone.zombie||cine||online())return;
  const ok=startCine('zombie',{x:z.x,z:z.z,zoom:mapSize===0?1.2:1.3,dur:4.2,orbit:.1,title:tr('cineZombieT'),sub:tr('cineZombieS'),shake:.1});
- if(ok)cineDone.zombie=1;
+ if(ok){
+  cineDone.zombie=1;
+  // Retrasa la salida de la arena hasta que la cámara ya esté encima del zombi.
+  z.emergeDelay=1.05;
+ }
 }
 function checkBossCine(dt){
  if(cineDone.boss||cine||online()||upgradeOpen)return;
@@ -13533,6 +13537,8 @@ function reset(l){
  heldKeys.clear();
  bm.visible=true;bm2.visible=false;bm3.visible=false;bm4.visible=false;
  for(const m of BMESH)m.rotation.set(0,0,0);
+ // Posiciona los modelos ya en el refugio: la cinemática de apertura pausa step y los dejaría fuera de plano.
+ for(let i=0;i<4;i++){const p=boys[i];if(p.active)BMESH[i].position.set(p.x,hAt(p.x,p.z)+(p.bob||0),p.z)}
  net.fx.length=0;net.craters.length=0;net.holeFx.length=0;net.lastGrid=null;net.lastWmat=null;net.acc=0;net.treeSig='';
  for(let i=0;i<MAPS[mapSize].trees;i++)addTree();
  for(let i=0;i<MAPS[mapSize].bush;i++)addBushPatch();
@@ -14518,18 +14524,11 @@ function zWander(z){
  }
  z.wx=wx;z.wz=wz;z.wanderT=2+Math.random()*3;
 }
-function zUp(z,dt){
- if(z.hole){
-  z.hole+=dt;z.m.position.y-=dt*2.2;z.m.rotation.z+=dt*2.5;
-  if(z.hole>.7){z.dead=1;z.deadT=1.1}
-  return;
- }
- if(g[ci(z.x,z.z)]===3){
-  z.hole=.001;
-  burst(z.x,hAt(z.x,z.z)+.3,z.z,P.dust,10,1.8,.5,.07,8);
-  return;
- }
+// Aparición tipo momia: se ejecuta aunque la simulación esté pausada por una cinemática.
+function zEmergeTick(z,dt){
  if(z.emerge!=null){
+  // Si hay cinemática, espera a que la cámara llegue antes de salir de la arena.
+  if(z.emergeDelay>0){z.emergeDelay-=dt;return 1}
   // Sube desde bajo la arena como una momia: quieta, sin IA y levantando polvo.
   z.emerge+=dt;
   const k=Math.min(1,z.emerge/(z.emergeDur||1)),e=1-Math.pow(1-k,3),gy=hAt(z.x,z.z);
@@ -14543,7 +14542,7 @@ function zUp(z,dt){
    z.emerge=null;z.wakeT=.5+Math.random()*.4;z.rampT=0;
    burst(z.x,gy+.06,z.z,P.dust,12,2,.6,.07,8);
   }
-  return;
+  return 1;
  }
  if(z.wakeT>0){
   // Se sacude la arena y se incorpora antes de reanudar la marcha.
@@ -14553,8 +14552,22 @@ function zUp(z,dt){
   zLoco(z,'idle');
   z.fl=Math.max(0,(z.fl||0)-dt);z.mat.emissive.setHex(z.fl>0?0x999999:0);
   if(z.tgt&&z.tgt.active&&!z.tgt.dead)zTurn(z,z.tgt.x,z.tgt.z,dt*.35);
+  return 1;
+ }
+ return 0;
+}
+function zUp(z,dt){
+ if(z.hole){
+  z.hole+=dt;z.m.position.y-=dt*2.2;z.m.rotation.z+=dt*2.5;
+  if(z.hole>.7){z.dead=1;z.deadT=1.1}
   return;
  }
+ if(g[ci(z.x,z.z)]===3){
+  z.hole=.001;
+  burst(z.x,hAt(z.x,z.z)+.3,z.z,P.dust,10,1.8,.5,.07,8);
+  return;
+ }
+ if(zEmergeTick(z,dt))return;
  const ty=ZTYPE[z.kind]||ZTYPE[0];
  z.atkCd=Math.max(0,(z.atkCd||0)-dt);
  z.gunCd=Math.max(0,(z.gunCd||0)-dt);
@@ -20368,6 +20381,11 @@ function updateChars(dt){
   }
  }
  for(const z of zs)if(z.mixer)z.mixer.update(dt);
+ // En cinemáticas step está pausado: mantén viva la emergencia de los zombis y su polvo.
+ if(cine||cineSeq){
+  for(const z of zs)if(!z.dead&&(z.emerge!=null||z.wakeT>0))zEmergeTick(z,dt);
+  updateParticles(dt);
+ }
 }
 // --- props low poly (GLB embebidos en base64 · Kenney y Quaternius, CC0) ---
 const PROP_MODELS={};
