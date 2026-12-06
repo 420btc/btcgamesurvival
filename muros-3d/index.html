@@ -854,19 +854,30 @@ html[data-contrast="high"] #console #reviveBtn{border:1px solid rgba(15,118,110,
 #winActions button{background:linear-gradient(135deg,#6ee7a8,#ffd166)!important;color:#10241a!important;border:0!important;font-weight:800}
 #upgrade{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at center,rgba(10,14,20,.5),rgba(6,9,13,.9));backdrop-filter:blur(8px)}
 #upgrade.open{display:flex}
-#upgrade .upg-card{width:min(780px,96vw);max-height:calc(100vh - 36px);overflow:auto;background:linear-gradient(160deg,rgba(32,40,50,.96),rgba(15,20,27,.98));border:1px solid rgba(255,209,102,.35);border-radius:24px;padding:24px 20px;box-shadow:0 30px 90px rgba(0,0,0,.6);text-align:center}
-#upgrade .upg-tag{margin:0 0 6px;font-size:10px;letter-spacing:.34em;color:#ffd166;font-weight:800}
-#upgrade h3{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:.04em;color:#f7f3e9;text-transform:uppercase}
-#upgrade p{margin:6px 0 0;font-size:12.5px;color:rgba(247,243,233,.62)}
-#upgOpts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
-#upgOpts button{display:grid;gap:6px;justify-items:center;padding:18px 12px;border-radius:18px;background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(247,243,233,.16);color:#f7f3e9;transition:transform .16s,border-color .16s,background .16s}
-#upgOpts button:hover{transform:translateY(-3px);border-color:#ffd166;background:linear-gradient(165deg,rgba(255,209,102,.18),rgba(255,209,102,.04))}
-#upgOpts .uo-ico{font-size:38px;line-height:1}
-#upgOpts .uo-n{font-size:15px;font-weight:800}
-#upgOpts .uo-d{font-size:11.5px;line-height:1.35;color:rgba(247,243,233,.65)}
-#upgWait{display:none;margin-top:16px;font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,209,102,.75)}
+#upgrade .upg-card{width:min(820px,96vw);max-height:calc(100vh - 36px);overflow:auto;background:linear-gradient(160deg,rgba(38,47,58,.98),rgba(17,23,31,.99));border:1px solid rgba(255,209,102,.45);border-radius:24px;padding:26px 24px;box-shadow:0 30px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.06);text-align:center}
+#upgrade.open .upg-card{animation:upgIn .28s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes upgIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+#upgrade .upg-tag{margin:0 0 6px;font-size:12px;letter-spacing:.3em;color:#ffd166;font-weight:800}
+#upgrade h3{margin:0;font-size:clamp(27px,4vw,42px);letter-spacing:.03em;color:#fdfaf2;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+#upgrade p{margin:8px 0 0;font-size:15px;line-height:1.5;color:rgba(247,243,233,.84)}
+#upgCount{position:relative;height:10px;margin:16px auto 0;width:min(460px,100%);border-radius:999px;background:rgba(0,0,0,.4);box-shadow:inset 0 1px 3px rgba(0,0,0,.55);overflow:hidden}
+#upgCountFill{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#6ee7a8,#ffd166 55%,#ff8a5c);box-shadow:0 0 12px rgba(255,209,102,.6)}
+#upgCount.low #upgCountFill{background:linear-gradient(90deg,#ff9a5c,#ff3d6e);box-shadow:0 0 14px rgba(255,61,110,.7);animation:upgLow .45s ease-in-out infinite alternate}
+@keyframes upgLow{to{opacity:.5}}
+#upgOpts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+#upgOpts button{display:grid;gap:7px;justify-items:center;padding:20px 14px;border-radius:18px;background:linear-gradient(165deg,rgba(255,255,255,.13),rgba(255,255,255,.045));border:1px solid rgba(247,243,233,.22);color:#fdfaf2;cursor:pointer;transition:transform .16s,border-color .16s,background .16s,box-shadow .16s}
+#upgOpts button:hover{transform:translateY(-3px);border-color:#ffd166;background:linear-gradient(165deg,rgba(255,209,102,.22),rgba(255,209,102,.05));box-shadow:0 14px 30px rgba(0,0,0,.3)}
+#upgOpts button:focus-visible{outline:2px solid #ffd166;outline-offset:2px}
+#upgOpts .uo-ico{font-size:44px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+#upgOpts .uo-n{font-size:17px;font-weight:800;letter-spacing:.01em}
+#upgOpts .uo-d{font-size:13.5px;line-height:1.45;color:rgba(247,243,233,.82)}
+#upgrade.rolling #upgOpts{pointer-events:none}
+#upgOpts button.upg-roll{border-color:#ffd166;background:linear-gradient(165deg,rgba(255,209,102,.32),rgba(255,209,102,.08));transform:translateY(-4px) scale(1.03);box-shadow:0 0 0 2px rgba(255,209,102,.4),0 14px 30px rgba(0,0,0,.35)}
+#upgOpts button.upg-pick{border-color:#6ee7a8;background:linear-gradient(165deg,rgba(110,231,168,.34),rgba(110,231,168,.1));transform:translateY(-4px) scale(1.05);box-shadow:0 0 0 3px rgba(110,231,168,.5),0 18px 40px rgba(0,0,0,.4)}
+#upgWait{display:none;margin-top:16px;font-style:normal;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,209,102,.9)}
 #upgrade.waiting #upgWait{display:block}
 #upgrade.waiting #upgOpts{display:none}
+#upgrade.waiting #upgCount{display:none}
 @media(max-width:640px){#upgOpts{grid-template-columns:1fr}#upgOpts button{grid-template-columns:52px 1fr;grid-template-rows:auto auto;justify-items:start;align-items:center;text-align:left;padding:14px}#upgOpts .uo-ico{grid-row:1/3;font-size:32px}}
 @keyframes hb{to{box-shadow:0 0 0 6px rgba(255,176,104,.16),0 10px 26px rgba(0,0,0,.35)}}
 #hud{transform-origin:top left}
@@ -2907,6 +2918,7 @@ body.cinematic #playerHud,body.escaping #playerHud,body.dying #playerHud{opacity
   <p class="upg-tag" id="upgTag">MEJORA DE VELA</p>
   <h3 id="upgTitle">Elige una mejora</h3>
   <p id="upgSub">La próxima vela apretará. Elige una ventaja.</p>
+  <div id="upgCount" aria-hidden="true"><i id="upgCountFill"></i></div>
   <div id="upgOpts"></div>
   <em id="upgWait">El anfitrión está eligiendo…</em>
  </div>
@@ -14133,6 +14145,11 @@ function spawn(kind=0,ax=null,az=null,force=false){
  for(const p of boys){if(!p.active||p.dead)continue;const dd=Math.hypot(p.x-c[0],p.z-c[1]);if(dd<nd){nd=dd;near=p}}
  if(near){z.alert=1;z.lastX=near.x;z.lastZ=near.z;z.lostT=6}
  zs.push(z);dressZ(z);
+ // Primer mapa (Valle): la momia emerge de la arena antes de echar a andar.
+ if(world===0&&kind!==4&&kind!==8){
+  z.emerge=0;z.emergeDur=.8+Math.random()*.4;
+  z.m.position.set(z.x,hAt(z.x,z.z)-1.25*ty.scale,z.z);
+ }
  if(!cineDone.zombie&&!online()&&T>4&&kind!==4&&kind!==8)firstZombieCine(z);
  return z}
 function dropFood(x,z){
@@ -14212,6 +14229,8 @@ function dmgZ(z,d,ix,iz,pierce){
  }
  if(z.hp<=0){
   z.hp=0;z.dead=1;z.deadT=0;z.aiming=0;
+  if(z.emerge!=null){z.emerge=null;z.wakeT=0;z.m.position.set(z.x,hAt(z.x,z.z),z.z)}
+  if(z.mixer)z.mixer.timeScale=1;
   zPlay(z,'death',true);
   burst(z.x,hAt(z.x,z.z)+.7,z.z,P.blood,14,2.6,.55,.09,10);
  }else if(T-(z.lastHit||0)>.35){z.lastHit=T;zPlay(z,'hit',true);z.animLock=.3}
@@ -14510,6 +14529,32 @@ function zUp(z,dt){
   burst(z.x,hAt(z.x,z.z)+.3,z.z,P.dust,10,1.8,.5,.07,8);
   return;
  }
+ if(z.emerge!=null){
+  // Sube desde bajo la arena como una momia: quieta, sin IA y levantando polvo.
+  z.emerge+=dt;
+  const k=Math.min(1,z.emerge/(z.emergeDur||1)),e=1-Math.pow(1-k,3),gy=hAt(z.x,z.z);
+  z.m.position.set(z.x,gy-1.25*(ZTYPE[z.kind]||ZTYPE[0]).scale*(1-e),z.z);
+  if(z.mixer)z.mixer.timeScale=.6;
+  zLoco(z,'idle');
+  z.fl=Math.max(0,(z.fl||0)-dt);z.mat.emissive.setHex(z.fl>0?0x999999:0);
+  z.dustT=(z.dustT||0)-dt;
+  if(z.dustT<=0){z.dustT=.15;burst(z.x,gy+.05,z.z,P.dust,3,1.2,.5,.06,7)}
+  if(k>=1){
+   z.emerge=null;z.wakeT=.5+Math.random()*.4;z.rampT=0;
+   burst(z.x,gy+.06,z.z,P.dust,12,2,.6,.07,8);
+  }
+  return;
+ }
+ if(z.wakeT>0){
+  // Se sacude la arena y se incorpora antes de reanudar la marcha.
+  z.wakeT-=dt;
+  z.m.position.set(z.x,hAt(z.x,z.z),z.z);z.m.rotation.z=0;
+  if(z.mixer)z.mixer.timeScale=.8;
+  zLoco(z,'idle');
+  z.fl=Math.max(0,(z.fl||0)-dt);z.mat.emissive.setHex(z.fl>0?0x999999:0);
+  if(z.tgt&&z.tgt.active&&!z.tgt.dead)zTurn(z,z.tgt.x,z.tgt.z,dt*.35);
+  return;
+ }
  const ty=ZTYPE[z.kind]||ZTYPE[0];
  z.atkCd=Math.max(0,(z.atkCd||0)-dt);
  z.gunCd=Math.max(0,(z.gunCd||0)-dt);
@@ -14776,6 +14821,12 @@ function zUp(z,dt){
   const dx=z.wx-z.x,dz=z.wz-z.z,d=Math.hypot(dx,dz);
   if(d>.1){mvx=dx/d;mvz=dz/d;speed=z.v*.28}
  }
+ if(z.rampT<1&&speed>0){
+  // Tras emerger arranca despacio y va recuperando el ritmo de la animación.
+  z.rampT=Math.min(1,(z.rampT||0)+dt*.9);
+  speed*=.35+.65*z.rampT;
+  if(z.mixer)z.mixer.timeScale=.5+.5*z.rampT;
+ }else if(z.mixer&&z.mixer.timeScale!==1)z.mixer.timeScale=1;
  if(speed>0){
   let sx=0,sz=0;
   for(const o of zs){
@@ -16944,6 +16995,60 @@ const UPGRADES=[
  {id:'spd',ico:'boot',n:'Botas ligeras',ne:'Light boots',d:'+8% velocidad de movimiento.',de:'+8% movement speed.'}
 ];
 let upgOpts=[];
+// Cuenta atrás del diálogo: si nadie elige en 8 s, se sortea la mejora.
+const UPG_COUNT=8;
+let upgCountT=0,upgCountDur=UPG_COUNT,upgCountTok=0,upgRolling=false;
+function upgBarPaint(){
+ const fill=$('upgCountFill'),box=$('upgCount');if(!fill)return;
+ const k=Math.max(0,Math.min(1,upgCountT/upgCountDur));
+ fill.style.width=(k*100).toFixed(1)+'%';
+ if(box)box.classList.toggle('low',upgCountT>0&&upgCountT<=2.6);
+}
+function upgCountStop(){upgCountTok++;upgRolling=false}
+function upgCountStart(dur){
+ upgCountDur=dur||UPG_COUNT;upgCountT=upgCountDur;upgRolling=false;
+ const tok=++upgCountTok;let last=performance.now();
+ upgBarPaint();
+ const step=now=>{
+  if(tok!==upgCountTok||!upgradeOpen)return;
+  const dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now;
+  if(!upgRolling){
+   upgCountT=Math.max(0,upgCountT-dt);
+   upgBarPaint();
+   if(upgCountT<=0)upgRaffle();
+  }
+  requestAnimationFrame(step);
+ };
+ requestAnimationFrame(step);
+}
+function upgRaffle(){
+ if(!upgradeOpen||upgRolling)return;
+ upgRolling=true;
+ const box=$('upgOpts'),cards=box?[...box.querySelectorAll('button')]:[];
+ if(!cards.length){closeUpgrade();return}
+ $('upgrade').classList.add('rolling');
+ $('upgSub').textContent=lang==='en'?'Nobody picked — quick draw!':'¡Nadie eligió! Sorteo rápido…';
+ const tok=upgCountTok;
+ let i=0;
+ const steps=14,iv=setInterval(()=>{
+  if(tok!==upgCountTok||!upgradeOpen){clearInterval(iv);return}
+  cards.forEach(b=>b.classList.remove('upg-roll'));
+  cards[i%cards.length].classList.add('upg-roll');
+  i++;
+  if(i>=steps){
+   clearInterval(iv);
+   const win=cards[(Math.random()*cards.length)|0];
+   cards.forEach(b=>b.classList.remove('upg-roll'));
+   win.classList.add('upg-pick');
+   sfx('click');
+   setTimeout(()=>{
+    if(tok!==upgCountTok||!upgradeOpen)return;
+    upgRolling=false;
+    pickUpgrade(win.dataset.id);
+   },520);
+  }
+ },70);
+}
 function upgPool(){return UPGRADES.filter(u=>u.id!=='dog'||(dog&&!dog.dead))}
 function rollUpgrades(){
  const pool=upgPool().slice(),out=[];
@@ -16957,7 +17062,7 @@ function renderUpgradeOptions(ids){
  for(const id of ids){
   const u=UPGRADES.find(q=>q.id===id);if(!u)continue;
   const lb=upgradeLabel(u),b=document.createElement('button');
-  b.type='button';
+  b.type='button';b.dataset.id=id;
   b.innerHTML='<span class="uo-ico">'+svgIcon(u.ico)+'</span><span class="uo-n">'+esc(lb.n)+'</span><span class="uo-d">'+esc(lb.d)+'</span>';
   b.onclick=()=>pickUpgrade(id);
   box.appendChild(b);
@@ -16973,8 +17078,9 @@ function openUpgradeChoice(){
  $('upgSub').textContent=lang==='en'?'The next candle hits harder. Pick one advantage.':'La próxima vela apretará. Elige una ventaja.';
  upgOpts=rollUpgrades();
  renderUpgradeOptions(upgOpts);
- $('upgrade').classList.remove('waiting');
+ $('upgrade').classList.remove('waiting','rolling');
  $('upgrade').classList.add('open');
+ upgCountStart(UPG_COUNT);
  if(online()&&net.isHost&&net.joined)netSend({t:'upg',open:1});
  sfx('level');
 }
@@ -16985,12 +17091,14 @@ function openUpgradeWait(){
  $('upgTitle').textContent=lang==='en'?'The host is choosing':'El anfitrión elige';
  $('upgSub').textContent=lang==='en'?'Your team will share the upgrade.':'La mejora será para todo el equipo.';
  $('upgOpts').innerHTML='';
+ upgCountStop();
+ $('upgrade').classList.remove('rolling');
  $('upgrade').classList.add('waiting','open');
  sfx('level');
 }
 function closeUpgrade(){
- upgradeOpen=false;
- const el=$('upgrade');if(el)el.classList.remove('open','waiting');
+ upgradeOpen=false;upgCountStop();
+ const el=$('upgrade');if(el)el.classList.remove('open','waiting','rolling');
  const box=$('upgOpts');if(box)box.innerHTML='';
 }
 function applyUpgrade(id){
@@ -17006,7 +17114,7 @@ function applyUpgrade(id){
  hud();
 }
 function pickUpgrade(id){
- if(!upgradeOpen)return;
+ if(!upgradeOpen||upgRolling)return;
  applyUpgrade(id);
  closeUpgrade();
  if(online()&&net.isHost&&net.joined)netSend({t:'upg',pick:id});
@@ -19491,6 +19599,19 @@ function treeAt(e){
  }
  return -1;
 }
+// Zona de clic generosa: el árbol más cercano en pantalla aunque el rayo no toque la malla.
+function treeNearScreen(e,r){
+ let best=-1,bd=r;
+ for(const m of Wg.children){
+  const c=m.userData.cell;
+  if(c===undefined||g[c]!==2)continue;
+  const o=objs[c];
+  if(!o||!o.tree||o.falling)continue;
+  const p0=m.position,d=nearDist(e.clientX,e.clientY,p0.x,p0.y+.9,p0.z);
+  if(d<bd){bd=d;best=c}
+ }
+ return best;
+}
 function startWallDrag(e){
  if(sailing)return;
  const q=terr(e);if(!q)return;
@@ -19499,6 +19620,8 @@ function startWallDrag(e){
 }
 function attackAt(e){
  const lp=localBoy(),R0=Math.max(26,innerHeight*.045);
+ // Zonas de clic ampliadas para lo que se recoge y tala a menudo: ramas, botiquines, árboles.
+ const R1=Math.max(54,innerHeight*.082),RT=Math.max(60,innerHeight*.075);
  let z=null,zd=1e9;
  for(const q of zs){if(q.dead)continue;if(near(e,q.x,hAt(q.x,q.z)+.6,q.z,R0)){const d=Math.hypot(q.x-lp.x,q.z-lp.z);if(d<zd){zd=d;z=q}}}
  if(z){
@@ -19520,16 +19643,17 @@ function attackAt(e){
  for(const h of heals){
   if(!h.landed||h.holeFall)continue;
   const d=nearDist(e.clientX,e.clientY,h.x,h.y+.1,h.z);
-  if(d<R0&&d<bd){bd=d;best=h}
+  if(d<R1&&d<bd){bd=d;best=h}
  }
  if(best){requestTake('heal',best.id);return true}
  best=null;bd=1e9;
  for(const f of fs){
   const d=nearDist(e.clientX,e.clientY,f.x,hAt(f.x,f.z)+.3,f.z);
-  if(d<R0&&d<bd){bd=d;best=f}
+  if(d<R1&&d<bd){bd=d;best=f}
  }
  if(best){requestTake('item',best.id);return true}
- const tc=treeAt(e);if(tc>=0){requestChop(tc);return true}
+ let tc=treeAt(e);if(tc<0)tc=treeNearScreen(e,RT);
+ if(tc>=0){requestChop(tc);return true}
  if(dog&&!dog.dead&&near(e,dog.x,hAt(dog.x,dog.z)+.35,dog.z,R0)){lp.take=null;feedDog();return true}
  if(near(e,lp.x,hAt(lp.x,lp.z)+.6,lp.z,R0)){lp.take=null;feed();return true}
  return false;
